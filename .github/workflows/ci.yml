@@ -23,9 +23,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
       - run: npm run lint
       - run: npm run validate-content
       - run: npm run coverage
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e

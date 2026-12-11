@@ -3,5 +3,5 @@ dist
 coverage
 .DS_Store
 *.local
-cypress/videos
-cypress/screenshots
+test-results
+playwright-report

@@ -28,7 +28,7 @@ export default [
     },
   },
   {
-    files: ['tests/**/*.js', 'cypress.config.js'],
-    languageOptions: { globals: { ...globals.node, ...globals.mocha, cy: 'readonly', Cypress: 'readonly', expect: 'readonly' } },
+    files: ['tests/**/*.js', 'playwright.config.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.mocha, expect: 'readonly' } },
   },
 ];

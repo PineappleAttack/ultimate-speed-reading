@@ -31,7 +31,7 @@ npm run build
 npm run ci             # lint, validate-content, tests, build
 ```
 
-Cypress is installed for the E2E phase (`npm run e2e`), the binary download is skipped in CI for now (`CYPRESS_INSTALL_BINARY=0`).
+End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first time, run `npx playwright install chromium`.
 
 ## Layout
 
