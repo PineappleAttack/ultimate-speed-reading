@@ -1,0 +1,33 @@
+<script setup>
+import BaseButton from '@/components/common/BaseButton.vue';
+import BaseCard from '@/components/common/BaseCard.vue';
+
+defineProps({
+  def: { type: Object, required: true },
+  level: { type: Number, required: true },
+  blocked: { type: String, default: '' },
+  reducedMotion: Boolean,
+});
+defineEmits(['start']);
+</script>
+
+<template>
+  <BaseCard class="intro stack">
+    <p class="muted">{{ $t(`category.${def.category}`) }} · {{ def.code }}</p>
+    <h1>{{ $t(def.titleKey) }}</h1>
+    <p>{{ $t(def.instructionsKey) }}</p>
+    <p v-if="def.adaptive" class="muted num">{{ $t('exercise.level', { n: level }) }}</p>
+    <p class="muted num">{{ $t('exercise.duration', { min: Math.max(1, Math.round(def.estimatedSec / 60)) }) }}</p>
+    <p v-if="reducedMotion && def.category === 'eye'" class="warn" role="note">{{ $t('exercise.reducedMotionWarning') }}</p>
+    <p v-if="blocked" class="warn" role="alert">{{ blocked }}</p>
+    <div class="row">
+      <BaseButton :disabled="!!blocked" @click="$emit('start')">{{ $t('exercise.start') }}</BaseButton>
+      <BaseButton variant="ghost" @click="$router.back()">{{ $t('exercise.back') }}</BaseButton>
+    </div>
+  </BaseCard>
+</template>
+
+<style scoped lang="scss">
+.intro { max-width: 40rem; margin: var(--space-8) auto; }
+.warn { color: var(--c-warn); font-weight: 700; }
+</style>

@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-005",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Vom Kaffeestrauch zur Tasse",
+  "source": "self-written",
+  "text": "Jede Tasse Kaffee hat eine lange Reise hinter sich. Sie beginnt an einem Strauch, der in den Tropen wächst, vor allem in Höhenlagen zwischen Lateinamerika, Afrika und Asien. Die Pflanze trägt kleine rote Früchte, die wegen ihrer Farbe Kaffeekirschen heißen. In jeder Kirsche liegen meist zwei Samen, und diese Samen sind die Bohnen, die wir später rösten.\n\nDie Geschichte des Kaffees beginnt der Überlieferung nach in Äthiopien. Dort soll ein Ziegenhirte bemerkt haben, dass seine Tiere nach dem Fressen der Früchte besonders munter wurden. Ob das stimmt, lässt sich nicht beweisen. Sicher ist, dass der Kaffee im fünfzehnten Jahrhundert im Jemen getrunken wurde und von dort über Mekka und Kairo nach Konstantinopel kam. Über Venedig erreichte er schließlich Europa, wo die ersten Kaffeehäuser zu Orten des Gesprächs und der Neuigkeiten wurden.\n\nZwei Arten bestimmen heute den Markt. Arabica macht den größten Teil der Ernte aus. Sie wächst in kühleren Höhen, braucht viel Pflege und schmeckt meist feiner und säurereicher. Robusta ist widerstandsfähiger, enthält mehr Koffein und schmeckt kräftiger und bitterer. Viele Mischungen für Espresso verbinden beide Sorten, damit ein runder Geschmack und eine dichte Schaumschicht entstehen.\n\nNach der Ernte muss das Fruchtfleisch von den Bohnen getrennt werden. Das geschieht entweder trocken, indem man die Kirschen in der Sonne ausbreitet, oder nass, indem man sie wäscht und vergären lässt. Die Methode beeinflusst den späteren Geschmack deutlich. Danach werden die Bohnen sortiert, verpackt und in die Länder der Käufer verschifft. Erst dort beginnt das Rösten.\n\nBeim Rösten erhitzt man die grünen Bohnen auf etwa zweihundert Grad. Dabei werden sie braun, verlieren Wasser und entwickeln mehr als tausend Aromastoffe. Eine helle Röstung bewahrt die Fruchtigkeit, eine dunkle bringt Bitterstoffe und einen rauchigen Ton hervor. Frisch geröstete Bohnen sollten innerhalb weniger Wochen verbraucht werden, denn mit der Zeit verfliegen die Aromen. Am besten mahlt man sie erst kurz vor der Zubereitung. Wer auf Qualität achtet, kauft daher lieber kleine Mengen, die er in einem dunklen, trockenen Gefäß aufbewahrt.\n\nAuch der Weg von der Bohne zum Getränk hat viele Varianten. Für Espresso presst eine Maschine heißes Wasser mit hohem Druck durch sehr fein gemahlenes Pulver. Beim Filterkaffee läuft das Wasser langsam durch gröberes Pulver. In der Stempelkanne ziehen die Körner einige Minuten im Wasser, bevor man sie nach unten drückt. Das Wasser sollte dabei nicht kochen, sondern etwa neunzig bis fünfundneunzig Grad heiß sein, sonst schmeckt der Kaffee bitter. Auch die Menge zählt: Als Richtwert gelten sechs bis sieben Gramm Pulver je Tasse.",
+  "questions": [
+    {
+      "q": "Wie heißen die roten Früchte des Kaffeestrauchs?",
+      "options": [
+        "Kaffeebeeren",
+        "Kaffeekirschen",
+        "Rotbohnen",
+        "Kaffeeäpfel"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie viele Samen liegen meist in einer Frucht?",
+      "options": [
+        "einer",
+        "zwei",
+        "fünf",
+        "zehn"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wo soll der Überlieferung nach die Geschichte des Kaffees beginnen?",
+      "options": [
+        "in Brasilien",
+        "im Jemen",
+        "in Äthiopien",
+        "in Venedig"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welchen Weg nahm der Kaffee nach Europa?",
+      "options": [
+        "über Venedig",
+        "über Madrid",
+        "über Paris",
+        "über Hamburg"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was kennzeichnet Robusta?",
+      "options": [
+        "Sie schmeckt besonders fein und säurereich.",
+        "Sie enthält mehr Koffein und schmeckt kräftiger.",
+        "Sie wächst nur in großer Höhe.",
+        "Sie wird nur nass verarbeitet."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie kann das Fruchtfleisch von den Bohnen getrennt werden?",
+      "options": [
+        "durch Mahlen und Sieben",
+        "nur durch Erhitzen",
+        "durch Trocknen in der Sonne oder durch Waschen und Vergären",
+        "durch Einfrieren"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Auf welche Temperatur erhitzt man die Bohnen etwa beim Rösten?",
+      "options": [
+        "hundert Grad",
+        "zweihundert Grad",
+        "dreihundert Grad",
+        "vierhundert Grad"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was empfiehlt der Text für gute Qualität?",
+      "options": [
+        "große Vorräte kaufen",
+        "im Kühlschrank lagern",
+        "erst kurz vor dem Brühen mahlen",
+        "vorab mahlen und lange lagern"
+      ],
+      "answer": 2
+    }
+  ]
+}

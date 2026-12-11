@@ -1,0 +1,206 @@
+<script setup>
+import { ref, computed, shallowRef, onMounted, onBeforeUnmount, defineAsyncComponent, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { getExercise, scoreRun } from '@/exercises/registry.js';
+import { useExerciseRunner } from '@/core/useExerciseRunner.js';
+import { useWakeLock } from '@/core/useWakeLock.js';
+import { useReducedMotion } from '@/core/useReducedMotion.js';
+import { unlockAudio } from '@/core/useAudio.js';
+import { newSeed } from '@/core/useRandom.js';
+import { readingVerdict } from '@/core/staircase.js';
+import { pickContent } from '@/core/contentPicker.js';
+import { loadPool } from '@/core/content.js';
+import { useProgressStore, APP_VERSION } from '@/stores/progress.js';
+import { useSettingsStore } from '@/stores/settings.js';
+import ExerciseIntro from '@/components/exercise/ExerciseIntro.vue';
+import CountdownOverlay from '@/components/exercise/CountdownOverlay.vue';
+import ExerciseShell from '@/components/exercise/ExerciseShell.vue';
+import ExerciseResult from '@/components/exercise/ExerciseResult.vue';
+import BaseButton from '@/components/common/BaseButton.vue';
+
+const route = useRoute();
+const router = useRouter();
+const { t } = useI18n();
+const progressStore = useProgressStore();
+const settings = useSettingsStore();
+const reduced = useReducedMotion();
+const wake = useWakeLock();
+const runner = useExerciseRunner();
+
+const def = computed(() => getExercise(route.params.id));
+const level = ref(1);
+const params = ref({});
+const seed = ref(0);
+const content = shallowRef(null);
+const repeated = ref(false);
+const loadError = ref('');
+const result = ref(null);
+const levelChange = ref(0);
+const previousScore = ref(null);
+const bestBefore = ref(0);
+const lines = ref([]);
+const clock = ref(0);
+const saved = ref(true);
+let ticker = null;
+
+const Component = computed(() => (def.value ? defineAsyncComponent(def.value.component) : null));
+const next = ref('/');
+
+async function prepare() {
+  runner.reset();
+  result.value = null; content.value = null; loadError.value = ''; levelChange.value = 0; clock.value = 0;
+  const d = def.value;
+  if (!d) return;
+  level.value = d.adaptive ? progressStore.levelOf(d.id, d.startLevel) : 1;
+  params.value = d.paramsForLevel(level.value);
+  seed.value = newSeed();
+  previousScore.value = progressStore.forExercise(d.id).at(-1)?.progressScore ?? null;
+  bestBefore.value = progressStore.best(d.id);
+  saved.value = progressStore.persistent;
+  runner.intro();
+  if (d.content) {
+    try {
+      const pool = await loadPool(d.content.pool);
+      const pick = pickContent(pool, progressStore.seen);
+      if (!pick) throw new Error('empty');
+      content.value = pick.item;
+      repeated.value = pick.repeated;
+    } catch {
+      loadError.value = t('exercise.contentError');
+    }
+  }
+}
+
+function start() {
+  unlockAudio();
+  runner.startCountdown();
+}
+
+function begin() {
+  runner.start();
+}
+
+runner.on('running', () => {
+  wake.request();
+  clearInterval(ticker);
+  ticker = setInterval(() => { clock.value = runner.elapsed(); }, 250);
+});
+runner.on('paused', () => { wake.release(); clearInterval(ticker); });
+runner.on('stop', () => { wake.release(); clearInterval(ticker); });
+
+function lineSet(d, raw) {
+  const f = (v, unit = '') => `${v}${unit}`;
+  switch (d.id) {
+    case 'reading-normal': return [
+      { label: t('res.transferWpm'), value: f(raw.transferWpm) },
+      { label: t('res.rawWpm'), value: f(raw.rawWpm) },
+      { label: t('res.comprehension'), value: `${raw.correct} / ${raw.total}` },
+      { label: t('res.lix'), value: f(raw.lix) },
+    ];
+    case 'reading-rsvp': return [
+      { label: t('res.trainingWpm'), value: f(raw.trainingWpm) },
+      { label: t('res.comprehension'), value: `${raw.correct} / ${raw.total}` },
+    ];
+    case 'eye-schulte': return [
+      { label: t('res.time'), value: `${(raw.timeMs / 1000).toFixed(1)} s` },
+      { label: t('res.errors'), value: f(raw.errors) },
+    ];
+    case 'memory-digits': return [
+      { label: t('res.maxSpan'), value: f(raw.maxSpan) },
+      { label: t('res.trials'), value: `${raw.correctTrials} / ${raw.trials}` },
+    ];
+    default: return [];
+  }
+}
+
+async function onFinished(raw) {
+  const d = def.value;
+  if (runner.state.value !== 'running') return;
+  runner.evaluate();
+  const recent = d.content ? progressStore.forExercise(d.id).filter((r) => r.level === level.value).slice(-2).map((r) => r.raw.comprehension) : [];
+  const fullRaw = { ...raw, recent };
+  const passed = d.levelPassed(fullRaw, params.value);
+  const score = scoreRun(d, raw);
+  const durationMs = Math.round(runner.elapsedMs);
+  const storedRaw = { ...raw };
+  const rec = {
+    id: crypto.randomUUID(),
+    exerciseId: d.id,
+    timestamp: Date.now(),
+    level: level.value,
+    params: params.value,
+    raw: storedRaw,
+    passed,
+    progressScore: score,
+    contentId: content.value?.id ?? null,
+    repeated: !!content.value && repeated.value,
+    durationMs,
+    appVersion: APP_VERSION,
+  };
+  await progressStore.addResult(rec);
+  if (d.adaptive) {
+    const bounds = { min: d.minLevel, max: d.maxLevel };
+    if (d.content) {
+      // Reading: passed at avg >= 70%, failed at avg < 50%, in between the level stays.
+      const verdict = readingVerdict(recent, raw.comprehension);
+      if (verdict.passed) levelChange.value = progressStore.advance(d.id, true, bounds, d.startLevel).change;
+      else if (verdict.failed) levelChange.value = progressStore.advance(d.id, false, bounds, d.startLevel).change;
+    } else {
+      levelChange.value = progressStore.advance(d.id, passed, bounds, d.startLevel).change;
+    }
+  }
+  lines.value = lineSet(d, raw);
+  result.value = rec;
+  runner.showResult();
+}
+
+function abort() {
+  runner.abort();
+  router.push('/');
+}
+
+function again() { prepare(); }
+
+watch(() => route.params.id, prepare);
+onMounted(prepare);
+onBeforeUnmount(() => { clearInterval(ticker); wake.release(); runner.dispose(); });
+
+const blocked = computed(() => {
+  if (loadError.value) return loadError.value;
+  if (def.value?.content && !content.value) return t('exercise.loading');
+  if (def.value?.flashing && !settings.photosensitivityAccepted) return t('exercise.needsOptIn');
+  return '';
+});
+const st = computed(() => runner.state.value);
+</script>
+
+<template>
+  <div v-if="!def" class="page">
+    <h1>{{ $t('exercise.notFound') }}</h1>
+    <BaseButton @click="router.push('/catalog')">{{ $t('nav.catalog') }}</BaseButton>
+  </div>
+  <template v-else>
+    <ExerciseIntro
+      v-if="st === 'intro' || st === 'aborted'"
+      :def="def" :level="level" :blocked="blocked" :reduced-motion="reduced" @start="start"
+    />
+    <CountdownOverlay v-else-if="st === 'countdown'" @done="begin" />
+    <ExerciseShell
+      v-else-if="st === 'running' || st === 'paused' || st === 'evaluating'"
+      :title="$t(def.titleKey)" :progress="runner.progress.value" :elapsed-ms="clock"
+      :paused="st === 'paused'" :auto-paused="runner.autoPaused.value"
+      @pause="runner.pause()" @resume="runner.resume()" @abort="abort"
+    >
+      <component
+        :is="Component" :params="params" :seed="seed" :content="content" :paused="st === 'paused'"
+        @finished="onFinished" @progress="runner.setProgress($event)"
+      />
+    </ExerciseShell>
+    <ExerciseResult
+      v-else-if="st === 'result' && result"
+      :def="def" :result="result" :lines="lines" :best="bestBefore" :previous="previousScore"
+      :level-change="levelChange" :next-to="next" :saved="saved" @again="again"
+    />
+  </template>
+</template>

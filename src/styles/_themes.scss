@@ -1,0 +1,58 @@
+// Ink on cool paper. The accent is the optimal recognition point (ORP) magenta.
+:root, [data-theme='light'] {
+  --c-paper: #f5f7fa;
+  --c-surface: #ffffff;
+  --c-ink: #1d2433;
+  --c-ink-soft: #4a5468;
+  --c-line: #d9dfe8;
+  --c-accent: #c2255c;
+  --c-accent-ink: #ffffff;
+  --c-good: #0b7a6b;
+  --c-warn: #b25e00;
+  --c-bad: #b42318;
+  --c-shadow: 0 1px 2px rgb(29 36 51 / 8%), 0 4px 16px rgb(29 36 51 / 6%);
+}
+
+[data-theme='dark'] {
+  --c-paper: #121620;
+  --c-surface: #1b2130;
+  --c-ink: #e8ecf4;
+  --c-ink-soft: #a6afc2;
+  --c-line: #2d3548;
+  --c-accent: #ff6b9a;
+  --c-accent-ink: #1d0a13;
+  --c-good: #4fd1b8;
+  --c-warn: #f0b04a;
+  --c-bad: #ff8a80;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+}
+
+[data-theme='sepia'] {
+  --c-paper: #f1e8d4;
+  --c-surface: #f8f1e1;
+  --c-ink: #3b3226;
+  --c-ink-soft: #66594a;
+  --c-line: #d8cbb0;
+  --c-accent: #a61e4d;
+  --c-accent-ink: #ffffff;
+  --c-good: #1f6f5c;
+  --c-warn: #8f5200;
+  --c-bad: #a12618;
+  --c-shadow: 0 1px 2px rgb(59 50 38 / 12%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --c-paper: #121620;
+    --c-surface: #1b2130;
+    --c-ink: #e8ecf4;
+    --c-ink-soft: #a6afc2;
+    --c-line: #2d3548;
+    --c-accent: #ff6b9a;
+    --c-accent-ink: #1d0a13;
+    --c-good: #4fd1b8;
+    --c-warn: #f0b04a;
+    --c-bad: #ff8a80;
+    --c-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  }
+}

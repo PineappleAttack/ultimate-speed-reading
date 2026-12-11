@@ -1,0 +1,174 @@
+{
+  "app": { "name": "Ultimate Speed Reading" },
+  "nav": {
+    "label": "Hauptnavigation", "home": "Start", "dashboard": "Fortschritt", "catalog": "Übungen",
+    "settings": "Einstellungen", "about": "Über die App", "privacy": "Datenschutz", "imprint": "Impressum",
+    "skip": "Zum Inhalt springen"
+  },
+  "category": { "reading": "Lesen", "eye": "Augen", "memory": "Gedächtnis" },
+  "home": {
+    "title": "Heute trainieren",
+    "start": "Übung starten",
+    "testDue": "Wöchentlicher Lesetest fällig",
+    "recommended": "Empfohlene Übung",
+    "today": "Heute trainiert",
+    "dailyGoal": "Tagesziel",
+    "baseline": "Transfer-WPM (erster Test)",
+    "gain": "{n} % gegenüber dem ersten Test",
+    "streak": "kein Trainingstag in Folge | {n} Trainingstag in Folge | {n} Trainingstage in Folge",
+    "streakHint": "Tage in Folge mit mindestens einer Übung"
+  },
+  "storage": { "memoryBanner": "Dein Browser erlaubt keinen dauerhaften Speicher. Ergebnisse werden nicht gespeichert und gehen beim Schließen verloren." },
+  "catalog": {
+    "title": "Alle Übungen",
+    "open": "Öffnen",
+    "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen."
+  },
+  "dashboard": {
+    "title": "Dein Fortschritt",
+    "transferTitle": "Transfer-WPM",
+    "noBaseline": "Mache den Lesetest, um deine erste Messung zu sehen. Er zählt nur mit mindestens 70 % Verständnis.",
+    "transferNote": "Gemessen im normalen Lesetest mit neuen Texten, umgerechnet auf mittlere Textschwierigkeit. Wiederholte Texte zählen nicht.",
+    "perExercise": "Übungen im Überblick",
+    "exercise": "Übung", "runs": "Läufe", "last": "Zuletzt", "best": "Beste",
+    "recent": "Letzte Läufe"
+  },
+  "exercise": {
+    "start": "Los geht’s",
+    "back": "Zurück",
+    "level": "Stufe {n}",
+    "duration": "Dauer: etwa {min} Min.",
+    "pause": "Pause", "resume": "Weiter", "abort": "Abbrechen",
+    "paused": "Pausiert",
+    "autoPaused": "Die Übung wurde pausiert, weil du den Tab verlassen hast.",
+    "progress": "Fortschritt der Übung",
+    "loading": "Text wird geladen …",
+    "contentError": "Der Text konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
+    "needsOptIn": "Diese Übung zeigt schnelle Lichtwechsel. Schalte sie in den Einstellungen frei.",
+    "reducedMotionWarning": "Dein Gerät ist auf weniger Bewegung eingestellt. Die Übung läuft langsamer.",
+    "notFound": "Diese Übung gibt es nicht."
+  },
+  "quiz": {
+    "title": "Verständnisfragen",
+    "progress": "Fortschritt der Fragen",
+    "question": "Frage {n} von {total}",
+    "next": "Nächste Frage",
+    "finish": "Auswerten"
+  },
+  "result": {
+    "passed": "Stufe geschafft",
+    "notPassed": "Stufe noch nicht geschafft",
+    "levelUp": "Du steigst eine Stufe auf.",
+    "levelDown": "Die nächste Übung wird eine Stufe leichter.",
+    "repeated": "Dieser Text war dir schon bekannt. Das Ergebnis zählt nicht für den Transfer-Wert.",
+    "best": "Bestwert: {n}",
+    "previous": "Letztes Mal: {n}",
+    "notSaved": "Dieses Ergebnis wird nicht dauerhaft gespeichert.",
+    "eyeTip": "Tipp: Schau jetzt 20 Sekunden lang auf etwas, das mindestens 6 Meter entfernt ist.",
+    "again": "Nochmal",
+    "next": "Zur Startseite"
+  },
+  "res": {
+    "transferWpm": "Transfer-WPM", "rawWpm": "Wörter pro Minute", "comprehension": "Richtige Antworten",
+    "lix": "Lesbarkeit (LIX)", "trainingWpm": "Trainingstempo (WPM)", "time": "Zeit",
+    "errors": "Fehler", "maxSpan": "Längste Folge", "trials": "Richtige Versuche"
+  },
+  "ex": {
+    "r1": {
+      "title": "Normaler Lesetest",
+      "instructions": "Lies den Text in deinem natürlichen Tempo und verstehe ihn. Tippe auf „Fertig“, sobald du am Ende bist. Danach beantwortest du 8 Fragen. Dieser Test misst dein Lesetempo."
+    },
+    "r2": {
+      "title": "Wort für Wort lesen",
+      "instructions": "Die Wörter erscheinen nacheinander an einer festen Stelle. Der markierte Buchstabe ist dein Blickpunkt. Danach folgen 5 Fragen zum Text."
+    },
+    "e1": {
+      "title": "Schulte-Tabelle",
+      "instructions": "Tippe die Zahlen der Reihe nach an, von 1 aufwärts. Halte den Blick dabei auf der Mitte der Tabelle und nimm die übrigen Zahlen mit dem Randsehen wahr."
+    },
+    "m1": {
+      "title": "Zahlenspanne",
+      "instructions": "Zahlen erscheinen nacheinander. Gib sie danach in derselben Reihenfolge ein. Die Folge wird länger, solange du sie richtig wiedergibst. In der schwereren Stufe gibst du sie rückwärts ein."
+    }
+  },
+  "r1": { "hint": "Lies in deinem normalen Tempo. Es zählt, dass du den Text verstehst.", "done": "Fertig" },
+  "r2": { "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell." },
+  "e1": {
+    "next": "Gesucht: {n}",
+    "found": "{n}, gefunden",
+    "errors": "Fehler: {n}",
+    "fixation": "Der Blick bleibt auf der Mitte. Die App kann das nicht prüfen, es liegt an dir."
+  },
+  "m1": {
+    "forward": "Vorwärts", "backward": "Rückwärts", "length": "{n} Zahlen",
+    "watch": "Merke dir die Zahlen.",
+    "typeForward": "Gib die Zahlen in der gezeigten Reihenfolge ein.",
+    "typeBackward": "Gib die Zahlen in umgekehrter Reihenfolge ein.",
+    "entered": "Deine Eingabe",
+    "correct": "Richtig.", "wrong": "Nicht ganz.", "was": "Gesucht war: {seq}",
+    "delete": "Letzte Zahl löschen", "submit": "Prüfen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "display": "Anzeige",
+    "theme": "Farbschema", "themeAuto": "Wie das Gerät", "themeLight": "Hell", "themeDark": "Dunkel", "themeSepia": "Sepia",
+    "font": "Schrift im Text", "fontSerif": "Mit Serifen", "fontSans": "Ohne Serifen",
+    "fontSize": "Schriftgröße", "lineHeight": "Zeilenabstand", "columnWidth": "Spaltenbreite",
+    "preview": "So sieht dein Lesetext aus. Passe Schrift, Größe und Zeilenabstand an, bis er sich ruhig und klar liest.",
+    "training": "Training",
+    "sound": "Töne einschalten",
+    "photosensitivity": "Übungen mit schnellen Lichtwechseln erlauben",
+    "dailyGoal": "Tagesziel",
+    "data": "Deine Daten",
+    "dataText": "Alle Daten bleiben in diesem Browser. Sichere sie regelmäßig als Datei, denn Browser können gespeicherte Daten löschen.",
+    "export": "Daten exportieren",
+    "import": "Daten importieren",
+    "importPreview": "Die Datei enthält {n} Ergebnisse.",
+    "importConfirm": "Importieren",
+    "wipe": "Alle Daten löschen",
+    "wipeWarning": "Alle Ergebnisse und Einstellungen werden unwiderruflich gelöscht.",
+    "wipeConfirm": "Endgültig löschen",
+    "cancel": "Abbrechen"
+  },
+  "onboarding": {
+    "step": "Schritt {n} von {total}",
+    "next": "Weiter",
+    "welcomeTitle": "Schneller lesen, ohne den Faden zu verlieren",
+    "welcomeText": "Ultimate Speed Reading trainiert Lesetempo, Augenbewegung und Gedächtnis. Alles läuft in deinem Browser, ohne Konto und ohne Tracking.",
+    "howTitle": "So funktioniert es",
+    "howText": "Zuerst misst ein Lesetest dein Tempo. Danach trainierst du in kurzen Einheiten.",
+    "how1": "Verständnis geht vor Tempo: Schneller wird es erst, wenn du mindestens 70 % der Fragen richtig beantwortest.",
+    "how2": "Jede Woche misst derselbe Test mit einem neuen Text, wie viel du dazugewonnen hast.",
+    "how3": "Realistisch sind 30 bis 80 % mehr Lesetempo bei gleichem Verständnis.",
+    "healthTitle": "Deine Augen",
+    "healthText": "Mach nach jeder Augenübung eine Pause und trainiere höchstens etwa 10 Minuten täglich Augenübungen. Höre auf, wenn deine Augen schmerzen. Die App ist kein medizinisches Produkt.",
+    "photoOptIn": "Ich erlaube Übungen mit schnellen Lichtwechseln (höchstens 3 pro Sekunde)",
+    "photoNote": "Wenn du lichtempfindlich bist oder Epilepsie hast, lass das aus.",
+    "storageTitle": "Dein erster Lesetest",
+    "storageText": "Wir bitten den Browser, deine Daten dauerhaft zu speichern. So löscht er sie nicht von selbst.",
+    "baselineText": "Gleich liest du einen Text und beantwortest 8 Fragen. Lies so, wie du sonst auch liest.",
+    "startTest": "Lesetest starten"
+  },
+  "about": {
+    "title": "Über die App",
+    "intro": "Ultimate Speed Reading ist ein Trainingsprogramm für Lesetempo, Blicksteuerung und Gedächtnis. Es läuft vollständig in deinem Browser und funktioniert auch offline.",
+    "kpiTitle": "Woran wir Fortschritt messen",
+    "kpi": "Die wichtigste Zahl ist das Transfer-Tempo: Wörter pro Minute im normalen Lesetest mit einem neuen Text, bei mindestens 70 % richtigen Antworten und umgerechnet auf die Schwierigkeit des Textes. Alle anderen Tempo-Werte sind reine Trainingswerte.",
+    "honestyTitle": "Was realistisch ist",
+    "honesty": "Die Forschung zeigt einen Zielkonflikt zwischen Tempo und Verständnis. Mit Training sind etwa 30 bis 80 % mehr Lesetempo bei gleichem Verständnis ein realistisches Ziel. Garantien gibt es nicht.",
+    "healthTitle": "Gesundheit",
+    "health": "Die App ist kein medizinisches Produkt. Mach regelmäßig Pausen und höre auf, wenn deine Augen schmerzen oder ermüden. Schnelle Lichtwechsel bleiben bei höchstens 3 pro Sekunde und sind abschaltbar.",
+    "a11yTitle": "Barrierefreiheit",
+    "a11y": "Die Tempoübungen sind von Natur aus visuell und für Screenreader nur begrenzt nutzbar. Alle Bedienelemente funktionieren mit Tastatur und Touch."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "local": "Die App hat kein Backend, kein Tracking und setzt keine Cookies. Ergebnisse und Einstellungen liegen ausschließlich in deinem Browser.",
+    "hosting": "Beim Aufruf der Seite kann der Hosting-Anbieter technisch notwendige Server-Logs speichern, zum Beispiel deine IP-Adresse und den Zeitpunkt des Aufrufs.",
+    "todo": "Vor der Veröffentlichung muss hier die vollständige Datenschutzerklärung des Betreibers stehen."
+  },
+  "imprint": {
+    "title": "Impressum",
+    "todo": "Vor der Veröffentlichung müssen hier die Anbieterangaben nach § 5 DDG stehen."
+  }
+}

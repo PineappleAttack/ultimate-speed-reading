@@ -1,0 +1,116 @@
+<script setup>
+import { ref } from 'vue';
+import BaseCard from '@/components/common/BaseCard.vue';
+import BaseButton from '@/components/common/BaseButton.vue';
+import BaseToggle from '@/components/common/BaseToggle.vue';
+import { useSettingsStore } from '@/stores/settings.js';
+import { useProgressStore } from '@/stores/progress.js';
+import { validateImport } from '@/core/storage.js';
+
+const s = useSettingsStore();
+const progress = useProgressStore();
+const importPreview = ref(null);
+const importData = ref(null);
+const importError = ref('');
+const confirmWipe = ref(false);
+
+async function doExport() {
+  const data = await progress.exportData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ultimate-speed-reading-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function pickFile(e) {
+  importPreview.value = null; importError.value = '';
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const json = JSON.parse(await file.text());
+    const v = validateImport(json);
+    if (!v.ok) { importError.value = v.error; return; }
+    importData.value = json; importPreview.value = v.preview;
+  } catch {
+    importError.value = 'Die Datei ist kein gültiges JSON.';
+  }
+}
+async function confirmImport() {
+  await progress.importData(importData.value);
+  importPreview.value = null;
+}
+async function wipe() {
+  await progress.wipe(); s.reset(); confirmWipe.value = false;
+}
+</script>
+
+<template>
+  <main class="page stack">
+    <h1>{{ $t('settings.title') }}</h1>
+    <BaseCard class="stack">
+      <h2>{{ $t('settings.display') }}</h2>
+      <label class="field">{{ $t('settings.theme') }}
+        <select v-model="s.theme">
+          <option value="auto">{{ $t('settings.themeAuto') }}</option>
+          <option value="light">{{ $t('settings.themeLight') }}</option>
+          <option value="dark">{{ $t('settings.themeDark') }}</option>
+          <option value="sepia">{{ $t('settings.themeSepia') }}</option>
+        </select>
+      </label>
+      <label class="field">{{ $t('settings.font') }}
+        <select v-model="s.readerFont">
+          <option value="serif">{{ $t('settings.fontSerif') }}</option>
+          <option value="sans">{{ $t('settings.fontSans') }}</option>
+        </select>
+      </label>
+      <label class="field">{{ $t('settings.fontSize') }}: {{ s.fontSize }} px
+        <input v-model.number="s.fontSize" type="range" min="14" max="32" step="1">
+      </label>
+      <label class="field">{{ $t('settings.lineHeight') }}: {{ s.lineHeight }}
+        <input v-model.number="s.lineHeight" type="range" min="1.3" max="2.2" step="0.1">
+      </label>
+      <label class="field">{{ $t('settings.columnWidth') }}: {{ s.columnWidth }} rem
+        <input v-model.number="s.columnWidth" type="range" min="20" max="60" step="2">
+      </label>
+      <div class="preview reading-text" lang="de"><p>{{ $t('settings.preview') }}</p></div>
+    </BaseCard>
+    <BaseCard class="stack">
+      <h2>{{ $t('settings.training') }}</h2>
+      <BaseToggle v-model="s.sound" :label="$t('settings.sound')" />
+      <BaseToggle v-model="s.photosensitivityAccepted" :label="$t('settings.photosensitivity')" />
+      <label class="field">{{ $t('settings.dailyGoal') }}: {{ s.dailyGoalMin }} min
+        <input v-model.number="s.dailyGoalMin" type="range" min="5" max="60" step="5">
+      </label>
+    </BaseCard>
+    <BaseCard class="stack">
+      <h2>{{ $t('settings.data') }}</h2>
+      <p>{{ $t('settings.dataText') }}</p>
+      <div class="row">
+        <BaseButton variant="secondary" @click="doExport">{{ $t('settings.export') }}</BaseButton>
+        <label class="file">{{ $t('settings.import') }}<input type="file" accept="application/json" @change="pickFile"></label>
+      </div>
+      <p v-if="importError" role="alert" class="bad">{{ importError }}</p>
+      <div v-if="importPreview" class="stack" role="status">
+        <p>{{ $t('settings.importPreview', { n: importPreview.results }) }}</p>
+        <BaseButton @click="confirmImport">{{ $t('settings.importConfirm') }}</BaseButton>
+      </div>
+      <div v-if="!confirmWipe"><BaseButton variant="ghost" @click="confirmWipe = true">{{ $t('settings.wipe') }}</BaseButton></div>
+      <div v-else class="stack" role="alertdialog" :aria-label="$t('settings.wipe')">
+        <p class="bad">{{ $t('settings.wipeWarning') }}</p>
+        <div class="row">
+          <BaseButton @click="wipe">{{ $t('settings.wipeConfirm') }}</BaseButton>
+          <BaseButton variant="secondary" @click="confirmWipe = false">{{ $t('settings.cancel') }}</BaseButton>
+        </div>
+      </div>
+    </BaseCard>
+  </main>
+</template>
+
+<style scoped lang="scss">
+.field { display: grid; gap: var(--space-2); font-weight: 700; select, input { font: inherit; min-height: 44px; } input[type='range'] { accent-color: var(--c-accent); } select { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } }
+.preview { border: 1px dashed var(--c-line); padding: var(--space-4); border-radius: var(--radius-md); }
+.file { cursor: pointer; border: 2px solid var(--c-ink); border-radius: var(--radius-pill); min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-5); font-weight: 700; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }
+.bad { color: var(--c-bad); font-weight: 700; }
+</style>

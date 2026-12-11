@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-003",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Vom Baum zum Blatt Papier",
+  "source": "self-written",
+  "text": "Papier begleitet uns durch den ganzen Tag, ob als Zeitung, als Verpackung oder als Notizzettel. Dabei ist seine Herstellung ein aufwendiger Vorgang, der viel Wasser und Energie benötigt. Erfunden wurde das Papier vor mehr als zweitausend Jahren in China. Das Wissen darum blieb lange Zeit ein gut gehütetes Geheimnis und gelangte erst über arabische Länder nach Europa.\n\nDer wichtigste Rohstoff ist heute Holz. Aus ihm gewinnt man Zellstoff, das sind die langen Fasern, aus denen Papier besteht. Dazu zerkleinert man das Holz zu Hackschnitzeln und kocht diese mit Chemikalien. Dabei löst sich der Stoff, der die Fasern im Holz zusammenhält, und die Fasern bleiben zurück. Wer Papier aus Altpapier herstellt, spart diesen Schritt. Die Fasern werden dann nur im Wasser aufgelöst und von Druckfarbe gereinigt.\n\nDer Faserbrei wird mit sehr viel Wasser verdünnt, sodass er fast wie eine Milch aussieht. Er fließt auf ein schnell laufendes Sieb. Dort läuft das Wasser ab, und die Fasern verfilzen sich zu einer dünnen Bahn. Anschließend presst man die Bahn zwischen Walzen und trocknet sie an beheizten Zylindern. Moderne Papiermaschinen sind mehr als hundert Meter lang und stellen in einer Minute mehr als tausend Meter Papier her.\n\nJe nach Verwendung gibt man dem Papier besondere Eigenschaften. Für Zeitungen genügt ein einfaches, saugfähiges Papier, das schnell und billig zu produzieren ist. Hochwertiges Papier für Bücher oder Kataloge wird dagegen mit einer Schicht aus Kreide überzogen, damit Bilder schärfer wirken. Wer Papier für Geldscheine herstellt, verwendet sogar Baumwollfasern, die besonders reißfest sind.\n\nWeil der Bedarf so hoch ist, spielt das Recycling eine große Rolle. In Deutschland wird mehr als die Hälfte der Fasern für neues Papier aus Altpapier gewonnen. Allerdings kürzen sich die Fasern bei jedem Durchlauf, sodass sie nach etwa fünf bis sieben Runden zu kurz sind. Deshalb braucht die Industrie auch weiterhin frische Fasern aus Holz.",
+  "questions": [
+    {
+      "q": "Wo wurde das Papier erfunden?",
+      "options": [
+        "in Ägypten",
+        "in Griechenland",
+        "in China",
+        "in Italien"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Woraus besteht Papier im Wesentlichen?",
+      "options": [
+        "aus Fasern",
+        "aus Kreide",
+        "aus Sand",
+        "aus Harz"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie viele Meter Papier stellt eine moderne Maschine in einer Minute her?",
+      "options": [
+        "etwa hundert",
+        "mehr als tausend",
+        "etwa zehn",
+        "etwa fünfzig"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wofür verwendet man Baumwollfasern?",
+      "options": [
+        "für Zeitungen",
+        "für Verpackungen",
+        "für Geldscheine",
+        "für Notizzettel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum können Fasern nicht beliebig oft recycelt werden?",
+      "options": [
+        "Sie werden bei jedem Durchlauf kürzer.",
+        "Die Farbe lässt sich nicht entfernen.",
+        "Sie rosten.",
+        "Sie werden zu teuer."
+      ],
+      "answer": 0
+    }
+  ]
+}

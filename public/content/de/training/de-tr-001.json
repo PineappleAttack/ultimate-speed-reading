@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-001",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Die Reise der Zugvögel",
+  "source": "self-written",
+  "text": "Im Herbst werden die Tage kürzer. Viele Vögel in Europa machen sich dann auf den Weg nach Süden. Man nennt sie Zugvögel. Der Storch, die Schwalbe und der Kranich gehören dazu. Sie fliegen oft tausende Kilometer weit. Im Frühling kehren sie wieder zurück.\n\nWarum ziehen die Vögel überhaupt fort? Im Winter finden sie bei uns nicht genug Futter. Insekten sind dann kaum noch zu sehen. Die Schwalbe frisst aber fast nur Insekten. Darum muss sie in wärmere Länder fliegen. Dort gibt es auch im Winter genug zu fressen.\n\nWie finden die Tiere den richtigen Weg? Das ist noch nicht ganz geklärt. Forscher wissen, dass die Vögel mehrere Hilfen nutzen. Sie achten auf die Sonne am Tag und auf die Sterne in der Nacht. Außerdem spüren sie das Magnetfeld der Erde. Es wirkt wie ein innerer Kompass. Auch bekannte Berge, Flüsse und Küsten helfen ihnen.\n\nJunge Störche fliegen nicht immer mit den Eltern. Manche starten allein. Sie folgen dann dem Instinkt, der ihnen angeboren ist. Kraniche dagegen reisen in großen Gruppen. Sie fliegen in der Form eines V. Das spart Kraft. Der Vogel vorn hat den größten Luftwiderstand. Nach einiger Zeit wechselt er mit einem anderen Tier.\n\nDie Reise ist gefährlich. Stürme, Hunger und Jäger bedrohen die Vögel. Auch Stromleitungen und Glasscheiben werden ihnen oft zum Verhängnis. Darum schützen Menschen in vielen Ländern die Rastplätze. Dort können sich die Tiere ausruhen und fressen. Wer im Herbst aufmerksam in den Himmel schaut, sieht vielleicht eine Kette von Kranichen. Man hört sie schon von weitem, denn sie rufen laut und tief.\n\nManche Vögel bleiben auch im Winter hier. Dazu zählen Amsel, Meise und Spatz. Sie finden Samen und Beeren. Wer ihnen im Winter Futter anbietet, hilft ihnen beim Überleben. Er sollte das Futter aber trocken und sauber halten. Das Futterhaus gehört an einen Platz, an dem Katzen nicht herankommen.",
+  "questions": [
+    {
+      "q": "Warum ziehen Schwalben im Winter fort?",
+      "options": [
+        "Sie finden nicht genug Insekten.",
+        "Sie mögen den Schnee nicht.",
+        "Ihre Nester sind zerstört.",
+        "Sie folgen den Störchen."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Woran orientieren sich die Vögel unter anderem nachts?",
+      "options": [
+        "an Flüssen",
+        "an den Sternen",
+        "an Straßenlaternen",
+        "an Wolken"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was wirkt laut Text wie ein innerer Kompass?",
+      "options": [
+        "der Wind",
+        "der Geruch des Meeres",
+        "das Magnetfeld der Erde",
+        "der Mond"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In welcher Form fliegen Kraniche?",
+      "options": [
+        "in einem Kreis",
+        "in einer Reihe",
+        "in einem V",
+        "in einem Quadrat"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was tun Menschen, um den Vögeln zu helfen?",
+      "options": [
+        "Sie schützen die Rastplätze.",
+        "Sie füttern die Vögel im Flug.",
+        "Sie bauen Nester auf Bergen.",
+        "Sie sperren die Küsten."
+      ],
+      "answer": 0
+    }
+  ]
+}

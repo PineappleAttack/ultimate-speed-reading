@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-005",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Ordnung der Zeit",
+  "source": "self-written",
+  "text": "Die Einführung einheitlicher Zeitzonen im neunzehnten Jahrhundert war eine unmittelbare Folge der Eisenbahn, denn solange jede Stadt ihre eigene Ortszeit nach dem Stand der Sonne führte, ließen sich Fahrpläne für überregionale Verbindungen kaum verlässlich gestalten. Reisende, die von Westen nach Osten fuhren, mussten ihre Uhren fortwährend umstellen, und selbst benachbarte Bahnhöfe zeigten unterschiedliche Zeiten an, was zu Verwirrung, Verspätungen und gelegentlich sogar zu Unfällen führte.\n\nIn Großbritannien setzten die Bahngesellschaften bereits in den vierziger Jahren eine gemeinsame Eisenbahnzeit durch, die sich an der Sternwarte von Greenwich orientierte. Nordamerika folgte erst 1883, nachdem die Betreiber der Linien die Kontinentalfläche in fünf Zonen unterteilt hatten. Ein Jahr später verständigte sich eine internationale Konferenz in Washington darauf, den Nullmeridian durch Greenwich zu legen und den Erdball in vierundzwanzig Zeitzonen einzuteilen, die jeweils fünfzehn Längengrade umfassen sollten, weil sich die Erde in einer Stunde um genau diesen Betrag weiterdreht.\n\nObwohl die Idee mathematisch einfach erscheint, entsprechen die tatsächlichen Zeitzonen selten den geraden Linien auf der Landkarte. Staaten ziehen die Grenzen entlang politischer Gebiete, um wirtschaftliche Beziehungen nicht zu erschweren, und manche Länder haben sich für Abweichungen um eine halbe oder sogar eine Viertelstunde entschieden. Indien beispielsweise verwendet einheitlich eine Zeit, die gegenüber der Weltzeit um fünfeinhalb Stunden verschoben ist, während China trotz seiner enormen Ausdehnung im ganzen Land nur eine einzige Zeit anwendet.\n\nDie Sommerzeit, die in Deutschland erstmals während des Ersten Weltkriegs eingeführt wurde, um Energie einzusparen, hat das System zusätzlich verkompliziert. Ihre tatsächliche Wirkung auf den Energieverbrauch gilt heutzutage als äußerst gering, weshalb in zahlreichen Staaten regelmäßig über ihre Abschaffung debattiert wird. Unabhängig davon bleibt die Koordination der Zeit eine Grundvoraussetzung für den internationalen Handel, die Börsen, den Flugverkehr und die digitale Kommunikation, sodass sich Wissenschaftler, Ingenieure und Navigationssysteme heute auf Atomuhren stützen, deren Abweichung nur wenige Sekunden in vielen Millionen Jahren beträgt.",
+  "questions": [
+    {
+      "q": "Wodurch wurden einheitliche Zeitzonen notwendig?",
+      "options": [
+        "durch die Eisenbahn",
+        "durch das Telefon",
+        "durch die Schifffahrt",
+        "durch den Flugverkehr"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Woran orientierte sich die britische Eisenbahnzeit?",
+      "options": [
+        "an der Sternwarte von Greenwich",
+        "an der Uhr des Parlaments",
+        "an der Sonne über London",
+        "an einer Pariser Uhr"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In wie viele Zeitzonen wurde der Erdball eingeteilt?",
+      "options": [
+        "in zwölf",
+        "in vierundzwanzig",
+        "in dreißig",
+        "in sechzig"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Welche Besonderheit hat Indien?",
+      "options": [
+        "Es nutzt gar keine einheitliche Landeszeit.",
+        "Es verschiebt die Zeit um fünfeinhalb Stunden.",
+        "Es unterteilt das Land in fünf Zeitzonen.",
+        "Es kennt aus Prinzip keine Sommerzeit."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie bewertet man die Wirkung der Sommerzeit auf den Energieverbrauch heute?",
+      "options": [
+        "als sehr hoch",
+        "als beträchtlich",
+        "als äußerst gering",
+        "als nicht messbar"
+      ],
+      "answer": 2
+    }
+  ]
+}

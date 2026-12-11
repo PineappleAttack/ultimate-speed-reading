@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "baseline": [
+    "de-bl-001.json",
+    "de-bl-002.json",
+    "de-bl-003.json",
+    "de-bl-004.json",
+    "de-bl-005.json"
+  ],
+  "training": [
+    "de-tr-001.json",
+    "de-tr-002.json",
+    "de-tr-003.json",
+    "de-tr-004.json",
+    "de-tr-005.json"
+  ]
+}
