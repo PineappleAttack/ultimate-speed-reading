@@ -476,5 +476,18 @@
     "timeLeft": "Verbleibende Lesezeit",
     "done": "Fertig gelesen",
     "quizTitle": "Fragen zur Geschichte"
+  },
+  "speed": {
+    "label": "Tempo anpassen",
+    "slower": "Langsamer",
+    "faster": "Schneller",
+    "unit": "WPM",
+    "hint": "Pfeiltasten ↑ ↓ ändern das Tempo."
+  },
+  "pwa": {
+    "update": "Eine neue Version ist verfügbar.",
+    "reload": "Jetzt aktualisieren",
+    "dismiss": "Später",
+    "offlineReady": "Die App ist bereit und funktioniert jetzt auch ohne Internet."
   }
 }

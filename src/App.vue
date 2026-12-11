@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import AppHeader from '@/components/layout/AppHeader.vue';
 import AppFooter from '@/components/layout/AppFooter.vue';
+import UpdatePrompt from '@/components/common/UpdatePrompt.vue';
 
 const route = useRoute();
 const bare = computed(() => route.meta.bare);
@@ -34,6 +35,7 @@ watch(() => route.fullPath, () => afterNavigation(), { flush: 'post' });
     <RouterView />
   </div>
   <AppFooter v-if="!bare" />
+  <UpdatePrompt v-if="!bare" />
 </template>
 
 <style>

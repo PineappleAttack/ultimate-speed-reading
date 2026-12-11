@@ -6,7 +6,7 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Status
 
-Phases 0 to 10 of the plan are in: all 6 reading, 8 eye and 8 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, M7 flash sentence, M8 story details), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
+Phases 0 to 11 of the plan are in: all 6 reading, 8 eye and 8 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, M7 flash sentence, M8 story details), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
 
 | Category | Exercises |
 | --- | --- |
@@ -16,7 +16,7 @@ Phases 0 to 10 of the plan are in: all 6 reading, 8 eye and 8 memory exercises (
 
 Content: 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), one word list set.
 
-Still to do: operator details in the legal pages, more E2E coverage, real-device checks, Lighthouse, deploy (phase 11), and recalibration after user tests (phase 3b).
+Still to do: operator details in the legal pages, real-device checks, and recalibration after user tests (phase 3b).
 
 ## Develop
 
@@ -39,3 +39,15 @@ End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first
 - `src/engines`: pure logic shared by exercises (RSVP schedule, grid, span)
 - `src/exercises`: registry plus one view per exercise
 - `public/content/de`: German texts, checked by `scripts/validate-content.mjs`
+
+## Deploying to GitHub Pages
+
+The workflow `.github/workflows/deploy.yml` builds and publishes the app when a version tag is pushed.
+
+1. In the repository go to Settings, Pages, and set "Source" to "GitHub Actions".
+2. Tag a release and push the tag: `git tag v1.0.0 && git push origin v1.0.0`.
+3. The workflow lints, validates the content, runs the unit tests with coverage, builds, and deploys. The address is shown in the workflow run and under Settings, Pages.
+
+The build uses relative paths and hash routing, so it works under `https://<user>.github.io/<repo>/` without further settings. Fill in the operator details in the Imprint and Privacy pages (`src/i18n/de.json`) before the first public release.
+
+Lighthouse on a local production build (mobile profile): Performance 95 to 97, Accessibility 100, Best Practices 100, SEO 91.

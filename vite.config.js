@@ -3,10 +3,22 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { VitePWA } from 'vite-plugin-pwa';
 
+/** Preload the fonts used on every page, so text does not jump when they arrive (layout shift). */
+const preloadFonts = {
+  name: 'preload-fonts',
+  transformIndexHtml(_html, ctx) {
+    if (!ctx.bundle) return [];
+    return Object.keys(ctx.bundle)
+      .filter((f) => /(atkinson-hyperlegible-latin-(400|700)-normal|literata-latin-(400|600)-normal)-.*\.woff2$/.test(f))
+      .map((f) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `./${f}` }, injectTo: 'head' }));
+  },
+};
+
 export default defineConfig({
   base: './',
   plugins: [
     vue(),
+    preloadFonts,
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
