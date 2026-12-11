@@ -1,62 +1,56 @@
 <script setup>
-import { defineAsyncComponent, computed } from 'vue';
+import { RouterLink } from 'vue-router';
 import BaseCard from '@/components/common/BaseCard.vue';
+import BackupReminder from '@/components/common/BackupReminder.vue';
+import DailyGoalRing from '@/components/common/DailyGoalRing.vue';
 import { useProgressStore } from '@/stores/progress.js';
-import { exercises } from '@/exercises/registry.js';
+import { useSettingsStore } from '@/stores/settings.js';
 
-const TransferWpmChart = defineAsyncComponent(() => import('@/components/charts/TransferWpmChart.vue'));
 const progress = useProgressStore();
-
-const rows = computed(() => exercises.map((e) => {
-  const list = progress.forExercise(e.id);
-  return { e, count: list.length, last: list.at(-1)?.progressScore ?? null, best: list.length ? progress.best(e.id) : null };
-}));
-const recent = computed(() => [...progress.results].reverse().slice(0, 8));
-const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
+const settings = useSettingsStore();
 </script>
 
 <template>
   <main class="page stack">
     <h1>{{ $t('dashboard.title') }}</h1>
-    <BaseCard>
-      <h2>{{ $t('dashboard.transferTitle') }}</h2>
-      <p v-if="progress.baselineRuns.length === 0" class="muted">{{ $t('dashboard.noBaseline') }}</p>
-      <template v-else>
-        <p class="num">
-          <strong class="big">{{ progress.latestWpm }}</strong> WPM
-          <span v-if="progress.wpmGain !== null" class="muted"> · {{ $t('home.gain', { n: Math.round(progress.wpmGain * 100) }) }}</span>
+    <BackupReminder />
+    <div class="grid-auto">
+      <BaseCard class="tile">
+        <DailyGoalRing :fraction="progress.goalProgress" :minutes="progress.todayMinutes" :goal="settings.dailyGoalMin" :label="$t('home.dailyGoal')" />
+        <p class="muted">{{ $t('home.dailyGoal') }}</p>
+      </BaseCard>
+      <BaseCard class="tile">
+        <p class="big num">{{ progress.streak }}</p>
+        <p class="muted">{{ $t('home.streak', { n: progress.streak }, progress.streak) }}</p>
+      </BaseCard>
+      <BaseCard class="tile">
+        <p class="big num">
+          <template v-if="progress.wpmGain !== null">{{ progress.wpmGain >= 0 ? '+' : '' }}{{ Math.round(progress.wpmGain * 100) }} %</template>
+          <template v-else>–</template>
         </p>
-        <TransferWpmChart :runs="progress.baselineRuns" :label="$t('dashboard.transferTitle')" />
-        <p class="muted">{{ $t('dashboard.transferNote') }}</p>
-      </template>
+        <p class="muted">{{ $t('dashboard.vsBaseline') }}</p>
+        <p v-if="progress.latestWpm" class="num">{{ progress.baselineWpm }} → {{ progress.latestWpm }} WPM</p>
+        <p v-else class="muted">{{ $t('dashboard.noBaseline') }}</p>
+      </BaseCard>
+    </div>
+    <BaseCard class="stack">
+      <p class="muted">
+        {{ $t(progress.weeklyTestDue ? 'home.testDue' : 'home.recommended') }}
+        <span v-if="progress.weeklyTestDue" class="badge">{{ $t('dashboard.dueBadge') }}</span>
+      </p>
+      <h2>{{ $t(progress.recommended.titleKey) }}</h2>
+      <RouterLink class="go" :to="`/exercise/${progress.recommended.id}`">{{ $t('home.start') }}</RouterLink>
     </BaseCard>
-    <BaseCard>
-      <h2>{{ $t('dashboard.perExercise') }}</h2>
-      <table class="tbl">
-        <thead><tr><th scope="col">{{ $t('dashboard.exercise') }}</th><th scope="col">{{ $t('dashboard.runs') }}</th><th scope="col">{{ $t('dashboard.last') }}</th><th scope="col">{{ $t('dashboard.best') }}</th></tr></thead>
-        <tbody>
-          <tr v-for="r in rows" :key="r.e.id">
-            <th scope="row">{{ $t(r.e.titleKey) }}</th>
-            <td class="num">{{ r.count }}</td><td class="num">{{ r.last ?? '–' }}</td><td class="num">{{ r.best ?? '–' }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </BaseCard>
-    <BaseCard v-if="recent.length">
-      <h2>{{ $t('dashboard.recent') }}</h2>
-      <ul class="list">
-        <li v-for="r in recent" :key="r.id">
-          <span>{{ new Date(r.timestamp).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) }}</span>
-          <span>{{ $t(title(r.exerciseId)) }}</span>
-          <span class="num">{{ r.progressScore }}</span>
-        </li>
-      </ul>
-    </BaseCard>
+    <p><RouterLink to="/statistics">{{ $t('dashboard.toStatistics') }}</RouterLink></p>
   </main>
 </template>
 
 <style scoped lang="scss">
-.big { font: 700 2.4rem var(--font-ui); }
-.tbl { width: 100%; border-collapse: collapse; th, td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--c-line); } th[scope='row'] { font-weight: 400; } }
-.list { list-style: none; margin: 0; padding: 0; li { display: grid; grid-template-columns: 9rem 1fr auto; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--c-line); } }
+.tile { display: grid; justify-items: start; gap: var(--space-2); p { margin: 0; } }
+.big { font: 700 2.6rem / 1.1 var(--font-ui); }
+.go {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-6);
+  background: var(--c-accent); color: var(--c-accent-ink); border-radius: var(--radius-pill); font-weight: 700; text-decoration: none; width: fit-content;
+}
+.badge { margin-left: var(--space-2); padding: 2px var(--space-3); border-radius: var(--radius-pill); border: 2px solid var(--c-warn); color: var(--c-warn); font-weight: 700; font-size: var(--fs-xs); }
 </style>

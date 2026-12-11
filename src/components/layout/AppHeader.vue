@@ -18,6 +18,7 @@ const progress = useProgressStore();
       <nav class="nav" :aria-label="$t('nav.label')">
         <RouterLink to="/">{{ $t('nav.home') }}</RouterLink>
         <RouterLink to="/dashboard">{{ $t('nav.dashboard') }}</RouterLink>
+        <RouterLink to="/statistics">{{ $t('nav.statistics') }}</RouterLink>
         <RouterLink to="/catalog">{{ $t('nav.catalog') }}</RouterLink>
         <RouterLink to="/settings">{{ $t('nav.settings') }}</RouterLink>
       </nav>

@@ -6,6 +6,7 @@ import BaseToggle from '@/components/common/BaseToggle.vue';
 import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
 import { validateImport } from '@/core/storage.js';
+import { downloadJson } from '@/core/exportFile.js';
 
 const s = useSettingsStore();
 const progress = useProgressStore();
@@ -15,13 +16,7 @@ const importError = ref('');
 const confirmWipe = ref(false);
 
 async function doExport() {
-  const data = await progress.exportData();
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `ultimate-speed-reading-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  downloadJson(await progress.exportData());
 }
 
 async function pickFile(e) {

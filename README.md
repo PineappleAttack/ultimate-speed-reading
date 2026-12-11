@@ -6,7 +6,7 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Status
 
-Phases 0 to 6 of the plan are in: all 6 reading, 6 eye and 6 memory exercises (the "must" set), plus onboarding, mini dashboard, settings, JSON export/import and a PWA shell.
+Phases 0 to 7 of the plan are in: all 6 reading, 6 eye and 6 memory exercises (the "must" set), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, settings, JSON export/import with backup reminder and a PWA shell.
 
 | Category | Exercises |
 | --- | --- |
@@ -16,7 +16,7 @@ Phases 0 to 6 of the plan are in: all 6 reading, 6 eye and 6 memory exercises (t
 
 Content: 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), one word list set.
 
-Still to do: statistics page, training plans, accessibility pass, legal pages, E2E tests, deploy (phases 7 to 11), plus the "should" exercises.
+Still to do: training plans, accessibility pass, legal pages, E2E tests, deploy (phases 8 to 11), plus the "should" exercises.
 
 ## Develop
 

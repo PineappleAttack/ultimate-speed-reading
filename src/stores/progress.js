@@ -4,6 +4,7 @@ import { createResultStore, loadJson, saveJson, removeKey, buildExport } from '@
 import { stepStaircase } from '@/core/staircase.js';
 import { useSettingsStore } from './settings.js';
 import { exercises } from '@/exercises/registry.js';
+import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction } from '@/core/progressStats.js';
 
 /** Daily limit for eye exercises in minutes. */
 export const EYE_DAILY_LIMIT_MIN = 10;
@@ -91,6 +92,14 @@ export const useProgressStore = defineStore('progress', () => {
     return !last || Date.now() - last.timestamp > 7 * DAY;
   });
 
+  const categoryScores = computed(() => categoryAverages(results.value, exercises));
+  const recommended = computed(() => recommendNext(results.value, exercises, { weeklyDue: weeklyTestDue.value }));
+  const goalProgress = computed(() => goalFraction(todayMinutes.value, useSettingsStore().dailyGoalMin));
+  const backupDue = computed(() => {
+    const s = useSettingsStore();
+    return isBackupDue({ lastExportAt: s.lastExportAt, firstRunAt: s.firstRunAt, resultCount: results.value.length });
+  });
+
   async function exportData() {
     const settings = useSettingsStore();
     const data = buildExport({ settings: settings.snapshot(), results: results.value, seen: seen.value, appVersion: APP_VERSION });
@@ -113,7 +122,7 @@ export const useProgressStore = defineStore('progress', () => {
   return {
     results, seen, levels, loaded, persistent,
     load, addResult, levelOf, advance, setLevel, forExercise, best,
-    baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, todayEyeMinutes, weeklyTestDue,
+    baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, todayEyeMinutes, weeklyTestDue, categoryScores, recommended, goalProgress, backupDue,
     exportData, importData, wipe,
   };
 });

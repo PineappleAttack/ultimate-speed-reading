@@ -1,7 +1,7 @@
 {
   "app": { "name": "Ultimate Speed Reading" },
   "nav": {
-    "label": "Hauptnavigation", "home": "Start", "dashboard": "Fortschritt", "catalog": "Übungen",
+    "label": "Hauptnavigation", "home": "Start", "dashboard": "Fortschritt", "statistics": "Statistik", "catalog": "Übungen",
     "settings": "Einstellungen", "about": "Über die App", "privacy": "Datenschutz", "imprint": "Impressum",
     "skip": "Zum Inhalt springen"
   },
@@ -24,7 +24,22 @@
     "open": "Öffnen",
     "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen."
   },
+  "backup": {
+    "text": "Du hast seit mehr als 14 Tagen keine Sicherung gespeichert. Browser können gespeicherte Daten löschen. Sichere deinen Fortschritt als Datei.",
+    "action": "Jetzt sichern"
+  },
+  "stats": {
+    "title": "Statistik",
+    "trainingWpm": "Trainingstempo (WPM)",
+    "radar": "Stärken nach Bereich",
+    "radarNote": "Durchschnitt der letzten Läufe jeder Übung, 0 bis 100.",
+    "history": "Verlauf einer Übung",
+    "empty": "Noch keine Daten. Mach eine Übung, dann erscheint hier dein Verlauf."
+  },
   "dashboard": {
+    "dueBadge": "Fällig",
+    "vsBaseline": "Transfer-Tempo gegenüber dem ersten Test",
+    "toStatistics": "Zur Statistik",
     "title": "Dein Fortschritt",
     "transferTitle": "Transfer-WPM",
     "noBaseline": "Mache den Lesetest, um deine erste Messung zu sehen. Er zählt nur mit mindestens 70 % Verständnis.",
