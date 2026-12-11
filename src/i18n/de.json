@@ -72,7 +72,7 @@
   "res": {
     "transferWpm": "Transfer-WPM", "rawWpm": "Wörter pro Minute", "comprehension": "Richtige Antworten",
     "lix": "Lesbarkeit (LIX)", "trainingWpm": "Trainingstempo (WPM)", "time": "Zeit",
-    "errors": "Fehler", "accuracy": "Genauigkeit", "vowels": "Vokale (gezählt / tatsächlich)", "hits": "Erkannt", "falsePresses": "Falsche Tasten", "accuracyFar": "Treffer weit außen", "accuracyNear": "Treffer näher", "maxSpan": "Längste Folge", "trials": "Richtige Versuche"
+    "errors": "Fehler", "accuracy": "Genauigkeit", "recalled": "Erinnerte Wörter", "intrusions": "Falsche Wörter", "moves": "Züge", "optimum": "Bestwert {n}", "dprime": "Trennschärfe (d′)", "falseAlarms": "Falsche Alarme", "vowels": "Vokale (gezählt / tatsächlich)", "hits": "Erkannt", "falsePresses": "Falsche Tasten", "accuracyFar": "Treffer weit außen", "accuracyNear": "Treffer näher", "maxSpan": "Längste Folge", "trials": "Richtige Versuche"
   },
   "ex": {
     "r1": {
@@ -119,6 +119,26 @@
       "title": "Wortpyramide",
       "instructions": "Wortpaare stehen in Zeilen immer weiter auseinander. Schau nur auf die Mittellinie und nimm die Wörter links und rechts mit dem Randsehen auf. Danach folgt eine Frage dazu."
     },
+    "m2": {
+      "title": "Wortliste merken",
+      "instructions": "Wörter erscheinen nacheinander. Merke dir so viele wie möglich und schreibe sie danach in beliebiger Reihenfolge auf. Kleine Tippfehler sind erlaubt."
+    },
+    "m3": {
+      "title": "Memory-Paare",
+      "instructions": "Decke zwei Karten auf. Passen die Symbole zusammen, bleiben sie offen. Finde alle Paare mit möglichst wenigen Zügen."
+    },
+    "m4": {
+      "title": "N-Back",
+      "instructions": "Buchstaben erscheinen nacheinander. Drücke die Taste A oder den Knopf, wenn der Buchstabe derselbe ist wie der vor n Schritten. Das Tempo bleibt gleich, auch wenn du dich irrst."
+    },
+    "m5": {
+      "title": "Simon-Folge",
+      "instructions": "Vier Felder leuchten nacheinander auf, mit Farbe, Form, Platz und Ton. Tippe die Folge in derselben Reihenfolge nach. Sie wird jede Runde um ein Feld länger."
+    },
+    "m6": {
+      "title": "Corsi-Blöcke",
+      "instructions": "Neun Blöcke liegen unregelmäßig auf der Fläche. Einige leuchten nacheinander auf. Tippe sie in derselben Reihenfolge an. In der schwereren Stufe gehst du sie rückwärts durch."
+    },
     "e1": {
       "title": "Schulte-Tabelle",
       "instructions": "Tippe die Zahlen der Reihe nach an, von 1 aufwärts. Halte den Blick dabei auf der Mitte der Tabelle und nimm die übrigen Zahlen mit dem Randsehen wahr."
@@ -130,6 +150,34 @@
   },
   "r1": { "hint": "Lies in deinem normalen Tempo. Es zählt, dass du den Text verstehst.", "done": "Fertig" },
   "r2": { "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell." },
+  "recall": {
+    "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell.",
+    "ask": "Welche der {n} Wörter weißt du noch?",
+    "label": "Ein Wort pro Zeile oder mit Komma getrennt",
+    "submit": "Auswerten"
+  },
+  "memory": {
+    "moves": "Züge: {n}", "match": "Paar gefunden", "miss": "Kein Paar",
+    "card": "Karte {n}", "hidden": "verdeckt"
+  },
+  "nback": {
+    "rule": "Drücke, wenn der Buchstabe derselbe ist wie vor {n} Schritten.",
+    "stage": "Ein Buchstabe erscheint kurz. Diese Übung ist rein visuell.",
+    "same": "Gleich wie vorher",
+    "pressed": "Gedrückt",
+    "key": "Taste: A"
+  },
+  "board": {
+    "length": "Länge: {n}",
+    "watch": "Schau zu.",
+    "repeat": "Tippe die Folge nach: {n} von {total}.",
+    "repeatBackward": "Tippe die Folge rückwärts nach: {n} von {total}."
+  },
+  "simon": {
+    "topLeft": "Rotes Dreieck, oben links", "topRight": "Blauer Kreis, oben rechts",
+    "bottomLeft": "Grünes Quadrat, unten links", "bottomRight": "Oranger Rhombus, unten rechts"
+  },
+  "corsi": { "block": "Block {n}" },
   "saccade": {
     "instruction": "Folge dem Buchstaben nur mit den Augen und zähle die Vokale.",
     "stage": "Ein Buchstabe springt zwischen links und rechts. Diese Übung ist rein visuell.",

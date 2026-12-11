@@ -6,16 +6,17 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Status
 
-MVP vertical slice (plan phases 0 to 3):
+Phases 0 to 6 of the plan are in: all 6 reading, 6 eye and 6 memory exercises (the "must" set), plus onboarding, mini dashboard, settings, JSON export/import and a PWA shell.
 
-| Exercise | What it trains |
+| Category | Exercises |
 | --- | --- |
-| R1 Normal reading test | Transfer WPM (main KPI), comprehension |
-| R2 Word by word (RSVP) | Reading speed with an adaptive staircase |
-| E1 Schulte table | Peripheral vision, eye control |
-| M1 Digit span | Short-term memory, forward and backward |
+| Reading | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker |
+| Eyes | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid |
+| Memory | M1 digit span, M2 word recall, M3 memory pairs, M4 N-back, M5 Simon sequence, M6 Corsi blocks |
 
-Also in: onboarding, mini dashboard with Transfer WPM chart, settings (themes, reader typography), JSON export/import, 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), PWA.
+Content: 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), one word list set.
+
+Still to do: statistics page, training plans, accessibility pass, legal pages, E2E tests, deploy (phases 7 to 11), plus the "should" exercises.
 
 ## Develop
 

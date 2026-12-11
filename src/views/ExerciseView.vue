@@ -131,6 +131,24 @@ function lineSet(d, raw) {
     case 'eye-pyramid': return [
       { label: t('res.accuracy'), value: `${raw.correct} / ${raw.blocks}` },
     ];
+    case 'memory-words': return [
+      { label: t('res.recalled'), value: `${raw.recalled} / ${raw.total}` },
+      { label: t('res.intrusions'), value: f(raw.intrusions) },
+    ];
+    case 'memory-pairs': return [
+      { label: t('res.moves'), value: `${raw.moves} (${t('res.optimum', { n: raw.optimum })})` },
+      { label: t('res.time'), value: `${(raw.timeMs / 1000).toFixed(1)} s` },
+    ];
+    case 'memory-nback': return [
+      { label: t('res.dprime'), value: f(raw.dPrime) },
+      { label: t('res.hits'), value: `${raw.hits} / ${raw.hits + raw.misses}` },
+      { label: t('res.falseAlarms'), value: f(raw.falseAlarms) },
+    ];
+    case 'memory-simon':
+    case 'memory-corsi': return [
+      { label: t('res.maxSpan'), value: f(raw.maxSpan) },
+      { label: t('res.trials'), value: `${raw.correctTrials} / ${raw.trials}` },
+    ];
     default: return [];
   }
 }

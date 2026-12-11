@@ -3,9 +3,9 @@ import { createRandom } from '@/core/useRandom.js';
 /**
  * Span staircase: +1 after a correct recall, a session ends after two failures in a row.
  * The span after a failure drops by one (min start), so a lucky miss does not end the session.
- * @param {{ start:number, seed:number, symbols:()=>string, maxSpan?:number }} cfg
+ * @param {{ start:number, seed:number, symbols:()=>string, maxSpan?:number, noRepeat?:boolean }} cfg
  */
-export function createSpanSession({ start, seed, symbols, maxSpan = 14 }) {
+export function createSpanSession({ start, seed, symbols, maxSpan = 14, noRepeat = false }) {
   const rnd = createRandom(seed);
   let span = start;
   let best = 0;
@@ -14,7 +14,15 @@ export function createSpanSession({ start, seed, symbols, maxSpan = 14 }) {
   let correctTrials = 0;
   let over = false;
 
-  const draw = () => Array.from({ length: span }, () => rnd.pick(symbols().split('')));
+  const draw = () => {
+    const pool = symbols().split('');
+    const out = [];
+    while (out.length < span) {
+      const c = rnd.pick(pool);
+      if (!(noRepeat && out.at(-1) === c)) out.push(c);
+    }
+    return out;
+  };
   let current = draw();
 
   return {

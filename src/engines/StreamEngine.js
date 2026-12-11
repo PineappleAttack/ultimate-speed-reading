@@ -53,3 +53,40 @@ export function summariseFlash(results) {
     accuracyNear: acc(results.filter((r) => !r.far)),
   };
 }
+
+/**
+ * N-back sequence with about `targetRate` targets (letter equals the one n steps back).
+ * @param {number} seed
+ * @param {{ n:number, trials:number, targetRate?:number }} cfg
+ * @returns {{ letter:string, target:boolean }[]}
+ */
+export function buildNBack(seed, { n, trials, targetRate = 0.3 }) {
+  const r = createRandom(seed);
+  const pool = 'BCDFGHKLMNPRST'.split('');
+  const out = [];
+  for (let i = 0; i < trials; i++) {
+    const canTarget = i >= n;
+    const target = canTarget && r.chance(targetRate);
+    let letter;
+    if (target) letter = out[i - n].letter;
+    else {
+      do { letter = r.pick(pool); } while (canTarget && letter === out[i - n].letter);
+    }
+    out.push({ letter, target });
+  }
+  return out;
+}
+
+/**
+ * Summary counts for an N-back run. `responses[i]` is true when the person pressed during trial i.
+ * Trials before index n cannot be targets and are not scored.
+ */
+export function scoreNBack(seq, responses, n) {
+  let hits = 0; let misses = 0; let falseAlarms = 0; let correctRejections = 0;
+  seq.forEach((t, i) => {
+    if (i < n) return;
+    if (t.target) { if (responses[i]) hits += 1; else misses += 1; }
+    else if (responses[i]) falseAlarms += 1; else correctRejections += 1;
+  });
+  return { hits, misses, falseAlarms, correctRejections };
+}

@@ -25,3 +25,48 @@ export function createSchulte(size, seed) {
     },
   };
 }
+
+const SYMBOLS = ['●', '■', '▲', '◆', '★', '♥', '♣', '♠', '☀', '☂', '☎', '✿', '⚑', '♫', '✈', '⚓', '☕', '✂'];
+export const MEMORY_SYMBOLS = SYMBOLS;
+
+/**
+ * Memory pairs logic. Moves count every second card turned. The best possible
+ * result is one move per pair.
+ * @param {number} rows
+ * @param {number} cols
+ * @param {number} seed
+ */
+export function createMemory(rows, cols, seed) {
+  const pairs = (rows * cols) / 2;
+  if (!Number.isInteger(pairs) || pairs > SYMBOLS.length) throw new RangeError('unsupported board size');
+  const rnd = createRandom(seed);
+  const cards = rnd.shuffle(SYMBOLS.slice(0, pairs).flatMap((s) => [s, s]));
+  const matched = new Set();
+  let first = null;
+  let pending = null; // two cards turned that do not match
+  let moves = 0;
+  return {
+    cards, pairs,
+    get moves() { return moves; },
+    get optimum() { return pairs; },
+    get done() { return matched.size === cards.length; },
+    isMatched: (i) => matched.has(i),
+    get first() { return first; },
+    get pending() { return pending; },
+    /** @returns {{ type:'first'|'match'|'miss'|'ignored', pair?:number[] }} */
+    flip(i) {
+      if (pending || matched.has(i) || i === first) return { type: 'ignored' };
+      if (first === null) { first = i; return { type: 'first' }; }
+      moves += 1;
+      const pair = [first, i];
+      if (cards[first] === cards[i]) {
+        matched.add(first); matched.add(i); first = null;
+        return { type: 'match', pair };
+      }
+      pending = pair; first = null;
+      return { type: 'miss', pair };
+    },
+    /** Turn the two mismatched cards face down again. */
+    resolveMiss() { pending = null; },
+  };
+}
