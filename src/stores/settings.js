@@ -14,6 +14,9 @@ export const DEFAULT_SETTINGS = {
   photosensitivityAccepted: false,
   onboardingDone: false,
   persistGranted: false,
+  planId: null,
+  notifyWeekly: false,
+  lastNotifyDay: null,
   lastExportAt: null,
   firstRunAt: null,
 };

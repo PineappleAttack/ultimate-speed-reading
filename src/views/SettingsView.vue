@@ -7,6 +7,7 @@ import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
 import { validateImport } from '@/core/storage.js';
 import { downloadJson } from '@/core/exportFile.js';
+import { notificationsSupported, requestNotifications } from '@/core/notify.js';
 
 const s = useSettingsStore();
 const progress = useProgressStore();
@@ -36,6 +37,11 @@ async function confirmImport() {
   await progress.importData(importData.value);
   importPreview.value = null;
 }
+const notifySupported = notificationsSupported();
+async function toggleNotify(on) {
+  s.notifyWeekly = on && (await requestNotifications());
+}
+
 async function wipe() {
   await progress.wipe(); s.reset(); confirmWipe.value = false;
 }
@@ -75,6 +81,10 @@ async function wipe() {
       <h2>{{ $t('settings.training') }}</h2>
       <BaseToggle v-model="s.sound" :label="$t('settings.sound')" />
       <BaseToggle v-model="s.photosensitivityAccepted" :label="$t('settings.photosensitivity')" />
+      <template v-if="notifySupported">
+        <BaseToggle :model-value="s.notifyWeekly" :label="$t('settings.notify')" @update:model-value="toggleNotify" />
+        <p class="muted">{{ $t('settings.notifyNote') }}</p>
+      </template>
       <label class="field">{{ $t('settings.dailyGoal') }}: {{ s.dailyGoalMin }} min
         <input v-model.number="s.dailyGoalMin" type="range" min="5" max="60" step="5">
       </label>

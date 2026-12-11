@@ -1,7 +1,7 @@
 {
   "app": { "name": "Ultimate Speed Reading" },
   "nav": {
-    "label": "Hauptnavigation", "home": "Start", "dashboard": "Fortschritt", "statistics": "Statistik", "catalog": "Übungen",
+    "label": "Hauptnavigation", "home": "Start", "dashboard": "Fortschritt", "statistics": "Statistik", "plan": "Plan", "catalog": "Übungen",
     "settings": "Einstellungen", "about": "Über die App", "privacy": "Datenschutz", "imprint": "Impressum",
     "skip": "Zum Inhalt springen"
   },
@@ -24,6 +24,37 @@
     "open": "Öffnen",
     "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen."
   },
+  "plan": {
+    "title": "Trainingsplan",
+    "intro": "Ein Plan führt dich durch eine Einheit: erst die Augen aufwärmen, dann Lesen, dann Gedächtnis, zum Schluss eine ruhige Augenübung. Die Übungen laufen in deiner aktuellen Stufe.",
+    "beginner": "Einsteiger", "beginnerDesc": "Kurze Einheit mit den Grundlagen aus allen drei Bereichen.",
+    "intermediate": "Fortgeschritten", "intermediateDesc": "Mehr Lesetempo und Arbeitsgedächtnis, mit Lesebalken und Innerer-Stimme-Training.",
+    "advanced": "Profi", "advancedDesc": "Lange Einheit mit Randsehen, Spannen und allen Lesetechniken.",
+    "minutes": "etwa {n} Min.",
+    "planned": "Geplant: etwa {n} Min. reine Übungszeit, dazu kurze Pausen",
+    "suggested": "Empfohlen", "current": "Aktuell",
+    "start": "Plan starten",
+    "testIncluded": "Dein wöchentlicher Lesetest ist fällig und steht am Anfang der Einheit.",
+    "resumeTitle": "Du hast eine Einheit angefangen",
+    "resumeText": "{n} von {total} Schritten sind erledigt.",
+    "resume": "Weitermachen", "discard": "Verwerfen",
+    "suggestTitle": "Dein erster Plan",
+    "suggestText": "Nach deinem Lesetest empfehlen wir den Plan „{plan}“. Du kannst ihn jederzeit wechseln.",
+    "suggestAction": "Plan ansehen"
+  },
+  "phase": { "test": "Wochentest", "warmup": "Aufwärmen", "reading": "Lesen", "memory": "Gedächtnis", "cooldown": "Abkühlen" },
+  "session": {
+    "progress": "Fortschritt der Einheit",
+    "step": "Schritt {n} von {total}",
+    "break": "Kurze Pause. Entspanne die Augen. Noch {n} s.",
+    "skipBreak": "Pause überspringen", "begin": "Los geht’s",
+    "skip": "Schritt überspringen", "stop": "Einheit beenden",
+    "next": "Nächster Schritt",
+    "doneTitle": "Einheit geschafft",
+    "doneText": "Du hast {steps} Übungen in etwa {min} Minuten gemacht.",
+    "finish": "Fertig"
+  },
+  "notify": { "weekly": "Dein wöchentlicher Lesetest ist fällig." },
   "backup": {
     "text": "Du hast seit mehr als 14 Tagen keine Sicherung gespeichert. Browser können gespeicherte Daten löschen. Sichere deinen Fortschritt als Datei.",
     "action": "Jetzt sichern"
@@ -242,6 +273,8 @@
     "sound": "Töne einschalten",
     "photosensitivity": "Übungen mit schnellen Lichtwechseln erlauben",
     "dailyGoal": "Tagesziel",
+    "notify": "Erinnerung an den Wochentest",
+    "notifyNote": "Die Erinnerung erscheint nur, wenn du die App öffnest. Es gibt keinen Server, der dir Nachrichten schicken könnte.",
     "data": "Deine Daten",
     "dataText": "Alle Daten bleiben in diesem Browser. Sichere sie regelmäßig als Datei, denn Browser können gespeicherte Daten löschen.",
     "export": "Daten exportieren",

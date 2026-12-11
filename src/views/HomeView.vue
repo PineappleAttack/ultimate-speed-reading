@@ -5,15 +5,22 @@ import BackupReminder from '@/components/common/BackupReminder.vue';
 import DailyGoalRing from '@/components/common/DailyGoalRing.vue';
 import { useProgressStore } from '@/stores/progress.js';
 import { useSettingsStore } from '@/stores/settings.js';
+import { useSessionStore } from '@/stores/session.js';
 
 const progress = useProgressStore();
 const settings = useSettingsStore();
+const session = useSessionStore();
 </script>
 
 <template>
   <main class="page stack">
     <h1>{{ $t('home.title') }}</h1>
     <BackupReminder />
+    <BaseCard v-if="session.resumable" class="next">
+      <p class="muted">{{ $t('plan.resumeTitle') }}</p>
+      <p>{{ $t('plan.resumeText', { n: session.state.index, total: session.total }) }}</p>
+      <RouterLink class="go" to="/session">{{ $t('plan.resume') }}</RouterLink>
+    </BaseCard>
     <BaseCard class="next">
       <p class="muted">
         {{ $t(progress.weeklyTestDue ? 'home.testDue' : 'home.recommended') }}

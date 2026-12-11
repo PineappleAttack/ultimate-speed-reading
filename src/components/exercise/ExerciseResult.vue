@@ -10,6 +10,7 @@ defineProps({
   previous: { type: Number, default: null },
   levelChange: { type: Number, default: 0 },
   nextTo: { type: String, default: '' },
+  nextLabel: { type: String, default: '' },
   saved: { type: Boolean, default: true },
 });
 defineEmits(['again']);
@@ -38,10 +39,11 @@ defineEmits(['again']);
       <template v-if="previous !== null"> · {{ $t('result.previous', { n: previous }) }}</template>
     </p>
     <p v-if="!saved" class="muted">{{ $t('result.notSaved') }}</p>
+    <slot />
     <p v-if="def.category === 'eye'" class="muted">{{ $t('result.eyeTip') }}</p>
     <div class="row">
       <BaseButton @click="$emit('again')">{{ $t('result.again') }}</BaseButton>
-      <BaseButton variant="secondary" @click="$router.push(nextTo || '/')">{{ $t('result.next') }}</BaseButton>
+      <BaseButton variant="secondary" @click="$router.push(nextTo || '/')">{{ nextLabel || $t('result.next') }}</BaseButton>
     </div>
   </BaseCard>
 </template>

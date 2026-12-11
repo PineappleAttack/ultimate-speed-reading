@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, shallowRef, onMounted, onBeforeUnmount, defineAsyncComponent, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute, useRouter, RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { getExercise, scoreRun } from '@/exercises/registry.js';
 import { useExerciseRunner } from '@/core/useExerciseRunner.js';
@@ -13,6 +13,8 @@ import { pickContent } from '@/core/contentPicker.js';
 import { loadPool } from '@/core/content.js';
 import { useProgressStore, APP_VERSION, EYE_DAILY_LIMIT_MIN } from '@/stores/progress.js';
 import { useSettingsStore } from '@/stores/settings.js';
+import { useSessionStore } from '@/stores/session.js';
+import { PLANS, suggestPlan } from '@/data/plans.js';
 import ExerciseIntro from '@/components/exercise/ExerciseIntro.vue';
 import CountdownOverlay from '@/components/exercise/CountdownOverlay.vue';
 import ExerciseShell from '@/components/exercise/ExerciseShell.vue';
@@ -24,6 +26,7 @@ const router = useRouter();
 const { t } = useI18n();
 const progressStore = useProgressStore();
 const settings = useSettingsStore();
+const session = useSessionStore();
 const reduced = useReducedMotion();
 const wake = useWakeLock();
 const runner = useExerciseRunner();
@@ -45,7 +48,14 @@ const saved = ref(true);
 let ticker = null;
 
 const Component = computed(() => (def.value ? defineAsyncComponent(def.value.component) : null));
-const next = ref('/');
+const inSession = computed(() => route.query.session === '1' && session.current?.exerciseId === def.value?.id);
+const sessionMode = computed(() => route.query.session === '1' && session.state.active);
+const next = computed(() => (sessionMode.value ? '/session' : '/'));
+const suggestion = computed(() => {
+  const r = result.value;
+  if (!r || r.exerciseId !== 'reading-normal' || settings.planId) return '';
+  return suggestPlan(r.passed ? r.raw.transferWpm : NaN);
+});
 
 async function prepare() {
   runner.reset();
@@ -178,6 +188,7 @@ async function onFinished(raw) {
     appVersion: APP_VERSION,
   };
   await progressStore.addResult(rec);
+  const inSessionNow = inSession.value;
   if (d.adaptive) {
     const bounds = { min: d.minLevel, max: d.maxLevel };
     if (d.content) {
@@ -189,14 +200,16 @@ async function onFinished(raw) {
       levelChange.value = progressStore.advance(d.id, passed, bounds, d.startLevel).change;
     }
   }
+  if (inSessionNow) session.completeCurrent(d.id, rec.id);
   lines.value = lineSet(d, raw);
   result.value = rec;
   runner.showResult();
 }
 
 function abort() {
+  const back = route.query.session === '1' ? '/session' : '/';
   runner.abort();
-  router.push('/');
+  router.push(back);
 }
 
 function again() { prepare(); }
@@ -240,7 +253,18 @@ const st = computed(() => runner.state.value);
     <ExerciseResult
       v-else-if="st === 'result' && result"
       :def="def" :result="result" :lines="lines" :best="bestBefore" :previous="previousScore"
-      :level-change="levelChange" :next-to="next" :saved="saved" @again="again"
-    />
+      :level-change="levelChange" :next-to="next" :next-label="sessionMode ? $t('session.next') : ''" :saved="saved" @again="again"
+    >
+      <div v-if="suggestion" class="suggest stack">
+        <h2>{{ $t('plan.suggestTitle') }}</h2>
+        <p>{{ $t('plan.suggestText', { plan: $t(PLANS.find((p) => p.id === suggestion).titleKey) }) }}</p>
+        <RouterLink class="suggest__go" :to="{ path: '/plan', query: { suggest: suggestion } }">{{ $t('plan.suggestAction') }}</RouterLink>
+      </div>
+    </ExerciseResult>
   </template>
 </template>
+
+<style scoped lang="scss">
+.suggest { border-top: 1px solid var(--c-line); padding-top: var(--space-4); }
+.suggest__go { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; padding: 0 var(--space-5); border-radius: var(--radius-pill); border: 2px solid var(--c-accent); color: var(--c-accent); font-weight: 700; text-decoration: none; }
+</style>
