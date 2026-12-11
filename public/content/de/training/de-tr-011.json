@@ -1,0 +1,62 @@
+{
+  "id": "de-tr-011",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Flucht der Baronesse",
+  "source": "Johann Wolfgang von Goethe: Unterhaltungen deutscher Ausgewanderten (1795). Projekt Gutenberg-DE, gemeinfrei (Autor † 1832)",
+  "license": "public domain",
+  "text": "In jenen unglücklichen Tagen, welche für Deutschland, für Europa, ja für die übrige Welt die traurigsten Folgen hatten, als das Heer der Franken durch eine übelverwahrte Lücke in unser Vaterland einbrach, verließ eine edle Familie ihre Besitzungen in jenen Gegenden und entfloh über den Rhein, um den Bedrängnissen zu entgehen, womit alle ausgezeichneten Personen bedrohet waren, denen man zum Verbrechen machte, daß sie sich ihrer Väter mit Freuden und Ehren erinnerten, und mancher Vorteile genossen, die ein wohldenkender Vater seinen Kindern und Nachkommen so gern zu verschaffen wünschte.\n\nDie Baronesse von C., eine Witwe von mittlern Jahren, erwies sich auch jetzt auf dieser Flucht, wie sonst zu Hause, zum Troste ihrer Kinder, Verwandten und Freunde, entschlossen und tätig. In einer weiten Sphäre erzogen und durch mancherlei Schicksale ausgebildet war sie als eine treffliche Hausmutter bekannt, und jede Art von Geschäft erschien ihrem durchdringenden Geiste willkommen. Sie wünschte vielen zu dienen, und ihre ausgebreitete Bekanntschaft setzte sie in Stand es zu tun. Nun mußte sie sich unerwartet als Führerin einer kleinen Karawane darstellen, und verstand auch diese zu leiten, für sie zu sorgen und den guten Humor, wie er sich zeigte, in ihrem Kreise, auch mitten unter Bangigkeit und Not, zu unterhalten. Und wirklich stellte sich bei unsern Flüchtlingen die gute Laune nicht selten ein; denn überraschende Vorfälle, neue Verhältnisse gaben den aufgespannten Gemütern manchen Stoff zu Scherz und Lachen.\n\nBei der übereilten Flucht war das Betragen eines jeden charakteristisch und auffallend. Das eine ließ sich durch eine falsche Furcht, durch ein unzeitiges Schrecken hinreißen; das andere gab einer unnötigen Sorge Raum, und alles, was dieser zu viel, jener zu wenig tat, jeder Fall wo sich Schwäche und Nachgiebigkeit oder Übereilung zeigte, gab in der Folge Gelegenheit sich wechselseitig zu plagen und aufzuziehen, so daß dadurch diese traurigen Zustände lustiger wurden, als eine vorsätzliche Lustreise ehemals hatte werden können.\n\nDenn wie wir manchmal in der Komödie eine Zeitlang, ohne über die absichtlichen Possen zu lachen, ernsthaft zuschauen können, dagegen aber sogleich ein lautes Gelächter entsteht, wenn in der Tragödie etwas Unschickliches vorkommt: so wird auch ein Unglück in der wirklichen Welt, das die Menschen aus ihrer Fassung bringt, gewöhnlich von lächerlichen, oft auf der Stelle, gewiß aber hinterdrein, belachten Umständen begleitet sein.",
+  "questions": [
+    {
+      "q": "Wer brach durch eine übelverwahrte Lücke ins Vaterland ein?",
+      "options": [
+        "das Heer der Franken",
+        "ein Hochwasser",
+        "eine Räuberbande",
+        "fremde Kaufleute"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wohin floh die edle Familie?",
+      "options": [
+        "nach Süden über die Alpen",
+        "über den Rhein",
+        "ans Meer",
+        "in die Hauptstadt"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was ist die Baronesse von C.?",
+      "options": [
+        "eine junge reiche Erbin",
+        "eine Lehrerin der Kinder",
+        "eine Witwe mittlerer Jahre",
+        "eine Fürstin vom Hof"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welche Rolle nahm die Baronesse auf der Flucht ein?",
+      "options": [
+        "eine Dienerin der Familie",
+        "Führerin einer kleinen Karawane",
+        "eine Ärztin für Kranke",
+        "eine Botin des Königs"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wozu gab das Betragen der Flüchtlinge später Gelegenheit?",
+      "options": [
+        "zu langem Streit mit Behörden",
+        "zum Verkauf ihrer Güter",
+        "zur raschen Rückkehr heim",
+        "sich gegenseitig aufzuziehen"
+      ],
+      "answer": 3
+    }
+  ]
+}

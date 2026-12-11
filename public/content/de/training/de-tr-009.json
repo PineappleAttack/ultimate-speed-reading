@@ -1,0 +1,62 @@
+{
+  "id": "de-tr-009",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Unterhaltung über Selbstbeherrschung",
+  "source": "Johann Wolfgang von Goethe: Unterhaltungen deutscher Ausgewanderten (1795). Projekt Gutenberg-DE, gemeinfrei (Autor † 1832)",
+  "license": "public domain",
+  "text": "Karl. Schonen Sie mich, liebe Tante: ich fühle meinen Fehler schon lebhaft genug, lassen Sie mich die Folgen nicht so deutlich einsehen.\n\nBaronesse. Betrachte sie vielmehr so deutlich als möglich. Hier kann nicht von Schonen die Rede sein; es ist nur die Frage, ob du dich überzeugen kannst. Denn nicht das erste Mal begehst du diesen Fehler, und es wird das letzte Mal nicht sein. O ihr Menschen, wird die Not, die euch unter ein Dach, in eine enge Hütte zusammendrängt, euch nicht duldsam gegeneinander machen? Ist es an den ungeheuren Begebenheiten nicht genug, die auf euch und die Eurigen unaufhaltsam losdringen? Könnt ihr so nicht an euch selbst arbeiten, und euch mäßig und vernünftig gegen diejenigen betragen, die euch im Grunde nichts nehmen, nichts rauben wollen? Müssen denn eure Gemüter nur so blind und unaufhaltsam wirken und dreinschlagen, wie die Weltbegebenheiten, ein Gewitter oder ein ander Naturphänomen?\n\nKarl antwortete nichts, und der Hofmeister kam von dem Fenster, wo er bisher gestanden, auf die Baronesse zu und sagte: Er wird sich bessern, dieser Fall soll ihm, soll uns allen zur Warnung dienen. Wir wollen uns täglich prüfen, wir wollen den Schmerz, den Sie empfunden haben, uns vor Augen stellen, wir wollen auch zeigen, daß wir Gewalt über uns haben.\n\nBaronesse. Wie leicht doch Männer sich überreden können, besonders in diesem Punkte! Das Wort Herrschaft ist ihnen ein so angenehmes Wort, und es klingt so vornehm sich selbst beherrschen zu wollen. Sie reden gar zu gerne davon und möchten uns glauben machen, es sei wirklich auch in der Ausübung ernst damit; und wenn ich doch nur einen einzigen in meinem Leben gesehen hätte, der auch nur in der geringsten Sache sich zu beherrschen imstande gewesen wäre! Wenn ihnen etwas gleichgültig ist, dann stellen sie sich gewöhnlich sehr ernsthaft, als ob sie es mit Mühe entbehrten, und was sie heftig wünschen, wissen sie sich selbst und ändern als vortrefflich, notwendig, unvermeidlich und unentbehrlich vorzustellen. Ich wüßte auch nicht einen, der auch nur der geringsten Entsagung fähig wäre.",
+  "questions": [
+    {
+      "q": "Wen redet Karl als „liebe Tante“ an?",
+      "options": [
+        "die Baronesse",
+        "die Hausmutter",
+        "die Köchin",
+        "die Nachbarin"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was fordert die Baronesse von Karl?",
+      "options": [
+        "Er soll sich bei allen entschuldigen.",
+        "Er soll die Folgen seines Fehlers bedenken.",
+        "Er soll das Haus sofort verlassen.",
+        "Er soll von nun an schweigen."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wo stand der Hofmeister zunächst?",
+      "options": [
+        "am Fenster",
+        "an der Tür",
+        "am Kamin",
+        "am Tisch"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was verspricht der Hofmeister?",
+      "options": [
+        "Er werde Karl hart bestrafen.",
+        "Er werde bald wieder abreisen.",
+        "Er werde sofort einen Arzt rufen.",
+        "Alle wollen sich täglich prüfen."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was wirft die Baronesse den Männern vor?",
+      "options": [
+        "Sie reden von Selbstbeherrschung, haben sie aber nicht.",
+        "Sie sind in Gefahr viel zu ängstlich.",
+        "Sie arbeiten ohne Grund zu wenig.",
+        "Sie sprechen immer viel zu leise."
+      ],
+      "answer": 0
+    }
+  ]
+}

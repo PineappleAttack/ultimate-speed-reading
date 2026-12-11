@@ -1,0 +1,62 @@
+{
+  "id": "de-tr-010",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Novelle: Der Morgen der Jagd",
+  "source": "Johann Wolfgang von Goethe: Novelle (1828). Projekt Gutenberg-DE, gemeinfrei (Autor † 1832)",
+  "license": "public domain",
+  "text": "Ein dichter Herbstnebel verhüllte noch in der Frühe die weiten Räume des fürstlichen Schloßhofes, als man schon mehr oder weniger durch den sich lichtenden Schleier die ganze Jägerei zu Pferde und zu Fuß durcheinander bewegt sah.\n\nDie eiligen Beschäftigungen der Nächsten ließen sich erkennen: man verlängerte, man verkürzte die Steigbügel, man reichte sich Büchse und Patrontäschchen, man schob die Dachsranzen zurecht, indes die Hunde ungeduldig am Riemen den Zurückhaltenden mit fortzuschleppen drohten.\n\nAuch hie und da gebärdete ein Pferd sich mutiger, von feuriger Natur getrieben oder von dem Sporn des Reiters angeregt, der selbst hier in der Halbhelle eine gewisse Eitelkeit, sich zu zeigen, nicht verleugnen konnte.\n\nAlle jedoch warteten auf den Fürsten, der, von seiner jungen Gemahlin Abschied nehmend, allzulange zauderte.\n\nErst vor kurzer Zeit zusammen getraut, empfanden sie schon das Glück übereinstimmender Gemüter; beide waren von tätig lebhaftem Charakter, eines nahm gern an des andern Neigungen und Bestrebungen Anteil.\n\nDes Fürsten Vater hatte noch den Zeitpunkt erlebt und genutzt, wo es deutlich wurde, daß alle Staatsglieder in gleicher Betriebsamkeit ihre Tage zubringen, in gleichem Wirken und Schaffen jeder nach seiner Art erst gewinnen und dann genießen sollte.\n\nWie sehr dieses gelungen war, ließ sich in diesen Tagen gewahr werden, als eben der Hauptmarkt sich versammelte, den man gar wohl eine Masse nennen konnte.\n\nDer Fürst hatte seine Gemahlin gestern durch das Gewimmel der aufgehäuften Waren zu Pferde geführt und sie bemerken lassen, wie gerade hier das Gebirgsland mit dem flachen Lande einen glücklichen Umtausch treffe; er wußte sie an Ort und Stelle auf die Betriebsamkeit seines Länderkreises aufmerksam zu machen.\n\nWenn sich nun der Fürst fast ausschließlich in diesen Tagen mit den Seinigen über diese zudringenden Gegenstände unterhielt, auch besonders mit dem Finanzminister anhaltend arbeitete, so behielt doch auch der Landjägermeister sein Recht, auf dessen Vorstellung es unmöglich war, der Versuchung zu widerstehen, an diesen günstigen Herbsttagen eine schon verschobene Jagd zu unternehmen, sich selbst und den vielen angekommenen Fremden ein eignes und seltnes Fest zu eröffnen.\n\nDie Fürstin blieb ungern zurück; man hatte sich vorgenommen, weit in das Gebirg hineinzudringen, um die friedlichen Bewohner der dortigen Wälder durch einen unerwarteten Kriegszug zu beunruhigen.",
+  "questions": [
+    {
+      "q": "Was verhüllte am frühen Morgen den Schloßhof?",
+      "options": [
+        "Rauch vom Lagerfeuer",
+        "dichter Herbstnebel",
+        "frischer Schnee",
+        "aufgewirbelter Staub"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Worauf warteten alle?",
+      "options": [
+        "auf den Landjägermeister",
+        "auf die Hunde",
+        "auf den Fürsten",
+        "auf besseres Wetter"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum zauderte der Fürst?",
+      "options": [
+        "Er nahm Abschied von seiner jungen Gemahlin.",
+        "Er suchte sein Pferd.",
+        "Er sprach mit dem Finanzminister.",
+        "Er war krank."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was hatte der Fürst seiner Gemahlin gestern gezeigt?",
+      "options": [
+        "die Jagdhunde im Zwinger",
+        "den Hauptmarkt zu Pferde",
+        "das Schloss von außen",
+        "die fürstliche Schatzkammer"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer bestand auf der verschobenen Jagd?",
+      "options": [
+        "die Gemahlin",
+        "der Finanzminister",
+        "die Fremden",
+        "der Landjägermeister"
+      ],
+      "answer": 3
+    }
+  ]
+}

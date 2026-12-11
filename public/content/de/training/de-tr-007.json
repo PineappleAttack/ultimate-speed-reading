@@ -1,0 +1,62 @@
+{
+  "id": "de-tr-007",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Werther: Der Entschluss",
+  "source": "Johann Wolfgang von Goethe: Die Leiden des jungen Werther (1787). Projekt Gutenberg-DE, gemeinfrei (Autor † 1832)",
+  "license": "public domain",
+  "text": "Unglücklicher! Bist du nicht ein Tor? Betriegst du dich nicht selbst? Was soll diese tobende, endlose Leidenschaft? Ich habe kein Gebet mehr als an sie; meiner Einbildungskraft erscheint keine andere Gestalt als die ihrige, und alles in der Welt um mich her sehe ich nur im Verhältnisse mit ihr. Und das macht mir denn so manche glückliche Stunde – bis ich mich wieder von ihr losreißen muß! Ach Wilhelm! Wozu mich mein Herz oft drängt! – wenn ich bei ihr gesessen bin, zwei, drei Stunden, und mich an ihrer Gestalt, an ihrem Betragen, an dem himmlischen Ausdruck ihrer Worte geweidet habe, und nun nach und nach alle meine Sinne aufgespannt werden, mir es düster vor den Augen wird, ich kaum noch höre, und es mich an die Gurgel faßt wie ein Meuchelmörder, dann mein Herz in wilden Schlägen den bedrängten Sinnen Luft zu machen sucht und ihre Verwirrung nur vermehrt – Wilhelm, ich weiß oft nicht, ob ich auf der Welt bin! Und – wenn nicht manchmal die Wehmut das Übergewicht nimmt und Lotte mir den elenden Trost erlaubt, auf ihrer Hand meine Beklemmung auszuweinen, – so muß ich fort, muß hinaus, und schweife dann weit im Felde umher; einen jähen Berg zu klettern ist dann meine Freude, durch einen unwegsamen Wald einen Pfad durchzuarbeiten, durch die Hecken, die mich verletzen, durch die Dornen, die mich zerreißen! Da wird mir's etwas besser! Etwas! Und wenn ich vor Müdigkeit und Durst manchmal unterwegs liegen bleibe, manchmal in der tiefen Nacht, wenn der hohe Vollmond über mir steht, im einsamen Walde auf einen krumm gewachsenen Baum mich setze, um meinen verwundeten Sohlen nur einige Linderung zu verschaffen, und dann in einer ermattenden Ruhe in dem Dämmerschein hinschlummre! O Wilhelm! Die einsame Wohnung einer Zelle, das härene Gewand und der Stachelgürtel wären Labsale, nach denen meine Seele schmachtet. Adieu! Ich sehe dieses Elendes kein Ende als das Grab.\n\nIch muß fort! Ich danke dir, Wilhelm, daß du meinen wankenden Entschluß bestimmt hast. Schon vierzehn Tage gehe ich mit dem Gedanken um, sie zu verlassen. Ich muß fort. Sie ist wieder in der Stadt bei einer Freundin. Und Albert – und – ich muß fort!",
+  "questions": [
+    {
+      "q": "Welche Gestalt erscheint seiner Einbildungskraft?",
+      "options": [
+        "die seines Freundes Wilhelm",
+        "die von Albert",
+        "keine andere als Lottes",
+        "die seiner Mutter"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was tut Werther, wenn die Beklemmung zu groß wird?",
+      "options": [
+        "Er schreibt lange Gedichte.",
+        "Er muss hinaus und läuft weit durchs Feld.",
+        "Er reist am nächsten Tag ab.",
+        "Er schläft den ganzen Tag lang."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wann setzt er sich auf einen krumm gewachsenen Baum?",
+      "options": [
+        "bei Sonnenaufgang auf dem Berg",
+        "am heißen Mittag im Tal",
+        "in tiefer Nacht bei Vollmond",
+        "im Regen am Fluss"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wonach schmachtet seine Seele laut Text?",
+      "options": [
+        "nach einer einsamen Zelle mit härenem Gewand",
+        "nach einem großen Fest",
+        "nach einer Reise ans Meer",
+        "nach einem eigenen Haus"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Seit wie langer Zeit denkt er schon daran, Lotte zu verlassen?",
+      "options": [
+        "seit drei Tagen",
+        "seit vierzehn Tagen",
+        "seit einem Jahr",
+        "seit einem Monat"
+      ],
+      "answer": 1
+    }
+  ]
+}

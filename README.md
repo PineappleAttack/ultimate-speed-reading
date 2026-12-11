@@ -15,7 +15,7 @@ MVP vertical slice (plan phases 0 to 3):
 | E1 Schulte table | Peripheral vision, eye control |
 | M1 Digit span | Short-term memory, forward and backward |
 
-Also in: onboarding, mini dashboard with Transfer WPM chart, settings (themes, reader typography), JSON export/import, 5 baseline and 5 training texts, PWA.
+Also in: onboarding, mini dashboard with Transfer WPM chart, settings (themes, reader typography), JSON export/import, 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), PWA.
 
 ## Develop
 
