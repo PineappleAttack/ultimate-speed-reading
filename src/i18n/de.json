@@ -82,6 +82,22 @@
       "title": "Wort für Wort lesen",
       "instructions": "Die Wörter erscheinen nacheinander an einer festen Stelle. Der markierte Buchstabe ist dein Blickpunkt. Danach folgen 5 Fragen zum Text."
     },
+    "r3": {
+      "title": "Wortgruppen lesen",
+      "instructions": "Mehrere Wörter erscheinen zusammen, jeweils als sinnvolle Gruppe. Nimm die ganze Gruppe mit einem Blick auf. Danach folgen 5 Fragen zum Text."
+    },
+    "r4": {
+      "title": "Lesebalken",
+      "instructions": "Ein Balken wandert Zeile für Zeile über den Text. Lies die Zeile, die er markiert, und bleib im Tempo des Balkens. Danach folgen 5 Fragen."
+    },
+    "r5": {
+      "title": "Schmale Spalte",
+      "instructions": "Der Text steht in einer schmalen Spalte, sodass jede Zeile mit einem einzigen Blick erfasst wird. Der Balken gibt das Tempo vor. Danach folgen 5 Fragen."
+    },
+    "r6": {
+      "title": "Innere Stimme ausbremsen",
+      "instructions": "Die Wörter erscheinen schnell, und ein gleichmäßiger Takt läuft mit. Er beschäftigt die innere Stimme, damit du den Sinn direkt aufnimmst. Danach folgen 5 Fragen."
+    },
     "e1": {
       "title": "Schulte-Tabelle",
       "instructions": "Tippe die Zahlen der Reihe nach an, von 1 aufwärts. Halte den Blick dabei auf der Mitte der Tabelle und nimm die übrigen Zahlen mit dem Randsehen wahr."

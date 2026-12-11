@@ -58,7 +58,7 @@ describe('SpanEngine', () => {
 
 describe('registry', () => {
   it('defines one exercise per category plus R1 with valid anchors', () => {
-    expect(exercises.map((e) => e.code)).toEqual(['R1', 'R2', 'E1', 'M1']);
+    expect(exercises.map((e) => e.code)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'E1', 'M1']);
     expect(getExercise('reading-normal').adaptive).toBe(false);
     for (const e of exercises) {
       expect(e.minLevel).toBeLessThanOrEqual(e.startLevel);
@@ -97,6 +97,17 @@ describe('registry', () => {
     expect(m1.levelPassed({ maxSpan: 7 }, { backward: false })).toBe(true);
     expect(m1.levelPassed({ maxSpan: 5 }, { backward: true })).toBe(false);
     expect(scoreRun(m1, { maxSpan: 6.5 })).toBe(50);
+  });
+});
+
+describe('reading variants', () => {
+  it('R3 uses three-word chunks, R5 a column, R6 a metronome from 450 WPM', () => {
+    expect(getExercise('reading-chunks').paramsForLevel(5)).toMatchObject({ wpm: 275, chunkSize: 3 });
+    expect(getExercise('reading-column').paramsForLevel(5).column).toBe(true);
+    expect(getExercise('reading-pacer').paramsForLevel(5).column).toBe(false);
+    const r6 = getExercise('reading-subvocal');
+    expect(r6.paramsForLevel(r6.startLevel)).toMatchObject({ wpm: 450, metronome: true });
+    expect(r6.minLevel).toBe(12);
   });
 });
 
