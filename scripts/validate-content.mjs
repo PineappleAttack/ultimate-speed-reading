@@ -7,6 +7,7 @@ import { countWords, lix } from '../src/core/text.js';
 const POOLS = {
   baseline: { questions: 8, minWords: 400, maxWords: 600, lix: [37, 43] },
   training: { questions: 5, minWords: 300, maxWords: 800 },
+  stories: { questions: 5, minWords: 110, maxWords: 190 },
 };
 const TRAINING_LEVEL_LIX = { 1: [0, 35], 2: [35, 45], 3: [45, Infinity] };
 
@@ -50,6 +51,8 @@ export function validateContent(root) {
       if (pool === 'baseline') {
         if (d.level !== null) err('baseline level must be null');
         if (l < rule.lix[0] || l > rule.lix[1]) err(`LIX ${l.toFixed(1)} outside ${rule.lix[0]}-${rule.lix[1]}`);
+      } else if (pool === 'stories') {
+        if (d.level !== null) err('story level must be null');
       } else {
         const band = TRAINING_LEVEL_LIX[d.level];
         if (!band) err('training level must be 1, 2 or 3');
@@ -87,6 +90,18 @@ export function validateContent(root) {
     if (all.some((w) => typeof w !== 'string' || !w.trim())) errors.push('wordlists.json: empty or invalid word');
     if (new Set(all).size !== all.length) errors.push('wordlists.json: duplicate words');
     if (all.length < 60) errors.push(`wordlists.json: ${all.length} words, expected at least 60`);
+  }
+  const sentFile = join(root, 'sentences.json');
+  if (existsSync(sentFile)) {
+    const list = JSON.parse(readFileSync(sentFile, 'utf8')).sentences ?? [];
+    const seen = new Set();
+    for (const s of list) {
+      if (!s.id || seen.has(s.id) || ids.has(s.id)) errors.push(`sentences.json: missing or duplicate id ${s.id}`);
+      seen.add(s.id);
+      const n = countWords(s.text ?? '');
+      if (n < 5 || n > 15) errors.push(`sentences.json: ${s.id} has ${n} words, expected 5-15`);
+    }
+    if (list.length < 40) errors.push(`sentences.json: ${list.length} sentences, expected at least 40`);
   }
   return { errors, warnings, stats };
 }

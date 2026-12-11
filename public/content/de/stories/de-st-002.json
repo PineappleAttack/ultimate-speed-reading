@@ -1,0 +1,61 @@
+{
+  "id": "de-st-002",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Die verspätete Fähre",
+  "source": "self-written",
+  "text": "Am Samstag wollte Tomas mit seiner Tochter Lena auf die Insel fahren. Die Fähre sollte um neun Uhr ablegen, doch am Anleger stand ein Schild: Wegen Sturm eine Stunde Verspätung. Lena war enttäuscht, denn sie hatte ihren gelben Regenmantel extra eingepackt. Also gingen die beiden in das kleine Café am Hafen. Tomas bestellte einen Kaffee, Lena eine heiße Schokolade mit Sahne. Am Nachbartisch saß ein Fischer, der von einem Wal erzählte, den er vor Jahren gesehen hatte. Lena hörte gebannt zu und vergaß ihren Ärger. Um zehn Uhr ertönte das Signal, und die Fähre fuhr ein. Auf der Überfahrt schaukelte das Schiff stark, aber Lena stand an der Reling und zählte vierzehn Möwen. Auf der Insel regnete es kaum noch, und sie fanden am Strand eine Muschel so groß wie ein Teller.",
+  "questions": [
+    {
+      "q": "Wie lange verspätete sich die Fähre?",
+      "options": [
+        "eine halbe Stunde",
+        "eine Stunde",
+        "zwei Stunden",
+        "den ganzen Tag"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was bestellte Lena im Café?",
+      "options": [
+        "einen Kräutertee",
+        "einen Apfelsaft",
+        "ein Glas Milch",
+        "heiße Schokolade"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wovon erzählte der Fischer?",
+      "options": [
+        "von einem Sturm",
+        "von einem Wal",
+        "von einem Schiffbruch",
+        "von seinem Boot"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie viele Möwen zählte Lena?",
+      "options": [
+        "vier",
+        "vierzehn",
+        "vierundzwanzig",
+        "vierzig"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was fanden die beiden am Strand?",
+      "options": [
+        "eine große Muschel",
+        "einen Seestern",
+        "eine Flaschenpost",
+        "einen Anker"
+      ],
+      "answer": 0
+    }
+  ]
+}

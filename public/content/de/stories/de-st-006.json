@@ -1,0 +1,61 @@
+{
+  "id": "de-st-006",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Die Wanderung zum Aussichtsturm",
+  "source": "self-written",
+  "text": "Am ersten Mai brachen Mira und ihr Bruder Felix früh zu einer Wanderung auf. Ziel war der Aussichtsturm auf dem Rotenberg, der von ihrem Dorf aus sechs Kilometer entfernt liegt. Der Weg führte zuerst durch einen Buchenwald, dann über eine steile Wiese voller Löwenzahn. Felix trug den Rucksack mit zwei Broten, einer Thermoskanne Tee und vier Äpfeln. Nach zwei Stunden machten sie Rast an einer Holzbank und beobachteten ein Reh am Waldrand. Der letzte Teil war am anstrengendsten, denn der Turm hat zweiundneunzig Stufen. Oben wehte ein kräftiger Wind, doch die Aussicht entschädigte sie. Sie sahen den See, die Kirche ihres Dorfes und in der Ferne sogar die Berge. Auf dem Rückweg aßen sie die Äpfel und waren sich einig, dass sie die Tour bald wiederholen wollten.",
+  "questions": [
+    {
+      "q": "Wie weit ist der Turm vom Dorf entfernt?",
+      "options": [
+        "zwei Kilometer",
+        "vier Kilometer",
+        "sechs Kilometer",
+        "neun Kilometer"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welche Blume stand auf der Wiese?",
+      "options": [
+        "Mohn",
+        "Löwenzahn",
+        "Klee",
+        "Tulpen"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was beobachteten sie bei der Rast?",
+      "options": [
+        "einen Fuchs",
+        "einen Hasen",
+        "ein Reh",
+        "einen Specht"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie viele Stufen hat der Turm?",
+      "options": [
+        "zweiundsiebzig",
+        "achtzig",
+        "zweiundneunzig",
+        "hundert"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was aßen sie auf dem Rückweg?",
+      "options": [
+        "Brote",
+        "Äpfel",
+        "Kekse",
+        "Schokolade"
+      ],
+      "answer": 1
+    }
+  ]
+}

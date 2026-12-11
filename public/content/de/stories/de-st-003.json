@@ -1,0 +1,61 @@
+{
+  "id": "de-st-003",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Das neue Fahrrad",
+  "source": "self-written",
+  "text": "Jonas wünschte sich seit dem Frühjahr ein Rennrad. Er sparte jeden Monat zwanzig Euro, trug Zeitungen aus und half dem Nachbarn im Garten. Im September fehlten ihm noch achtzig Euro. Seine Tante Birgit hörte davon und bot ihm an, ihr altes Fahrrad aus dem Keller zu holen. Es war dunkelblau, hatte drei Gänge und eine Klingel in Form einer Ente. Jonas war zuerst nicht begeistert, doch dann pumpte er die Reifen auf, ölte die Kette und putzte den Rahmen. Am Sonntag fuhr er damit zum See, fast zwanzig Kilometer weit. Unterwegs überholte er einen Mann mit Rennrad, der ihm anerkennend zunickte. Abends erzählte er seinen Eltern, dass er das gesparte Geld lieber für einen neuen Helm ausgeben wolle. Das Rennrad kann warten, sagte er.",
+  "questions": [
+    {
+      "q": "Wie viel Geld sparte Jonas jeden Monat?",
+      "options": [
+        "zehn Euro",
+        "zwanzig Euro",
+        "dreißig Euro",
+        "achtzig Euro"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer bot ihm ein altes Fahrrad an?",
+      "options": [
+        "seine Tante",
+        "sein Onkel",
+        "der Nachbar",
+        "seine Oma"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie sah die Klingel aus?",
+      "options": [
+        "wie ein Herz",
+        "wie ein Stern",
+        "wie ein Hase",
+        "wie eine Ente"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wohin fuhr er am Sonntag?",
+      "options": [
+        "zur Schule",
+        "zum See",
+        "in die Stadt",
+        "zum Bahnhof"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wofür will er das Geld nun ausgeben?",
+      "options": [
+        "für ein Rennrad",
+        "für Ersatzteile",
+        "für einen Helm",
+        "für eine Reise"
+      ],
+      "answer": 2
+    }
+  ]
+}

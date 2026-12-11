@@ -105,3 +105,33 @@ export function scoreAttention(events, presses, windowMs = 1500) {
   }
   return { hits: hit.size, total: events.length, falsePresses, hitRate: events.length ? hit.size / events.length : 0 };
 }
+
+/**
+ * Zig-zag reading path (E7): the target runs along a line from its start to its end,
+ * then jumps diagonally to the start of the next line. Each stop shows a digit.
+ * @param {number} lines number of lines per pass
+ * @param {number} passes how often the whole page is traversed
+ * @param {number} seed
+ * @returns {{ x:number, y:number, digit:number, line:number }[]} stops in order
+ */
+export function zigZagStops(lines, passes, seed) {
+  const r = createRandom(seed);
+  const stops = [];
+  for (let p = 0; p < passes; p += 1) {
+    for (let l = 0; l < lines; l += 1) {
+      const y = lines === 1 ? 0 : -0.8 + (1.6 * l) / (lines - 1);
+      stops.push({ x: -0.85, y, digit: 1 + Math.floor(r.next() * 9), line: l });
+      stops.push({ x: 0.85, y, digit: 1 + Math.floor(r.next() * 9), line: l });
+    }
+  }
+  return stops;
+}
+
+/** Sum of all shown digits. */
+export const sumDigits = (stops) => stops.reduce((s, x) => s + x.digit, 0);
+
+/** Accuracy of a summed answer: full marks when exact, zero at an error of 25% of the true sum. */
+export function sumAccuracy(actual, entered) {
+  if (!Number.isFinite(entered)) return 0;
+  return Math.max(0, 1 - Math.abs(actual - entered) / Math.max(4, actual * 0.25));
+}

@@ -1,0 +1,61 @@
+{
+  "id": "de-st-005",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Der Garten auf dem Dach",
+  "source": "self-written",
+  "text": "Auf dem Dach eines Bürohauses in der Innenstadt gibt es seit drei Jahren einen Garten. Die Idee hatte Herr Weber, der Hausmeister, der selbst keinen Balkon besitzt. Zusammen mit vier Kolleginnen stellte er Hochbeete auf, in denen heute Tomaten, Salat und Kräuter wachsen. Im Sommer ernten die Mitarbeiter jeden Mittwoch gemeinsam und kochen in der Teeküche. Auch zwei Bienenstöcke stehen am Rand des Daches, ein Imker aus dem Nachbarort betreut sie. Der Garten spart zwar kaum Geld, aber er verändert das Klima im Haus. Im Hochsommer ist es oben dank der Pflanzen um mehrere Grad kühler. Im Winter liegt unter einer Plane das Gemüse, das Frost verträgt, vor allem Grünkohl. Herr Weber sagt, der schönste Moment sei der Blick am Morgen, wenn die Sonne über den Dächern aufgeht.",
+  "questions": [
+    {
+      "q": "Wer hatte die Idee für den Garten?",
+      "options": [
+        "die Chefin",
+        "ein Imker",
+        "Herr Weber",
+        "ein Architekt"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Seit wann gibt es den Garten?",
+      "options": [
+        "seit einem Jahr",
+        "seit drei Jahren",
+        "seit fünf Jahren",
+        "seit zehn Jahren"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wann ernten die Mitarbeiter gemeinsam?",
+      "options": [
+        "jeden Montag",
+        "jeden Mittwoch",
+        "jeden Freitag",
+        "jeden Sonntag"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer betreut die Bienenstöcke?",
+      "options": [
+        "die vier Kolleginnen im Büro",
+        "Herr Weber, der Hausmeister",
+        "ein Imker aus dem Nachbarort",
+        "die Stadtverwaltung der Innenstadt"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welches Gemüse wächst im Winter?",
+      "options": [
+        "Salat",
+        "Tomaten",
+        "Grünkohl",
+        "Gurken"
+      ],
+      "answer": 2
+    }
+  ]
+}

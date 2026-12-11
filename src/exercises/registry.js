@@ -20,8 +20,9 @@ import { readingVerdict, readingWpmForLevel } from '@/core/staircase.js';
  * @property {boolean} flashing
  * @property {boolean} adaptive
  * @property {number} estimatedSec
- * @property {null|{ pool:'baseline'|'training', questions:number }} content
+ * @property {null|{ pool:'baseline'|'training'|'wordlists'|'sentences'|'stories', questions?:number }} content
  * @property {'reading'|'eye'|'memory'} [warmup]
+ * @property {boolean} [landscapeHint] suggest landscape on narrow portrait screens
  */
 
 /** Above this, a normal-reading run is a skim, not a measurement. */
@@ -161,7 +162,7 @@ export const exercises = [
     levelPassed: (raw) => raw.accuracy >= 0.8,
     rawValue: (raw) => raw.accuracy,
     anchors: ANCHORS.attention,
-    scored: true, flashing: false, adaptive: true, estimatedSec: 70,
+    scored: true, flashing: false, adaptive: true, estimatedSec: 70, landscapeHint: true,
     content: null,
   },
   {
@@ -231,6 +232,38 @@ export const exercises = [
     anchors: ANCHORS.e6,
     scored: true, flashing: false, adaptive: true, estimatedSec: 90,
     content: { pool: 'wordlists' },
+  },
+  {
+    id: 'eye-zigzag',
+    code: 'E7',
+    category: 'eye',
+    priority: 'should',
+    titleKey: 'ex.e7.title',
+    instructionsKey: 'ex.e7.instructions',
+    component: () => import('./eye/ZigZagLines.vue'),
+    minLevel: 1, maxLevel: 3, startLevel: 1,
+    paramsForLevel: (level) => ({ lines: [4, 5, 6][level - 1], passes: 3, intervalMs: [1100, 850, 650][level - 1] }),
+    levelPassed: (raw) => raw.accuracy >= 0.8,
+    rawValue: (raw) => raw.accuracy,
+    anchors: ANCHORS.attention,
+    scored: true, flashing: false, adaptive: true, estimatedSec: 80, landscapeHint: true,
+    content: null,
+  },
+  {
+    id: 'eye-focus',
+    code: 'E8',
+    category: 'eye',
+    priority: 'should',
+    titleKey: 'ex.e8.title',
+    instructionsKey: 'ex.e8.instructions',
+    component: () => import('./eye/FocusShift.vue'),
+    minLevel: 1, maxLevel: 1, startLevel: 1,
+    paramsForLevel: () => ({ durationMs: 48000, periodMs: 8000 }),
+    levelPassed: () => true,
+    rawValue: () => 0,
+    anchors: ANCHORS.accuracy,
+    scored: false, flashing: false, adaptive: false, estimatedSec: 50,
+    content: null,
   },
   {
     id: 'memory-digits',
@@ -328,6 +361,38 @@ export const exercises = [
     anchors: ANCHORS.span,
     scored: true, flashing: false, adaptive: true, estimatedSec: 90,
     content: null,
+  },
+  {
+    id: 'memory-sentence',
+    code: 'M7',
+    category: 'memory',
+    priority: 'should',
+    titleKey: 'ex.m7.title',
+    instructionsKey: 'ex.m7.instructions',
+    component: () => import('./memory/FlashSentence.vue'),
+    minLevel: 1, maxLevel: 4, startLevel: 1,
+    paramsForLevel: (level) => ({ trials: 8, displayMs: [1000, 750, 550, 400][level - 1] }),
+    levelPassed: (raw) => raw.accuracy >= 0.85,
+    rawValue: (raw) => raw.accuracy,
+    anchors: ANCHORS.accuracy,
+    scored: true, flashing: false, adaptive: true, estimatedSec: 100,
+    content: { pool: 'sentences' },
+  },
+  {
+    id: 'memory-story',
+    code: 'M8',
+    category: 'memory',
+    priority: 'should',
+    titleKey: 'ex.m8.title',
+    instructionsKey: 'ex.m8.instructions',
+    component: () => import('./memory/StoryDetails.vue'),
+    minLevel: 1, maxLevel: 3, startLevel: 1,
+    paramsForLevel: (level) => ({ readMs: [90000, 60000, 40000][level - 1] }),
+    levelPassed: (raw) => raw.accuracy >= 0.8,
+    rawValue: (raw) => raw.accuracy,
+    anchors: ANCHORS.accuracy,
+    scored: true, flashing: false, adaptive: true, estimatedSec: 120,
+    content: { pool: 'stories', questions: 5 },
   },
 ];
 

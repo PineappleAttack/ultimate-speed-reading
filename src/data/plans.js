@@ -14,15 +14,15 @@ const c = (exerciseId) => ({ exerciseId, phase: 'cooldown' });
 export const PLANS = [
   {
     id: 'beginner', minutes: 15, titleKey: 'plan.beginner', descKey: 'plan.beginnerDesc',
-    steps: [w('eye-schulte'), w('eye-saccade'), r('reading-rsvp'), r('reading-chunks'), m('memory-digits'), m('memory-pairs'), c('eye-eight')],
+    steps: [w('eye-schulte'), w('eye-saccade'), r('reading-rsvp'), r('reading-chunks'), m('memory-digits'), m('memory-pairs'), c('eye-focus')],
   },
   {
     id: 'intermediate', minutes: 20, titleKey: 'plan.intermediate', descKey: 'plan.intermediateDesc',
-    steps: [w('eye-schulte'), w('eye-saccade'), r('reading-rsvp'), r('reading-pacer'), r('reading-subvocal'), m('memory-words'), m('memory-nback'), m('memory-pairs'), c('eye-eight')],
+    steps: [w('eye-schulte'), w('eye-saccade'), r('reading-rsvp'), r('reading-pacer'), r('reading-subvocal'), m('memory-words'), m('memory-nback'), m('memory-pairs'), c('eye-focus')],
   },
   {
     id: 'advanced', minutes: 30, titleKey: 'plan.advanced', descKey: 'plan.advancedDesc',
-    steps: [w('eye-schulte'), w('eye-saccade'), w('eye-peripheral'), r('reading-rsvp'), r('reading-chunks'), r('reading-column'), r('reading-subvocal'), m('memory-words'), m('memory-nback'), m('memory-simon'), m('memory-corsi'), c('eye-eight')],
+    steps: [w('eye-schulte'), w('eye-saccade'), w('eye-peripheral'), r('reading-rsvp'), r('reading-chunks'), r('reading-column'), r('reading-subvocal'), m('memory-words'), m('memory-nback'), m('memory-simon'), m('memory-corsi'), c('eye-focus')],
   },
 ];
 

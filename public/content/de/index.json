@@ -20,5 +20,14 @@
     "de-tr-010.json",
     "de-tr-011.json"
   ],
-  "wordlists": "wordlists.json"
+  "wordlists": "wordlists.json",
+  "stories": [
+    "de-st-001.json",
+    "de-st-002.json",
+    "de-st-003.json",
+    "de-st-004.json",
+    "de-st-005.json",
+    "de-st-006.json"
+  ],
+  "sentences": "sentences.json"
 }

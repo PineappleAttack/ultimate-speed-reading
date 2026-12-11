@@ -72,7 +72,7 @@ async function prepare() {
   if (d.content) {
     try {
       const pool = await loadPool(d.content.pool);
-      if (d.content.pool === 'wordlists') {
+      if (['wordlists', 'sentences'].includes(d.content.pool)) {
         content.value = pool;
         repeated.value = false;
       } else {
@@ -159,6 +159,21 @@ function lineSet(d, raw) {
       { label: t('res.maxSpan'), value: f(raw.maxSpan) },
       { label: t('res.trials'), value: `${raw.correctTrials} / ${raw.trials}` },
     ];
+    case 'eye-zigzag': return [
+      { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
+      { label: t('res.sum'), value: `${raw.entered ?? '–'} / ${raw.sum}` },
+    ];
+    case 'eye-focus': return [
+      { label: t('res.breaths'), value: f(raw.breaths) },
+    ];
+    case 'memory-sentence': return [
+      { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
+      { label: t('res.words'), value: `${raw.wordsHit} / ${raw.wordsTotal}` },
+      { label: t('res.displayTime'), value: `${Math.round(raw.displayMs)} ms` },
+    ];
+    case 'memory-story': return [
+      { label: t('res.comprehension'), value: `${raw.correct} / ${raw.total}` },
+    ];
     default: return [];
   }
 }
@@ -167,7 +182,8 @@ async function onFinished(raw) {
   const d = def.value;
   if (runner.state.value !== 'running') return;
   runner.evaluate();
-  const recent = d.content ? progressStore.forExercise(d.id).filter((r) => r.level === level.value).slice(-2).map((r) => r.raw.comprehension) : [];
+  const isReading = d.category === 'reading';
+  const recent = isReading ? progressStore.forExercise(d.id).filter((r) => r.level === level.value).slice(-2).map((r) => r.raw.comprehension) : [];
   const fullRaw = { ...raw, recent };
   const passed = d.levelPassed(fullRaw, params.value);
   const score = scoreRun(d, raw);
@@ -191,7 +207,7 @@ async function onFinished(raw) {
   const inSessionNow = inSession.value;
   if (d.adaptive) {
     const bounds = { min: d.minLevel, max: d.maxLevel };
-    if (d.content) {
+    if (isReading) {
       // Reading: passed at avg >= 70%, failed at avg < 50%, in between the level stays.
       const verdict = readingVerdict(recent, raw.comprehension);
       if (verdict.passed) levelChange.value = progressStore.advance(d.id, true, bounds, d.startLevel).change;

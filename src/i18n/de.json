@@ -129,7 +129,8 @@
     "needsOptIn": "Diese Übung zeigt schnelle Lichtwechsel. Schalte sie in den Einstellungen frei.",
     "reducedMotionWarning": "Dein Gerät ist auf weniger Bewegung eingestellt. Die Übung läuft langsamer.",
     "notFound": "Diese Übung gibt es nicht.",
-    "eyeLimit": "Du hast heute schon etwa {n} Minuten Augenübungen gemacht. Mehr als etwa 10 Minuten am Tag sind nicht nötig. Gönne deinen Augen eine Pause."
+    "eyeLimit": "Du hast heute schon etwa {n} Minuten Augenübungen gemacht. Mehr als etwa 10 Minuten am Tag sind nicht nötig. Gönne deinen Augen eine Pause.",
+    "landscapeHint": "Tipp: Halte dein Gerät quer. Dann haben die Blicksprünge mehr Platz."
   },
   "quiz": {
     "title": "Verständnisfragen",
@@ -172,7 +173,11 @@
     "accuracyFar": "Treffer weit außen",
     "accuracyNear": "Treffer näher",
     "maxSpan": "Längste Folge",
-    "trials": "Richtige Versuche"
+    "trials": "Richtige Versuche",
+    "sum": "Summe (eingegeben / tatsächlich)",
+    "breaths": "Atemzüge",
+    "words": "Richtige Wörter",
+    "displayTime": "Anzeigedauer"
   },
   "ex": {
     "r1": {
@@ -246,6 +251,22 @@
     "m1": {
       "title": "Zahlenspanne",
       "instructions": "Zahlen erscheinen nacheinander. Gib sie danach in derselben Reihenfolge ein. Die Folge wird länger, solange du sie richtig wiedergibst. In der schwereren Stufe gibst du sie rückwärts ein."
+    },
+    "e7": {
+      "title": "Zickzack-Zeilen",
+      "instructions": "Eine Zahl läuft Zeile für Zeile von links nach rechts und springt dann an den Anfang der nächsten Zeile. Folge ihr nur mit den Augen und addiere alle Zahlen, die du siehst. Am Ende gibst du die Summe ein."
+    },
+    "e8": {
+      "title": "Fokuswechsel",
+      "instructions": "Ein Ring wird langsam größer und wieder kleiner, im Rhythmus eines ruhigen Atemzugs. Lass den Blick weich auf dem Punkt in der Mitte ruhen und atme mit. Diese Übung entspannt die Augen und wird nicht bewertet."
+    },
+    "m7": {
+      "title": "Blitzsatz",
+      "instructions": "Ein kurzer Satz erscheint nur für einen Moment. Danach tippst du ihn so genau wie möglich aus dem Gedächtnis ein. Mit jeder Stufe wird die Anzeigezeit kürzer."
+    },
+    "m8": {
+      "title": "Geschichte mit Details",
+      "instructions": "Lies eine kurze Geschichte in der Zeit, die dir die Stufe gibt. Danach beantwortest du 5 Fragen zu Einzelheiten, ohne den Text noch einmal zu sehen."
     }
   },
   "r1": {
@@ -430,5 +451,30 @@
     "placeholder3": "E-Mail: [wird ergänzt]",
     "liabilityTitle": "Haftung für Inhalte",
     "liability": "Die Trainingsinhalte dienen der persönlichen Übung. Sie ersetzen keine medizinische oder pädagogische Beratung."
+  },
+  "zigzag": {
+    "instruction": "Folge der Zahl nur mit den Augen und addiere alle Zahlen im Kopf.",
+    "stage": "Eine Zahl springt zeilenweise über die Fläche. Diese Übung ist rein visuell.",
+    "ask": "Wie groß ist die Summe aller Zahlen?",
+    "label": "Summe",
+    "submit": "Auswerten"
+  },
+  "focus": {
+    "instruction": "Atme ein, wenn der Ring wächst, und aus, wenn er kleiner wird.",
+    "stage": "Ein Ring wird langsam größer und kleiner. Diese Entspannungsübung ist rein visuell.",
+    "in": "Einatmen",
+    "out": "Ausatmen"
+  },
+  "flashsentence": {
+    "stage": "Gleich erscheint kurz ein Satz. Diese Übung ist rein visuell.",
+    "ask": "Welcher Satz war das? Tippe ihn so genau wie möglich ein.",
+    "trial": "Satz {n} von {total}",
+    "next": "Nächster Satz",
+    "finish": "Auswerten"
+  },
+  "story": {
+    "timeLeft": "Verbleibende Lesezeit",
+    "done": "Fertig gelesen",
+    "quizTitle": "Fragen zur Geschichte"
   }
 }
