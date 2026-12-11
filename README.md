@@ -6,7 +6,7 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Status
 
-Phases 0 to 8 of the plan are in: all 6 reading, 6 eye and 6 memory exercises (the "must" set), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
+Phases 0 to 8 and 10 of the plan are in: all 6 reading, 6 eye and 6 memory exercises (the "must" set), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
 
 | Category | Exercises |
 | --- | --- |

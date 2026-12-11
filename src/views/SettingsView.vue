@@ -58,8 +58,16 @@ async function wipe() {
           <option value="light">{{ $t('settings.themeLight') }}</option>
           <option value="dark">{{ $t('settings.themeDark') }}</option>
           <option value="sepia">{{ $t('settings.themeSepia') }}</option>
+          <option value="contrast">{{ $t('settings.themeContrast') }}</option>
         </select>
       </label>
+      <label class="field">{{ $t('settings.motion') }}
+        <select v-model="s.motion">
+          <option value="auto">{{ $t('settings.motionAuto') }}</option>
+          <option value="reduce">{{ $t('settings.motionReduce') }}</option>
+        </select>
+      </label>
+      <p class="muted">{{ $t('settings.motionNote') }}</p>
       <label class="field">{{ $t('settings.font') }}
         <select v-model="s.readerFont">
           <option value="serif">{{ $t('settings.fontSerif') }}</option>
@@ -80,6 +88,9 @@ async function wipe() {
     <BaseCard class="stack">
       <h2>{{ $t('settings.training') }}</h2>
       <BaseToggle v-model="s.sound" :label="$t('settings.sound')" />
+      <label v-if="s.sound" class="field">{{ $t('settings.volume') }}: {{ Math.round(s.volume * 100) }} %
+        <input v-model.number="s.volume" type="range" min="0.1" max="1" step="0.1">
+      </label>
       <BaseToggle v-model="s.photosensitivityAccepted" :label="$t('settings.photosensitivity')" />
       <template v-if="notifySupported">
         <BaseToggle :model-value="s.notifyWeekly" :label="$t('settings.notify')" @update:model-value="toggleNotify" />
@@ -88,6 +99,7 @@ async function wipe() {
       <label class="field">{{ $t('settings.dailyGoal') }}: {{ s.dailyGoalMin }} min
         <input v-model.number="s.dailyGoalMin" type="range" min="5" max="60" step="5">
       </label>
+      <p class="muted">{{ $t('settings.a11yLinks') }}</p>
     </BaseCard>
     <BaseCard class="stack">
       <h2>{{ $t('settings.data') }}</h2>

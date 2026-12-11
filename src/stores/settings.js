@@ -1,14 +1,17 @@
 import { defineStore } from 'pinia';
 import { reactive, watch, toRefs } from 'vue';
+import { setMasterVolume } from '@/core/useAudio.js';
 import { loadJson, saveJson, SETTINGS_KEY } from '@/core/storage.js';
 
 export const DEFAULT_SETTINGS = {
-  theme: 'auto', // auto | light | dark | sepia
+  theme: 'auto', // auto | light | dark | sepia | contrast
   readerFont: 'serif', // serif | sans
   fontSize: 20,
   lineHeight: 1.7,
   columnWidth: 38,
   sound: true,
+  volume: 0.6,
+  motion: 'auto', // auto | reduce
   dailyGoalMin: 15,
   language: 'de',
   photosensitivityAccepted: false,
@@ -28,6 +31,9 @@ export const useSettingsStore = defineStore('settings', () => {
     const root = document.documentElement;
     if (state.theme === 'auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', state.theme);
+    if (state.motion === 'reduce') root.setAttribute('data-motion', 'reduce');
+    else root.removeAttribute('data-motion');
+    setMasterVolume(state.volume);
     root.style.setProperty('--reader-size', `${state.fontSize / 16}rem`);
     root.style.setProperty('--reader-leading', String(state.lineHeight));
     root.style.setProperty('--reader-measure', `${state.columnWidth}rem`);

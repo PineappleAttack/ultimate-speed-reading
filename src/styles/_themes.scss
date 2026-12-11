@@ -41,6 +41,21 @@
   --c-shadow: 0 1px 2px rgb(59 50 38 / 12%);
 }
 
+// High contrast: pure black on white, strong lines, accent at 7:1 or better.
+[data-theme='contrast'] {
+  --c-paper: #ffffff;
+  --c-surface: #ffffff;
+  --c-ink: #000000;
+  --c-ink-soft: #1a1a1a;
+  --c-line: #000000;
+  --c-accent: #9b0036;
+  --c-accent-ink: #ffffff;
+  --c-good: #00574a;
+  --c-warn: #7a3d00;
+  --c-bad: #8a0000;
+  --c-shadow: none;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --c-paper: #121620;

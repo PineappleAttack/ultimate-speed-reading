@@ -10,5 +10,7 @@
     <p>{{ $t('about.health') }}</p>
     <h2>{{ $t('about.a11yTitle') }}</h2>
     <p>{{ $t('about.a11y') }}</p>
+    <h2>{{ $t('about.credits') }}</h2>
+    <p>{{ $t('about.creditsText') }}</p>
   </main>
 </template>
