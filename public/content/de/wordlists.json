@@ -1,0 +1,10 @@
+{
+  "id": "de-wordlists",
+  "lang": "de",
+  "source": "self-written",
+  "levels": [
+    ["Tisch", "Hund", "Baum", "Haus", "Brot", "Auto", "Hand", "Buch", "Tür", "Fisch", "Stuhl", "Katze", "Wolke", "Kerze", "Apfel", "Boot", "Zug", "Uhr", "Bett", "Schuh", "Mond", "Brille", "Lampe", "Gabel", "Wiese"],
+    ["Fenster", "Teller", "Hammer", "Schlüssel", "Regal", "Spiegel", "Wecker", "Bürste", "Koffer", "Fahrrad", "Hubschrauber", "Löffel", "Kissen", "Zeitung", "Laterne", "Treppe", "Schere", "Kamera", "Schirm", "Flasche", "Schiff", "Teppich", "Brücke", "Gitarre"],
+    ["Schreibtisch", "Taschenlampe", "Fernglas", "Kühlschrank", "Regenschirm", "Notizbuch", "Zahnbürste", "Schaukel", "Leuchtturm", "Windmühle", "Armbanduhr", "Kochtopf", "Staubsauger", "Blumenvase", "Bleistift", "Wasserhahn", "Schneemann", "Fahrkarte", "Handschuh", "Wanderstock", "Gießkanne", "Sonnenbrille", "Briefkasten", "Segelboot", "Holzbank"]
+  ]
+}

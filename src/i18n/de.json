@@ -46,7 +46,8 @@
     "contentError": "Der Text konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
     "needsOptIn": "Diese Übung zeigt schnelle Lichtwechsel. Schalte sie in den Einstellungen frei.",
     "reducedMotionWarning": "Dein Gerät ist auf weniger Bewegung eingestellt. Die Übung läuft langsamer.",
-    "notFound": "Diese Übung gibt es nicht."
+    "notFound": "Diese Übung gibt es nicht.",
+    "eyeLimit": "Du hast heute schon etwa {n} Minuten Augenübungen gemacht. Mehr als etwa 10 Minuten am Tag sind nicht nötig. Gönne deinen Augen eine Pause."
   },
   "quiz": {
     "title": "Verständnisfragen",
@@ -71,7 +72,7 @@
   "res": {
     "transferWpm": "Transfer-WPM", "rawWpm": "Wörter pro Minute", "comprehension": "Richtige Antworten",
     "lix": "Lesbarkeit (LIX)", "trainingWpm": "Trainingstempo (WPM)", "time": "Zeit",
-    "errors": "Fehler", "maxSpan": "Längste Folge", "trials": "Richtige Versuche"
+    "errors": "Fehler", "accuracy": "Genauigkeit", "vowels": "Vokale (gezählt / tatsächlich)", "hits": "Erkannt", "falsePresses": "Falsche Tasten", "accuracyFar": "Treffer weit außen", "accuracyNear": "Treffer näher", "maxSpan": "Längste Folge", "trials": "Richtige Versuche"
   },
   "ex": {
     "r1": {
@@ -98,6 +99,26 @@
       "title": "Innere Stimme ausbremsen",
       "instructions": "Die Wörter erscheinen schnell, und ein gleichmäßiger Takt läuft mit. Er beschäftigt die innere Stimme, damit du den Sinn direkt aufnimmst. Danach folgen 5 Fragen."
     },
+    "e2": {
+      "title": "Blicksprünge",
+      "instructions": "Ein Buchstabe springt zwischen links und rechts hin und her. Folge ihm nur mit den Augen und zähle, wie viele Vokale (A, E, I, O, U) du siehst. Am Ende gibst du die Zahl ein."
+    },
+    "e3": {
+      "title": "Folgebewegung",
+      "instructions": "Ein Punkt gleitet in einer Schleife über die Fläche. Folge ihm mit den Augen, ohne den Kopf zu bewegen. Wird er zum roten Viereck, drücke die Leertaste oder die Taste."
+    },
+    "e4": {
+      "title": "Liegende Acht",
+      "instructions": "Der Punkt zeichnet eine liegende Acht und wechselt alle 30 Sekunden die Richtung. Folge ihm mit den Augen. Wird er zum roten Viereck, drücke die Leertaste oder die Taste."
+    },
+    "e5": {
+      "title": "Randsehen",
+      "instructions": "Fixiere das Kreuz in der Mitte. Ein Buchstabe blitzt kurz am Rand auf. Wähle danach, welcher es war. Die Blitze sind kurz und kommen höchstens einmal pro Sekunde."
+    },
+    "e6": {
+      "title": "Wortpyramide",
+      "instructions": "Wortpaare stehen in Zeilen immer weiter auseinander. Schau nur auf die Mittellinie und nimm die Wörter links und rechts mit dem Randsehen auf. Danach folgt eine Frage dazu."
+    },
     "e1": {
       "title": "Schulte-Tabelle",
       "instructions": "Tippe die Zahlen der Reihe nach an, von 1 aufwärts. Halte den Blick dabei auf der Mitte der Tabelle und nimm die übrigen Zahlen mit dem Randsehen wahr."
@@ -109,6 +130,29 @@
   },
   "r1": { "hint": "Lies in deinem normalen Tempo. Es zählt, dass du den Text verstehst.", "done": "Fertig" },
   "r2": { "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell." },
+  "saccade": {
+    "instruction": "Folge dem Buchstaben nur mit den Augen und zähle die Vokale.",
+    "stage": "Ein Buchstabe springt zwischen links und rechts. Diese Übung ist rein visuell.",
+    "ask": "Wie viele Vokale hast du gezählt?", "label": "Anzahl der Vokale", "submit": "Auswerten"
+  },
+  "pursuit": {
+    "instruction": "Folge dem Punkt mit den Augen. Wird er rot und eckig, drücke die Leertaste.",
+    "press": "Jetzt rot",
+    "hit": "Erkannt.", "miss": "Da war nichts."
+  },
+  "flash": {
+    "instruction": "Schau auf das Kreuz. Gleich blitzt am Rand ein Buchstabe auf.",
+    "stage": "Ein Kreuz in der Mitte. Am Rand blitzt kurz ein Buchstabe auf. Diese Übung ist rein visuell.",
+    "which": "Welcher Buchstabe war es?",
+    "trial": "Durchgang {n} von {total}"
+  },
+  "pyramid": {
+    "instruction": "Schau nur auf die Mittellinie.",
+    "stage": "Wortpaare in Zeilen, die weiter auseinander stehen. Diese Übung ist rein visuell.",
+    "askLeft": "Welches Wort stand in Zeile {n} links?",
+    "askRight": "Welches Wort stand in Zeile {n} rechts?",
+    "block": "Block {n} von {total}"
+  },
   "e1": {
     "next": "Gesucht: {n}",
     "found": "{n}, gefunden",

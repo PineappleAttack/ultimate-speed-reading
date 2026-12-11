@@ -7,6 +7,8 @@ defineProps({
   level: { type: Number, required: true },
   blocked: { type: String, default: '' },
   reducedMotion: Boolean,
+  eyeLimitReached: Boolean,
+  eyeMinutes: { type: Number, default: 0 },
 });
 defineEmits(['start']);
 </script>
@@ -19,6 +21,7 @@ defineEmits(['start']);
     <p v-if="def.adaptive" class="muted num">{{ $t('exercise.level', { n: level }) }}</p>
     <p class="muted num">{{ $t('exercise.duration', { min: Math.max(1, Math.round(def.estimatedSec / 60)) }) }}</p>
     <p v-if="reducedMotion && def.category === 'eye'" class="warn" role="note">{{ $t('exercise.reducedMotionWarning') }}</p>
+    <p v-if="eyeLimitReached" class="warn" role="note">{{ $t('exercise.eyeLimit', { n: eyeMinutes }) }}</p>
     <p v-if="blocked" class="warn" role="alert">{{ blocked }}</p>
     <div class="row">
       <BaseButton :disabled="!!blocked" @click="$emit('start')">{{ $t('exercise.start') }}</BaseButton>

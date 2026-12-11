@@ -11,7 +11,7 @@ import { newSeed } from '@/core/useRandom.js';
 import { readingVerdict } from '@/core/staircase.js';
 import { pickContent } from '@/core/contentPicker.js';
 import { loadPool } from '@/core/content.js';
-import { useProgressStore, APP_VERSION } from '@/stores/progress.js';
+import { useProgressStore, APP_VERSION, EYE_DAILY_LIMIT_MIN } from '@/stores/progress.js';
 import { useSettingsStore } from '@/stores/settings.js';
 import ExerciseIntro from '@/components/exercise/ExerciseIntro.vue';
 import CountdownOverlay from '@/components/exercise/CountdownOverlay.vue';
@@ -62,10 +62,15 @@ async function prepare() {
   if (d.content) {
     try {
       const pool = await loadPool(d.content.pool);
-      const pick = pickContent(pool, progressStore.seen);
-      if (!pick) throw new Error('empty');
-      content.value = pick.item;
-      repeated.value = pick.repeated;
+      if (d.content.pool === 'wordlists') {
+        content.value = pool;
+        repeated.value = false;
+      } else {
+        const pick = pickContent(pool, progressStore.seen);
+        if (!pick) throw new Error('empty');
+        content.value = pick.item;
+        repeated.value = pick.repeated;
+      }
     } catch {
       loadError.value = t('exercise.contentError');
     }
@@ -109,6 +114,22 @@ function lineSet(d, raw) {
     case 'memory-digits': return [
       { label: t('res.maxSpan'), value: f(raw.maxSpan) },
       { label: t('res.trials'), value: `${raw.correctTrials} / ${raw.trials}` },
+    ];
+    case 'eye-saccade': return [
+      { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
+      { label: t('res.vowels'), value: `${raw.entered ?? '–'} / ${raw.vowels}` },
+    ];
+    case 'eye-pursuit':
+    case 'eye-eight': return [
+      { label: t('res.hits'), value: `${raw.hits} / ${raw.events}` },
+      { label: t('res.falsePresses'), value: f(raw.falsePresses) },
+    ];
+    case 'eye-peripheral': return [
+      { label: t('res.accuracyFar'), value: `${Math.round(raw.accuracyFar * 100)} %` },
+      { label: t('res.accuracyNear'), value: `${Math.round(raw.accuracyNear * 100)} %` },
+    ];
+    case 'eye-pyramid': return [
+      { label: t('res.accuracy'), value: `${raw.correct} / ${raw.blocks}` },
     ];
     default: return [];
   }
@@ -166,6 +187,7 @@ watch(() => route.params.id, prepare);
 onMounted(prepare);
 onBeforeUnmount(() => { clearInterval(ticker); wake.release(); runner.dispose(); });
 
+const eyeLimitReached = computed(() => def.value?.category === 'eye' && progressStore.todayEyeMinutes >= EYE_DAILY_LIMIT_MIN);
 const blocked = computed(() => {
   if (loadError.value) return loadError.value;
   if (def.value?.content && !content.value) return t('exercise.loading');
@@ -183,7 +205,7 @@ const st = computed(() => runner.state.value);
   <template v-else>
     <ExerciseIntro
       v-if="st === 'intro' || st === 'aborted'"
-      :def="def" :level="level" :blocked="blocked" :reduced-motion="reduced" @start="start"
+      :def="def" :level="level" :blocked="blocked" :reduced-motion="reduced" :eye-limit-reached="eyeLimitReached" :eye-minutes="Math.round(progressStore.todayEyeMinutes)" @start="start"
     />
     <CountdownOverlay v-else-if="st === 'countdown'" @done="begin" />
     <ExerciseShell

@@ -79,6 +79,15 @@ export function validateContent(root) {
       warnings.push(`${pool}: correct answers are unevenly distributed ${answerPositions.join('/')}`);
     }
   }
+  const listFile = join(root, 'wordlists.json');
+  if (existsSync(listFile)) {
+    const lists = JSON.parse(readFileSync(listFile, 'utf8'));
+    const all = (lists.levels ?? []).flat();
+    if ((lists.levels ?? []).length !== 3) errors.push('wordlists.json: needs 3 levels');
+    if (all.some((w) => typeof w !== 'string' || !w.trim())) errors.push('wordlists.json: empty or invalid word');
+    if (new Set(all).size !== all.length) errors.push('wordlists.json: duplicate words');
+    if (all.length < 60) errors.push(`wordlists.json: ${all.length} words, expected at least 60`);
+  }
   return { errors, warnings, stats };
 }
 

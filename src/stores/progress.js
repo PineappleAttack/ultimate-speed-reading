@@ -3,6 +3,10 @@ import { ref, computed } from 'vue';
 import { createResultStore, loadJson, saveJson, removeKey, buildExport } from '@/core/storage.js';
 import { stepStaircase } from '@/core/staircase.js';
 import { useSettingsStore } from './settings.js';
+import { exercises } from '@/exercises/registry.js';
+
+/** Daily limit for eye exercises in minutes. */
+export const EYE_DAILY_LIMIT_MIN = 10;
 
 const LEVELS_KEY = 'speedr.levels.v1';
 export const APP_VERSION = '0.1.0';
@@ -76,6 +80,12 @@ export const useProgressStore = defineStore('progress', () => {
     return results.value.filter((r) => dayKey(r.timestamp) === k).reduce((s, r) => s + r.durationMs, 0) / 60000;
   });
 
+  const todayEyeMinutes = computed(() => {
+    const k = dayKey(Date.now());
+    const eyeIds = new Set(exercises.filter((e) => e.category === 'eye').map((e) => e.id));
+    return results.value.filter((r) => eyeIds.has(r.exerciseId) && dayKey(r.timestamp) === k).reduce((s, r) => s + r.durationMs, 0) / 60000;
+  });
+
   const weeklyTestDue = computed(() => {
     const last = forExercise('reading-normal').at(-1);
     return !last || Date.now() - last.timestamp > 7 * DAY;
@@ -103,7 +113,7 @@ export const useProgressStore = defineStore('progress', () => {
   return {
     results, seen, levels, loaded, persistent,
     load, addResult, levelOf, advance, setLevel, forExercise, best,
-    baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, weeklyTestDue,
+    baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, todayEyeMinutes, weeklyTestDue,
     exportData, importData, wipe,
   };
 });

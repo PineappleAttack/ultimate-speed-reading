@@ -58,7 +58,7 @@ describe('SpanEngine', () => {
 
 describe('registry', () => {
   it('defines one exercise per category plus R1 with valid anchors', () => {
-    expect(exercises.map((e) => e.code)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'E1', 'M1']);
+    expect(exercises.map((e) => e.code)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'M1']);
     expect(getExercise('reading-normal').adaptive).toBe(false);
     for (const e of exercises) {
       expect(e.minLevel).toBeLessThanOrEqual(e.startLevel);
