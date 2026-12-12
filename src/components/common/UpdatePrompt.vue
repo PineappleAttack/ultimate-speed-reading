@@ -21,6 +21,7 @@ const close = () => { offlineReady.value = false; needRefresh.value = false; };
 
 <style scoped lang="scss">
 .upd { position: fixed; z-index: 90; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); max-width: 28rem; margin-inline: auto; background: var(--c-surface); border: 2px solid var(--c-ink); border-radius: var(--radius-md); box-shadow: var(--c-shadow); padding: var(--space-4); display: grid; gap: var(--space-3); p { margin: 0; font-weight: 700; } }
+@media (max-width: 40rem) { .upd { bottom: calc(60px + env(safe-area-inset-bottom) + var(--space-3)); } }
 .upd__row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
 .upd__btn { min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-pill); border: 2px solid var(--c-ink); background: transparent; color: var(--c-ink); font: 700 1rem var(--font-ui); cursor: pointer; &:focus-visible { box-shadow: var(--focus); } &--main { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); } }
 </style>

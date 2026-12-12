@@ -380,6 +380,18 @@ const pageLabel = computed(() => ({ n: pageIdx.value + 1, of: pages.length }));
 :global([data-motion='reduce']) .helper__bar { transition: none; }
 .helper__pages { display: flex; gap: var(--space-4); align-items: center; justify-content: center; padding-top: var(--space-4); }
 .helper__controls { position: sticky; bottom: 0; background: var(--c-paper); border-top: 1px solid var(--c-line); padding: var(--space-3) 0 var(--space-4); z-index: 2; display: grid; gap: var(--space-2); }
+// Phones: the sticky control panel used to fill half the screen. Keep it to about a quarter so the text stays readable.
+@media (max-width: 40rem) {
+  .helper { padding-inline: var(--space-3); }
+  .helper__head { gap: var(--space-2) var(--space-3); }
+  .helper__title { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-md); }
+  .helper__controls { gap: var(--space-1); padding: var(--space-2) 0 calc(var(--space-2) + env(safe-area-inset-bottom)); }
+  .helper__hint { display: none; }
+  .modes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .mode { flex: none; padding: 0 var(--space-3); }
+  .helper__row { gap: var(--space-2); flex-wrap: wrap; :deep(.btn) { padding: 0 var(--space-4); font-size: var(--fs-sm); } }
+  .field { grid-template-columns: auto 1fr; align-items: center; gap: var(--space-3); font-size: var(--fs-sm); }
+}
 .helper__hint { margin: 0; font-size: var(--fs-sm); }
 .helper__row { gap: var(--space-3); }
 .modes { display: flex; gap: var(--space-2); flex-wrap: wrap; }

@@ -23,6 +23,22 @@ const importError = ref('');
 const { t } = useI18n();
 const confirmWipe = ref(false);
 
+// Settings is one long page, so offer jump chips. Buttons, not #links: the hash belongs to the router.
+const JUMPS = [
+  { id: 'sec-display', key: 'settings.display' },
+  { id: 'sec-training', key: 'settings.training' },
+  { id: 'sec-helper', key: 'settings.jumpHelper' },
+  { id: 'sec-data', key: 'settings.data' },
+];
+function jump(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const calm = document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  el.querySelector('h2')?.setAttribute('tabindex', '-1');
+  el.querySelector('h2')?.focus({ preventScroll: true });
+}
+
 async function doExport() {
   if (!helper.loaded) await helper.load();
   const data = await progress.exportData();
@@ -64,7 +80,10 @@ async function deleteTexts() {
 <template>
   <main class="page stack">
     <h1>{{ $t('settings.title') }}</h1>
-    <BaseCard class="stack">
+    <nav class="jump row" :aria-label="$t('settings.jumpLabel')">
+      <button v-for="j in JUMPS" :key="j.id" type="button" class="chip" @click="jump(j.id)">{{ $t(j.key) }}</button>
+    </nav>
+    <BaseCard id="sec-display" class="stack">
       <h2>{{ $t('settings.display') }}</h2>
       <label class="field">{{ $t('settings.theme') }}
         <select v-model="s.theme">
@@ -99,7 +118,7 @@ async function deleteTexts() {
       </label>
       <div class="preview reading-text" lang="de"><p>{{ $t('settings.preview') }}</p></div>
     </BaseCard>
-    <BaseCard class="stack">
+    <BaseCard id="sec-training" class="stack">
       <h2>{{ $t('settings.training') }}</h2>
       <BaseToggle v-model="s.sound" :label="$t('settings.sound')" />
       <label v-if="s.sound" class="field">{{ $t('settings.volume') }}: {{ Math.round(s.volume * 100) }} %
@@ -115,7 +134,7 @@ async function deleteTexts() {
       </label>
       <p class="muted">{{ $t('settings.a11yLinks') }}</p>
     </BaseCard>
-    <BaseCard class="stack">
+    <BaseCard id="sec-helper" class="stack">
       <h2>{{ $t('helper.settings.title') }}</h2>
       <label class="field">{{ $t('helper.settings.mode') }}
         <select v-model="s.helperMode">
@@ -127,7 +146,7 @@ async function deleteTexts() {
         <input v-model.number="s.helperBreakMin" type="range" min="0" max="60" step="5">
       </label>
     </BaseCard>
-    <BaseCard class="stack">
+    <BaseCard id="sec-data" class="stack">
       <h2>{{ $t('settings.data') }}</h2>
       <p>{{ $t('settings.dataText') }}</p>
       <BaseToggle v-model="includeTexts" :label="$t('helper.settings.includeTexts')" />
@@ -141,14 +160,14 @@ async function deleteTexts() {
         <BaseButton @click="confirmImport">{{ $t('settings.importConfirm') }}</BaseButton>
       </div>
       <div class="row">
-        <BaseButton variant="ghost" @click="deleteTexts">{{ $t('helper.settings.deleteTexts') }}</BaseButton>
+        <BaseButton variant="danger" @click="deleteTexts">{{ $t('helper.settings.deleteTexts') }}</BaseButton>
         <span v-if="textsDeleted" role="status" class="muted">{{ $t('helper.settings.textsDeleted') }}</span>
       </div>
-      <div v-if="!confirmWipe"><BaseButton variant="ghost" @click="confirmWipe = true">{{ $t('settings.wipe') }}</BaseButton></div>
+      <div v-if="!confirmWipe"><BaseButton variant="danger" @click="confirmWipe = true">{{ $t('settings.wipe') }}</BaseButton></div>
       <div v-else class="stack" role="alertdialog" :aria-label="$t('settings.wipe')">
         <p class="bad">{{ $t('settings.wipeWarning') }}</p>
         <div class="row">
-          <BaseButton @click="wipe">{{ $t('settings.wipeConfirm') }}</BaseButton>
+          <BaseButton variant="danger" @click="wipe">{{ $t('settings.wipeConfirm') }}</BaseButton>
           <BaseButton variant="secondary" @click="confirmWipe = false">{{ $t('settings.cancel') }}</BaseButton>
         </div>
       </div>
@@ -160,5 +179,9 @@ async function deleteTexts() {
 .field { display: grid; gap: var(--space-2); font-weight: 700; select, input { font: inherit; min-height: 44px; } input[type='range'] { accent-color: var(--c-accent); } select { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } }
 .preview { border: 1px dashed var(--c-line); padding: var(--space-4); border-radius: var(--radius-md); }
 .file { cursor: pointer; border: 2px solid var(--c-ink); border-radius: var(--radius-pill); min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-5); font-weight: 700; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }
+.jump { gap: var(--space-2); }
+.chip { font: 700 var(--fs-sm) / 1 var(--font-ui); min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); cursor: pointer; &:hover { border-color: var(--c-ink); } }
+section[id^='sec-'] { scroll-margin-top: var(--space-4); }
+section[id^='sec-'] h2:focus, section[id^='sec-'] h2:focus-visible { outline: none; box-shadow: none; }
 .bad { color: var(--c-bad); font-weight: 700; }
 </style>

@@ -24,4 +24,6 @@ useKeyboard({
 .speed__btn { min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid var(--c-ink); background: var(--c-surface); color: var(--c-ink); font: 700 1.3rem var(--font-ui); cursor: pointer; &:focus-visible { box-shadow: var(--focus); } }
 .speed__val { min-width: 7rem; text-align: center; font-weight: 700; }
 .speed__hint { font-size: 0.85rem; }
+// Arrow keys mean nothing on a touch screen, and the room is better spent on the text.
+@media (hover: none) { .speed__hint { display: none; } .speed { padding: var(--space-1) 0; } }
 </style>

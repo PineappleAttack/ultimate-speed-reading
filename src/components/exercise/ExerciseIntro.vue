@@ -32,7 +32,8 @@ defineEmits(['start']);
 </template>
 
 <style scoped lang="scss">
-.intro { max-width: 40rem; margin: var(--space-8) auto; }
+.intro { width: calc(100% - 2 * var(--space-4)); max-width: 40rem; margin: var(--space-8) auto; }
+@media (max-width: 40rem) { .intro { margin-top: var(--space-4); } }
 .landscape { display: none; }
 @media (orientation: portrait) and (max-width: 700px) { .landscape { display: block; } }
 .warn { color: var(--c-warn); font-weight: 700; }

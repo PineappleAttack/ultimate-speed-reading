@@ -31,7 +31,7 @@ const clock = computed(() => {
   <div class="shell">
     <div class="shell__bar">
       <p class="shell__title">{{ title }}</p>
-      <p class="num shell__clock" aria-hidden="true">{{ clock }}</p>
+      <p class="num shell__clock" role="timer" :aria-label="$t('exercise.clock')">{{ clock }}</p>
       <BaseButton variant="ghost" @click="paused ? $emit('resume') : $emit('pause')">
         {{ paused ? $t('exercise.resume') : $t('exercise.pause') }}
       </BaseButton>

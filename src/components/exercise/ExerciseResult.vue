@@ -50,7 +50,8 @@ defineEmits(['again']);
 </template>
 
 <style scoped lang="scss">
-.res { max-width: 40rem; margin: var(--space-8) auto; }
+.res { width: calc(100% - 2 * var(--space-4)); max-width: 40rem; margin: var(--space-8) auto; }
+@media (max-width: 40rem) { .res { margin-top: var(--space-4); } .res__big { font-size: 3.5rem; } }
 .res__big { font: 700 4.5rem / 1 var(--font-ui); }
 .res__score { margin: 0; }
 .res__verdict { font-weight: 700; margin: 0; }

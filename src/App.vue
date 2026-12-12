@@ -42,5 +42,5 @@ watch(() => route.fullPath, () => afterNavigation(), { flush: 'post' });
 <style>
 .skip:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip: auto; background: var(--c-surface); padding: 8px 12px; z-index: 100; }
 @media (max-width: 40rem) { .nav-spacer { height: calc(60px + env(safe-area-inset-bottom)); } }
-#main:focus, #main h1:focus { outline: none; }
+#main:focus, #main h1:focus, #main h1:focus-visible { outline: none; box-shadow: none; }
 </style>
