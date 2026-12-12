@@ -8,11 +8,11 @@ import { chromium } from 'playwright';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SUN = '#ffd43b';
 const NAVY = '#1d2433';
-export const RECOMMENDED = 'a';
+export const RECOMMENDED = 'b';
 
 const PALETTES = {
-  light: { tile: '#e8457c', edge: NAVY, fg: '#ffffff', page: '#f5f7fa' },
-  dark: { tile: '#ff6b9a', edge: '#e8ecf4', fg: '#1d0a13', page: '#121620' },
+  light: { tile: '#0f9b88', edge: NAVY, fg: '#ffffff', page: '#f5f7fa' },
+  dark: { tile: '#4fd1b8', edge: '#e8ecf4', fg: '#06231d', page: '#121620' },
 };
 
 // Inner artwork on the 64x64 grid. fg = shapes drawn in the tile's "paper" colour.
@@ -91,7 +91,7 @@ h1{font-size:22px;margin:0 0 4px}p{margin:0 0 18px;color:#4a5468}
 .zoom{width:128px;height:128px;image-rendering:pixelated;margin-left:10px;border-radius:4px}
 .lbl{text-align:center;font-size:11px;opacity:.7;margin-top:10px}
 </style>
-<h1>Ultimate Speed Reading: logo concepts</h1><p>Three concepts, each in light and dark, plus favicon sizes. Recommended: A.</p>
+<h1>Ultimate Speed Reading: logo concepts</h1><p>Three concepts, each in light and dark, plus favicon sizes. Recommended: B.</p>
 <div class="grid">${Object.keys(ART).map((id) => `<div class="col"><h2>${id.toUpperCase()} · ${names[id].slice(2).replace(/-/g, ' ')}${id === RECOMMENDED ? '<b>recommended</b>' : ''}</h2>${cell(id, 'light')}${cell(id, 'dark')}</div>`).join('')}</div>`;
 const ctx2 = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1156, height: 900 } });
 const p2 = await ctx2.newPage();
