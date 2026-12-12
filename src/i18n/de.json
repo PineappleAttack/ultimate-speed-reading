@@ -202,7 +202,7 @@
     },
     "r6": {
       "title": "Innere Stimme ausbremsen",
-      "instructions": "Die Wörter erscheinen schnell, und ein gleichmäßiger Takt läuft mit. Er beschäftigt die innere Stimme, damit du den Sinn direkt aufnimmst. Danach folgen 5 Fragen."
+      "instructions": "Die Wörter erscheinen schnell, und ein gleichmäßiger Takt läuft mit. Er beschäftigt die innere Stimme, damit du den Sinn direkt aufnimmst. Zähle dabei still die hohen, betonten Schläge (der Punkt leuchtet farbig). Danach gibst du die Zahl ein, und es folgen 5 Fragen."
     },
     "e2": {
       "title": "Blicksprünge",
@@ -275,6 +275,11 @@
   },
   "r2": {
     "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell."
+  },
+  "beats": {
+    "ask": "Wie viele betonte Schläge hast du gezählt?",
+    "label": "Anzahl der betonten Schläge",
+    "submit": "Weiter"
   },
   "recall": {
     "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell.",

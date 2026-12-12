@@ -125,7 +125,7 @@ export const exercises = [
     component: () => import('./reading/RsvpReading.vue'),
     // Level 12 = 450 WPM, the minimum for this exercise.
     minLevel: 12, maxLevel: 26, startLevel: 12,
-    paramsForLevel: (level) => ({ wpm: readingWpmForLevel(level), chunkSize: 1, metronome: true, metronomeMs: 500 }),
+    paramsForLevel: (level) => ({ wpm: readingWpmForLevel(level), chunkSize: 1, metronome: true, metronomeMs: 500, countBeats: true }),
     levelPassed: readingPassed,
     rawValue: readingRaw,
     anchors: ANCHORS.reading,
