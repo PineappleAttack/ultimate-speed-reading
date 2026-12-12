@@ -1,10 +1,11 @@
 <script setup>
+import { clamp } from '@/core/scoring.js';
 defineProps({ value: { type: Number, default: 0 }, label: { type: String, default: '' } });
 </script>
 
 <template>
   <div class="bar" role="progressbar" :aria-label="label" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(value * 100)">
-    <div class="bar__fill" :style="{ transform: `scaleX(${Math.min(1, Math.max(0, value))})` }" />
+    <div class="bar__fill" :style="{ transform: `scaleX(${clamp(0, 1, value)})` }" />
   </div>
 </template>
 

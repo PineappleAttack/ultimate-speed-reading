@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { clamp } from '@/core/scoring.js';
 
 const props = defineProps({
   fraction: { type: Number, default: 0 },
@@ -9,7 +10,7 @@ const props = defineProps({
 });
 const R = 52;
 const C = 2 * Math.PI * R;
-const dash = computed(() => `${C * Math.min(1, Math.max(0, props.fraction))} ${C}`);
+const dash = computed(() => `${C * clamp(0, 1, props.fraction)} ${C}`);
 </script>
 
 <template>

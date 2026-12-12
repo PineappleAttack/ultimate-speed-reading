@@ -20,6 +20,9 @@ const ls = {
   },
 };
 
+/** Deep copy that strips Vue proxies and other non-cloneable values. */
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
 /** Read JSON from localStorage and merge it over defaults (new keys stay compatible). */
 export function loadJson(key, defaults) {
   try {
@@ -60,8 +63,7 @@ export function createResultStore(opts = {}) {
     /** Resolves to true when IndexedDB works. */
     async init() { await db(); return persistent; },
     async addResult(input) {
-      // Strip Vue proxies and other non-cloneable values before storing.
-      const result = JSON.parse(JSON.stringify(input));
+      const result = plain(input);
       const d = await db();
       if (d) await d.put('results', result); else mem.results.set(result.id, result);
       return result;
@@ -94,7 +96,7 @@ export function createResultStore(opts = {}) {
     // ---- Lesehelfer: own texts (stay in this browser) ----
     /** @param {{ id:string, title:string, chapters:{title:string,text:string}[] } & Record<string, any>} doc */
     async addText(doc) {
-      const { chapters, ...meta } = JSON.parse(JSON.stringify(doc));
+      const { chapters, ...meta } = plain(doc);
       const d = await db();
       if (d) {
         const tx = d.transaction(['texts', 'textBodies'], 'readwrite');
@@ -141,7 +143,7 @@ export function createResultStore(opts = {}) {
     },
     /** @param {{ textId:string, index:number }} p */
     async saveProgress(p) {
-      const entry = JSON.parse(JSON.stringify({ ...p, updatedAt: p.updatedAt ?? Date.now() }));
+      const entry = plain({ ...p, updatedAt: p.updatedAt ?? Date.now() });
       const d = await db();
       if (d) await d.put('readingProgress', entry); else mem.progress.set(entry.textId, entry);
     },
@@ -157,7 +159,7 @@ export function createResultStore(opts = {}) {
     },
     /** Light reading sessions (words, ms). They never count as exercise results. */
     async addHelperSession(session) {
-      const entry = JSON.parse(JSON.stringify(session));
+      const entry = plain(session);
       const d = await db();
       if (d) await d.put('helperSessions', entry); else mem.sessions.set(entry.id, entry);
     },

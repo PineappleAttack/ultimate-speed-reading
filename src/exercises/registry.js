@@ -31,6 +31,8 @@ export const MAX_PLAUSIBLE_WPM = 1500;
 const readingPassed = (raw) => readingVerdict(raw.recent ?? [], raw.comprehension).passed;
 const readingRaw = (raw) => (raw.comprehension >= COMPREHENSION_PASS ? raw.trainingWpm : 0);
 
+const normalPassed = (raw) => raw.comprehension >= COMPREHENSION_PASS && raw.transferWpm <= MAX_PLAUSIBLE_WPM;
+
 const E1_LIMIT_S = { 3: 18, 4: 32, 5: 55 };
 
 /** @type {ExerciseDefinition[]} */
@@ -45,8 +47,8 @@ export const exercises = [
     component: () => import('./reading/NormalReading.vue'),
     minLevel: 1, maxLevel: 1, startLevel: 1,
     paramsForLevel: () => ({ questions: 8 }),
-    levelPassed: (raw) => raw.comprehension >= COMPREHENSION_PASS && raw.transferWpm <= MAX_PLAUSIBLE_WPM,
-    rawValue: (raw) => (raw.comprehension >= COMPREHENSION_PASS && raw.transferWpm <= MAX_PLAUSIBLE_WPM ? raw.transferWpm : 0),
+    levelPassed: normalPassed,
+    rawValue: (raw) => (normalPassed(raw) ? raw.transferWpm : 0),
     anchors: ANCHORS.r1,
     scored: true, flashing: false, adaptive: false, estimatedSec: 240,
     content: { pool: 'baseline', questions: 8 },

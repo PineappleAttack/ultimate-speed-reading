@@ -4,6 +4,7 @@
  * 400 words, so only one page is in the DOM at a time, even for a whole book.
  */
 import { tokens, chunk } from '@/core/text.js';
+import { clamp } from '@/core/scoring.js';
 import { pauseDurations } from '@/engines/RsvpEngine.js';
 
 export const MODES = ['plain', 'rsvp', 'chunks', 'pacer', 'highlight', 'column'];
@@ -131,7 +132,7 @@ const startsSentence = (toks, i) => i <= 0 || toks[i - 1].endsSentence || toks[i
 
 /** Start of the sentence that holds `index`. */
 function sentenceStart(toks, index) {
-  let i = Math.max(0, Math.min(index, toks.length - 1));
+  let i = clamp(0, toks.length - 1, index);
   while (i > 0 && !startsSentence(toks, i)) i--;
   return i;
 }
