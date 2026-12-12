@@ -216,6 +216,16 @@ describe('HelperReader', () => {
     w.unmount();
   });
 
+  it('has one labelled exit button in the sticky header that emits exit and saves the position', async () => {
+    const w = mountReader();
+    const btn = w.findAll('.helper__head button').find((b) => b.text() === 'Beenden');
+    expect(btn).toBeTruthy();
+    await btn.trigger('click');
+    expect(w.emitted('exit')).toHaveLength(1);
+    expect(lastEmit(w, 'position').stop).toBe(true);
+    w.unmount();
+  });
+
   it('leaves with the Escape key and stops playing', async () => {
     const w = mountReader();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));

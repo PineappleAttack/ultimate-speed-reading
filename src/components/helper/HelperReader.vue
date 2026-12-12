@@ -362,7 +362,11 @@ const pageLabel = computed(() => ({ n: pageIdx.value + 1, of: pages.length }));
 
 <style scoped lang="scss">
 .helper { max-width: 62rem; margin: 0 auto; padding: var(--space-4) var(--space-4) 0; display: flex; flex-direction: column; min-height: 100vh; }
-.helper__head { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.helper__head {
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+  // Always in view, so the exit button never scrolls away on long texts.
+  position: sticky; top: 0; z-index: 3; background: var(--c-paper); border-bottom: 1px solid var(--c-line); padding: var(--space-2) 0;
+}
 .helper__title { margin: 0; flex: 1; font-size: var(--fs-lg); min-width: 10rem; }
 .helper__note, .helper__banner { padding: var(--space-3) var(--space-4); border: 1px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 .linklike { all: unset; color: var(--c-accent); text-decoration: underline; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; &:focus-visible { box-shadow: var(--focus); } }
@@ -383,8 +387,9 @@ const pageLabel = computed(() => ({ n: pageIdx.value + 1, of: pages.length }));
 // Phones: the sticky control panel used to fill half the screen. Keep it to about a quarter so the text stays readable.
 @media (max-width: 40rem) {
   .helper { padding-inline: var(--space-3); }
-  .helper__head { gap: var(--space-2) var(--space-3); }
-  .helper__title { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-md); }
+  .helper__head { gap: var(--space-2) var(--space-3); padding: var(--space-1) 0; }
+  .helper__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-md); min-width: 0; }
+  .helper__head :deep(.btn) { flex: none; padding: 0 var(--space-3); font-size: var(--fs-sm); }
   .helper__controls { gap: var(--space-1); padding: var(--space-2) 0 calc(var(--space-2) + env(safe-area-inset-bottom)); }
   .helper__hint { display: none; }
   .modes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
