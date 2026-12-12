@@ -45,7 +45,26 @@
   "catalog": {
     "title": "Alle Übungen",
     "open": "Öffnen",
-    "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen."
+    "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen.",
+    "searchLabel": "Übungen suchen",
+    "searchPlaceholder": "Übung suchen …",
+    "filterCategory": "Bereich",
+    "filterMore": "Weitere Filter",
+    "all": "Alle",
+    "onlyNew": "Noch nicht probiert",
+    "hideOptional": "Ohne optionale",
+    "shown": "{n} von {total} Übungen",
+    "empty": "Keine Übung passt zu deiner Auswahl.",
+    "reset": "Filter zurücksetzen",
+    "minutes": "{n} Min.",
+    "lastScore": "Letzter Wert: {n}",
+    "recommended": "Empfohlen",
+    "new": "Neu",
+    "optional": "Optional",
+    "limitShort": "Tageslimit erreicht",
+    "flashing": "Lichtwechsel",
+    "eyeToday": "Augenübungen heute: {n} von etwa {max} Min. Mehr ist nicht nötig.",
+    "eyeReached": "Tageslimit für Augenübungen erreicht ({n} Min.). Gönne deinen Augen eine Pause."
   },
   "plan": {
     "title": "Trainingsplan",
