@@ -40,4 +40,4 @@ The plan document itself is not in the repository, so gaps are judged against ge
 
 Fixed: 1 (dashboard merged into home, `/dashboard` redirects), 2 and 3 (abort asks first, red danger button, from the bar and the pause overlay), 5 (session has a "Zurück zum Plan" link and says that finished steps stay saved), 7 (results link to all exercises outside a session), 10 (settings message is translated), 11 (five-item nav; bottom tab bar on phones, settings gear and logo top right).
 
-Left open: 4, 6, 8, 9. The wireframe SVGs still show the old header and dashboard.
+UI review pass: 6 (break screen explains the eye rest), 8 (clock is a labelled timer for screen readers) and 9 (jump chips at the top of settings, destructive buttons use the danger style) are addressed. Left open: 4 (a skipped or aborted step still has no explicit "nothing saved" message). The wireframe SVGs still show the old header and dashboard.

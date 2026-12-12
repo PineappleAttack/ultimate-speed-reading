@@ -44,7 +44,10 @@ function leave() { session.clear(); router.push('/'); }
       <BaseProgressBar :value="session.state.index / session.total" :label="$t('session.progress')" />
       <p class="muted num">{{ $t('session.step', { n: session.state.index + 1, total: session.total }) }} · {{ $t(`phase.${session.current.phase}`) }}</p>
       <BaseCard class="stack">
-        <p v-if="left > 0" class="muted" role="status">{{ $t('session.break', { n: left }) }}</p>
+        <template v-if="left > 0">
+          <p class="muted" role="status">{{ $t('session.break', { n: left }) }}</p>
+          <p class="muted hint">{{ $t('session.breakWhy') }}</p>
+        </template>
         <h1>{{ $t(def.titleKey) }}</h1>
         <p>{{ $t(def.instructionsKey) }}</p>
         <div class="row">

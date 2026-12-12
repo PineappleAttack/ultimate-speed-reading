@@ -37,7 +37,8 @@ const session = useSessionStore();
       </BaseCard>
       <BaseCard>
         <p class="muted">{{ $t('home.baseline') }}</p>
-        <p class="big num">{{ progress.baselineWpm ?? '–' }}<span v-if="progress.baselineWpm" class="muted"> WPM</span></p>
+        <p v-if="progress.baselineWpm" class="big num">{{ progress.baselineWpm }}<span class="muted"> WPM</span></p>
+        <p v-else class="muted">{{ $t('home.noBaseline') }}</p>
         <p v-if="progress.wpmGain !== null" class="num">{{ $t('home.gain', { n: Math.round(progress.wpmGain * 100) }) }}</p>
       </BaseCard>
     </div>

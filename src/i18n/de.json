@@ -36,7 +36,8 @@
     "streak": "kein Trainingstag in Folge | {n} Trainingstag in Folge | {n} Trainingstage in Folge",
     "streakHint": "Tage in Folge mit mindestens einer Übung",
     "toStatistics": "Gesamten Fortschritt ansehen",
-    "moreExercises": "Alle Übungen"
+    "moreExercises": "Alle Übungen",
+    "noBaseline": "Noch kein Lesetest gemacht. Der erste Test legt deinen Ausgangswert fest."
   },
   "storage": {
     "memoryBanner": "Dein Browser erlaubt keinen dauerhaften Speicher. Ergebnisse werden nicht gespeichert und gehen beim Schließen verloren."
@@ -89,7 +90,8 @@
     "next": "Nächster Schritt",
     "doneTitle": "Einheit geschafft",
     "doneText": "Du hast {steps} Übungen in etwa {min} Minuten gemacht.",
-    "finish": "Fertig"
+    "finish": "Fertig",
+    "breakWhy": "Zwischen den Übungen gibt es eine kurze Augenpause. Schau in die Ferne und blinzle ruhig. So bleibt das Training frisch."
   },
   "notify": {
     "weekly": "Dein wöchentlicher Lesetest ist fällig."
@@ -142,7 +144,8 @@
     "reducedMotionWarning": "Dein Gerät ist auf weniger Bewegung eingestellt. Die Übung läuft langsamer.",
     "notFound": "Diese Übung gibt es nicht.",
     "eyeLimit": "Du hast heute schon etwa {n} Minuten Augenübungen gemacht. Mehr als etwa 10 Minuten am Tag sind nicht nötig. Gönne deinen Augen eine Pause.",
-    "landscapeHint": "Tipp: Halte dein Gerät quer. Dann haben die Blicksprünge mehr Platz."
+    "landscapeHint": "Tipp: Halte dein Gerät quer. Dann haben die Blicksprünge mehr Platz.",
+    "clock": "Vergangene Zeit"
   },
   "quiz": {
     "title": "Verständnisfragen",
@@ -469,7 +472,9 @@
     "motionNote": "Reduziert Animationen der Oberfläche. Übungen mit bewegten Zielen zeigen dann Sprünge statt gleitender Bewegung.",
     "volume": "Lautstärke",
     "a11yLinks": "Alle Bedienelemente funktionieren mit Tab, Enter und Leertaste. Einige Übungen haben zusätzliche Tasten, die du in der Anleitung findest.",
-    "importPreviewTexts": "und {n} eigene Texte"
+    "importPreviewTexts": "und {n} eigene Texte",
+    "jumpLabel": "Springe zu Abschnitt",
+    "jumpHelper": "Lesehelfer"
   },
   "onboarding": {
     "step": "Schritt {n} von {total}",
