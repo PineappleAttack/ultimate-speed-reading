@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseToggle from '@/components/common/BaseToggle.vue';
+import LanguageSwitch from '@/components/common/LanguageSwitch.vue';
 import { useSettingsStore } from '@/stores/settings.js';
 import { requestPersistence } from '@/core/storage.js';
 
@@ -57,6 +58,7 @@ async function next() {
 
 <template>
   <main class="page">
+    <LanguageSwitch class="onb-lang" />
     <BaseCard v-if="inIntro" ref="card" class="stack onb" role="region" :aria-label="$t('onboarding.introLabel')">
       <p class="muted num">{{ $t('onboarding.introStep', { n: intro + 1, total: introSteps.length }) }}</p>
       <template v-if="introSteps[intro] === 'what'">
@@ -135,5 +137,6 @@ async function next() {
 
 <style scoped lang="scss">
 .onb { max-width: 36rem; margin: var(--space-8) auto; }
+.onb-lang { max-width: 36rem; margin: var(--space-4) auto 0; justify-content: flex-end; }
 .list { padding-left: 1.2em; li { margin-bottom: var(--space-2); } }
 </style>

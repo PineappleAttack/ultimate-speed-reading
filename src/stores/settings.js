@@ -33,8 +33,15 @@ export const DEFAULT_SETTINGS = {
   helperNoteSeen: false,
 };
 
+// First run: use the browser language when it is English, otherwise German.
+export function detectLanguage(nav = typeof navigator === 'undefined' ? null : navigator) {
+  const list = nav?.languages?.length ? nav.languages : [nav?.language];
+  const first = String(list[0] || '').toLowerCase();
+  return first.startsWith('en') ? 'en' : 'de';
+}
+
 export const useSettingsStore = defineStore('settings', () => {
-  const state = reactive(loadJson(SETTINGS_KEY, DEFAULT_SETTINGS));
+  const state = reactive(loadJson(SETTINGS_KEY, { ...DEFAULT_SETTINGS, language: detectLanguage() }));
 
   function apply() {
     const root = document.documentElement;

@@ -37,3 +37,13 @@ describe('i18n', () => {
     expect(keys(en).sort()).toEqual(keys(de).sort());
   });
 });
+
+describe('detectLanguage', () => {
+  it('uses English for English browsers and German otherwise', async () => {
+    const { detectLanguage } = await import('@/stores/settings.js');
+    expect(detectLanguage({ languages: ['en-GB', 'de'] })).toBe('en');
+    expect(detectLanguage({ languages: ['de-AT'] })).toBe('de');
+    expect(detectLanguage({ language: 'fr-FR' })).toBe('de');
+    expect(detectLanguage(null)).toBe('de');
+  });
+});
