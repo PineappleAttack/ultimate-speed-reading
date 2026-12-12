@@ -1,0 +1,61 @@
+{
+  "id": "en-st-006",
+  "lang": "en",
+  "pool": "stories",
+  "level": null,
+  "title": "The Hike to the Lookout Tower",
+  "source": "self-written",
+  "text": "On Sunday, the Berger family decided to walk to the lookout tower on top of Fox Hill. They left the car in a small car park at nine and followed a path marked with yellow signs. Father carried the backpack with the sandwiches, and Mother carried a map, although she knew the way.\n\nThe path led through a forest of tall beech trees. After an hour, they reached a stream and crossed it on three flat stones. Their little brother, Jonas, who was six, slipped on the last stone and got one shoe wet. He did not complain, and they all laughed.\n\nAt eleven o'clock they stood at the foot of the tower. It had one hundred and twelve steps, and Jonas counted every one aloud. At the top, the wind was strong, and they could see the river, two villages and a far line of blue mountains.\n\nThey ate their sandwiches on a bench at the bottom. Father had made cheese ones, and Mother had brought pears. On the way back, Jonas fell asleep in the car before they left the car park.",
+  "questions": [
+    {
+      "q": "What was the name of the hill?",
+      "options": [
+        "Bear Hill",
+        "Fox Hill",
+        "Eagle Rock",
+        "Beech Hill"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What colour were the signs on the path?",
+      "options": [
+        "Yellow",
+        "Blue",
+        "Red",
+        "White"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How did the family cross the stream?",
+      "options": [
+        "On a bridge",
+        "On a log",
+        "They waded through",
+        "On three flat stones"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How many steps did the tower have?",
+      "options": [
+        "Sixty-four",
+        "Two hundred",
+        "One hundred and twelve",
+        "Eighty"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What did Father put in the sandwiches?",
+      "options": [
+        "Ham",
+        "Cheese",
+        "Egg",
+        "Tomato"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "en-bl-005",
+  "lang": "en",
+  "pool": "baseline",
+  "level": null,
+  "title": "The History of the Post",
+  "source": "self-written",
+  "text": "Sending a message to a person far away is something we do every day without a thought. A letter, an email or a text arrives within minutes, sometimes within seconds. For most of history, however, the news travelled only as fast as a person or an animal could carry it, and organising this was a challenge for every ruler.\n\nOne of the first great postal systems was built by the Persian king Cyrus in the sixth century before our era. Riders waited at stations along the main roads, spaced about a day's ride apart. A rider took the message, galloped to the next station, and handed it to a fresh rider with a rested horse. In this way news could cross a vast empire in a week, a journey that took three months on foot. The Greek writer Herodotus praised the riders and wrote that neither snow nor rain nor darkness stopped them from finishing their course.\n\nThe Romans built a similar service, called the cursus publicus, along their famous roads. It was mainly meant for the government and the army. Ordinary citizens could not use it, so rich families sent their own slaves with letters, and poorer people simply gave a message to a traveller who was going in the right direction.\n\nIn the Middle Ages, monasteries, universities and merchants arranged their own messengers. In the sixteenth century a family named Thurn and Taxis set up a regular network across Europe. Their couriers carried letters between cities on fixed days, and customers paid for each letter. It was the first time that the post became a service for the public, and the family earned a fortune from it.\n\nIn 1840 Britain introduced the first postage stamp, called the Penny Black. Until then, the person who received a letter had to pay for it, and rates depended on the distance and the number of pages. People sometimes refused a letter because they could not afford it. Rowland Hill, a teacher and reformer, suggested that the sender should pay a low, fixed price for any distance, using a small piece of paper stuck on the envelope. The idea was a great success, and within a few years most countries had copied it.\n\nThe railway and the steamship made the post faster still. Mail trains sorted letters while moving through the night, so a letter posted in the evening could be in another city by morning. Later, aeroplanes carried the first air mail, and today parcels cross the world in a few days.\n\nEmail has greatly reduced the number of ordinary letters, but the post has not disappeared. Online shopping has produced a flood of parcels, and many people still enjoy receiving a handwritten card. The mail carrier's round, which began with a rider on a horse, continues every day in every country of the world.",
+  "questions": [
+    {
+      "q": "Who built one of the first great postal systems?",
+      "options": [
+        "The Roman emperor",
+        "The Persian king Cyrus",
+        "The Greek writer Herodotus",
+        "The British king"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How did the Persian riders carry messages across the empire?",
+      "options": [
+        "Riders handed the message on at stations along the road",
+        "One rider rode the whole way",
+        "Ships carried the letters",
+        "Pigeons were used"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who could use the Roman cursus publicus?",
+      "options": [
+        "All citizens",
+        "Only merchants",
+        "Only sailors",
+        "Mainly the government and the army"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What did the Thurn and Taxis family do?",
+      "options": [
+        "Invented the stamp",
+        "Carried letters for the Persian king",
+        "Built a regular postal network across Europe",
+        "Closed the monasteries"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What was the Penny Black?",
+      "options": [
+        "A kind of horse",
+        "The first postage stamp",
+        "A British train",
+        "A famous letter"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who had to pay for a letter before 1840?",
+      "options": [
+        "The person who received it",
+        "The postman",
+        "The sender",
+        "The government"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How did mail trains help the post?",
+      "options": [
+        "They carried only parcels",
+        "They were free for everyone",
+        "They replaced stamps",
+        "They sorted letters at night while moving"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why does the post still exist today?",
+      "options": [
+        "Email is forbidden",
+        "People dislike screens",
+        "Online shopping produces many parcels",
+        "Letters are cheaper"
+      ],
+      "answer": 2
+    }
+  ]
+}

@@ -20,11 +20,17 @@ async function getJson(url) {
   return json;
 }
 
+const FALLBACK_LANG = 'de';
 const base = (lang) => `${import.meta.env.BASE_URL}content/${lang}`;
 
 /** @param {'baseline'|'training'|'stories'|'sentences'|'wordlists'} pool @param {string} [lang] */
 export async function loadPool(pool, lang = 'de') {
-  const index = await getJson(`${base(lang)}/index.json`);
+  let index = await getJson(`${base(lang)}/index.json`);
+  // Pools that do not exist in this language yet fall back to German.
+  if (!index[pool] && lang !== FALLBACK_LANG) {
+    lang = FALLBACK_LANG;
+    index = await getJson(`${base(lang)}/index.json`);
+  }
   const files = index[pool];
   if (Array.isArray(files)) {
     return Promise.all(files.map((f) => getJson(`${base(lang)}/${pool}/${f}`)));

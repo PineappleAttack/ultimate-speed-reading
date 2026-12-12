@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import de from '@/i18n/de.json';
+import en from '@/i18n/en.json';
+
+const keys = (o, pre = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${pre}${k}.`) : [`${pre}${k}`]));
 
 const has = (key) => key.split('.').reduce((o, k) => (o && k in o ? o[k] : undefined), de) !== undefined;
 
@@ -29,5 +32,8 @@ describe('i18n', () => {
   });
   it('has category names for all categories', () => {
     for (const c of ['reading', 'eye', 'memory']) expect(has(`category.${c}`)).toBe(true);
+  });
+  it('English has exactly the same keys as German', () => {
+    expect(keys(en).sort()).toEqual(keys(de).sort());
   });
 });

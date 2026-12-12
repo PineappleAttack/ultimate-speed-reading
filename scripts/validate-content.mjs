@@ -1,6 +1,6 @@
 // Validates the content files with the same text functions the app uses.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countWords, lix } from '../src/core/text.js';
 
@@ -10,6 +10,9 @@ const POOLS = {
   stories: { questions: 5, minWords: 110, maxWords: 190 },
 };
 const TRAINING_LEVEL_LIX = { 1: [0, 35], 2: [35, 45], 3: [45, Infinity] };
+// English prose scores lower on LIX than German, so English has its own bands.
+const EN_BASELINE_LIX = [26, 40];
+const EN_TRAINING_LEVEL_LIX = { 1: [0, 26], 2: [26, 40], 3: [40, Infinity] };
 
 /**
  * @param {string} root content directory for one language
@@ -20,6 +23,7 @@ export function validateContent(root) {
   const warnings = [];
   const stats = [];
   const ids = new Set();
+  const lang = basename(root);
   const index = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'));
 
   for (const [pool, rule] of Object.entries(POOLS)) {
@@ -39,7 +43,7 @@ export function validateContent(root) {
       else ids.add(d.id);
       if (d.id && f !== `${d.id}.json`) err('file name must equal the id');
       if (d.pool !== pool) err(`pool must be "${pool}"`);
-      if (d.lang !== 'de') err('lang must be "de"');
+      if (d.lang !== lang) err(`lang must be "${lang}"`);
       if (!d.title) err('missing title');
       if (!d.source) err('missing source');
       if (typeof d.text !== 'string') { err('missing text'); continue; }
@@ -50,11 +54,12 @@ export function validateContent(root) {
       if (words < rule.minWords || words > rule.maxWords) err(`${words} words, expected ${rule.minWords}-${rule.maxWords}`);
       if (pool === 'baseline') {
         if (d.level !== null) err('baseline level must be null');
-        if (l < rule.lix[0] || l > rule.lix[1]) err(`LIX ${l.toFixed(1)} outside ${rule.lix[0]}-${rule.lix[1]}`);
+        const band = lang === 'en' ? EN_BASELINE_LIX : rule.lix;
+        if (l < band[0] || l > band[1]) err(`LIX ${l.toFixed(1)} outside ${band[0]}-${band[1]}`);
       } else if (pool === 'stories') {
         if (d.level !== null) err('story level must be null');
       } else {
-        const band = TRAINING_LEVEL_LIX[d.level];
+        const band = (lang === 'en' ? EN_TRAINING_LEVEL_LIX : TRAINING_LEVEL_LIX)[d.level];
         if (!band) err('training level must be 1, 2 or 3');
         else if (l < band[0] || l >= band[1]) err(`LIX ${l.toFixed(1)} does not fit level ${d.level}`);
       }

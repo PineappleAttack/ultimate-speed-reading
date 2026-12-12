@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-004",
+  "lang": "en",
+  "pool": "training",
+  "level": 1,
+  "title": "How a Rainbow Appears",
+  "source": "self-written",
+  "text": "After a summer shower, the sun sometimes breaks through the clouds, and a great coloured arch appears in the sky. Many people stop to look at it. A rainbow is one of the most beautiful sights in nature, and today we know exactly how it forms.\n\nTo see a rainbow, you need two things at the same time: sunlight and rain drops. The sun must be behind you, and the rain must be in front of you. This is why rainbows often appear in the late afternoon, when the sun is low.\n\nSunlight looks white, but it is really a mixture of all colours. You can see this with a glass prism. When a beam of white light passes through the prism, it splits into red, orange, yellow, green, blue and violet. This happens because each colour bends by a slightly different amount when it enters glass. Red bends the least, and violet bends the most.\n\nA rain drop acts like a tiny prism. The light enters the drop and bends. Then it hits the back of the drop and bounces off, as if from a mirror. When it leaves the drop, it bends again. By now the colours have been spread apart. Each drop sends a different colour to your eye, depending on its height in the sky. The drops higher up send red light, and the drops lower down send violet.\n\nMillions of drops together make the whole arch. Red is always on the outside and violet on the inside. Sometimes a second, fainter rainbow appears above the first. In this one the colours are in the opposite order, because the light has bounced twice inside each drop.\n\nA rainbow is really a full circle. From the ground we see only the upper half, because the ground is in the way. From an aeroplane or a high mountain, you can sometimes see the whole circle.\n\nYou cannot walk to the end of a rainbow. It is not a real object in one place. Every person sees a slightly different rainbow, made by different drops, and the rainbow moves when you move.",
+  "questions": [
+    {
+      "q": "What two things do you need to see a rainbow?",
+      "options": [
+        "Wind and clouds",
+        "Sunlight and rain drops",
+        "Snow and sun",
+        "Fog and moonlight"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Where must the sun be when you see a rainbow?",
+      "options": [
+        "Behind you",
+        "In front of you",
+        "Directly overhead",
+        "Hidden by clouds"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which colour bends the least in a prism?",
+      "options": [
+        "Violet",
+        "Green",
+        "Blue",
+        "Red"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "In the main rainbow, which colour is on the outside?",
+      "options": [
+        "Yellow",
+        "Violet",
+        "Red",
+        "Green"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why can we usually see only half of the circle?",
+      "options": [
+        "The sun is too weak",
+        "The ground is in the way",
+        "The drops are too small",
+        "The colours fade"
+      ],
+      "answer": 1
+    }
+  ]
+}

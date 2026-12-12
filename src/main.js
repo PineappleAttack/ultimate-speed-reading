@@ -1,4 +1,4 @@
-import { createApp } from 'vue';
+import { createApp, watch } from 'vue';
 import { createPinia } from 'pinia';
 import '@fontsource/atkinson-hyperlegible/latin-400.css';
 import '@fontsource/atkinson-hyperlegible/latin-700.css';
@@ -19,7 +19,14 @@ const app = createApp(App);
 const pinia = createPinia();
 app.use(pinia).use(router).use(i18n);
 
-useSettingsStore().apply();
+const settingsStore = useSettingsStore();
+settingsStore.apply();
+i18n.global.locale.value = settingsStore.language;
+document.documentElement.lang = settingsStore.language;
+watch(() => settingsStore.language, (lang) => {
+  i18n.global.locale.value = lang;
+  document.documentElement.lang = lang;
+});
 const progress = useProgressStore();
 progress.load().then(() => {
   const settings = useSettingsStore();

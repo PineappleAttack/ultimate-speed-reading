@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-011",
+  "lang": "en",
+  "pool": "training",
+  "level": 3,
+  "title": "Penicillin: An Accident that Changed Medicine",
+  "source": "self-written",
+  "text": "In September 1928, the Scottish bacteriologist Alexander Fleming returned to his laboratory at St Mary's Hospital in London after a summer holiday. Before leaving, he had left several dishes containing colonies of staphylococcus bacteria stacked on a bench. Upon inspecting them, he noticed that one of the dishes had been contaminated by a blue-green mould. More surprisingly, the bacteria in the immediate neighbourhood of the mould had disappeared.\n\nMany researchers would have thrown the dish away. Fleming, however, recognised that the mould must be releasing some substance that killed bacteria. He identified the mould as belonging to the genus Penicillium and called the active substance penicillin. In 1929 he published his observations, but he could neither extract the compound in a pure form nor prove that it could cure infections in animals. The discovery therefore attracted little attention for more than ten years.\n\nThe breakthrough came at Oxford University, where the pathologist Howard Florey and the biochemist Ernst Chain assembled a team in the late 1930s. They succeeded in purifying small quantities of penicillin, and in 1940 they demonstrated that it protected mice from otherwise fatal infections. A year later the first human patient, a policeman suffering from a severe blood infection, received the drug and improved remarkably. Unfortunately, the supply ran out before he was cured, and he subsequently died.\n\nThe Second World War provided a powerful incentive to develop mass production. British laboratories lacked the industrial capacity, so Florey travelled to the United States, where companies began to grow the mould in enormous tanks. By 1944, there was enough penicillin to treat all the Allied soldiers who were wounded on D-Day, and it saved thousands of lives that would previously have been lost to infected wounds.\n\nIn 1945 Fleming, Florey and Chain shared the Nobel Prize in Physiology or Medicine. Penicillin opened the age of antibiotics, and diseases such as pneumonia, scarlet fever and blood poisoning, which had killed millions, became curable.\n\nFleming himself warned that careless use of the drug could cause bacteria to become resistant. His prediction has proved correct. Today, resistance to antibiotics is one of the most serious challenges in medicine, and doctors are asked to prescribe these drugs only when they are truly needed.",
+  "questions": [
+    {
+      "q": "What did Fleming notice in one of the dishes?",
+      "options": [
+        "The bacteria had multiplied",
+        "A mould had killed the bacteria near it",
+        "The dish was empty",
+        "The bacteria had changed colour"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why did the discovery attract little attention at first?",
+      "options": [
+        "He could not purify the substance or prove it cured infections",
+        "Fleming kept it secret",
+        "The hospital closed",
+        "It was unpublished"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who purified penicillin at Oxford?",
+      "options": [
+        "Fleming alone",
+        "Pharmacists in London",
+        "A group of soldiers",
+        "Florey and Chain with their team"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why did the first human patient die?",
+      "options": [
+        "The drug was poisonous",
+        "He refused treatment",
+        "The supply ran out before he was cured",
+        "He had the wrong disease"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What warning did Fleming give?",
+      "options": [
+        "Penicillin is too expensive",
+        "Careless use could make bacteria resistant",
+        "The mould is dangerous",
+        "It should be taken with food"
+      ],
+      "answer": 1
+    }
+  ]
+}

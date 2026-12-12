@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-001",
+  "lang": "en",
+  "pool": "training",
+  "level": 1,
+  "title": "The Journey of Migrating Birds",
+  "source": "self-written",
+  "text": "Every autumn, millions of birds leave their summer homes and fly south. They go to places where the weather is warm and where there is plenty of food. In spring they come back again. This long trip is called migration.\n\nWhy do birds migrate? In winter, many insects die or hide, and snow covers the seeds on the ground. A swallow, for example, eats flying insects. When the cold comes, there is nothing left for it to catch. So it flies thousands of kilometres to Africa, where the air is full of insects all year.\n\nHow do birds find their way? Scientists have learned that they use several tools at once. Many birds watch the sun by day and the stars by night. Some can sense the magnetic field of the Earth, almost like a built-in compass. Others learn to follow rivers, coasts and mountains. Young birds that travel for the first time often follow older birds.\n\nSome journeys are amazing. The Arctic tern breeds close to the North Pole and spends the winter near the South Pole. In one year it can fly more than seventy thousand kilometres. The bar-tailed godwit flies over the Pacific Ocean without a single stop for about eight days. During this time it does not eat, drink or sleep on the ground.\n\nBefore they leave, birds prepare. They eat a lot and store fat, which works like fuel for the flight. Some birds double their weight before the trip. Many species fly in a V-shape. The bird at the front breaks the wind, and the birds behind use less energy. After a while they swap places, so that none of them gets too tired.\n\nMigration is dangerous. Storms, hunger and tall buildings with bright lights can harm the birds. That is why many cities now switch off lights at night during the migration season.\n\nNext time you hear a flock of geese high above your house, look up. They are travelling along a route that their ancestors have used for thousands of years.",
+  "questions": [
+    {
+      "q": "Why do swallows fly to Africa?",
+      "options": [
+        "They like the sand",
+        "There are insects to eat all year",
+        "They want to find a mate",
+        "Their nests are there"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which tool do some birds use like a built-in compass?",
+      "options": [
+        "The Earth's magnetic field",
+        "The wind",
+        "The sound of the sea",
+        "Their own shadow"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Where does the Arctic tern spend the winter?",
+      "options": [
+        "Near the North Pole",
+        "In Africa",
+        "In the Pacific islands",
+        "Near the South Pole"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What do birds do before they leave?",
+      "options": [
+        "They build new nests",
+        "They stop eating",
+        "They eat a lot and store fat",
+        "They sing all night"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why do many geese fly in a V-shape?",
+      "options": [
+        "It looks nice",
+        "Birds behind use less energy",
+        "It keeps them warm",
+        "It confuses enemies"
+      ],
+      "answer": 1
+    }
+  ]
+}

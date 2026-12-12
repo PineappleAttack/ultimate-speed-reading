@@ -71,7 +71,7 @@ async function prepare() {
   runner.intro();
   if (d.content) {
     try {
-      const pool = await loadPool(d.content.pool);
+      const pool = await loadPool(d.content.pool, settings.language);
       if (['wordlists', 'sentences'].includes(d.content.pool)) {
         content.value = pool;
         repeated.value = false;

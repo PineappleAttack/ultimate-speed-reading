@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-012",
+  "lang": "en",
+  "pool": "training",
+  "level": 3,
+  "title": "Separation of Powers",
+  "source": "self-written",
+  "text": "Whenever a single person or institution holds unlimited authority, there is a danger that this power will be abused. The idea that political authority should be divided among different bodies, so that each can restrain the others, is one of the central principles of modern constitutional government. It is known as the separation of powers.\n\nThe French philosopher Montesquieu gave the doctrine its classic form in his work The Spirit of the Laws, published in 1748. He had studied the English constitution of his time and concluded that liberty was best preserved when the three main functions of the state were assigned to separate hands. The legislative power makes the laws, the executive power carries them out, and the judicial power decides disputes and punishes those who break the law. If one person or group combined these functions, Montesquieu argued, the citizens would live under tyranny, because the lawmaker could also enforce his own decrees and judge his own case.\n\nIn practice, the three branches take different forms in different countries. In a presidential system, such as that of the United States, the legislature, called Congress, and the president are elected independently, and neither can dismiss the other easily. The courts, led by the Supreme Court, may declare a law invalid if it conflicts with the constitution. In a parliamentary system, the government emerges from the parliament and depends on its confidence, so the division between the first two powers is less sharp, although the courts remain independent.\n\nSeparation alone does not guarantee that power is limited. Modern constitutions therefore add so-called checks and balances. The president may veto a bill, but Congress may override the veto with a large enough majority. Judges are appointed by one branch and confirmed by another, and they can be removed only through a demanding procedure, which protects them from political pressure.\n\nCritics point out that such arrangements can slow down decisions, especially when different parties control different branches. Defenders reply that delay is a reasonable price for security against arbitrary rule. The principle also depends on a free press and an active public, since institutions can function as intended only when citizens are prepared to defend them.",
+  "questions": [
+    {
+      "q": "What is the main purpose of the separation of powers?",
+      "options": [
+        "To speed up decisions",
+        "To prevent abuse of power",
+        "To reduce taxes",
+        "To create more courts"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who gave the doctrine its classic form?",
+      "options": [
+        "Montesquieu",
+        "Aristotle",
+        "Napoleon",
+        "Jefferson"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does the judicial power do?",
+      "options": [
+        "Makes laws",
+        "Carries out laws",
+        "Collects taxes",
+        "Decides disputes and punishes lawbreakers"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How can Congress respond to a presidential veto?",
+      "options": [
+        "It cannot respond",
+        "It must dissolve itself",
+        "It can override it with a large enough majority",
+        "It must ask the courts"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What do critics say about checks and balances?",
+      "options": [
+        "They make laws too fast",
+        "They can slow down decisions",
+        "They remove the courts",
+        "They ignore the press"
+      ],
+      "answer": 1
+    }
+  ]
+}

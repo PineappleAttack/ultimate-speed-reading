@@ -1,0 +1,91 @@
+{
+  "id": "en-bl-003",
+  "lang": "en",
+  "pool": "baseline",
+  "level": null,
+  "title": "The Printing Press",
+  "source": "self-written",
+  "text": "Before the fifteenth century, every book in Europe had to be copied by hand. Monks sat for months at their desks and wrote out each page letter by letter, often decorating the margins with small paintings. A single Bible could take a monk several years to finish. Because of this, books were rare and very expensive, and only churches, universities and rich families could afford them.\n\nThis changed around the year 1450, when a goldsmith from the German city of Mainz named Johannes Gutenberg developed a new way to print. People in China and Korea had already printed with carved wooden blocks and even with movable clay or metal pieces. Gutenberg's great achievement was to bring several ideas together into one practical system that could produce many copies quickly.\n\nHis first idea was a movable letter made of metal. He cut each letter into the end of a hard metal rod, pressed it into a soft mould, and poured melted metal into the mould. In this way he could make as many identical letters as he needed. A printer set the letters in rows to form words and lines, locked them in a frame and, when the job was finished, could take the frame apart and use the same letters again for the next page.\n\nHis second idea was a better ink. The water-based ink used by scribes ran off metal letters. Gutenberg mixed soot with linseed oil and varnish, and made a thick, sticky ink that clung to the metal and left a sharp black image on the paper.\n\nThe third idea was the press itself. Gutenberg adapted a screw press that farmers used to squeeze grapes and olives. The paper was laid on the inked letters, and a turn of the screw pressed the two together with an even force. A team could print about two hundred and fifty sheets in an hour, many times faster than a scribe could write.\n\nHis most famous work is the Bible that was printed around 1455, with forty-two lines on each page. About one hundred and eighty copies were made, and roughly fifty of them survive today. Despite his invention, Gutenberg himself did not become rich. He borrowed money from a businessman named Johann Fust, and when the loan could not be repaid, Fust took over the workshop.\n\nThe new technology spread with astonishing speed. Within fifty years, printing shops had opened in more than two hundred towns across Europe, and millions of books were in circulation. Prices fell, and more people learned to read. Scholars could now compare the same text in many places, and new ideas travelled far more quickly than before. Many historians believe that the printing press helped to bring about the Reformation, the growth of science and the spread of education.\n\nToday we read much of our news on screens, yet the basic principle of Gutenberg's invention is still alive. Whenever we copy an identical text many times from one master form, we are following the idea he first made practical more than five hundred years ago.",
+  "questions": [
+    {
+      "q": "How were books made before about 1450?",
+      "options": [
+        "They were printed with wooden blocks",
+        "They were carved in stone",
+        "They were stamped by machines",
+        "They were copied by hand"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What was Gutenberg's job before he developed his printing method?",
+      "options": [
+        "Monk",
+        "Farmer",
+        "Goldsmith",
+        "Teacher"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What was special about Gutenberg's metal letters?",
+      "options": [
+        "They were carved in clay",
+        "They could be reused for new pages",
+        "They could not be moved",
+        "They were very large"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What did Gutenberg mix to make his ink?",
+      "options": [
+        "Soot, linseed oil and varnish",
+        "Water and ash",
+        "Wine and honey",
+        "Charcoal and milk"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What tool did Gutenberg adapt for his press?",
+      "options": [
+        "A mill wheel",
+        "A loom",
+        "A blacksmith's hammer",
+        "A screw press for grapes and olives"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "About how many sheets could a team print in an hour?",
+      "options": [
+        "Twenty-five",
+        "Two thousand",
+        "Two hundred and fifty",
+        "Twenty thousand"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why did Gutenberg not become rich?",
+      "options": [
+        "He gave away his books",
+        "His loan could not be repaid and Fust took the workshop",
+        "The Church forbade printing",
+        "His presses were destroyed"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What happened to books after printing spread?",
+      "options": [
+        "Prices fell and more people learned to read",
+        "They became rarer",
+        "Only churches could afford them",
+        "They were written only in Latin"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -116,7 +116,7 @@ const idxFor = (pi, k) => paragraphs.slice(0, pi).reduce((n, p) => n + p.length,
 
 <template>
   <div v-if="phase === 'read'" ref="root" class="pacer" :class="{ 'pacer--col': params.column }">
-    <article ref="art" class="reading-text pacer__text" lang="de">
+    <article ref="art" class="reading-text pacer__text" :lang="content.lang || 'de'">
       <p v-for="(p, pi) in paragraphs" :key="pi">
         <template v-for="(w, k) in p" :key="idxFor(pi, k)"><span data-w>{{ w }}</span>{{ ' ' }}</template>
       </p>

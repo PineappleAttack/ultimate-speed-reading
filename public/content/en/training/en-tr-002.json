@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-002",
+  "lang": "en",
+  "pool": "training",
+  "level": 1,
+  "title": "The Path of Water",
+  "source": "self-written",
+  "text": "The water in your glass has a long story. It may have been a cloud above the sea last week, or it may have been a raindrop in a mountain stream last year. Water never disappears. It moves in a great circle that we call the water cycle.\n\nThe cycle begins when the sun warms the oceans, lakes and rivers. Some of the water turns into an invisible gas called water vapour and rises into the air. This is called evaporation. Plants also give off water through their leaves, and this adds more vapour to the air.\n\nHigh in the sky, the air is cold. The vapour cools down and turns back into tiny drops of water. Millions of these drops together form a cloud. When the drops grow large and heavy, they fall as rain. If it is very cold, they freeze and fall as snow or hail.\n\nWhat happens to the rain next? Some of it runs over the ground into streams and rivers. The rivers carry it back to the sea, and the cycle starts again. Some of the water sinks into the soil. It slowly moves down through sand and rock until it reaches a layer where all the gaps are full of water. This is called groundwater. People dig wells to reach it, and springs bring it back to the surface.\n\nIn the mountains, snow can stay for months. In spring it melts and fills the rivers. Some mountain ice lasts for thousands of years in the form of glaciers, which move very slowly down the valleys.\n\nThe cycle also cleans water. When water evaporates, it leaves salt and dirt behind. Rain is therefore much cleaner than sea water. Soil acts as a filter, so spring water is often clear and fresh.\n\nAll the water on Earth is old. The same water has been used again and again for millions of years. Perhaps a dinosaur once drank some of the water that you drank today.",
+  "questions": [
+    {
+      "q": "What is evaporation?",
+      "options": [
+        "Rain falling on the ground",
+        "Water turning into vapour and rising",
+        "Water freezing into ice",
+        "Water sinking into soil"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What do plants add to the air?",
+      "options": [
+        "Water vapour",
+        "Salt",
+        "Dust",
+        "Smoke"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What forms when millions of tiny drops come together?",
+      "options": [
+        "A river",
+        "A glacier",
+        "A spring",
+        "A cloud"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What is groundwater?",
+      "options": [
+        "Water in a cloud",
+        "Rain water in a bucket",
+        "Water in the gaps of the soil and rock below",
+        "Ice on a mountain"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why is rain cleaner than sea water?",
+      "options": [
+        "It is boiled first",
+        "Evaporation leaves salt and dirt behind",
+        "Clouds filter it",
+        "It is cold"
+      ],
+      "answer": 1
+    }
+  ]
+}

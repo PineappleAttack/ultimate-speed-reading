@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "baseline": [
+    "en-bl-001.json",
+    "en-bl-002.json",
+    "en-bl-003.json",
+    "en-bl-004.json",
+    "en-bl-005.json",
+    "en-bl-006.json"
+  ],
+  "training": [
+    "en-tr-001.json",
+    "en-tr-002.json",
+    "en-tr-003.json",
+    "en-tr-004.json",
+    "en-tr-005.json",
+    "en-tr-006.json",
+    "en-tr-007.json",
+    "en-tr-008.json",
+    "en-tr-009.json",
+    "en-tr-010.json",
+    "en-tr-011.json",
+    "en-tr-012.json"
+  ],
+  "stories": [
+    "en-st-001.json",
+    "en-st-002.json",
+    "en-st-003.json",
+    "en-st-004.json",
+    "en-st-005.json",
+    "en-st-006.json"
+  ],
+  "sentences": "sentences.json",
+  "wordlists": "wordlists.json"
+}

@@ -46,7 +46,7 @@ function onQuiz({ correct, total }) {
 <template>
   <div v-if="phase === 'read'" class="sd stack">
     <BaseProgressBar :value="1 - left" :label="$t('story.timeLeft')" />
-    <article class="reading-text" lang="de">
+    <article class="reading-text" :lang="content.lang || 'de'">
       <p v-for="(p, i) in paragraphs" :key="i">{{ p }}</p>
     </article>
     <BaseButton @click="toQuiz">{{ $t('story.done') }}</BaseButton>

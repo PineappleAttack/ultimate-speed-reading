@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-010",
+  "lang": "en",
+  "pool": "training",
+  "level": 3,
+  "title": "Democracy in Ancient Athens",
+  "source": "self-written",
+  "text": "The word democracy comes from two Greek words that mean the people and power, and it was in the city of Athens, around the year 500 before our era, that the first known democratic system came into being. Previously, the city had been ruled by aristocratic families and, for a time, by individual tyrants who had seized control. The reforms that followed the overthrow of the last tyrant gradually transferred political authority to the citizens themselves.\n\nThe central institution was the assembly, which met about forty times a year on a hill near the Acropolis. Any male citizen over the age of eighteen, later over twenty, could attend, speak and vote. Decisions about war and peace, taxes, public buildings and the treatment of foreign states were settled by a simple show of hands. Between six thousand and perhaps ten thousand people usually took part, which meant that political debate was a matter of public speech rather than private negotiation. A persuasive speaker could therefore wield enormous influence.\n\nA smaller council of five hundred members prepared the agenda for the assembly and supervised the daily administration of the city. Its members were not elected but were chosen by lot, and they served for one year only. The Athenians believed that elections favoured the rich and well-known, whereas a lottery gave every citizen an equal chance. Many public officials, and the large juries of the law courts, were appointed in the same way.\n\nAnother remarkable device was ostracism. Once a year, citizens could write on a piece of broken pottery the name of any person whom they considered a danger to the state. If six thousand votes were cast, the man with the most votes had to leave the city for ten years, though he lost neither property nor honour.\n\nThis democracy was, however, far from universal by modern standards. Women, slaves and foreign residents, who together formed the great majority of the population, were excluded from political life. Only perhaps one in five inhabitants possessed the rights of a citizen.\n\nDespite these limitations, the Athenian experiment established principles that proved to be of lasting significance: that public decisions should be debated openly, that officials should be answerable to the people, and that the law should apply to everyone. Later societies would revise and expand these ideas considerably.",
+  "questions": [
+    {
+      "q": "What does the word democracy mean in Greek?",
+      "options": [
+        "Rule of the rich",
+        "Power of the people",
+        "Law of the city",
+        "Voice of the gods"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How were decisions usually made in the assembly?",
+      "options": [
+        "By a show of hands",
+        "By secret ballot",
+        "By the oldest citizens",
+        "By a lottery"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How were members of the council of five hundred chosen?",
+      "options": [
+        "By election",
+        "By the army",
+        "By inheritance",
+        "By lot"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What was ostracism?",
+      "options": [
+        "A form of tax",
+        "A military training",
+        "A vote that sent a person away for ten years",
+        "A religious festival"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who was excluded from political life in Athens?",
+      "options": [
+        "All men over thirty",
+        "Women, slaves and foreign residents",
+        "Farmers",
+        "Soldiers"
+      ],
+      "answer": 1
+    }
+  ]
+}

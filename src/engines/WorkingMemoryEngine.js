@@ -55,10 +55,15 @@ export function scoreSerialRecall(target, typed) {
   return { correct: target.filter((c, i) => got[i] === c).length, total: target.length };
 }
 
-const NAMES = [
+const NAMES_DE = [
   'Anna', 'Ben', 'Clara', 'David', 'Elena', 'Felix', 'Greta', 'Hans', 'Ida', 'Jonas', 'Katja', 'Lukas',
   'Mia', 'Nils', 'Olga', 'Paul', 'Rita', 'Simon', 'Tina', 'Uwe',
 ];
+const NAMES_EN = [
+  'Anna', 'Ben', 'Clara', 'David', 'Emma', 'Frank', 'Grace', 'Henry', 'Ivy', 'Jack', 'Kate', 'Liam',
+  'Mia', 'Noah', 'Olivia', 'Paul', 'Rose', 'Sam', 'Tina', 'Victor',
+];
+const NAMES = { de: NAMES_DE, en: NAMES_EN };
 
 /**
  * Pairs of a first name and a two-digit number. Names and numbers are unique.
@@ -66,9 +71,9 @@ const NAMES = [
  * @param {number} count
  * @returns {{ name:string, number:number }[]}
  */
-export function buildAssociations(seed, count) {
+export function buildAssociations(seed, count, lang = 'de') {
   const r = createRandom(seed);
-  const names = r.shuffle(NAMES).slice(0, count);
+  const names = r.shuffle(NAMES[lang] ?? NAMES_DE).slice(0, count);
   const numbers = new Set();
   while (numbers.size < count) numbers.add(r.int(11, 98));
   return names.map((name, i) => ({ name, number: [...numbers][i] }));
@@ -139,10 +144,15 @@ export function scoreUpdating(final, entered) {
   return { correct, total: final.length };
 }
 
-const OBJECTS = [
+const OBJECTS_DE = [
   'Apfel', 'Brille', 'Kerze', 'Schlüssel', 'Tasse', 'Uhr', 'Buch', 'Lampe', 'Schere', 'Stift', 'Schuh', 'Ball',
   'Hammer', 'Mütze', 'Gabel', 'Kamm',
 ];
+const OBJECTS_EN = [
+  'Apple', 'Glasses', 'Candle', 'Key', 'Cup', 'Clock', 'Book', 'Lamp', 'Scissors', 'Pen', 'Shoe', 'Ball',
+  'Hammer', 'Hat', 'Fork', 'Comb',
+];
+const OBJECTS = { de: OBJECTS_DE, en: OBJECTS_EN };
 
 /**
  * Objects placed on distinct cells of a grid (M13).
@@ -150,17 +160,22 @@ const OBJECTS = [
  * @param {{ rows:number, cols:number, objects:number }} cfg
  * @returns {{ name:string, cell:number }[]}
  */
-export function buildPlacements(seed, { rows, cols, objects }) {
+export function buildPlacements(seed, { rows, cols, objects }, lang = 'de') {
   const r = createRandom(seed);
-  const names = r.shuffle(OBJECTS).slice(0, objects);
+  const names = r.shuffle(OBJECTS[lang] ?? OBJECTS_DE).slice(0, objects);
   const cells = r.shuffle(Array.from({ length: rows * cols }, (_, i) => i)).slice(0, objects);
   return names.map((name, i) => ({ name, cell: cells[i] }));
 }
 
-const WORDS = [
+const WORDS_DE = [
   'Brücke', 'Wolke', 'Garten', 'Fenster', 'Pferd', 'Zucker', 'Spiegel', 'Insel', 'Wagen', 'Kirche', 'Teller', 'Hafen',
   'Nebel', 'Löwe', 'Salat', 'Turm', 'Wiese', 'Anker', 'Fisch', 'Trommel',
 ];
+const WORDS_EN = [
+  'Bridge', 'Cloud', 'Garden', 'Window', 'Horse', 'Sugar', 'Mirror', 'Island', 'Wagon', 'Church', 'Plate', 'Harbour',
+  'Fog', 'Lion', 'Salad', 'Tower', 'Meadow', 'Anchor', 'Fish', 'Drum',
+];
+const WORDS = { de: WORDS_DE, en: WORDS_EN };
 
 /**
  * A list to remember in order, and the order in which it is shown for answering (M14).
@@ -168,9 +183,9 @@ const WORDS = [
  * @param {number} count
  * @returns {{ words:string[], shuffled:string[] }}
  */
-export function buildOrderList(seed, count) {
+export function buildOrderList(seed, count, lang = 'de') {
   const r = createRandom(seed);
-  const words = r.shuffle(WORDS).slice(0, count);
+  const words = r.shuffle(WORDS[lang] ?? WORDS_DE).slice(0, count);
   let shuffled = r.shuffle(words);
   if (count > 1 && shuffled.every((w, i) => w === words[i])) shuffled = [...shuffled.slice(1), shuffled[0]];
   return { words, shuffled };

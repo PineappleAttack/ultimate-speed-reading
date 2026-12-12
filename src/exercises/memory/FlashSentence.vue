@@ -62,7 +62,7 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
     <p class="muted num">{{ $t('flashsentence.trial', { n: trial + 1, total: list.length }) }}</p>
     <div v-if="phase !== 'type'" class="fl__stage" role="img" :aria-label="$t('flashsentence.stage')">
       <span v-if="phase === 'fixate'" class="fl__cross" aria-hidden="true">+</span>
-      <p v-else class="fl__sentence reading-text" lang="de" aria-hidden="true">{{ current.text }}</p>
+      <p v-else class="fl__sentence reading-text" :lang="content.lang || 'de'" aria-hidden="true">{{ current.text }}</p>
     </div>
     <form v-else class="fl__form stack" @submit.prevent="submit">
       <label class="fl__label">{{ $t('flashsentence.ask') }}

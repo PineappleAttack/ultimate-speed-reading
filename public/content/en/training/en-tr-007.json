@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-007",
+  "lang": "en",
+  "pool": "training",
+  "level": 2,
+  "title": "How Volcanoes Form",
+  "source": "self-written",
+  "text": "Deep below our feet, the Earth is hot enough to melt rock. About thirty kilometres down, and in some places much deeper, the temperature rises to over a thousand degrees. This melted rock is called magma. When it finds a way to the surface, we call the result a volcano.\n\nThe outer shell of our planet is broken into huge pieces called tectonic plates. They move very slowly, only a few centimetres per year, which is about as fast as a fingernail grows. Most volcanoes lie where two plates meet. At some of these boundaries, one plate slides under the other and sinks into the hot interior. The sinking rock releases water, which lowers the melting point of the rock above it, and magma forms. The Pacific Ocean is surrounded by many such places, and this region is therefore known as the Ring of Fire.\n\nOther volcanoes appear where two plates move apart, and magma rises into the gap. This is happening in Iceland, where the plates of North America and Europe are slowly separating. A few volcanoes, like those on the islands of Hawaii, sit above a so-called hot spot, a place where a column of very hot material rises from deep inside the Earth.\n\nBecause magma is lighter than the surrounding rock, it slowly rises and collects in a large chamber beneath the volcano. Gas is dissolved in it, rather like the bubbles in a bottle of fizzy drink. When the pressure becomes too great, the magma forces its way up through a channel and escapes through an opening at the top, called the crater.\n\nThe type of eruption depends on how runny the magma is. Thin, runny magma allows the gas to escape easily, and the lava flows quietly down the slopes. Thick, sticky magma traps the gas, and the pressure builds until the volcano explodes, throwing ash, rocks and hot gas high into the air.\n\nEruptions can be destructive, yet they also have benefits. Volcanic ash makes the soil fertile, and many farmers live on the slopes of volcanoes for this reason. Heat from below can also be used to produce electricity and to warm homes. Scientists watch active volcanoes with instruments to warn people in time.",
+  "questions": [
+    {
+      "q": "What is magma?",
+      "options": [
+        "Hot gas from the sun",
+        "Melted rock inside the Earth",
+        "Volcanic ash",
+        "A type of plate"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How fast do tectonic plates move?",
+      "options": [
+        "A few centimetres a year",
+        "A few metres a day",
+        "A few kilometres an hour",
+        "They do not move"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why does sinking rock lead to magma forming?",
+      "options": [
+        "It gets compressed",
+        "It is hit by meteors",
+        "It catches fire",
+        "It releases water that lowers the melting point of rock above"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What decides how violent an eruption is?",
+      "options": [
+        "The time of day",
+        "The height of the crater",
+        "How runny the magma is",
+        "The age of the plates"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What is one benefit of volcanoes mentioned in the text?",
+      "options": [
+        "They cool the air",
+        "They make the soil fertile",
+        "They create new oceans",
+        "They stop earthquakes"
+      ],
+      "answer": 1
+    }
+  ]
+}

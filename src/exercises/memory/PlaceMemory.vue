@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import { buildPlacements } from '@/engines/WorkingMemoryEngine.js';
 import { createRandom } from '@/core/useRandom.js';
+import { useSettingsStore } from '@/stores/settings.js';
 import { createScheduler } from '@/core/useScheduler.js';
 
 const props = defineProps({
@@ -11,7 +12,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
-const placed = buildPlacements(props.seed, props.params);
+const placed = buildPlacements(props.seed, props.params, useSettingsStore().language);
 const asked = createRandom(props.seed ^ 0x51ed270b).shuffle(placed);
 const sched = createScheduler();
 const phase = ref('study');

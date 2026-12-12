@@ -1,0 +1,91 @@
+{
+  "id": "en-bl-006",
+  "lang": "en",
+  "pool": "baseline",
+  "level": null,
+  "title": "The Panama Canal",
+  "source": "self-written",
+  "text": "For a long time, ships that wanted to travel from the Atlantic Ocean to the Pacific Ocean faced a very long journey. They had to sail all the way around the southern tip of South America, a voyage of thousands of kilometres through some of the roughest seas in the world. A narrow strip of land in Central America stood in the way, only about eighty kilometres wide at its thinnest point. The idea of cutting a channel through it is almost as old as the Spanish conquest of the region.\n\nIn the 1880s a French company, led by Ferdinand de Lesseps, who had built the Suez Canal, started to dig. The project failed. The workers had to cut through hills and thick jungle, heavy rain caused landslides, and above all disease killed tens of thousands of them. At that time nobody understood that malaria and yellow fever were spread by mosquitoes, and the company ran out of money and gave up.\n\nThe United States took over the project in 1904. This time the planners began with health. A doctor named William Gorgas drained swamps, covered water tanks and sprayed oil on standing water to kill mosquito eggs. Within a few years yellow fever had almost vanished from the canal zone, and the workers could finally concentrate on the digging.\n\nThe engineers also changed the plan. De Lesseps had wanted a channel at sea level, but the land in Panama is hilly and the river Chagres floods heavily. Instead, the Americans built a system of locks, which work like giant water lifts. A ship enters a long chamber, the gates close behind it, and water flows in until the ship has risen to the level of the next section. Three steps lift the ship to a large artificial lake, about twenty-six metres above the sea. After crossing the lake, the ship goes down by another set of locks on the other side.\n\nTo create the lake, workers built an enormous earth dam across the Chagres, and the rising water covered a whole valley. The largest cut, through a ridge called Culebra, was dug by thousands of men with steam shovels. Trains hauled away the rock, and the sides of the cut kept sliding in, so the work had to be repeated again and again.\n\nThe canal opened in August 1914. A ship now needed about ten hours to cross, instead of weeks on the open sea. Trade grew quickly, and the canal became one of the most important waterways in the world. Control remained in American hands for most of the century, and then Panama took over in 1999.\n\nIn 2016 a wider set of locks opened to let through larger modern ships. About five percent of the world's sea trade passes through the canal, and each crossing still follows the same basic principle that was developed more than a hundred years ago.",
+  "questions": [
+    {
+      "q": "What problem did the Panama Canal solve?",
+      "options": [
+        "Flooding of the Chagres river",
+        "A lack of fresh water",
+        "The long way around South America",
+        "A shortage of harbours"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who led the first attempt to dig the canal?",
+      "options": [
+        "William Gorgas",
+        "Ferdinand de Lesseps",
+        "Rowland Hill",
+        "The United States Army"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What was the biggest cause of failure in the first attempt?",
+      "options": [
+        "Disease that killed tens of thousands of workers",
+        "A war in Europe",
+        "Lack of steam shovels",
+        "Cold winters"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did William Gorgas do?",
+      "options": [
+        "Designed the locks",
+        "Led the Panamanian government",
+        "Built the dam",
+        "Drained swamps and fought mosquitoes"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why did the Americans build locks instead of a channel at sea level?",
+      "options": [
+        "It was much shorter",
+        "Ships preferred the lake",
+        "The land is hilly and the river floods",
+        "The locks were cheaper to paint"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How high above sea level is the artificial lake?",
+      "options": [
+        "About two metres",
+        "About twenty-six metres",
+        "About two hundred metres",
+        "About two thousand metres"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "When did the canal open?",
+      "options": [
+        "In 1914",
+        "In 1904",
+        "In 1880",
+        "In 1999"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "About how long does a ship need to cross the canal today?",
+      "options": [
+        "About ten weeks",
+        "About ten days",
+        "About ten minutes",
+        "About ten hours"
+      ],
+      "answer": 3
+    }
+  ]
+}

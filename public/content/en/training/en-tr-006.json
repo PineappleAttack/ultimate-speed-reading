@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-006",
+  "lang": "en",
+  "pool": "training",
+  "level": 2,
+  "title": "The Moon and the Tides",
+  "source": "self-written",
+  "text": "Anyone who has spent a day by the sea knows that the water does not stay in one place. Twice a day it rises up the beach and covers the sand, and twice a day it retreats again. These regular changes are called tides, and they are caused mainly by the Moon.\n\nThe Moon pulls on everything on the Earth with the force of gravity. The pull is strongest on the side of our planet that faces the Moon, because that side is closest to it. Solid rock hardly moves, but water can flow, so the ocean is drawn into a gentle bulge on that side. This is why the water is highest in the area directly below the Moon.\n\nSurprisingly, there is a second bulge on the opposite side of the Earth. This happens because the Earth and the Moon move around a common centre of gravity. As the Earth swings around that point, the water on the far side is flung outward, in the way that a person is pushed outward on a roundabout. The result is two bulges of water, one facing the Moon and one pointing away from it.\n\nAs the Earth turns once in about twenty-four hours, a coastline passes through both bulges. Each time, the sea level rises, and in between it falls. Because the Moon also moves forward in its orbit, a full cycle takes about twenty-four hours and fifty minutes. For that reason, high tide arrives roughly fifty minutes later every day.\n\nThe Sun also pulls on the oceans, although its effect is less than half that of the Moon, because it is much farther away. When the Sun, the Moon and the Earth are in a line, at new moon and at full moon, both pulls add up, and the tides are especially strong. These are called spring tides. When the Moon is at a right angle to the Sun, the pulls partly cancel out, and the tides are weak. These are called neap tides.\n\nThe shape of the coast also matters. In an open ocean the tide may rise only half a metre, but in narrow bays the water can be squeezed to a height of more than ten metres. The Bay of Fundy in Canada holds the world's highest tides. People have long used the tides to power mills, and some modern power stations still do.",
+  "questions": [
+    {
+      "q": "What mainly causes the tides?",
+      "options": [
+        "The wind",
+        "The Moon",
+        "The Sun's heat",
+        "The shape of the sea floor"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why is there a second bulge of water on the far side of the Earth?",
+      "options": [
+        "The Earth swings around a common centre and the water is flung outward",
+        "The Moon pulls it twice",
+        "The Sun pulls it",
+        "Ice melts there"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How much later does high tide arrive each day?",
+      "options": [
+        "About five minutes",
+        "About ten hours",
+        "About five hours",
+        "About fifty minutes"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "When do spring tides occur?",
+      "options": [
+        "Only in spring",
+        "When the Moon is at a right angle to the Sun",
+        "When the Sun, Moon and Earth are in a line",
+        "At noon"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Where are the world's highest tides?",
+      "options": [
+        "The Mediterranean",
+        "The Bay of Fundy",
+        "The Baltic Sea",
+        "Lake Superior"
+      ],
+      "answer": 1
+    }
+  ]
+}

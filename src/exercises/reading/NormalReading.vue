@@ -43,6 +43,6 @@ function onQuiz({ correct, total }) {
 </script>
 
 <template>
-  <TimedReader v-if="phase === 'read'" :text="content.text" :paused="paused" @stop="onStop" />
+  <TimedReader v-if="phase === 'read'" :text="content.text" :lang="content.lang" :paused="paused" @stop="onStop" />
   <ComprehensionQuiz v-else :questions="content.questions" @done="onQuiz" />
 </template>

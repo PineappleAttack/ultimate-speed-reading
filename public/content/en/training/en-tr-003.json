@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-003",
+  "lang": "en",
+  "pool": "training",
+  "level": 1,
+  "title": "The Hedgehog in Winter",
+  "source": "self-written",
+  "text": "In summer, the hedgehog is a busy animal. It wakes up in the evening and walks through gardens and woods, looking for food. It likes beetles, worms, snails and caterpillars. With its small nose it can find them in the dark.\n\nThe hedgehog is easy to recognise. Its back is covered with about six thousand sharp spines. When it is in danger, it rolls itself into a tight ball. The spines point outward in all directions, and most enemies give up quickly. The spines are not poisonous, and they do not come off easily.\n\nWhen autumn comes, the hedgehog has a problem. The nights get cold and its food becomes scarce. Beetles and worms hide deep in the ground. A hedgehog cannot travel to a warmer country like a bird, so it does something different. It sleeps through the winter. This long sleep is called hibernation.\n\nBefore the winter, the hedgehog needs to eat as much as it can. A young hedgehog must reach a weight of at least five hundred grams, or it will not survive until spring. Good places to feed are gardens with leaves and wild corners.\n\nThen the hedgehog looks for a safe place. It builds a nest of leaves, grass and moss under a bush, in a pile of wood or beneath a garden shed. During hibernation its body becomes very cold. Its heart beats only a few times a minute instead of two hundred times, and it breathes very slowly. In this way, it uses very little energy and lives from its stored fat.\n\nSometimes a warm spell wakes the hedgehog. It may leave the nest for a short walk and then go back to sleep. A hedgehog that is disturbed too often can use up its energy, so it is important not to touch the nest.\n\nIn March or April, the hedgehog wakes up for good. It is thin and hungry, and it needs water and food right away. You can help by leaving out a shallow dish of water in the garden, and by leaving a corner of the garden a bit wild.",
+  "questions": [
+    {
+      "q": "What does a hedgehog do when it is in danger?",
+      "options": [
+        "It runs away fast",
+        "It rolls into a ball",
+        "It climbs a tree",
+        "It makes a loud noise"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many spines does a hedgehog have, approximately?",
+      "options": [
+        "Six thousand",
+        "Six hundred",
+        "Sixty thousand",
+        "Six million"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is hibernation?",
+      "options": [
+        "Building a nest",
+        "A journey to a warm country",
+        "Eating fat",
+        "A long winter sleep"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What does a hedgehog's heart do during hibernation?",
+      "options": [
+        "It beats faster",
+        "It stops completely",
+        "It beats only a few times a minute",
+        "It beats two hundred times a minute"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How can people help hedgehogs in spring?",
+      "options": [
+        "Pick them up",
+        "Leave out a shallow dish of water",
+        "Feed them bread",
+        "Move their nests"
+      ],
+      "answer": 1
+    }
+  ]
+}
