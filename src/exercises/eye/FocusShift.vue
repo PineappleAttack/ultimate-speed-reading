@@ -57,6 +57,7 @@ const label = computed(() => (inhale.value ? 'focus.in' : 'focus.out'));
 <style scoped lang="scss">
 .fs { display: grid; gap: var(--space-3); justify-items: center; }
 .fs__stage { position: relative; --size: min(20rem, 38vh, 58vw); width: var(--size); height: var(--size); margin: calc(var(--size) * 0.3) 0; display: grid; place-items: center; }
+@media (min-width: 1024px) and (min-height: 760px) { .fs__stage { --size: min(26rem, 40vh, 40vw); } }
 .fs__ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--c-accent); will-change: transform; }
 .fs__core { width: 14px; height: 14px; border-radius: 50%; background: var(--c-ink); }
 .fs__label { font: 700 1.4rem var(--font-ui); margin: 0; min-height: 1.6em; }
