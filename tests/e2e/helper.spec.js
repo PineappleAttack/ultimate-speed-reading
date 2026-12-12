@@ -86,6 +86,46 @@ test.describe('Lesehelfer', () => {
     expect(external).toEqual([]);
   });
 
+  const LONG = Array.from({ length: 400 }, (_, i) => `Satz ${i} handelt von einem kleinen Test mit genug Wörtern.`).join(' ');
+
+  for (const [label, size] of [['desktop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 780 }]]) {
+    test(`the exit button stays visible while scrolling long texts (${label}, all modes and themes)`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto('/#/helper');
+      await page.getByLabel('Text einfügen').fill(LONG);
+      await page.getByRole('button', { name: 'Speichern und lesen' }).click();
+      const exit = page.getByRole('button', { name: 'Beenden' });
+      const inView = async () => {
+        const b = await exit.boundingBox();
+        expect(b).not.toBeNull();
+        expect(b.y).toBeGreaterThanOrEqual(0);
+        expect(b.y + b.height).toBeLessThanOrEqual(size.height);
+      };
+      for (const theme of ['light', 'dark', 'sepia', 'contrast']) {
+        await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+        for (const name of ['Normal', 'Einzelwort', 'Wortgruppen', 'Zeilenführer', 'Markierung', 'Spalte']) {
+          await page.getByRole('radio', { name }).click();
+          await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+          await expect(exit).toBeVisible();
+          await inView();
+        }
+      }
+    });
+  }
+
+  test('exiting from far down keeps the position', async ({ page }) => {
+    await page.goto('/#/helper');
+    await page.getByLabel('Text einfügen').fill(LONG);
+    await page.getByRole('button', { name: 'Speichern und lesen' }).click();
+    await page.getByRole('radio', { name: 'Markierung' }).click();
+    for (let i = 0; i < 40; i++) await page.keyboard.press(']');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.getByRole('button', { name: 'Beenden' }).click();
+    await expect(page.getByRole('heading', { name: 'Meine Texte' })).toBeVisible();
+    await page.getByRole('link', { name: 'Weiterlesen' }).click();
+    await expect(page.getByRole('status').filter({ hasText: '%' }).first()).not.toHaveText('0 %');
+  });
+
   test('keeps working when the network drops', async ({ page, context }) => {
     await page.goto('/#/helper');
     await page.getByLabel('Text einfügen').fill(TEXT);
