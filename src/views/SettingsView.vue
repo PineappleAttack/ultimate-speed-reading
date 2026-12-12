@@ -85,6 +85,13 @@ async function deleteTexts() {
     </nav>
     <BaseCard id="sec-display" class="stack">
       <h2>{{ $t('settings.display') }}</h2>
+      <label class="field">{{ $t('settings.language') }}
+        <select v-model="s.language">
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <p class="muted">{{ $t('settings.languageNote') }}</p>
       <label class="field">{{ $t('settings.theme') }}
         <select v-model="s.theme">
           <option value="auto">{{ $t('settings.themeAuto') }}</option>
@@ -116,7 +123,7 @@ async function deleteTexts() {
       <label class="field">{{ $t('settings.columnWidth') }}: {{ s.columnWidth }} rem
         <input v-model.number="s.columnWidth" type="range" min="20" max="60" step="2">
       </label>
-      <div class="preview reading-text" lang="de"><p>{{ $t('settings.preview') }}</p></div>
+      <div class="preview reading-text" :lang="s.language"><p>{{ $t('settings.preview') }}</p></div>
     </BaseCard>
     <BaseCard id="sec-training" class="stack">
       <h2>{{ $t('settings.training') }}</h2>

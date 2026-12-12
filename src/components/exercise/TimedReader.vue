@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 
-const props = defineProps({ text: { type: String, required: true }, paused: Boolean });
+const props = defineProps({ text: { type: String, required: true }, paused: Boolean, lang: { type: String, default: 'de' } });
 const emit = defineEmits(['stop']);
 
 let startedAt = performance.now();
@@ -25,7 +25,7 @@ startedAt = performance.now();
 
 <template>
   <div class="tr">
-    <article class="reading-text" lang="de">
+    <article class="reading-text" :lang="lang">
       <p v-for="(p, i) in paragraphs()" :key="i">{{ p }}</p>
     </article>
     <div class="tr__foot">

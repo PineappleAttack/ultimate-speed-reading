@@ -5,12 +5,14 @@ import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import { useHelperStore } from '@/stores/helper.js';
+import { useSettingsStore } from '@/stores/settings.js';
 import { buildDocument, readTextFile, readBinaryFile, decodeBytes, ImportError, ENCODINGS, MAX_CHARS, MAX_FILE_BYTES, MIN_WORDS } from '@/core/helper/importText.js';
 import { countWords } from '@/core/text.js';
 
 const router = useRouter();
 const { t } = useI18n();
 const helper = useHelperStore();
+const s = useSettingsStore();
 
 const title = ref('');
 const pasted = ref('');
@@ -32,7 +34,7 @@ const preview = computed(() => (file.value ? file.value.text.slice(0, 400) : '')
 
 function message(e) {
   if (e instanceof ImportError) {
-    const max = e.code === 'fileTooBig' ? Math.round(MAX_FILE_BYTES / 1048576) : e.code === 'unzippedTooBig' ? Math.round(e.detail.max / 1048576) : e.code === 'tooLong' ? MAX_CHARS.toLocaleString('de-DE') : MIN_WORDS;
+    const max = e.code === 'fileTooBig' ? Math.round(MAX_FILE_BYTES / 1048576) : e.code === 'unzippedTooBig' ? Math.round(e.detail.max / 1048576) : e.code === 'tooLong' ? MAX_CHARS.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') : MIN_WORDS;
     return t(`helper.error.${e.code}`, { n: max });
   }
   if (e?.name === 'QuotaExceededError') return t('helper.error.quota');
@@ -94,7 +96,7 @@ const percentOf = (id) => {
   if (!p) return 0;
   return p.finished ? 100 : Math.min(100, Math.round(((p.index ?? 0) / Math.max(1, (p.total ?? 1) - 1)) * 100));
 };
-const fmt = (ts) => new Date(ts).toLocaleDateString('de-DE');
+const fmt = (ts) => new Date(ts).toLocaleDateString(s.language === 'en' ? 'en-US' : 'de-DE');
 const sizeMb = computed(() => (helper.totalChars / 1e6).toFixed(1));
 
 function startRename(tx) { renaming.value = tx.id; renameValue.value = tx.title; }
@@ -130,7 +132,7 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         </div>
       </template>
       <div v-else class="stack">
-        <p><strong>{{ file.name }}</strong> · <span class="num">{{ draftWords.toLocaleString('de-DE') }}</span> {{ $t('helper.words') }}</p>
+        <p><strong>{{ file.name }}</strong> · <span class="num">{{ draftWords.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') }}</span> {{ $t('helper.words') }}</p>
         <p class="preview muted" lang="de">{{ preview }}…</p>
         <template v-if="file.kind === 'epub'">
           <p class="muted">{{ $t('helper.epubInfo', { n: file.chapters.length }) }}</p>
@@ -146,7 +148,7 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         <BaseButton variant="ghost" @click="dropFile">{{ $t('helper.removeFile') }}</BaseButton>
       </div>
 
-      <p v-if="draftWords" class="muted num">{{ draftWords.toLocaleString('de-DE') }} {{ $t('helper.words') }}</p>
+      <p v-if="draftWords" class="muted num">{{ draftWords.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') }} {{ $t('helper.words') }}</p>
       <p v-if="error" class="bad" role="alert">{{ error }}</p>
       <div class="row"><BaseButton :disabled="!canSave" @click="save">{{ $t('helper.saveRead') }}</BaseButton></div>
     </BaseCard>
@@ -161,7 +163,7 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         </template>
         <template v-else>
           <h3>{{ tx.title }}</h3>
-          <p class="muted num">{{ tx.wordCount.toLocaleString('de-DE') }} {{ $t('helper.words') }} · {{ fmt(tx.addedAt) }} · {{ $t('helper.progress', { n: percentOf(tx.id) }) }}</p>
+          <p class="muted num">{{ tx.wordCount.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') }} {{ $t('helper.words') }} · {{ fmt(tx.addedAt) }} · {{ $t('helper.progress', { n: percentOf(tx.id) }) }}</p>
           <div class="row">
             <RouterLink class="btn-link" :to="{ name: 'helper-read', params: { id: tx.id } }">{{ percentOf(tx.id) > 0 && percentOf(tx.id) < 100 ? $t('helper.continue') : $t('helper.read') }}</RouterLink>
             <BaseButton variant="secondary" @click="startRename(tx)">{{ $t('helper.rename') }}</BaseButton>

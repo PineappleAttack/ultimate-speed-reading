@@ -2,7 +2,7 @@
 
 Ultimate Speed Reading combines speed reading drills, eye movement exercises, and memory training in one program. Read faster, understand more, and remember longer. Take a baseline test, follow a personalized plan, train with your own texts, and track your progress. Ideal for students, professionals, and book lovers.
 
-Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, no cookies: all data stays in the browser. The UI is German in v1, English follows in v1.1.
+Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, no cookies: all data stays in the browser. The UI is available in German and English (switch under Settings). English reading texts are still to come: until then the reading, quiz and story exercises use the German texts, while word lists and sentences exist in both languages.
 
 ## Status
 

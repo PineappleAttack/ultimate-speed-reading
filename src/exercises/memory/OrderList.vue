@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import { buildOrderList, scoreOrder } from '@/engines/WorkingMemoryEngine.js';
+import { useSettingsStore } from '@/stores/settings.js';
 import { createScheduler, playTimeline } from '@/core/useScheduler.js';
 
 const props = defineProps({
@@ -11,7 +12,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
-const { words, shuffled } = buildOrderList(props.seed, props.params.count);
+const { words, shuffled } = buildOrderList(props.seed, props.params.count, useSettingsStore().language);
 const sched = createScheduler();
 const phase = ref('study');
 const idx = ref(0);

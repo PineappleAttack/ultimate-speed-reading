@@ -1,1 +1,798 @@
-{}
+{
+  "app": {
+    "name": "Ultimate Speed Reading"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "dashboard": "Progress",
+    "statistics": "Statistics",
+    "plan": "Plan",
+    "catalog": "Exercises",
+    "settings": "Settings",
+    "about": "About the app",
+    "privacy": "Privacy",
+    "imprint": "Legal notice",
+    "skip": "Skip to content",
+    "helper": "Reading helper",
+    "primary": "Main menu",
+    "settingsShort": "Open settings",
+    "logoHome": "Ultimate Speed Reading, go to home page"
+  },
+  "category": {
+    "reading": "Reading",
+    "eye": "Eyes",
+    "memory": "Memory"
+  },
+  "home": {
+    "title": "Train today",
+    "start": "Start exercise",
+    "testDue": "Weekly reading test due",
+    "recommended": "Recommended exercise",
+    "today": "Trained today",
+    "dailyGoal": "Daily goal",
+    "baseline": "Transfer WPM (first test)",
+    "gain": "{n} % compared with the first test",
+    "streak": "no training days in a row | {n} training day in a row | {n} training days in a row",
+    "streakHint": "Days in a row with at least one exercise",
+    "toStatistics": "See all progress",
+    "moreExercises": "All exercises",
+    "noBaseline": "No reading test yet. The first test sets your starting value."
+  },
+  "storage": {
+    "memoryBanner": "Your browser does not allow permanent storage. Results are not saved and will be lost when you close the page."
+  },
+  "catalog": {
+    "title": "All exercises",
+    "open": "Open",
+    "more": "More exercises for eyes, memory and reading will follow in future versions.",
+    "searchLabel": "Search exercises",
+    "searchPlaceholder": "Search exercises …",
+    "filterCategory": "Category",
+    "filterMore": "More filters",
+    "all": "All",
+    "onlyNew": "Not tried yet",
+    "hideOptional": "Hide optional",
+    "shown": "{n} of {total} exercises",
+    "empty": "No exercise matches your selection.",
+    "reset": "Reset filters",
+    "minutes": "{n} min",
+    "lastScore": "Last score: {n}",
+    "recommended": "Recommended",
+    "new": "New",
+    "optional": "Optional",
+    "limitShort": "Daily limit reached",
+    "flashing": "Flashing lights",
+    "eyeToday": "Eye exercises today: {n} of about {max} min. More is not needed.",
+    "eyeReached": "Daily limit for eye exercises reached ({n} min). Give your eyes a break."
+  },
+  "plan": {
+    "title": "Training plan",
+    "intro": "A plan guides you through one session: warm up the eyes first, then reading, then memory, and finally a calm eye exercise. The exercises run at your current level.",
+    "beginner": "Beginner",
+    "beginnerDesc": "Short session with the basics from all three areas.",
+    "intermediate": "Intermediate",
+    "intermediateDesc": "More reading speed and working memory, with the pacer bar and inner-voice training.",
+    "advanced": "Advanced",
+    "advancedDesc": "Long session with peripheral vision, span training and all reading techniques.",
+    "minutes": "about {n} min",
+    "planned": "Planned: about {n} min of exercise time, plus short breaks",
+    "suggested": "Recommended",
+    "current": "Current",
+    "start": "Start plan",
+    "testIncluded": "Your weekly reading test is due and comes first in the session.",
+    "resumeTitle": "You started a session",
+    "resumeText": "{n} of {total} steps are done.",
+    "resume": "Continue",
+    "discard": "Discard",
+    "suggestTitle": "Your first plan",
+    "suggestText": "After your reading test we recommend the “{plan}” plan. You can switch at any time.",
+    "suggestAction": "View plan"
+  },
+  "phase": {
+    "test": "Weekly test",
+    "warmup": "Warm-up",
+    "reading": "Reading",
+    "memory": "Memory",
+    "cooldown": "Cool-down"
+  },
+  "session": {
+    "progress": "Session progress",
+    "step": "Step {n} of {total}",
+    "break": "Short break. Relax your eyes. {n} s left.",
+    "skipBreak": "Skip break",
+    "begin": "Let’s go",
+    "skip": "Skip step",
+    "stop": "End session",
+    "stopHint": "Exercises you have already finished stay saved. You will start the session again later.",
+    "toPlan": "Back to plan",
+    "next": "Next step",
+    "doneTitle": "Session complete",
+    "doneText": "You did {steps} exercises in about {min} minutes.",
+    "finish": "Done",
+    "breakWhy": "There is a short eye break between exercises. Look into the distance and blink naturally. This keeps training fresh."
+  },
+  "notify": {
+    "weekly": "Your weekly reading test is due."
+  },
+  "backup": {
+    "text": "You have not saved a backup in more than 14 days. Browsers can delete stored data. Save your progress as a file.",
+    "action": "Back up now"
+  },
+  "stats": {
+    "title": "Statistics",
+    "trainingWpm": "Training speed (WPM)",
+    "radar": "Strengths by category",
+    "radarNote": "Average of the latest runs of each exercise, 0 to 100.",
+    "history": "History of an exercise",
+    "empty": "No data yet. Do an exercise and your history will appear here."
+  },
+  "dashboard": {
+    "dueBadge": "Due",
+    "vsBaseline": "Transfer speed compared with the first test",
+    "toStatistics": "To statistics",
+    "title": "Your progress",
+    "transferTitle": "Transfer WPM",
+    "noBaseline": "Take the reading test to see your first measurement. It only counts with at least 70 % comprehension.",
+    "transferNote": "Measured in the normal reading test with new texts, converted to medium text difficulty. Repeated texts do not count.",
+    "perExercise": "Exercises at a glance",
+    "exercise": "Exercise",
+    "runs": "Runs",
+    "last": "Last",
+    "best": "Best",
+    "recent": "Recent runs"
+  },
+  "exercise": {
+    "start": "Let’s go",
+    "back": "Back",
+    "level": "Level {n}",
+    "duration": "Duration: about {min} min",
+    "pause": "Pause",
+    "resume": "Resume",
+    "abort": "Cancel",
+    "abortTitle": "Cancel exercise?",
+    "abortText": "The result of this run will not be saved.",
+    "abortConfirm": "Yes, cancel",
+    "abortKeep": "Keep practising",
+    "paused": "Paused",
+    "autoPaused": "The exercise was paused because you left the tab.",
+    "progress": "Exercise progress",
+    "loading": "Loading text …",
+    "contentError": "The text could not be loaded. Check your connection and reload the page.",
+    "needsOptIn": "This exercise shows fast flashing lights. Enable it in the settings.",
+    "reducedMotionWarning": "Your device is set to reduce motion. The exercise runs more slowly.",
+    "notFound": "This exercise does not exist.",
+    "eyeLimit": "You have already done about {n} minutes of eye exercises today. More than about 10 minutes a day is not needed. Give your eyes a break.",
+    "landscapeHint": "Tip: Hold your device sideways. The eye jumps then have more room.",
+    "clock": "Elapsed time"
+  },
+  "quiz": {
+    "title": "Comprehension questions",
+    "progress": "Question progress",
+    "question": "Question {n} of {total}",
+    "next": "Next question",
+    "finish": "Evaluate"
+  },
+  "result": {
+    "passed": "Level passed",
+    "notPassed": "Level not passed yet",
+    "levelUp": "You move up a level.",
+    "levelDown": "The next exercise will be one level easier.",
+    "repeated": "You already knew this text. The result does not count towards the transfer value.",
+    "best": "Best: {n}",
+    "previous": "Last time: {n}",
+    "notSaved": "This result is not saved permanently.",
+    "eyeTip": "Tip: Now look at something at least 6 metres away for 20 seconds.",
+    "again": "Again",
+    "next": "To home page"
+  },
+  "res": {
+    "transferWpm": "Transfer WPM",
+    "rawWpm": "Words per minute",
+    "comprehension": "Correct answers",
+    "lix": "Readability (LIX)",
+    "trainingWpm": "Training speed (WPM)",
+    "time": "Time",
+    "errors": "Errors",
+    "accuracy": "Accuracy",
+    "recalled": "Words recalled",
+    "intrusions": "Wrong words",
+    "moves": "Moves",
+    "optimum": "Best possible {n}",
+    "dprime": "Sensitivity (d′)",
+    "falseAlarms": "False alarms",
+    "vowels": "Vowels (counted / actual)",
+    "hits": "Detected",
+    "falsePresses": "Wrong presses",
+    "accuracyFar": "Hits far out",
+    "accuracyNear": "Hits nearer",
+    "maxSpan": "Longest sequence",
+    "trials": "Correct trials",
+    "sum": "Sum (entered / actual)",
+    "breaths": "Breaths",
+    "words": "Correct words",
+    "displayTime": "Display time",
+    "targets": "Count (entered / actual)",
+    "letters": "Correct letters",
+    "sums": "Correct calculations",
+    "pairs": "Correct pairs",
+    "gapsRight": "Correct directions",
+    "boxes": "Correct boxes",
+    "places": "Correct places",
+    "pairsOrdered": "Correctly ordered word pairs"
+  },
+  "ex": {
+    "r1": {
+      "title": "Normal reading test",
+      "instructions": "Read the text at your natural pace and understand it. Tap “Done” as soon as you reach the end. Then you answer 8 questions. This test measures your reading speed."
+    },
+    "r2": {
+      "title": "Word by word",
+      "instructions": "The words appear one after another in a fixed spot. The highlighted letter is your focus point. 5 questions about the text follow."
+    },
+    "r3": {
+      "title": "Reading in chunks",
+      "instructions": "Several words appear together as a meaningful group. Take in the whole group at a glance. 5 questions about the text follow."
+    },
+    "r4": {
+      "title": "Pacer bar",
+      "instructions": "A bar moves line by line over the text. Read the line it marks and keep up with the bar’s pace. 5 questions follow."
+    },
+    "r5": {
+      "title": "Narrow column",
+      "instructions": "The text sits in a narrow column so that each line can be taken in with a single glance. The bar sets the pace. 5 questions follow."
+    },
+    "r6": {
+      "title": "Quieten the inner voice",
+      "instructions": "The words appear quickly and a steady beat plays along. It keeps your inner voice busy so that you take in the meaning directly. Silently count the high, accented beats (the dot lights up in colour). Afterwards you enter the number, and 5 questions follow."
+    },
+    "e2": {
+      "title": "Eye jumps",
+      "instructions": "A letter jumps back and forth between left and right. Follow it with your eyes only and count how many vowels (A, E, I, O, U) you see. At the end you enter the number."
+    },
+    "e3": {
+      "title": "Smooth pursuit",
+      "instructions": "A dot glides in a loop across the area. Follow it with your eyes without moving your head. When it turns into a red square, press the space bar or the button."
+    },
+    "e4": {
+      "title": "Lying eight",
+      "instructions": "The dot draws a figure eight on its side and changes direction every 30 seconds. Follow it with your eyes. When it turns into a red square, press the space bar or the button."
+    },
+    "e5": {
+      "title": "Peripheral vision",
+      "instructions": "Fixate the cross in the middle. A letter flashes briefly at the edge. Afterwards choose which one it was. The flashes are short and come at most once per second."
+    },
+    "e6": {
+      "title": "Word pyramid",
+      "instructions": "Word pairs stand further and further apart in each line. Look only at the centre line and take in the words on the left and right with your peripheral vision. A question follows."
+    },
+    "m2": {
+      "title": "Remember a word list",
+      "instructions": "Words appear one after another. Remember as many as you can and write them down afterwards in any order. Small typing mistakes are allowed."
+    },
+    "m3": {
+      "title": "Memory pairs",
+      "instructions": "Flip two cards. If the symbols match, they stay open. Find all pairs with as few moves as possible."
+    },
+    "m4": {
+      "title": "N-back",
+      "instructions": "Letters appear one after another. Press the A key or the button when the letter is the same as the one n steps ago. The pace stays the same even if you make a mistake."
+    },
+    "m5": {
+      "title": "Simon sequence",
+      "instructions": "Four tiles light up one after another, with colour, shape, position and sound. Tap the sequence in the same order. It gets one tile longer each round."
+    },
+    "m6": {
+      "title": "Corsi blocks",
+      "instructions": "Nine blocks lie scattered across the area. Some light up one after another. Tap them in the same order. At the harder level you go through them backwards."
+    },
+    "e1": {
+      "title": "Schulte table",
+      "instructions": "Tap the numbers in order, starting from 1. Keep your gaze on the centre of the table and take in the other numbers with your peripheral vision."
+    },
+    "m1": {
+      "title": "Digit span",
+      "instructions": "Numbers appear one after another. Afterwards enter them in the same order. The sequence gets longer as long as you repeat it correctly. At the harder level you enter it backwards."
+    },
+    "e7": {
+      "title": "Zig-zag lines",
+      "instructions": "A number runs line by line from left to right and then jumps to the start of the next line. Follow it with your eyes only and add up all the numbers you see. At the end you enter the sum."
+    },
+    "e8": {
+      "title": "Focus shift",
+      "instructions": "A ring slowly grows and shrinks again, in the rhythm of a calm breath. Let your gaze rest softly on the dot in the middle and breathe along. This exercise relaxes the eyes and is not scored."
+    },
+    "m7": {
+      "title": "Flash sentence",
+      "instructions": "A short sentence appears for just a moment. Afterwards you type it from memory as exactly as you can. With each level the display time gets shorter."
+    },
+    "m8": {
+      "title": "Story with details",
+      "instructions": "Read a short story in the time your level gives you. Afterwards you answer 5 questions about details without seeing the text again."
+    },
+    "e9": {
+      "title": "Letter search",
+      "instructions": "A field of similar letters appears. A frame moves down line by line. Follow it with your eyes, look for the named letter and count how often it appears. At the end you enter the count."
+    },
+    "e10": {
+      "title": "Steady gaze",
+      "instructions": "Keep your gaze fixed on the number in the middle. Calm dots drift at the edge and should not distract you. Count how often the named number appears in the middle and enter the count at the end."
+    },
+    "e11": {
+      "title": "Ring span",
+      "instructions": "Look at the cross in the middle. A few dots briefly light up on a circle around the cross. Afterwards you tap the places where they lit up. Wrongly tapped places deduct points. Each round shows only one display, with no flicker."
+    },
+    "m9": {
+      "title": "Calculate and remember",
+      "instructions": "You see a simple calculation and say whether it is correct. Then a letter appears for you to remember. After a series you type the letters in the right order. The series get longer. Pay attention to the calculations, they count too."
+    },
+    "m10": {
+      "title": "Names and numbers",
+      "instructions": "First names appear one after another, each with a two-digit number. Remember which number belongs to which name. Afterwards each name is shown in a new order and you enter the number."
+    },
+    "m11": {
+      "title": "Remember the pattern",
+      "instructions": "A few cells of a grid briefly light up. Afterwards you tap exactly those cells and confirm. Wrongly tapped cells deduct points. The grid gets bigger with each level."
+    },
+    "e12": {
+      "title": "Clock jumps",
+      "instructions": "On a clock face a marker jumps from number to number, each time one to three places forward or back. Follow it with your eyes only. When it stops, tap the number it was last on. A neighbouring number gives half points."
+    },
+    "e13": {
+      "title": "Gap ring",
+      "instructions": "Look at the centre. A ring appears briefly with a gap on one side. Choose where the gap points, using the arrow keys or the buttons. With each level the ring gets smaller and the display shorter."
+    },
+    "e14": {
+      "title": "Double task",
+      "instructions": "Look at the centre. A circle or a square appears briefly there, and a star sits on one of eight rays at the edge. Afterwards give both: the shape in the middle and the position of the star."
+    },
+    "m12": {
+      "title": "Update the boxes",
+      "instructions": "Several boxes start with a number. Then changes are announced, for example “B +3”. Calculate in your head and at the end enter the new numbers of all boxes."
+    },
+    "m13": {
+      "title": "Remember places",
+      "instructions": "On a grid, objects stand in fixed places. Remember what lies where. Afterwards an object is named and you tap the place where it stood."
+    },
+    "m14": {
+      "title": "Remember the order",
+      "instructions": "Words appear one after another. Afterwards you see them mixed up and tap them in the order in which they appeared. The score is how many word pairs you put in the right order."
+    }
+  },
+  "r1": {
+    "hint": "Read at your normal pace. What counts is that you understand the text.",
+    "done": "Done"
+  },
+  "r2": {
+    "stage": "Words appear one after another. This exercise is purely visual."
+  },
+  "beats": {
+    "ask": "How many accented beats did you count?",
+    "label": "Number of accented beats",
+    "submit": "Continue"
+  },
+  "recall": {
+    "stage": "Words appear one after another. This exercise is purely visual.",
+    "ask": "Which of the {n} words do you remember?",
+    "label": "One word per line or separated by commas",
+    "submit": "Evaluate"
+  },
+  "memory": {
+    "moves": "Moves: {n}",
+    "match": "Pair found",
+    "miss": "No pair",
+    "card": "Card {n}",
+    "hidden": "face down"
+  },
+  "nback": {
+    "rule": "Press when the letter is the same as {n} steps ago.",
+    "stage": "A letter appears briefly. This exercise is purely visual.",
+    "same": "Same as before",
+    "pressed": "Pressed",
+    "key": "Key: A"
+  },
+  "board": {
+    "length": "Length: {n}",
+    "watch": "Watch.",
+    "repeat": "Tap the sequence: {n} of {total}.",
+    "repeatBackward": "Tap the sequence backwards: {n} of {total}."
+  },
+  "simon": {
+    "topLeft": "Red triangle, top left",
+    "topRight": "Blue circle, top right",
+    "bottomLeft": "Green square, bottom left",
+    "bottomRight": "Orange diamond, bottom right"
+  },
+  "corsi": {
+    "block": "Block {n}"
+  },
+  "saccade": {
+    "instruction": "Follow the letter with your eyes only and count the vowels.",
+    "stage": "A letter jumps between left and right. This exercise is purely visual.",
+    "ask": "How many vowels did you count?",
+    "label": "Number of vowels",
+    "submit": "Evaluate"
+  },
+  "pursuit": {
+    "instruction": "Follow the dot with your eyes. When it turns red and square, press the space bar.",
+    "press": "Red now",
+    "hit": "Detected.",
+    "miss": "There was nothing."
+  },
+  "flash": {
+    "instruction": "Look at the cross. A letter will flash at the edge in a moment.",
+    "stage": "A cross in the middle. A letter flashes briefly at the edge. This exercise is purely visual.",
+    "which": "Which letter was it?",
+    "trial": "Trial {n} of {total}"
+  },
+  "pyramid": {
+    "instruction": "Look only at the centre line.",
+    "stage": "Word pairs in lines that stand further apart. This exercise is purely visual.",
+    "askLeft": "Which word stood on the left in line {n}?",
+    "askRight": "Which word stood on the right in line {n}?",
+    "block": "Block {n} of {total}"
+  },
+  "e1": {
+    "next": "Find: {n}",
+    "found": "{n}, found",
+    "errors": "Errors: {n}",
+    "fixation": "Keep your gaze on the centre. The app cannot check this, it is up to you."
+  },
+  "m1": {
+    "forward": "Forwards",
+    "backward": "Backwards",
+    "length": "{n} digits",
+    "watch": "Remember the numbers.",
+    "typeForward": "Enter the numbers in the order shown.",
+    "typeBackward": "Enter the numbers in reverse order.",
+    "entered": "Your entry",
+    "correct": "Correct.",
+    "wrong": "Not quite.",
+    "was": "It was: {seq}",
+    "delete": "Delete last digit",
+    "submit": "Check"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageNote": "Changes the interface and the exercise texts. Texts that are not yet available in English stay in German.",
+    "display": "Display",
+    "theme": "Colour scheme",
+    "themeAuto": "Same as device",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSepia": "Sepia",
+    "font": "Text font",
+    "fontSerif": "Serif",
+    "fontSans": "Sans serif",
+    "fontSize": "Font size",
+    "lineHeight": "Line spacing",
+    "columnWidth": "Column width",
+    "preview": "This is what your reading text looks like. Adjust font, size and line spacing until it reads calmly and clearly.",
+    "training": "Training",
+    "sound": "Turn sounds on",
+    "photosensitivity": "Allow exercises with fast flashing lights",
+    "dailyGoal": "Daily goal",
+    "notify": "Reminder for the weekly test",
+    "notifyNote": "The reminder only appears when you open the app. There is no server that could send you messages.",
+    "data": "Your data",
+    "dataText": "All data stays in this browser. Back it up regularly as a file, because browsers can delete stored data.",
+    "export": "Export data",
+    "import": "Import data",
+    "invalidJson": "The file is not valid JSON.",
+    "importPreview": "The file contains {n} results.",
+    "importConfirm": "Import",
+    "wipe": "Delete all data",
+    "wipeWarning": "All results and settings will be deleted permanently.",
+    "wipeConfirm": "Delete permanently",
+    "cancel": "Cancel",
+    "themeContrast": "High contrast",
+    "motion": "Motion",
+    "motionAuto": "Same as device",
+    "motionReduce": "Reduce",
+    "motionNote": "Reduces interface animations. Exercises with moving targets then show jumps instead of smooth motion.",
+    "volume": "Volume",
+    "a11yLinks": "All controls work with Tab, Enter and the space bar. Some exercises have extra keys, which you can find in the instructions.",
+    "importPreviewTexts": "and {n} own texts",
+    "jumpLabel": "Jump to section",
+    "jumpHelper": "Reading helper"
+  },
+  "onboarding": {
+    "step": "Step {n} of {total}",
+    "next": "Continue",
+    "welcomeTitle": "Read faster without losing the thread",
+    "welcomeText": "Ultimate Speed Reading trains reading speed, eye movement and memory. Everything runs in your browser, with no account and no tracking.",
+    "howTitle": "How it works",
+    "howText": "First a reading test measures your speed. After that you train in short sessions.",
+    "how1": "Comprehension comes before speed: you only get faster once you answer at least 70 % of the questions correctly.",
+    "how2": "Every week the same test with a new text measures how much you have gained.",
+    "how3": "A realistic gain is 30 to 80 % more reading speed at the same comprehension.",
+    "healthTitle": "Your eyes",
+    "healthText": "Take a break after every eye exercise and do no more than about 10 minutes of eye exercises a day. Stop if your eyes hurt. The app is not a medical product.",
+    "photoOptIn": "I allow exercises with fast flashing lights (at most 3 per second)",
+    "photoNote": "If you are sensitive to light or have epilepsy, leave this off.",
+    "storageTitle": "Your first reading test",
+    "storageText": "We ask the browser to store your data permanently. That way it does not delete it on its own.",
+    "baselineText": "In a moment you will read a text and answer 8 questions. Read the way you normally do.",
+    "startTest": "Start reading test"
+  },
+  "about": {
+    "title": "About the app",
+    "intro": "Ultimate Speed Reading is a training program for reading speed, eye control and memory. It runs entirely in your browser and also works offline.",
+    "kpiTitle": "How we measure progress",
+    "kpi": "The most important number is the transfer speed: words per minute in the normal reading test with a new text, at at least 70 % correct answers and converted to the difficulty of the text. All other speed values are training values only.",
+    "honestyTitle": "What is realistic",
+    "honesty": "Research shows a trade-off between speed and comprehension. With training, about 30 to 80 % more reading speed at the same comprehension is a realistic goal. There are no guarantees.",
+    "healthTitle": "Health",
+    "health": "The app is not a medical product. Take regular breaks and stop if your eyes hurt or get tired. Fast flashing lights stay at no more than 3 per second and can be switched off.",
+    "a11yTitle": "Accessibility",
+    "a11y": "The speed exercises are visual by nature and only partly usable with screen readers. All controls work with keyboard and touch.",
+    "credits": "Licences and sources",
+    "creditsText": "Fonts: Atkinson Hyperlegible and Literata (SIL Open Font License), included locally. Texts: our own training texts and public-domain excerpts by Johann Wolfgang von Goethe from Projekt Gutenberg-DE. The source is shown with each text."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "In short: your data stays on your device. The app has no user account, no backend and no tracking, and it sets no cookies.",
+    "storedTitle": "What is stored in the browser",
+    "stored": "Results, settings, progress and a running training session are kept in your browser’s IndexedDB and local storage. They do not leave your device. In the settings you can export them as a file, import them or delete them completely.",
+    "externalTitle": "External services",
+    "external": "The app does not load fonts, scripts or images from third parties. Everything is delivered from the same address and cached offline after the first visit.",
+    "notifyTitle": "Reminder",
+    "notify": "The optional reminder for the weekly reading test is a local notification from your browser. No data is sent to a server.",
+    "hosting": "When you open the page, the hosting provider may store technically necessary server logs, for example your IP address and the time of the visit.",
+    "rightsTitle": "Your rights",
+    "rights": "Because the app itself does not collect personal data, you can view and delete everything yourself. For server logs, contact the operator (see legal notice).",
+    "todo": "Note for the operator: name, address and hosting provider must be added before publication.",
+    "helperTitle": "Your own texts in the reading helper",
+    "helper": "Texts that you paste or load as a .txt or .epub file are stored only locally in your browser’s database (IndexedDB), together with your reading position and short reading sessions (words and time). E-books are unpacked and read directly in the browser. Nothing is uploaded, and the texts do not enter the statistics. They are included in the JSON backup only if you explicitly choose so. You can delete each text individually or all at once."
+  },
+  "imprint": {
+    "title": "Legal notice",
+    "todo": "Note for the operator: before publication, the provider details required by § 5 DDG must be added here, that is name, a postal address for service and a means of contact.",
+    "placeholder": "Name: [to be added]",
+    "placeholder2": "Address: [to be added]",
+    "placeholder3": "Email: [to be added]",
+    "liabilityTitle": "Liability for content",
+    "liability": "The training content is for personal practice. It does not replace medical or educational advice."
+  },
+  "zigzag": {
+    "instruction": "Follow the number with your eyes only and add up all the numbers in your head.",
+    "stage": "A number jumps line by line across the area. This exercise is purely visual.",
+    "ask": "What is the sum of all the numbers?",
+    "label": "Sum",
+    "submit": "Evaluate"
+  },
+  "focus": {
+    "instruction": "Breathe in when the ring grows and out when it gets smaller.",
+    "stage": "A ring slowly grows and shrinks. This relaxation exercise is purely visual.",
+    "in": "Breathe in",
+    "out": "Breathe out"
+  },
+  "flashsentence": {
+    "stage": "A sentence will appear briefly in a moment. This exercise is purely visual.",
+    "ask": "Which sentence was it? Type it as exactly as you can.",
+    "trial": "Sentence {n} of {total}",
+    "next": "Next sentence",
+    "finish": "Evaluate"
+  },
+  "story": {
+    "timeLeft": "Reading time left",
+    "done": "Finished reading",
+    "quizTitle": "Questions about the story"
+  },
+  "speed": {
+    "label": "Adjust speed",
+    "slower": "Slower",
+    "faster": "Faster",
+    "unit": "WPM",
+    "hint": "The arrow keys ↑ ↓ change the speed."
+  },
+  "pwa": {
+    "update": "A new version is available.",
+    "reload": "Update now",
+    "dismiss": "Later",
+    "offlineReady": "The app is ready and now also works without internet."
+  },
+  "helper": {
+    "title": "Reading helper",
+    "intro": "Paste your own text or load a .txt or .epub file and read it with reading aids: single words, word chunks, line guide, highlighting or a narrow column. You can change speed and mode at any time.",
+    "privacy": "Your texts stay in this browser. Nothing is uploaded.",
+    "privacyLink": "More in the privacy notice",
+    "memoryOnly": "The browser blocks permanent storage. Your texts will be lost when you close the tab.",
+    "storageWarning": "Your texts take up about {n} million characters. Delete texts you no longer need so that the browser does not discard anything.",
+    "add": "Add text",
+    "titleField": "Title (optional)",
+    "titlePlaceholder": "Otherwise taken from the start of the text",
+    "pasteField": "Paste text",
+    "pastePlaceholder": "Paste text here …",
+    "chooseFile": "Choose file (.txt, .epub)",
+    "dropHint": "or drag a .txt or .epub file here",
+    "words": "Words",
+    "encoding": "Character encoding",
+    "encodingHint": "Wrong characters, for example with umlauts? Choose a different encoding. windows-1252 usually helps.",
+    "removeFile": "Remove file",
+    "saveRead": "Save and read",
+    "save": "Save",
+    "library": "My texts",
+    "empty": "No texts yet. Add one above.",
+    "progress": "{n} % read",
+    "read": "Read",
+    "continue": "Continue reading",
+    "rename": "Rename",
+    "delete": "Delete",
+    "deleteWarning": "The text and reading position will be deleted permanently.",
+    "deleteConfirm": "Yes, delete",
+    "notFound": "Text not found",
+    "back": "Back to reading helper",
+    "loading": "Loading text …",
+    "error": {
+      "tooShort": "The text is too short. It needs at least {n} words.",
+      "tooLong": "The text is too long. At most {n} characters are allowed.",
+      "fileTooBig": "The file is too large. At most {n} MB are allowed.",
+      "type": "This file is not supported. Only .txt and .epub files are supported.",
+      "quota": "The browser storage is full. Delete other texts and try again.",
+      "generic": "The text could not be saved.",
+      "notEpub": "The file is not a valid EPUB.",
+      "drm": "This e-book is copy-protected (DRM) and cannot be read.",
+      "epubEmpty": "No readable text was found in this e-book.",
+      "unzippedTooBig": "The e-book is too large when unpacked. At most {n} MB are allowed."
+    },
+    "stage": "Reading display",
+    "stageLabel": "Word display. Plain mode is meant for screen readers.",
+    "percent": "{n} %",
+    "leave": "Exit",
+    "speedNote": "From about 400 to 500 words per minute, comprehension usually drops. Start slowly and raise the speed as long as you can still follow.",
+    "noteOk": "Got it",
+    "capNote": "Single words and word chunks are limited to {n} WPM.",
+    "capLink": "Allow faster changes in the settings",
+    "breakText": "You have been reading for {n} minutes. Time for a break: look into the distance for a moment and rest your eyes.",
+    "breakContinue": "Keep reading",
+    "finished": "Done, the text has ended.",
+    "again": "From the start",
+    "modeLabel": "Reading mode",
+    "key": "Key {k}",
+    "mode": {
+      "plain": "Plain",
+      "rsvp": "Single word",
+      "chunks": "Word chunks",
+      "pacer": "Line guide",
+      "highlight": "Highlight",
+      "column": "Column"
+    },
+    "modeHint": {
+      "plain": "Normal text without aids, page by page.",
+      "rsvp": "One word after another in one spot. The red letter is the focus point.",
+      "chunks": "Several words at once, split at punctuation.",
+      "pacer": "A bar guides you through the text line by line.",
+      "highlight": "A few words in the text are highlighted and move on.",
+      "column": "Narrow column with line guide: shorter paths for the eyes."
+    },
+    "start": "Start",
+    "pause": "Pause",
+    "sentenceBack": "Previous sentence",
+    "sentenceForward": "Next sentence",
+    "chunkSize": "Words per chunk",
+    "highlightWidth": "Highlighted words",
+    "position": "Position in text",
+    "page": "Page {n} of {of}",
+    "prevPage": "Back",
+    "nextPage": "Next",
+    "settings": {
+      "title": "Reading helper",
+      "mode": "Default mode",
+      "ramp": "Gentle start (a little slower for the first 30 seconds)",
+      "breakMin": "Break reminder every {n} minutes",
+      "breakOff": "Break reminder off",
+      "includeTexts": "Include own texts in the backup (can get large)",
+      "deleteTexts": "Delete all own texts",
+      "textsDeleted": "All own texts have been deleted."
+    },
+    "chapter": "Chapter",
+    "chapters": "Chapters",
+    "reading": "Reading book … {n} %",
+    "epubInfo": "E-book with {n} chapters. Images and footnotes are not included."
+  },
+  "search": {
+    "target": "Find:",
+    "instruction": "Follow the frame with your eyes and count the letter {letter}.",
+    "stage": "A field of letters in which the letter {letter} is counted. This exercise is purely visual.",
+    "ask": "How often did the letter {letter} appear?",
+    "label": "Count",
+    "submit": "Evaluate"
+  },
+  "gaze": {
+    "target": "Count the number",
+    "instruction": "Look only at the centre and count how often the number {digit} appears.",
+    "stage": "A number in the middle changes slowly, calm dots drift at the edge. The number {digit} is counted. This exercise is purely visual.",
+    "ask": "How often did the number {digit} appear?",
+    "label": "Count",
+    "submit": "Evaluate"
+  },
+  "ring": {
+    "instruction": "Look at the cross. A few dots on the circle will light up in a moment.",
+    "stage": "A cross in the middle and eight places on a circle around it. This exercise is purely visual.",
+    "choose": "Tap the places that lit up ({n} in total).",
+    "confirm": "Confirm",
+    "pos": {
+      "top": "Top",
+      "topRight": "Top right",
+      "right": "Right",
+      "bottomRight": "Bottom right",
+      "bottom": "Bottom",
+      "bottomLeft": "Bottom left",
+      "left": "Left",
+      "topLeft": "Top left"
+    }
+  },
+  "opspan": {
+    "set": "Series {n} of {total}, {size} letters",
+    "check": "Is the calculation correct?",
+    "right": "Correct",
+    "wrong": "Not correct",
+    "remember": "Remember the letter.",
+    "ask": "Which {n} letters were they?",
+    "label": "Letters in order",
+    "submit": "Continue"
+  },
+  "names": {
+    "ask": "Which number belonged to which name?",
+    "numberFor": "Number for {name}",
+    "submit": "Evaluate"
+  },
+  "pattern": {
+    "round": "Round {n} of {total}",
+    "stage": "A grid of cells. This exercise is purely visual.",
+    "cell": "Row {row}, column {col}",
+    "watch": "Remember the lit cells.",
+    "ready": "Cells will light up in a moment.",
+    "choose": "Tap the cells that lit up ({n} in total).",
+    "confirm": "Confirm"
+  },
+  "clock": {
+    "round": "Round {n} of {total}",
+    "stage": "A clock face with twelve numbers. A marker jumps from number to number. This exercise is purely visual.",
+    "place": "Number {n}",
+    "instruction": "Follow the marker with your eyes and remember where it was last.",
+    "choose": "Which number did the marker stop on?"
+  },
+  "gap": {
+    "instruction": "Look at the centre. A ring with a gap will appear briefly in a moment.",
+    "stage": "A ring with a gap appears briefly in the middle. This exercise is purely visual.",
+    "which": "Where does the gap point?",
+    "dir": {
+      "up": "Up",
+      "right": "Right",
+      "down": "Down",
+      "left": "Left"
+    }
+  },
+  "double": {
+    "instruction": "Look at the cross. A shape in the middle and a star at the edge will appear briefly in a moment.",
+    "stage": "A shape in the middle and a star on one of eight rays. This exercise is purely visual.",
+    "shapeQ": "Which shape was in the middle?",
+    "circle": "Circle",
+    "square": "Square",
+    "choose": "Also tap the position of the star.",
+    "confirm": "Confirm"
+  },
+  "updating": {
+    "start": "Remember the numbers in the boxes.",
+    "change": "Change",
+    "ask": "Which number is in each box now?",
+    "box": "Box {name}",
+    "submit": "Evaluate"
+  },
+  "places": {
+    "study": "Remember where the objects stand.",
+    "stage": "A grid of cells on which objects stood.",
+    "where": "Where was: {name}?",
+    "cell": "Cell row {row}, column {col}"
+  },
+  "order": {
+    "ask": "Tap the words in the order in which they appeared.",
+    "yours": "Your order",
+    "left": "Words not yet chosen",
+    "undo": "Back",
+    "submit": "Evaluate"
+  }
+}
