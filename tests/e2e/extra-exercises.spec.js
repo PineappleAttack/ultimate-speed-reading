@@ -62,3 +62,65 @@ test('M8 story details: read, answer five questions', async ({ page }) => {
   }
   await expect(page.getByText('Richtige Antworten')).toBeVisible();
 });
+
+test('E9 search field: follow the frame, count the letter, see a result', async ({ page }) => {
+  await begin(page, 'eye-search');
+  await expect(page.getByRole('img')).toBeVisible();
+  await page.clock.runFor(30000);
+  await page.getByLabel('Anzahl').fill('6');
+  await page.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(page.getByText('Anzahl (eingegeben / tatsächlich)')).toBeVisible();
+});
+
+test('E10 steady gaze: count the digit, see a result', async ({ page }) => {
+  await begin(page, 'eye-steady');
+  await expect(page.getByRole('img')).toBeVisible();
+  await page.clock.runFor(60000);
+  await page.getByLabel('Anzahl').fill('5');
+  await page.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(page.getByText('Anzahl (eingegeben / tatsächlich)')).toBeVisible();
+});
+
+test('E11 ring span: ten rounds of lit dots, then a result', async ({ page }) => {
+  await begin(page, 'eye-ring');
+  for (let i = 0; i < 10; i++) {
+    await stepUntilVisible(page, page.getByRole('button', { name: 'Bestätigen' }), 100, 120);
+    await page.getByRole('button', { name: 'Oben', exact: true }).click();
+    await page.getByRole('button', { name: 'Bestätigen' }).click();
+  }
+  await expect(page.getByText('Genauigkeit')).toBeVisible();
+});
+
+test('M9 operation span: sums and letters, then recall', async ({ page }) => {
+  await begin(page, 'memory-opspan');
+  for (let s = 0; s < 4; s++) {
+    for (let guard = 0; guard < 10 && !(await page.getByLabel('Buchstaben in der Reihenfolge').isVisible()); guard++) {
+      const stimmt = page.getByRole('button', { name: 'Stimmt', exact: true });
+      if (await stimmt.isVisible()) await stimmt.click();
+      await page.clock.runFor(1100);
+    }
+    await page.getByLabel('Buchstaben in der Reihenfolge').fill('X');
+    await page.getByRole('button', { name: 'Weiter' }).click();
+  }
+  await expect(page.getByText('Richtige Rechnungen')).toBeVisible();
+});
+
+test('M10 names and numbers: study, then enter numbers', async ({ page }) => {
+  await begin(page, 'memory-names');
+  await page.clock.runFor(20000);
+  const inputs = page.getByRole('spinbutton');
+  await expect(inputs).toHaveCount(4);
+  await inputs.first().fill('11');
+  await page.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(page.getByText('Richtige Paare')).toBeVisible();
+});
+
+test('M11 pattern grid: six rounds, then a result', async ({ page }) => {
+  await begin(page, 'memory-pattern');
+  for (let i = 0; i < 6; i++) {
+    await stepUntilVisible(page, page.getByRole('button', { name: 'Bestätigen' }), 100, 120);
+    await page.getByRole('button', { name: 'Zeile 1, Spalte 1' }).click();
+    await page.getByRole('button', { name: 'Bestätigen' }).click();
+  }
+  await expect(page.getByText('Genauigkeit')).toBeVisible();
+});
