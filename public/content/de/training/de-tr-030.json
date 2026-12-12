@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-030",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Photosynthese und das Klima der Erde",
+  "source": "self-written",
+  "text": "Pflanzen gewinnen die Energie für ihr Wachstum nicht aus der Nahrung, sondern aus dem Sonnenlicht, das sie in ihren grünen Blättern mit Hilfe des Farbstoffs Chlorophyll in chemische Energie umwandeln. Bei diesem als Photosynthese bezeichneten Vorgang nehmen sie Kohlendioxid aus der Luft und Wasser aus dem Boden auf und stellen daraus Traubenzucker her, wobei Sauerstoff als Nebenprodukt entsteht, den sie über winzige Spaltöffnungen an die Atmosphäre abgeben. Ohne diese unscheinbare Leistung der Blätter gäbe es weder Nahrungsketten noch die Luft, die wir atmen, und jedes größere Lebewesen wäre schon nach kurzer Zeit auf einen winzigen Rest an Energie angewiesen.\n\nDie Bedeutung dieses Prozesses für das Leben auf der Erde lässt sich kaum überschätzen. Die Atmosphäre enthielt vor mehr als zwei Milliarden Jahren fast keinen freien Sauerstoff, und erst die Tätigkeit von Blaualgen, den ersten Organismen, die Photosynthese betrieben, reicherte sie allmählich an. Diese Veränderung ermöglichte die Entstehung der Atmung und damit auch der Tiere, deren Stoffwechsel auf Sauerstoff angewiesen ist. Zugleich bildete sich in der oberen Atmosphäre die Ozonschicht, die gefährliche Strahlung abschirmt.\n\nWeil Pflanzen Kohlendioxid binden, wirken Wälder, Moore und Meere als Speicher dieses Gases. Der Kohlenstoff steckt im Holz, im Torf und in den Körpern der Lebewesen, und wenn Bäume verbrennen oder verrotten, gelangt er zurück in die Luft. Menschen haben dieses Gleichgewicht seit Beginn der Industrialisierung gestört, indem sie große Mengen an Kohle, Öl und Gas verbrannten, deren Kohlenstoff Millionen Jahre unter der Erde gelagert hatte. Die Konzentration von Kohlendioxid in der Luft ist dadurch deutlich gestiegen, und die Erde erwärmt sich, weil das Gas die Wärmeabstrahlung ins Weltall behindert.\n\nAus diesem Grund gilt der Schutz der Wälder als wichtiger Beitrag zum Klimaschutz. Aufforstung und die Wiederherstellung von Mooren können Kohlendioxid binden, reichen aber allein nicht aus, solange die Emissionen weiter steigen. Eine wirksame Strategie muss daher beides verbinden: die Vermeidung neuer Emissionen und den Erhalt der natürlichen Speicher, die seit Jahrmillionen das Klima der Erde stabilisieren.",
+  "questions": [
+    {
+      "q": "Was stellen Pflanzen bei der Photosynthese her?",
+      "options": [
+        "Kohlendioxid und Wasser",
+        "Eiweiß und Fett",
+        "Stickstoff und Salz",
+        "Traubenzucker und Sauerstoff"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wer reicherte die Atmosphäre zuerst mit Sauerstoff an?",
+      "options": [
+        "die Blaualgen",
+        "die Nadelbäume",
+        "die Pilze",
+        "die Saurier"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wozu führte der freie Sauerstoff in der oberen Atmosphäre?",
+      "options": [
+        "Das Meer wurde salzig.",
+        "Es bildete sich die Ozonschicht.",
+        "Es entstanden die ersten Vulkane.",
+        "Der Mond entfernte sich."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Welche Speicher für Kohlendioxid nennt der Text?",
+      "options": [
+        "Wolken, Gletscher und Flüsse",
+        "Berge, Wüsten und Seen",
+        "Wälder, Moore und Meere",
+        "Städte, Felder und Straßen"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum steigt die Temperatur der Erde laut Text?",
+      "options": [
+        "Die Atmosphäre wird dünner.",
+        "Die Sonne strahlt stärker.",
+        "Es gibt zu viele Wälder.",
+        "Kohlendioxid behindert die Wärmeabstrahlung ins Weltall."
+      ],
+      "answer": 3
+    }
+  ]
+}

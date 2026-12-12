@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-007",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Das Wattenmeer",
+  "source": "self-written",
+  "text": "Zweimal täglich zieht sich die Nordsee von der deutschen Küste zurück und gibt eine weite Fläche aus Schlick und Sand frei. Diese Landschaft heißt Wattenmeer. Sie ist etwas ganz Besonderes. Man kann dort weit laufen. Es erstreckt sich von den Niederlanden über Deutschland bis nach Dänemark und gehört zu den größten zusammenhängenden Wattgebieten der Erde. Seit dem Jahr 2009 steht es auf der Liste des Weltnaturerbes.\n\nDer Wechsel von Ebbe und Flut, den man Gezeiten nennt, wird vor allem durch die Anziehungskraft des Mondes verursacht. Etwa alle zwölf Stunden steigt das Wasser, und etwa sechs Stunden nach dem Höchststand ist es wieder abgelaufen. Der Unterschied zwischen Hoch- und Niedrigwasser beträgt an der deutschen Nordseeküste meist zwei bis vier Meter. Wer bei Ebbe auf dem Watt spazieren geht, sollte deshalb den Zeitpunkt der Rückkehr des Wassers genau kennen, denn die Flut kommt oft schneller, als man denkt.\n\nAuf den ersten Blick wirkt der Boden leer und öde. Das täuscht. Tatsächlich gehört er zu den lebendigsten Räumen der Erde. In einem einzigen Quadratmeter Wattboden können mehrere zehntausend Tiere leben, darunter Schnecken, Muscheln, kleine Krebse und Würmer. Der bekannteste Bewohner ist der Wattwurm. Er lebt in einer U-förmigen Röhre im Sand und frisst Sand, aus dem er die winzigen Nahrungsteilchen herausfiltert. Die kleinen Sandhäufchen, die man bei Ebbe überall sieht, sind seine Ausscheidungen.\n\nVon diesem reichen Nahrungsangebot leben Millionen Vögel. Austernfischer, Brandgänse und Säbelschnäbler suchen bei Ebbe nach Muscheln und Würmern. Besonders wichtig ist das Watt für Zugvögel, die auf dem Weg zwischen der Arktis und Afrika hier Rast machen. Sie fressen sich dort Fettreserven an, die sie für den nächsten Teil ihrer Reise dringend brauchen. Ohne das Watt würden viele Arten diese Strecke nicht überstehen. Es ist ihre Tankstelle.\n\nAuch Säugetiere haben im Wattenmeer ihren Lebensraum. Auf den Sandbänken ruhen Seehunde und die größeren Kegelrobben. Bei Niedrigwasser liegen sie in Gruppen im Sand und säugen ihre Jungen. In den Prielen, den schmalen Wasserrinnen, die auch bei Ebbe gefüllt bleiben, schwimmen kleine Fische wie Schollen, Seezungen und Heringe, die hier aufwachsen. Das Watt dient also als Kinderstube für viele Arten der Nordsee.\n\nMenschen haben die Küste über Jahrhunderte verändert. Sie bauten Deiche, um das Land vor Sturmfluten zu schützen, und gewannen dadurch fruchtbaren Boden. Heute steht das Gebiet in weiten Teilen unter Schutz, und Fahrten durch besonders empfindliche Zonen sind verboten. Das reicht aber nicht. Dennoch bedrohen steigende Temperaturen und ein wachsender Meeresspiegel das Gleichgewicht. Forscher beobachten deshalb genau, ob die Sandbänke mit dem Wasser Schritt halten können.",
+  "questions": [
+    {
+      "q": "Seit wann steht das Wattenmeer auf der Liste des Weltnaturerbes?",
+      "options": [
+        "seit 2009",
+        "seit 2020",
+        "seit 1950",
+        "seit 1989"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was verursacht vor allem den Wechsel von Ebbe und Flut?",
+      "options": [
+        "die Wärme der Sonne",
+        "die Anziehungskraft des Mondes",
+        "die Winde der Nordsee",
+        "die Strömung der Flüsse"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie groß ist der Unterschied zwischen Hoch- und Niedrigwasser meist?",
+      "options": [
+        "etwa dreißig Zentimeter",
+        "mehr als zwanzig Meter",
+        "zwei bis vier Meter",
+        "sechs bis zehn Meter"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum sollte man bei Ebbe die Rückkehr des Wassers kennen?",
+      "options": [
+        "Das Watt ist bei Ebbe giftig.",
+        "Die Tiere werden nachts gefährlich.",
+        "Im Watt gilt ein Betretungsverbot.",
+        "Die Flut kommt oft schneller als gedacht."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was sind die kleinen Sandhäufchen auf dem Watt?",
+      "options": [
+        "die Ausscheidungen des Wattwurms",
+        "Reste von Muschelschalen",
+        "Nester von Krebsen",
+        "Spuren der Seehunde"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum ist das Watt für Zugvögel wichtig?",
+      "options": [
+        "Sie finden dort Süßwasser.",
+        "Sie fressen sich dort Fettreserven an.",
+        "Sie bauen dort ihre Nester.",
+        "Sie überwintern dort bei Frost."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was sind Priele?",
+      "options": [
+        "Deiche an der Küste",
+        "tiefe Löcher im Sand",
+        "schmale Wasserrinnen, die auch bei Ebbe gefüllt bleiben",
+        "Sandbänke für Robben"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wovon fürchten Forscher eine Bedrohung des Gleichgewichts?",
+      "options": [
+        "von zu vielen Seehunden",
+        "von zu wenigen Touristen",
+        "von fehlendem Regen im Sommer",
+        "von steigenden Temperaturen und einem wachsenden Meeresspiegel"
+      ],
+      "answer": 3
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-024",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Korallenriffe: Städte im Meer",
+  "source": "self-written",
+  "text": "Korallenriffe bedecken weniger als ein Prozent des Meeresbodens. Trotzdem leben dort etwa ein Viertel aller Meerestiere. Deshalb nennt man sie oft die Regenwälder des Meeres. Das größte Riff der Erde ist das Great Barrier Reef vor der Küste Australiens. Es ist mehr als zweitausend Kilometer lang und sogar aus dem Weltall zu erkennen.\n\nEin Riff besteht aus unzähligen Korallen. Eine Koralle ist ein Tier. Sie gehört zu den Nesseltieren und ist mit den Quallen verwandt. Jede einzelne Koralle, der sogenannte Polyp, ist nur wenige Millimeter groß. Er sitzt in einem Skelett aus Kalk, das er selbst ausscheidet. Wenn die Polypen sterben, bleibt der Kalk zurück, und neue Generationen bauen darauf weiter. Auf diese Weise wächst ein Riff über viele tausend Jahre, im Jahr aber nur um wenige Zentimeter.\n\nDie Korallen leben in enger Gemeinschaft mit winzigen Algen, die in ihrem Gewebe wohnen. Die Algen betreiben Photosynthese und liefern den Korallen Zucker. Dafür bekommen sie Schutz und Nährstoffe. Diese Algen geben den Korallen auch ihre bunten Farben. Weil sie Sonnenlicht brauchen, wachsen Riffe nur in klarem, flachem Wasser, meist nicht tiefer als vierzig Meter. Das Wasser muss außerdem warm sein, ungefähr zwischen zwanzig und dreißig Grad.\n\nGenau darin liegt die größte Gefahr. Wird das Wasser über längere Zeit zu warm, stoßen die Korallen ihre Algen ab. Sie verlieren ihre Farbe und werden weiß. Diesen Vorgang nennt man Korallenbleiche. Die Tiere sterben nicht sofort, doch ohne ihre Partner hungern sie. Kühlt das Wasser rechtzeitig ab, können sie sich erholen, sonst sterben sie ab. Weitere Gefahren sind Verschmutzung, Überfischung und der Anstieg des Säuregehalts im Meer.\n\nRiffe sind für den Menschen sehr wertvoll. Sie schützen Küsten vor starken Wellen, liefern Fische für viele Millionen Menschen und ziehen Touristen an. Auch für die Medizin sind sie interessant, da manche Riffbewohner Stoffe bilden, die gegen Krankheiten helfen.\n\nForscher versuchen, Riffe zu retten. Sie züchten hitzeresistente Korallen und befestigen kleine Stücke auf geschädigten Flächen. Entscheidend bleibt aber, dass die Erwärmung der Meere gebremst wird.",
+  "questions": [
+    {
+      "q": "Wie groß ist der Anteil der Riffe am Meeresboden?",
+      "options": [
+        "die Hälfte",
+        "weniger als ein Prozent",
+        "ein Viertel",
+        "etwa zehn Prozent"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was ist eine Koralle?",
+      "options": [
+        "ein Stein aus Vulkangestein",
+        "eine Alge",
+        "ein Tier aus der Verwandtschaft der Quallen",
+        "eine Pflanze"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was liefern die Algen den Korallen?",
+      "options": [
+        "Salz",
+        "Fische",
+        "Kalk",
+        "Zucker"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum wachsen Riffe nur in flachem Wasser?",
+      "options": [
+        "Die Algen brauchen Sonnenlicht.",
+        "Die Wellen bauen das Riff dort auf.",
+        "Fische fressen sie in der Tiefe.",
+        "Tiefes Wasser ist zu salzig."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was passiert bei der Korallenbleiche?",
+      "options": [
+        "Die Korallen verlieren ihr Skelett.",
+        "Die Korallen stoßen ihre Algen ab und werden weiß.",
+        "Das Wasser wird klar.",
+        "Die Korallen wachsen sehr schnell."
+      ],
+      "answer": 1
+    }
+  ]
+}

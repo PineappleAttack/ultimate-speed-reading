@@ -1,0 +1,61 @@
+{
+  "id": "de-st-009",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Der Schneemann im Park",
+  "source": "self-written",
+  "text": "Als in der Nacht der erste Schnee fiel, wachte Mia früh auf und sah aus dem Fenster. Der ganze Park hinter dem Haus war weiß. Sie zog ihre dicke Jacke an, setzte die rote Mütze auf und lief mit ihrem kleinen Bruder Paul nach draußen. Die beiden rollten eine große Kugel für den Bauch und eine kleinere für den Kopf. Für die Augen nahmen sie zwei Kohlestücke aus dem Keller, und als Nase diente eine Möhre. Ein alter Mann auf der Bank schenkte ihnen seinen karierten Schal. Gegen Mittag kamen Kinder aus der Nachbarschaft und bauten eine Schneefrau daneben. Sie bekam einen Hut aus Stroh und Knöpfe aus Kastanien. Am Nachmittag begann es zu tauen, und die Möhre fiel in den Schnee. Ein Eichhörnchen schnappte sie sich sofort und lief auf einen Baum. Mia und Paul lachten so laut, dass der alte Mann ihnen zuwinkte. Am nächsten Tag war nur noch der Schal übrig.",
+  "questions": [
+    {
+      "q": "Wann fiel der erste Schnee?",
+      "options": [
+        "am Mittag",
+        "am Nachmittag",
+        "in der Nacht",
+        "am Abend"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wer baute den Schneemann?",
+      "options": [
+        "drei Nachbarn",
+        "Mia und ihre Mutter",
+        "Paul und der alte Mann",
+        "Mia und ihr Bruder Paul"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was diente als Nase des Schneemanns?",
+      "options": [
+        "eine Möhre",
+        "ein Stock",
+        "ein Kohlestück",
+        "eine Kastanie"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wer schenkte den Kindern einen Schal?",
+      "options": [
+        "die Mutter",
+        "ein alter Mann",
+        "die Nachbarin",
+        "Pauls Lehrer"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was nahm das Eichhörnchen?",
+      "options": [
+        "den Hut",
+        "die Kohlestücke",
+        "die Möhre",
+        "die Kastanien"
+      ],
+      "answer": 2
+    }
+  ]
+}

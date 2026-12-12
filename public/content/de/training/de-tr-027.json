@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-027",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Wie Geld seinen Wert behält",
+  "source": "self-written",
+  "text": "Wer ein Geldstück in der Hand hält, glaubt meist, dass sein Wert in dem Metall liege, aus dem es geprägt wurde. Tatsächlich beruht der Wert des Geldes in der modernen Wirtschaft fast ausschließlich auf Vertrauen, nämlich auf der Überzeugung aller Beteiligten, dass man es morgen gegen Waren und Dienstleistungen wird eintauschen können. Banknoten bestehen aus Papier und besitzen keinen eigenen Nutzen, sie funktionieren nur, weil der Staat sie als gesetzliches Zahlungsmittel anerkennt und die Bürger dieses Versprechen akzeptieren.\n\nDie Aufgabe, den Wert des Geldes stabil zu halten, übernehmen die Notenbanken, in Europa die Europäische Zentralbank mit Sitz in Frankfurt. Sie steuert die Menge des umlaufenden Geldes vor allem durch den Leitzins, also den Zinssatz, zu dem sich Geschäftsbanken bei ihr Kredite beschaffen können. Steigt der Leitzins, werden Darlehen teurer, Unternehmen und Haushalte nehmen weniger Kredite auf, und die Nachfrage nach Gütern sinkt. Sinkt er, geschieht das Gegenteil.\n\nVerliert das Geld an Kaufkraft, spricht man von Inflation. Sie entsteht, wenn die Preise über längere Zeit allgemein steigen, etwa weil die Nachfrage das Angebot übersteigt oder weil Rohstoffe und Energie teurer werden. Eine geringe Inflation von rund zwei Prozent im Jahr gilt als unproblematisch, ja sogar als erwünscht, weil sie die Wirtschaft anregt. Hohe Inflationsraten dagegen treffen vor allem Menschen mit geringem Einkommen und Ersparnissen, denn deren Vermögen schrumpft unmerklich.\n\nDramatische Beispiele liefert die Geschichte. Im Deutschland des Jahres 1923 stiegen die Preise so rasant, dass ein Laib Brot am Ende mehrere Milliarden Mark kostete und Arbeiter ihren Lohn zweimal täglich ausbezahlt bekamen, um ihn sofort auszugeben. Die Erfahrung hat das Bewusstsein der Deutschen für Geldwertstabilität bis heute geprägt und erklärt, warum die Bundesbank lange als besonders streng galt.\n\nDas Gegenstück zur Inflation ist die Deflation, bei der die Preise sinken. Auf den ersten Blick erscheint das vorteilhaft, doch Verbraucher schieben Käufe auf, in der Hoffnung auf noch niedrigere Preise, und Unternehmen verdienen weniger, sodass Investitionen und Arbeitsplätze gefährdet sind. Deshalb streben Notenbanken weder eine Inflation noch eine Deflation, sondern eine behutsam steigende Preisentwicklung an.",
+  "questions": [
+    {
+      "q": "Worauf beruht der Wert des Geldes in der modernen Wirtschaft vor allem?",
+      "options": [
+        "auf Vertrauen",
+        "auf der Größe der Scheine",
+        "auf dem Goldvorrat der Bürger",
+        "auf dem Wert des Metalls"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was ist der Leitzins?",
+      "options": [
+        "der Preis für Gold",
+        "der Zinssatz, zu dem sich Geschäftsbanken bei der Notenbank Kredite beschaffen",
+        "die Steuer auf Kredite",
+        "der Zinssatz auf Sparbüchern"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was bedeutet Inflation?",
+      "options": [
+        "Die Löhne werden eingefroren.",
+        "Der Staat druckt keine Banknoten mehr.",
+        "Das Geld verliert an Kaufkraft, weil die Preise allgemein steigen.",
+        "Die Preise sinken über längere Zeit."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was geschah im Jahr 1923 in Deutschland?",
+      "options": [
+        "Alle Banken wurden geschlossen.",
+        "Die Zinsen fielen auf null.",
+        "Die Mark wurde durch den Euro ersetzt.",
+        "Die Preise stiegen so rasant, dass Brot Milliarden Mark kostete."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum ist Deflation problematisch?",
+      "options": [
+        "Käufer schieben Ausgaben auf, und Arbeitsplätze sind gefährdet.",
+        "Die Notenbank verliert ihre Aufgaben.",
+        "Das Geld wird zu leicht gefälscht.",
+        "Die Preise steigen zu schnell."
+      ],
+      "answer": 0
+    }
+  ]
+}

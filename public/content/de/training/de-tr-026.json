@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-026",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Demokratie im alten Athen",
+  "source": "self-written",
+  "text": "Im Stadtstaat Athen entwickelte sich im fünften Jahrhundert vor Christus eine politische Ordnung, die man als Demokratie bezeichnete, das heißt als Herrschaft des Volkes, und die für spätere Zeiten zum Vorbild wurde, obwohl sie sich von heutigen Demokratien in wesentlichen Punkten unterschied. Entscheidungen von allgemeiner Bedeutung wurden nicht von gewählten Vertretern getroffen, sondern von der Volksversammlung, an der jeder erwachsene Bürger teilnehmen und mit einfacher Mehrheit über Krieg und Frieden, Gesetze und Finanzen abstimmen durfte.\n\nDas Besondere an diesem System war der Grundsatz, dass viele Ämter nicht durch Wahl, sondern durch das Los besetzt wurden. Man ging davon aus, dass grundsätzlich jeder Bürger zur Regierung fähig sei und dass die Wahl Reichtum und Redekunst bevorzuge. Der Rat der Fünfhundert, der die Versammlung vorbereitete, setzte sich daher aus ausgelosten Mitgliedern zusammen, die nur ein Jahr amtierten. Lediglich militärische Führer, für die besondere Erfahrung nötig schien, wurden gewählt.\n\nAußerdem sah die Verfassung ein ungewöhnliches Instrument vor, das Scherbengericht. Einmal im Jahr konnten die Bürger darüber abstimmen, ob jemand, der zu mächtig geworden war und die Ordnung gefährdete, die Stadt für zehn Jahre verlassen musste. Der Name des Betroffenen wurde auf eine Tonscherbe geritzt, und wer die meisten Stimmen erhielt, wurde verbannt, ohne dass er sein Vermögen oder seine Ehre verlor.\n\nAllerdings bildete der Kreis der Berechtigten nur eine Minderheit der Bevölkerung. Frauen, Sklaven und zugewanderte Fremde waren von der politischen Teilhabe vollständig ausgeschlossen, und selbst unter den Männern hatten nur diejenigen das Bürgerrecht, deren Eltern bereits Bürger gewesen waren. Schätzungen zufolge durfte höchstens ein Fünftel der Einwohner mitbestimmen.\n\nGleichwohl blieb die athenische Erfahrung ein wichtiger Bezugspunkt. Philosophen wie Platon und Aristoteles diskutierten die Vor- und Nachteile der Volksherrschaft, und späteren Epochen diente sie als Beispiel dafür, dass sich Bürger selbst regieren können. Die moderne repräsentative Demokratie unterscheidet sich zwar erheblich, doch viele ihrer Begriffe stammen unmittelbar aus dem Griechischen.",
+  "questions": [
+    {
+      "q": "Was bedeutet das Wort Demokratie?",
+      "options": [
+        "Herrschaft eines Einzelnen",
+        "Herrschaft der Gesetze",
+        "Herrschaft der Reichen",
+        "Herrschaft des Volkes"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wer entschied in Athen über Krieg und Frieden?",
+      "options": [
+        "die Volksversammlung",
+        "die Feldherren allein",
+        "die Priester",
+        "ein gewählter König"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie wurden viele Ämter besetzt?",
+      "options": [
+        "durch Prüfung",
+        "durch das Los",
+        "durch Geldzahlung",
+        "durch Erbfolge"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was war das Scherbengericht?",
+      "options": [
+        "ein Wettkampf der Töpfer",
+        "eine Versammlung der Frauen",
+        "eine Abstimmung über die zehnjährige Verbannung eines Mächtigen",
+        "ein Gericht für Diebe"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wer war von der politischen Teilhabe ausgeschlossen?",
+      "options": [
+        "alle Männer über sechzig Jahren",
+        "Handwerker und Bauern",
+        "Soldaten und Kaufleute",
+        "Frauen, Sklaven und zugewanderte Fremde"
+      ],
+      "answer": 3
+    }
+  ]
+}

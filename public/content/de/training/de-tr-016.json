@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-016",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Die Jahreszeiten",
+  "source": "self-written",
+  "text": "Bei uns gibt es vier Jahreszeiten: Frühling, Sommer, Herbst und Winter. Jede hat ihr eigenes Wetter. Im Sommer ist es warm, und die Tage sind lang. Im Winter ist es kalt, und die Tage sind kurz. Viele Menschen glauben, dass die Erde im Sommer näher an der Sonne ist. Das stimmt nicht.\n\nDie Erde dreht sich einmal im Jahr um die Sonne. Sie braucht dafür etwa dreihundertfünfundsechzig Tage. Gleichzeitig dreht sie sich um sich selbst. Das dauert einen Tag und führt zu Tag und Nacht. Die Erdachse ist dabei ein wenig schief. Sie ist um etwa dreiundzwanzig Grad geneigt. Diese Neigung bleibt das ganze Jahr gleich.\n\nDie schiefe Achse hat eine wichtige Folge. Im Sommer ist der Nordpol der Erde der Sonne zugeneigt. Dann steht die Sonne bei uns hoch am Himmel. Ihre Strahlen treffen steil auf den Boden. Der Boden wird stark erwärmt. Im Winter ist es umgekehrt. Dann ist der Nordpol von der Sonne abgewandt. Die Sonne steht tief. Ihre Strahlen fallen flach auf die Erde und wärmen kaum.\n\nWenn bei uns Sommer ist, ist auf der Südhalbkugel Winter. In Australien feiert man also Weihnachten bei sommerlichem Wetter. Dort baden viele Menschen am Strand, während es bei uns schneit. Nahe dem Äquator gibt es kaum Jahreszeiten. Dort scheint die Sonne das ganze Jahr hoch am Himmel. Es ist immer warm, und es gibt nur Regenzeit und Trockenzeit.\n\nDie vier Jahreszeiten beginnen astronomisch an bestimmten Tagen. Am einundzwanzigsten Juni ist die Sommersonnenwende. Das ist der längste Tag des Jahres. Am einundzwanzigsten Dezember ist die Wintersonnenwende mit der längsten Nacht. Im März und im September sind Tag und Nacht ungefähr gleich lang. Man nennt diese Tage Tagundnachtgleiche.\n\nAuch die Natur richtet sich nach den Jahreszeiten. Im Frühling treiben die Bäume aus. Im Sommer reifen die Früchte. Im Herbst färben sich die Blätter bunt und fallen ab. Im Winter ruhen viele Pflanzen. Auch Tiere passen sich an. Manche halten Winterschlaf, andere ziehen in den Süden.",
+  "questions": [
+    {
+      "q": "Warum gibt es Jahreszeiten?",
+      "options": [
+        "Die Erde ist im Sommer näher an der Sonne.",
+        "Die Erdachse ist schief.",
+        "Der Mond verändert seine Bahn.",
+        "Die Sonne wird im Winter kleiner."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie lange braucht die Erde für einen Umlauf um die Sonne?",
+      "options": [
+        "genau einen Monat",
+        "einen Tag",
+        "etwa dreihundertfünfundsechzig Tage",
+        "etwa zehn Jahre"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie ist das Wetter in Australien zu Weihnachten?",
+      "options": [
+        "winterlich",
+        "sehr stürmisch",
+        "immer neblig",
+        "sommerlich"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wann ist der längste Tag des Jahres?",
+      "options": [
+        "am 21. Juni",
+        "am 21. März",
+        "am 21. Dezember",
+        "am 1. Januar"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was gibt es nahe dem Äquator statt der vier Jahreszeiten?",
+      "options": [
+        "nur Herbst und Winter",
+        "Regenzeit und Trockenzeit",
+        "nur Schnee und Eis",
+        "Tag und Nacht ohne Unterschied"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-009",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Die Geschichte der Post",
+  "source": "self-written",
+  "text": "Schon vor tausenden Jahren schickten Herrscher Nachrichten über weite Strecken. Das war nicht einfach. Es gab ja kein Telefon. Im Perserreich gab es um das Jahr 500 vor Christus ein Netz von Straßen mit Stationen, an denen Boten die Pferde wechselten. So gelangte eine Botschaft in wenigen Tagen durch ein riesiges Reich. Die Römer übernahmen die Idee und bauten sie zum Staatsdienst aus, der vor allem Befehle und Berichte beförderte. Für gewöhnliche Menschen war er nicht gedacht. Wer einen Brief schreiben wollte, musste selbst einen Boten finden.\n\nIm Mittelalter organisierten Klöster, Universitäten und Kaufleute eigene Boten. Eine Metzgerpost beförderte zum Beispiel Briefe im Wagen, wenn die Fleischer ohnehin durch das Land fuhren. Erst im Jahr 1490 baute die Familie Thurn und Taxis in Tirol einen regelmäßigen Reitdienst auf, der bald zu einem europäischen Unternehmen wurde. Die Boten bliesen in ein Posthorn. So machte unterwegs jeder Platz, und die Stationen wussten früh, dass Pferde gebraucht wurden.\n\nDas Wort Post stammt vom lateinischen positus, was so viel wie festgelegt oder aufgestellt bedeutet. Es erinnert an die festen Stationen, an denen die Reiter ihre Pferde wechselten. Auch heute noch steht das Posthorn als Zeichen für die Post auf Briefkästen und Gebäuden in vielen Ländern.\n\nLange mussten die Empfänger das Porto bezahlen, nicht die Absender. Das führte zu Streit, denn mancher verweigerte die Annahme eines Briefes, um das Geld zu sparen. Im Jahr 1840 führte der Engländer Rowland Hill deshalb ein neues System ein. Der Absender kaufte eine kleine Marke und klebte sie auf den Brief. Die erste Briefmarke der Welt, die Penny Black, zeigte das Bild von Königin Viktoria und kostete einen Penny. Das Verfahren war einfach und gerecht. Bald machte es die ganze Welt nach. In Bayern erschien schon 1849 die erste deutsche Briefmarke, der Schwarze Einser.\n\nIm neunzehnten Jahrhundert beschleunigten Eisenbahn und Dampfschiff die Zustellung enorm. Briefe wurden in Postwagen sortiert, noch während der Zug fuhr, und Pakete überquerten in wenigen Tagen den Ozean. 1874 gründeten über zwanzig Staaten in Bern den Weltpostverein. Seitdem gelten für den internationalen Postverkehr einheitliche Regeln, und ein Brief erreicht fast jeden Ort der Erde.\n\nHeute schreiben viele Menschen lieber Nachrichten am Bildschirm. Die Zahl der Briefe sinkt seit Jahren. Dafür wächst das Geschäft mit Paketen. Der Grund ist einfach: weil immer mehr Waren im Internet bestellt werden. Trotzdem hat der klassische Brief seinen Reiz behalten. Eine handgeschriebene Karte zeigt, dass jemand sich Zeit genommen hat, und sie lässt sich ein Leben lang aufbewahren.",
+  "questions": [
+    {
+      "q": "Was geschah an den Stationen im Perserreich?",
+      "options": [
+        "Die Briefe wurden gedruckt.",
+        "Die Straßen wurden gebaut.",
+        "Die Boten wechselten die Pferde.",
+        "Die Reiter bekamen neue Befehle vom König."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Für wen war der römische Staatsdienst vor allem gedacht?",
+      "options": [
+        "für die Familie des Kaisers",
+        "für alle Bürger der Stadt",
+        "für reisende Händler",
+        "für Befehle und Berichte der Herrscher"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was beförderte die Metzgerpost?",
+      "options": [
+        "Briefe im Wagen der Fleischer",
+        "Waren für das Militär",
+        "Pakete auf Schiffen",
+        "Nachrichten durch Brieftauben"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was bedeutet das lateinische Wort positus?",
+      "options": [
+        "Pferd und Wagen",
+        "festgelegt oder aufgestellt",
+        "schnell und sicher",
+        "Brief und Bote"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum wurde die Briefmarke eingeführt?",
+      "options": [
+        "Die Briefe gingen oft verloren.",
+        "Die Boten wollten mehr Lohn.",
+        "Viele Empfänger verweigerten die Annahme, um das Porto zu sparen.",
+        "Das Papier wurde zu teuer."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was zeigte die Penny Black?",
+      "options": [
+        "den Postboten",
+        "das Bild eines Pferdes",
+        "ein Posthorn",
+        "Königin Viktoria"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was beschleunigte im neunzehnten Jahrhundert die Zustellung?",
+      "options": [
+        "Eisenbahn und Dampfschiff",
+        "Brieftauben und Pferde",
+        "Flugzeug und Auto",
+        "Telefon und Radio"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was wächst heute trotz sinkender Briefzahlen?",
+      "options": [
+        "der Preis der Briefmarken",
+        "das Geschäft mit Paketen",
+        "die Zahl der Postboten zu Pferd",
+        "die Nachfrage nach Postkutschen"
+      ],
+      "answer": 1
+    }
+  ]
+}

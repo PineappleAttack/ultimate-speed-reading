@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-025",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Aufklärung und das eigene Denken",
+  "source": "self-written",
+  "text": "Das achtzehnte Jahrhundert gilt in der europäischen Geistesgeschichte als das Zeitalter der Aufklärung, in dem sich eine breite Bewegung gegen den Glauben an überlieferte Autoritäten wandte und stattdessen die Vernunft zum Maßstab des Urteilens erhob. Philosophen, Naturforscher und Schriftsteller versuchten, gesellschaftliche Verhältnisse, religiöse Vorstellungen und politische Ordnungen auf ihre Begründung hin zu prüfen, und sie verlangten, dass nichts als wahr gelten dürfe, nur weil es seit jeher so behauptet worden sei.\n\nDer Königsberger Philosoph Immanuel Kant fasste diesen Anspruch im Jahr 1784 in einer berühmten Formel zusammen: Aufklärung sei der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit. Unmündigkeit bedeute das Unvermögen, sich des eigenen Verstandes ohne Leitung eines anderen zu bedienen. Selbstverschuldet sei sie, wenn die Ursache nicht im Mangel des Verstandes, sondern in der Bequemlichkeit und der Feigheit liege, ihn ohne fremde Anleitung zu gebrauchen. Sein Wahlspruch lautete deshalb: Habe Mut, dich deines eigenen Verstandes zu bedienen.\n\nDie Folgen dieser Haltung reichten weit über die Philosophie hinaus. In der Wissenschaft setzte sich die Überzeugung durch, dass Naturerscheinungen durch Beobachtung und Experiment erklärt werden können, nicht durch Berufung auf göttliche Eingriffe. Die Verbreitung von Zeitschriften, Lesegesellschaften und Enzyklopädien ermöglichte einem wachsenden bürgerlichen Publikum die Teilnahme an öffentlichen Debatten. Zugleich forderten Denker wie Montesquieu und Rousseau eine Neuordnung des Staates, in der die Herrschaft durch Gesetze begrenzt und die Rechte des Einzelnen geschützt würden.\n\nAllerdings blieb die Bewegung nicht unwidersprochen. Kritiker warfen den Aufklärern vor, einen übertriebenen Glauben an den Fortschritt zu hegen und die Bedeutung von Gefühl, Tradition und Religion zu unterschätzen. Die Epoche der Romantik reagierte darauf mit einer Hinwendung zu Natur, Einbildungskraft und Geschichte. Auch im zwanzigsten Jahrhundert stellten Philosophen die Frage, ob die Vernunft selbst zum Werkzeug der Herrschaft werden könne, wenn sie ausschließlich auf Nützlichkeit und Berechenbarkeit zielt.\n\nTrotz solcher Einwände prägen die Grundgedanken der Aufklärung bis heute die Verfassungen, Schulen und Wissenschaften der demokratischen Staaten. Meinungsfreiheit, Religionsfreiheit und die Gleichheit vor dem Gesetz gehören zu ihrem Erbe, und jede Generation muss von Neuem entscheiden, wie sie damit umgeht.",
+  "questions": [
+    {
+      "q": "In welchem Jahrhundert fand die Aufklärung statt?",
+      "options": [
+        "im zwölften Jahrhundert",
+        "im zwanzigsten Jahrhundert",
+        "im achtzehnten Jahrhundert",
+        "im sechzehnten Jahrhundert"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was erhob die Aufklärung zum Maßstab des Urteilens?",
+      "options": [
+        "das Gefühl",
+        "die Religion",
+        "die Tradition",
+        "die Vernunft"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Worin sieht Kant die Ursache der selbstverschuldeten Unmündigkeit?",
+      "options": [
+        "in Bequemlichkeit und Feigheit",
+        "im Mangel an Büchern",
+        "in staatlicher Zensur",
+        "in fehlender Schulbildung"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Welche Folge hatte die Aufklärung für die Wissenschaft?",
+      "options": [
+        "Man berief sich stärker auf göttliche Eingriffe.",
+        "Naturerscheinungen wurden durch Beobachtung und Experiment erklärt.",
+        "Wissenschaft blieb allein den Klöstern vorbehalten.",
+        "Die Forschung wurde verboten."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie reagierte die Romantik auf die Aufklärung?",
+      "options": [
+        "mit einer Abwendung von der Literatur",
+        "mit einer Forderung nach mehr Technik",
+        "mit einer Hinwendung zu Natur, Einbildungskraft und Geschichte",
+        "mit einer Rückkehr zur Zensur"
+      ],
+      "answer": 2
+    }
+  ]
+}
