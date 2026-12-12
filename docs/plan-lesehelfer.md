@@ -20,6 +20,19 @@ All aids reuse existing engines; speed and style are adjustable live (reuse `liv
 | Column mode | R5 (`params.column`) | Narrow centred column to cut eye travel. |
 | Plain reader | `TimedReader.vue` | No aid, only reading settings and progress. Doubles as the baseline for the speed gain. |
 
+**Mode selection:** the reader has a mode switcher (segmented control, keys `1` to `6`), so the user can change the mode at any time without losing the position (position is a word index, shared by all modes). The last mode and its options (speed, chunk size, highlight width) are remembered in settings, per mode for speed and chunk size, plus a global default mode. The library can also remember the last mode per text.
+
+Modes offered (first release):
+
+1. **Plain** (no aid, normal scrolling text).
+2. **One word at a time** (RSVP, optional ORP highlight).
+3. **Chunks** (2 to 4 words, chosen by the user).
+4. **Pacer bar** (line by line, bar over the full text).
+5. **Word highlight** (1 to 3 words are highlighted in the running text, the rest stays visible; softer than the bar).
+6. **Column mode** (narrow column, can be combined with pacer or highlight).
+
+Later ideas, not in the first release: bionic-style bold word beginnings, fade of already-read lines, two-line RSVP ("previous and next word" faintly visible), metronome tick.
+
 Common controls: play/pause, speed, chunk size, rewind by sentence or paragraph, jump via a progress bar and chapter list (epub), "ramp up" (start 20 percent slower, reach the target in about 30 s).
 Not in scope: subvocalization breaker (R6, needs audio and a task), anything flashing.
 
@@ -29,7 +42,7 @@ New pure module `src/core/import/` (no DOM, fully unit-testable). Output is alwa
 
 - **Paste:** textarea, normalise line breaks, collapse hyphenation at line ends (`-\n` followed by lowercase), keep blank lines as paragraphs. Title defaults to the first words.
 - **.txt:** read as `ArrayBuffer`, detect BOM (UTF-8, UTF-16 LE/BE), try strict UTF-8 via `TextDecoder('utf-8', { fatal: true })`, fall back to `windows-1252` (typical for old German files). Show a "wrong characters?" switch to retry with another encoding.
-- **.epub:** it is a zip of XHTML. Parse client-side: unzip (small dependency such as `fflate`, lazy-loaded so the main bundle does not grow), read `META-INF/container.xml`, then the OPF (metadata, manifest, spine), then each spine item with `DOMParser`. Take text from `p, h1-h6, li, blockquote`, skip `script, style, nav`, and use the nav/NCX for chapter titles. Never insert epub HTML into the page (text only), so no XSS. Refuse DRM-protected files (`encryption.xml` with non-font entries) with a clear message. Images, footnote layout and tables are dropped.
+- **.epub (second release, not in v1):** it is a zip of XHTML. Parse client-side: unzip (small dependency such as `fflate`, lazy-loaded so the main bundle does not grow), read `META-INF/container.xml`, then the OPF (metadata, manifest, spine), then each spine item with `DOMParser`. Take text from `p, h1-h6, li, blockquote`, skip `script, style, nav`, and use the nav/NCX for chapter titles. Never insert epub HTML into the page (text only), so no XSS. Refuse DRM-protected files (`encryption.xml` with non-font entries) with a clear message. Images, footnote layout and tables are dropped.
 - **Limits:** file size 20 MB, unzipped epub 100 MB (zip-bomb guard), text 2 million characters (about 350k words) per document. Parse in a Web Worker for files over about 1 MB so the UI stays responsive, with a progress indicator. Errors are German and specific ("Datei ist kein gültiges EPUB", "DRM-geschützt").
 - **Language:** guess `de` or `en` from stopwords (used for `lang` attribute and hyphenation). Can be changed by the user.
 - **Not now:** PDF (layout extraction is unreliable), URLs (needs network, breaks "offline and private"), `.docx`.
@@ -48,10 +61,10 @@ IndexedDB, same database `speedr`, **`DB_VERSION` 2** (new migration block `oldV
 
 - `texts` store: `{ id, title, lang, source, addedAt, wordCount, chapters }`, index on `addedAt`. Large bodies live here, never in localStorage.
 - `readingProgress` store: `{ textId, chapter, wordIndex, wpm, mode, updatedAt, wordsRead, msRead }`. Written throttled (about every 5 s and on pause or leave). Position is stored as a word index, which is stable across font and window changes.
-- Settings (localStorage, `settings.js`): add `helperMode`, `helperWpm`, `helperChunk`, `helperRamp`, `helperBreakMin`. Reader font, size, theme, line height and column width are reused as they are.
+- Settings (localStorage, `settings.js`): add `helperMode` (last used mode: `plain|rsvp|chunks|pacer|highlight|column`), `helperWpm`, `helperChunk`, `helperRamp`, `helperBreakMin`; speed and chunk size are stored per mode (for example `helperWpm: { rsvp: 300, chunks: 350, pacer: 300 }`) and merged over defaults like all other settings. Reader font, size, theme, line height and column width are reused as they are.
 - `createResultStore` gets `addText`, `listTexts`, `getText`, `deleteText`, `getProgress`, `saveProgress`, with the same in-memory fallback when IndexedDB is blocked (then the UI says "texts are lost when you close the tab").
 - Quota: warn above about 50 MB total, show size per text in the library, handle `QuotaExceededError` with a clear message.
-- Reading sessions from the Lesehelfer are saved as lightweight **helper sessions** (words, minutes, avg WPM), separate from `results`, so Transfer WPM and the radar chart stay clean. Daily goal minutes may count them (open question).
+- Reading sessions from the Lesehelfer are saved as lightweight **helper sessions** (words, minutes, avg WPM), separate from `results`, so Transfer WPM and the radar chart stay clean. They do **not** count toward the daily goal, streak or any KPI (decided).
 
 ## 6. UI and navigation
 
@@ -86,13 +99,13 @@ IndexedDB, same database `speedr`, **`DB_VERSION` 2** (new migration block `oldV
 | --- | --- | --- |
 | 12 | **Foundations:** `texts` and `readingProgress` stores (DB v2), store API with memory fallback, settings keys, i18n skeleton, route and nav entry | S |
 | 13 | **Paste and .txt import**, library view, plain reader with progress and resume | M |
-| 14 | **RSVP and chunk mode** in the Lesehelfer (extract the player from `RsvpReading.vue` into a shared component without quiz), live speed, rewind, ramp-up | M |
-| 15 | **Pacer and column mode** (extract from `PacerReading.vue`), reduced motion, a11y pass | M |
-| 16 | **.epub import** (lazy `fflate`, worker, chapters, DRM and size guards) | M to L |
+| 14 | **Mode framework and RSVP and chunk mode**: reader shell with mode switcher and remembered mode in settings; RSVP and chunks in the Lesehelfer (extract the player from `RsvpReading.vue` into a shared component without quiz), live speed, rewind, ramp-up | M |
+| 15 | **Pacer, word highlight and column mode** (extract from `PacerReading.vue`), reduced motion, a11y pass | M |
+| 16 | **.epub import, second release** (lazy `fflate`, worker, chapters, DRM and size guards) | M to L |
 | 17 | **Privacy and data:** export opt-in, delete-all, privacy page text, quota messages, break reminders, speed note | S |
 | 18 | **Polish and release checks:** e2e suite, Lighthouse, real-device checks (iOS Safari, Android Chrome), single-file build check, README update | S to M |
 
-Phases 13 to 15 already give a usable v1 for paste and txt. Phase 16 can ship separately.
+Release 1 is phases 12 to 15, 17 and 18 (paste and `.txt`, all modes). Release 2 is phase 16 (`.epub`) plus its tests and privacy text. Phase 17 and 18 are written so they can be re-run for release 2.
 
 ## 10. Risks
 
@@ -104,11 +117,18 @@ Phases 13 to 15 already give a usable v1 for paste and txt. Phase 16 can ship se
 - **Copyright perception:** only local use; no sharing or cloud, stated on the privacy page.
 - **Scope creep** into a full e-reader (highlights, search, sync). Explicitly out of scope.
 
-## 11. Open questions
+## 11. Decisions and open questions
 
-1. Should Lesehelfer minutes count towards the daily goal and streak? (Default proposal: yes for the goal, no for the KPIs.)
-2. Should the speed gain be shown, for example "your plain reading vs your aided reading"? It would need an optional comprehension check, which this plan leaves out.
-3. German only for ORP and hyphenation rules, or also English texts from day one? (Proposal: both are read fine, hyphenation handling stays language-neutral.)
-4. Text storage cap per user (50 MB warning only, or a hard limit)?
-5. Is epub in v1 of the mode, or a follow-up after paste and txt?
-6. Include texts in the JSON backup by default for users who have only a few short texts?
+Settled:
+
+- Reading time in the Lesehelfer does **not** count toward the daily goal or streak (was question 1).
+- `.epub` import moves to the **second release**; release 1 is paste and `.txt` (was question 5).
+- Reading modes are user-selectable in the reader, switchable at any time and remembered in settings (new requirement, section 2).
+
+Still open:
+
+1. Show a speed gain such as "plain reading vs aided reading"? It would need an optional comprehension check, which this plan leaves out.
+2. German only for ORP and hyphenation rules, or also English texts from day one? (Proposal: both are read fine, hyphenation handling stays language-neutral.)
+3. Text storage cap per user (50 MB warning only, or a hard limit)?
+4. Include texts in the JSON backup by default for users who have only a few short texts?
+5. Which of the "later ideas" modes (bionic, fade, two-line RSVP, metronome) are worth a follow-up?
