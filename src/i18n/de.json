@@ -181,7 +181,11 @@
     "targets": "Anzahl (eingegeben / tatsächlich)",
     "letters": "Richtige Buchstaben",
     "sums": "Richtige Rechnungen",
-    "pairs": "Richtige Paare"
+    "pairs": "Richtige Paare",
+    "gapsRight": "Richtige Richtungen",
+    "boxes": "Richtige Kästchen",
+    "places": "Richtige Orte",
+    "pairsOrdered": "Richtig geordnete Wortpaare"
   },
   "ex": {
     "r1": {
@@ -295,6 +299,30 @@
     "m11": {
       "title": "Muster merken",
       "instructions": "Auf einem Raster leuchten einige Felder kurz auf. Danach tippst du genau diese Felder an und bestätigst. Falsch angetippte Felder ziehen Punkte ab. Das Raster wird mit den Stufen größer."
+    },
+    "e12": {
+      "title": "Uhrsprünge",
+      "instructions": "Auf einem Zifferblatt springt eine Markierung von Zahl zu Zahl, jedes Mal um ein bis drei Stellen vor oder zurück. Folge ihr nur mit den Augen. Wenn sie stehen bleibt, tippst du die Zahl an, auf der sie zuletzt war. Ein Nachbarfeld gibt halbe Punkte."
+    },
+    "e13": {
+      "title": "Lückenring",
+      "instructions": "Schau auf die Mitte. Ein Ring erscheint kurz und hat an einer Seite eine Lücke. Wähle, wohin die Lücke zeigt, mit den Pfeiltasten oder den Knöpfen. Mit den Stufen wird der Ring kleiner und die Anzeige kürzer."
+    },
+    "e14": {
+      "title": "Doppelaufgabe",
+      "instructions": "Schau auf die Mitte. Dort erscheint kurz ein Kreis oder ein Quadrat, und am Rand sitzt auf einem von acht Strahlen ein Stern. Gib danach beides an: die Form in der Mitte und die Stelle des Sterns."
+    },
+    "m12": {
+      "title": "Kästchen aktualisieren",
+      "instructions": "Mehrere Kästchen haben zu Beginn eine Zahl. Danach werden Änderungen angesagt, zum Beispiel „B +3“. Rechne im Kopf mit und gib am Ende die neuen Zahlen aller Kästchen ein."
+    },
+    "m13": {
+      "title": "Orte merken",
+      "instructions": "Auf einem Raster stehen Gegenstände an festen Plätzen. Merke dir, wo was liegt. Danach wird dir ein Gegenstand genannt und du tippst auf den Platz, an dem er stand."
+    },
+    "m14": {
+      "title": "Reihenfolge merken",
+      "instructions": "Wörter erscheinen nacheinander. Danach siehst du sie durcheinander und tippst sie in der Reihenfolge an, in der sie erschienen sind. Gewertet wird, wie viele Wortpaare du in die richtige Reihenfolge gebracht hast."
     }
   },
   "r1": {
@@ -578,5 +606,52 @@
     "ready": "Gleich leuchten Felder auf.",
     "choose": "Tippe die Felder an, die geleuchtet haben ({n} Stück).",
     "confirm": "Bestätigen"
+  },
+  "clock": {
+    "round": "Runde {n} von {total}",
+    "stage": "Ein Zifferblatt mit zwölf Zahlen. Eine Markierung springt von Zahl zu Zahl. Diese Übung ist rein visuell.",
+    "place": "Zahl {n}",
+    "instruction": "Folge der Markierung mit den Augen und merke dir, wo sie zuletzt war.",
+    "choose": "Auf welcher Zahl blieb die Markierung stehen?"
+  },
+  "gap": {
+    "instruction": "Schau auf die Mitte. Gleich erscheint kurz ein Ring mit einer Lücke.",
+    "stage": "Ein Ring mit einer Lücke erscheint kurz in der Mitte. Diese Übung ist rein visuell.",
+    "which": "Wohin zeigt die Lücke?",
+    "dir": {
+      "up": "Oben",
+      "right": "Rechts",
+      "down": "Unten",
+      "left": "Links"
+    }
+  },
+  "double": {
+    "instruction": "Schau auf das Kreuz. Gleich erscheinen kurz eine Form in der Mitte und ein Stern am Rand.",
+    "stage": "Eine Form in der Mitte und ein Stern auf einem von acht Strahlen. Diese Übung ist rein visuell.",
+    "shapeQ": "Welche Form war in der Mitte?",
+    "circle": "Kreis",
+    "square": "Quadrat",
+    "choose": "Tippe außerdem die Stelle des Sterns an.",
+    "confirm": "Bestätigen"
+  },
+  "updating": {
+    "start": "Merke dir die Zahlen in den Kästchen.",
+    "change": "Änderung",
+    "ask": "Welche Zahl steht jetzt in jedem Kästchen?",
+    "box": "Kästchen {name}",
+    "submit": "Auswerten"
+  },
+  "places": {
+    "study": "Merke dir, wo die Gegenstände stehen.",
+    "stage": "Ein Raster aus Feldern, auf denen Gegenstände standen.",
+    "where": "Wo stand: {name}?",
+    "cell": "Feld Zeile {row}, Spalte {col}"
+  },
+  "order": {
+    "ask": "Tippe die Wörter in der Reihenfolge an, in der sie erschienen sind.",
+    "yours": "Deine Reihenfolge",
+    "left": "Noch nicht gewählte Wörter",
+    "undo": "Zurück",
+    "submit": "Auswerten"
   }
 }

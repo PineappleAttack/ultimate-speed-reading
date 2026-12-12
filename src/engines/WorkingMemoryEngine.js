@@ -107,3 +107,90 @@ export function buildPatterns(seed, { rounds, size, cells }) {
 }
 
 export { scoreSetRecall as scorePattern, meanScore };
+
+const BOX_NAMES = ['A', 'B', 'C', 'D'];
+
+/**
+ * Updating task (M12): boxes hold numbers, then a series of changes is announced.
+ * Values stay between 0 and 20 so no sum is negative.
+ * @param {number} seed
+ * @param {{ boxes:number, updates:number }} cfg
+ * @returns {{ names:string[], start:number[], updates:{ box:number, delta:number }[], final:number[] }}
+ */
+export function buildUpdating(seed, { boxes, updates }) {
+  const r = createRandom(seed);
+  const start = Array.from({ length: boxes }, () => r.int(2, 9));
+  const values = [...start];
+  const list = [];
+  for (let i = 0; i < updates; i += 1) {
+    let box;
+    do { box = r.int(0, boxes - 1); } while (box === list.at(-1)?.box);
+    const options = [-4, -3, -2, -1, 1, 2, 3, 4].filter((d) => values[box] + d >= 0 && values[box] + d <= 20);
+    const delta = r.pick(options);
+    values[box] += delta;
+    list.push({ box, delta });
+  }
+  return { names: BOX_NAMES.slice(0, boxes), start, updates: list, final: values };
+}
+
+/** @param {number[]} final @param {(string|number|null|undefined)[]} entered */
+export function scoreUpdating(final, entered) {
+  const correct = final.filter((v, i) => Number.parseInt(String(entered[i] ?? ''), 10) === v).length;
+  return { correct, total: final.length };
+}
+
+const OBJECTS = [
+  'Apfel', 'Brille', 'Kerze', 'Schlüssel', 'Tasse', 'Uhr', 'Buch', 'Lampe', 'Schere', 'Stift', 'Schuh', 'Ball',
+  'Hammer', 'Mütze', 'Gabel', 'Kamm',
+];
+
+/**
+ * Objects placed on distinct cells of a grid (M13).
+ * @param {number} seed
+ * @param {{ rows:number, cols:number, objects:number }} cfg
+ * @returns {{ name:string, cell:number }[]}
+ */
+export function buildPlacements(seed, { rows, cols, objects }) {
+  const r = createRandom(seed);
+  const names = r.shuffle(OBJECTS).slice(0, objects);
+  const cells = r.shuffle(Array.from({ length: rows * cols }, (_, i) => i)).slice(0, objects);
+  return names.map((name, i) => ({ name, cell: cells[i] }));
+}
+
+const WORDS = [
+  'Brücke', 'Wolke', 'Garten', 'Fenster', 'Pferd', 'Zucker', 'Spiegel', 'Insel', 'Wagen', 'Kirche', 'Teller', 'Hafen',
+  'Nebel', 'Löwe', 'Salat', 'Turm', 'Wiese', 'Anker', 'Fisch', 'Trommel',
+];
+
+/**
+ * A list to remember in order, and the order in which it is shown for answering (M14).
+ * @param {number} seed
+ * @param {number} count
+ * @returns {{ words:string[], shuffled:string[] }}
+ */
+export function buildOrderList(seed, count) {
+  const r = createRandom(seed);
+  const words = r.shuffle(WORDS).slice(0, count);
+  let shuffled = r.shuffle(words);
+  if (count > 1 && shuffled.every((w, i) => w === words[i])) shuffled = [...shuffled.slice(1), shuffled[0]];
+  return { words, shuffled };
+}
+
+/**
+ * Pairwise order accuracy (normalised Kendall): the share of word pairs the person put in
+ * the right relative order. A random order gives about 0.5, a perfect one gives 1.
+ * @param {string[]} words correct order
+ * @param {string[]} answer the person's order, may be incomplete
+ */
+export function scoreOrder(words, answer) {
+  const pos = new Map(answer.map((w, i) => [w, i]));
+  let right = 0;
+  let pairs = 0;
+  for (let i = 0; i < words.length; i += 1) {
+    for (let j = i + 1; j < words.length; j += 1) {
+      pairs += 1;
+      if (pos.has(words[i]) && pos.has(words[j]) && pos.get(words[i]) < pos.get(words[j])) right += 1;
+    }
+  }
+  return { right, pairs, accuracy: pairs ? right / pairs : 0 };
+}

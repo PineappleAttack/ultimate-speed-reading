@@ -190,6 +190,23 @@ function lineSet(d, raw) {
     case 'memory-names': return [
       { label: t('res.pairs'), value: `${raw.correct} / ${raw.total}` },
     ];
+    case 'eye-clock':
+    case 'eye-double': return [
+      { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
+    ];
+    case 'eye-gap': return [
+      { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
+      { label: t('res.gapsRight'), value: `${raw.correct} / ${raw.trials}` },
+    ];
+    case 'memory-updating': return [
+      { label: t('res.boxes'), value: `${raw.correct} / ${raw.total}` },
+    ];
+    case 'memory-places': return [
+      { label: t('res.places'), value: `${raw.correct} / ${raw.total}` },
+    ];
+    case 'memory-order': return [
+      { label: t('res.pairsOrdered'), value: `${raw.right} / ${raw.pairs}` },
+    ];
     default: return [];
   }
 }

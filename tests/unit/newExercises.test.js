@@ -129,8 +129,8 @@ describe('registry entries for the six new exercises', () => {
       expect(e).toMatchObject({ scored: true, adaptive: true, flashing: false, content: null });
       for (let l = e.minLevel; l <= e.maxLevel; l++) expect(() => e.paramsForLevel(l)).not.toThrow();
     }
-    expect(exercises.filter((e) => e.category === 'eye')).toHaveLength(11);
-    expect(exercises.filter((e) => e.category === 'memory')).toHaveLength(11);
+    expect(exercises.filter((e) => e.category === 'eye')).toHaveLength(14);
+    expect(exercises.filter((e) => e.category === 'memory')).toHaveLength(14);
   });
   it('score between 0 and 100 on the anchors', () => {
     expect(scoreRun(getExercise('eye-search'), { accuracy: 1 })).toBe(100);
