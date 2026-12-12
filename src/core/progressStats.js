@@ -1,6 +1,8 @@
 /** Pure helpers for the dashboard and statistics. Kept free of Vue so they are easy to test. */
 
-export const DAY_MS = 86400000;
+import { DAY_MS } from './time.js';
+
+export { DAY_MS };
 export const BACKUP_REMINDER_DAYS = 14;
 
 /**

@@ -4,6 +4,7 @@ import { createResultStore, loadJson, saveJson, removeKey, buildExport } from '@
 import { stepStaircase } from '@/core/staircase.js';
 import { useSettingsStore } from './settings.js';
 import { exercises } from '@/exercises/registry.js';
+import { DAY_MS, dayKey, totalMinutes } from '@/core/time.js';
 import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction } from '@/core/progressStats.js';
 
 /** Daily limit for eye exercises in minutes. */
@@ -11,12 +12,8 @@ export const EYE_DAILY_LIMIT_MIN = 10;
 
 const LEVELS_KEY = 'speedr.levels.v1';
 export const APP_VERSION = '0.1.0';
-const DAY = 86400000;
-
-export const dayKey = (ts) => {
-  const d = new Date(ts);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
+/** The weekly reading test is due after this long. */
+const WEEKLY_TEST_INTERVAL_MS = 7 * DAY_MS;
 
 export const useProgressStore = defineStore('progress', () => {
   const store = createResultStore();
@@ -71,25 +68,28 @@ export const useProgressStore = defineStore('progress', () => {
     const days = new Set(results.value.map((r) => dayKey(r.timestamp)));
     let n = 0;
     let t = Date.now();
-    if (!days.has(dayKey(t))) t -= DAY; // today may still be open
-    while (days.has(dayKey(t))) { n += 1; t -= DAY; }
+    if (!days.has(dayKey(t))) t -= DAY_MS; // today may still be open
+    while (days.has(dayKey(t))) { n += 1; t -= DAY_MS; }
     return n;
   });
 
+  function resultsFromToday() {
+    const today = dayKey(Date.now());
+    return results.value.filter((r) => dayKey(r.timestamp) === today);
+  }
+
   const todayMinutes = computed(() => {
-    const k = dayKey(Date.now());
-    return results.value.filter((r) => dayKey(r.timestamp) === k).reduce((s, r) => s + r.durationMs, 0) / 60000;
+    return totalMinutes(resultsFromToday());
   });
 
   const todayEyeMinutes = computed(() => {
-    const k = dayKey(Date.now());
     const eyeIds = new Set(exercises.filter((e) => e.category === 'eye').map((e) => e.id));
-    return results.value.filter((r) => eyeIds.has(r.exerciseId) && dayKey(r.timestamp) === k).reduce((s, r) => s + r.durationMs, 0) / 60000;
+    return totalMinutes(resultsFromToday().filter((r) => eyeIds.has(r.exerciseId)));
   });
 
   const weeklyTestDue = computed(() => {
     const last = forExercise('reading-normal').at(-1);
-    return !last || Date.now() - last.timestamp > 7 * DAY;
+    return !last || Date.now() - last.timestamp > WEEKLY_TEST_INTERVAL_MS;
   });
 
   const categoryScores = computed(() => categoryAverages(results.value, exercises));
