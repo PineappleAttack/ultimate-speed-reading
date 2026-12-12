@@ -4,12 +4,14 @@ import BaseButton from '@/components/common/BaseButton.vue';
 import { buildFixationStream } from '@/engines/ScanEngine.js';
 import { countAccuracy } from '@/engines/MovingTargetEngine.js';
 import { createScheduler, playTimeline } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { items, intervalMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
@@ -20,6 +22,7 @@ const DRIFTERS = [
 const reduced = useReducedMotion();
 const stream = buildFixationStream(props.seed, { items: props.params.items });
 const sched = createScheduler();
+bindSpeed(props, sched);
 const phase = ref('watch');
 const idx = ref(0);
 const answer = ref('');

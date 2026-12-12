@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import { lissajous, lemniscate, attentionEvents, scoreAttention } from '@/engines/MovingTargetEngine.js';
 import { createClock } from '@/core/useClock.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useKeyboard } from '@/core/useKeyboard.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 
@@ -10,17 +11,19 @@ const props = defineProps({
   params: { type: Object, required: true }, // { path, omega, durationMs, events, flipEveryMs? }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const WINDOW = 1500;
 const reduced = useReducedMotion();
 const clock = createClock();
+bindSpeed(props, clock);
 const stage = ref(null);
 const pos = ref({ x: 0, y: 0 });
 const alert = ref(false);
 const feedback = ref('');
-const speed = computed(() => (reduced.value ? 0.6 : 1));
+const calm = computed(() => (reduced.value ? 0.6 : 1));
 const events = attentionEvents(props.seed, props.params.durationMs, props.params.events);
 const presses = [];
 const hitIdx = new Set();
@@ -34,7 +37,7 @@ function frame() {
   raf = requestAnimationFrame(frame);
   if (clock.paused || done) return;
   const t = clock.elapsed();
-  const pose = pathFn(t * speed.value, { omega: props.params.omega, flipEveryMs: props.params.flipEveryMs });
+  const pose = pathFn(t * calm.value, { omega: props.params.omega, flipEveryMs: props.params.flipEveryMs });
   pos.value = { x: pose.x * (size.w / 2 - 40), y: pose.y * (size.h / 2 - 40) };
   alert.value = events.some((e, i) => t >= e && t < e + WINDOW && !hitIdx.has(i));
   emit('progress', Math.min(1, t / props.params.durationMs));

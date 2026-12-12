@@ -1,22 +1,31 @@
 /**
  * A clock that stops while paused. `elapsed()` returns ms since start without pause time.
+ * `setRate` changes how fast it runs (1 = real time); time already counted is kept.
  * @param {() => number} [now]
  */
 export function createClock(now = () => performance.now()) {
-  let start = now();
-  let pausedAt = null;
-  let pausedTotal = 0;
+  let acc = 0; // clock time gathered before `last`
+  let last = now();
+  let rate = 1;
+  let isPaused = false;
+  const sync = () => { const t = now(); if (!isPaused) acc += (t - last) * rate; last = t; };
   return {
     elapsed() {
-      return (pausedAt ?? now()) - start - pausedTotal;
+      return isPaused ? acc : acc + (now() - last) * rate;
     },
     pause() {
-      if (pausedAt === null) pausedAt = now();
+      if (isPaused) return;
+      sync();
+      isPaused = true;
     },
     resume() {
-      if (pausedAt !== null) { pausedTotal += now() - pausedAt; pausedAt = null; }
+      if (!isPaused) return;
+      last = now();
+      isPaused = false;
     },
-    restart() { start = now(); pausedAt = null; pausedTotal = 0; },
-    get paused() { return pausedAt !== null; },
+    setRate(r) { sync(); rate = r; },
+    restart() { acc = 0; last = now(); isPaused = false; },
+    get rate() { return rate; },
+    get paused() { return isPaused; },
   };
 }

@@ -38,6 +38,7 @@ const clock = computed(() => {
       <BaseButton variant="danger" @click="askAbort">{{ $t('exercise.abort') }}</BaseButton>
     </div>
     <BaseProgressBar :value="progress" :label="$t('exercise.progress')" />
+    <div v-if="$slots.tools" class="shell__tools"><slot name="tools" /></div>
     <div class="shell__stage">
       <slot />
       <div v-if="paused && confirming" class="shell__pause" role="alertdialog" :aria-label="$t('exercise.abortTitle')">
@@ -65,6 +66,7 @@ const clock = computed(() => {
 .shell__bar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
 .shell__title { flex: 1; margin: 0; font-weight: 700; }
 .shell__clock { margin: 0; color: var(--c-ink-soft); }
+.shell__tools { margin-top: var(--space-3); }
 .shell__stage { position: relative; min-height: 60vh; margin-top: var(--space-4); }
 .shell__pause {
   position: absolute; inset: 0; background: var(--c-paper); z-index: 5;

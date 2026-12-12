@@ -56,7 +56,7 @@ export const useProgressStore = defineStore('progress', () => {
   }
 
   const forExercise = (id) => results.value.filter((r) => r.exerciseId === id);
-  const best = (id) => forExercise(id).reduce((m, r) => Math.max(m, r.progressScore ?? 0), 0);
+  const best = (id) => forExercise(id).filter((r) => r.raw?.assisted !== true).reduce((m, r) => Math.max(m, r.progressScore ?? 0), 0);
 
   /** Valid R1 runs: text not repeated, comprehension passed. */
   const baselineRuns = computed(() => forExercise('reading-normal').filter((r) => !r.repeated && r.passed));

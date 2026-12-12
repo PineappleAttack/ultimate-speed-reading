@@ -1,3 +1,5 @@
+import { scaleMs } from './eyeSpeed.js';
+
 /**
  * Scheduler that plans events at absolute target times (start + n * interval),
  * never by chaining setTimeout calls, so errors do not add up.
@@ -17,6 +19,7 @@ export function createScheduler(env = {}) {
   let maxJitter = 0;
   let sumJitter = 0;
   let fired = 0;
+  let rate = 1;
 
   function arm(item) {
     item.id = setTimer(() => {
@@ -40,10 +43,26 @@ export function createScheduler(env = {}) {
         pending = pending.filter((p) => p !== item);
       };
     },
-    /** Run `fn` after `ms`. */
+    /** Run `fn` after `ms` of exercise time, i.e. `ms / rate` real time. */
     after(ms, fn) {
-      return this.at(now() + ms, fn);
+      return this.at(now() + scaleMs(ms, rate), fn);
     },
+    /**
+     * Change the speed (1 = as planned). What is still pending is rescaled from now on;
+     * a step already under way is never cut shorter than the 400 ms floor.
+     */
+    setRate(r) {
+      if (r === rate) return;
+      const ratio = r / rate;
+      const ref = paused ? pausedAt : now();
+      pending.forEach((p) => {
+        if (!paused) clearTimer(p.id);
+        p.at = ref + scaleMs(Math.max(0, p.at - ref), ratio);
+        if (!paused) arm(p);
+      });
+      rate = r;
+    },
+    get rate() { return rate; },
     pause() {
       if (paused) return;
       paused = true;
@@ -83,7 +102,7 @@ export function playTimeline(sched, durations, onStep, onDone) {
   const cancels = [];
   durations.forEach((d, i) => {
     cancels.push(sched.at(t, () => onStep(i)));
-    t += d;
+    t += scaleMs(d, sched.rate);
   });
   cancels.push(sched.at(t, onDone));
   return () => cancels.forEach((c) => c());

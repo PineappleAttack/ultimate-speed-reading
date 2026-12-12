@@ -510,6 +510,7 @@
     "motion": "Motion",
     "motionAuto": "Same as device",
     "motionReduce": "Reduce",
+    "eyeSpeed": "Speed of eye exercises",
     "motionNote": "Reduces interface animations. Exercises with moving targets then show jumps instead of smooth motion.",
     "volume": "Volume",
     "a11yLinks": "All controls work with Tab, Enter and the space bar. Some exercises have extra keys, which you can find in the instructions.",
@@ -626,6 +627,16 @@
     "timeLeft": "Reading time left",
     "done": "Finished reading",
     "quizTitle": "Questions about the story"
+  },
+  "eyeSpeed": {
+    "label": "Speed",
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast",
+    "current": "Speed: {speed}",
+    "reducedNote": "Your device is set to reduce motion, so \"Fast\" is not available.",
+    "assistedNote": "You used a slower speed. The run is saved and counts towards your training time, but it does not change your level or your best score.",
+    "settingsNote": "Pace of eye exercises with moving targets or timing. You can also change it during an exercise. Slow runs do not change your level or best score."
   },
   "speed": {
     "label": "Adjust speed",

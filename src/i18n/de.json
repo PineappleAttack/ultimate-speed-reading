@@ -510,6 +510,7 @@
     "motion": "Bewegung",
     "motionAuto": "Wie das Gerät",
     "motionReduce": "Reduzieren",
+    "eyeSpeed": "Tempo der Augenübungen",
     "motionNote": "Reduziert Animationen der Oberfläche. Übungen mit bewegten Zielen zeigen dann Sprünge statt gleitender Bewegung.",
     "volume": "Lautstärke",
     "a11yLinks": "Alle Bedienelemente funktionieren mit Tab, Enter und Leertaste. Einige Übungen haben zusätzliche Tasten, die du in der Anleitung findest.",
@@ -626,6 +627,16 @@
     "timeLeft": "Verbleibende Lesezeit",
     "done": "Fertig gelesen",
     "quizTitle": "Fragen zur Geschichte"
+  },
+  "eyeSpeed": {
+    "label": "Tempo",
+    "slow": "Langsam",
+    "normal": "Normal",
+    "fast": "Schnell",
+    "current": "Tempo: {speed}",
+    "reducedNote": "Dein Gerät ist auf reduzierte Bewegung eingestellt, deshalb ist „Schnell“ nicht verfügbar.",
+    "assistedNote": "Du hast ein langsameres Tempo genutzt. Der Durchgang wird gespeichert und zählt zur Trainingszeit, ändert aber weder dein Level noch deine Bestleistung.",
+    "settingsNote": "Tempo der Augenübungen mit bewegten Zielen oder Zeittakt. Du kannst es auch während einer Übung ändern. Langsame Durchgänge ändern weder Level noch Bestleistung."
   },
   "speed": {
     "label": "Tempo anpassen",

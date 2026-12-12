@@ -3,16 +3,19 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import { buildDoubleTrials, ringPosition, scoreDouble, meanScore, RING_POSITIONS } from '@/engines/ScanEngine.js';
 import { createScheduler } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { trials, radius, showMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const trials = buildDoubleTrials(props.seed, props.params);
 const sched = createScheduler();
+bindSpeed(props, sched);
 const i = ref(0);
 const phase = ref('wait'); // wait | show | choose
 const shape = ref(null);

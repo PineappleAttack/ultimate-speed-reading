@@ -2,18 +2,21 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import { buildClockRounds, ringPosition, clockScore, meanScore, CLOCK_SLOTS } from '@/engines/ScanEngine.js';
 import { createScheduler, playTimeline } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { rounds, jumps, jumpMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const reduced = useReducedMotion();
 const rounds = buildClockRounds(props.seed, props.params);
 const sched = createScheduler();
+bindSpeed(props, sched);
 const round = ref(0);
 const step = ref(0);
 const phase = ref('watch'); // watch | choose
