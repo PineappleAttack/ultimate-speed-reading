@@ -1,6 +1,6 @@
 # Plan: "Lesehelfer" (reading helper mode)
 
-Status: proposal, no code yet. Continues the phase numbering of the original plan (phases 0 to 11 are done).
+Status: release 1 (phases 12 to 15, 17, 18) is implemented, release 2 (`.epub`, phase 16) is still open. Continues the phase numbering of the original plan (phases 0 to 11 are done).
 
 ## 1. Goal and what changes
 
@@ -116,6 +116,17 @@ Release 1 is phases 12 to 15, 17 and 18 (paste and `.txt`, all modes). Release 2
 - **Bundle and offline size:** keep epub code lazy; the zip library adds roughly 10 to 30 KB.
 - **Copyright perception:** only local use; no sharing or cloud, stated on the privacy page.
 - **Scope creep** into a full e-reader (highlights, search, sync). Explicitly out of scope.
+
+## 10b. Implementation notes (release 1)
+
+Where the build differs from the plan above:
+
+- **Storage:** `texts` holds metadata only and a separate `textBodies` store holds the chapters, so the library list never loads whole books. `DB_VERSION` is 2 and the migration keeps all results (tested).
+- **Pages:** the reader renders one page of about 400 words at a time and keeps the position as a word index, so a book of 100k words stays fast in every mode.
+- **Column mode** is the pacer bar in a narrow column. **Word highlight** was added as a softer alternative to the bar.
+- **Photosensitivity opt-in:** one word and chunk modes are capped at 600 WPM until the existing opt-in in settings is on.
+- **Defaults taken for the open questions:** no speed-gain comparison and no comprehension check, German and English texts both work, 50 million characters as a warning (no hard limit), texts are not in the backup unless chosen, later-idea modes stay out.
+- **Pause on hidden tab:** playback stops when the tab is hidden.
 
 ## 11. Decisions and open questions
 

@@ -22,6 +22,14 @@ export const DEFAULT_SETTINGS = {
   lastNotifyDay: null,
   lastExportAt: null,
   firstRunAt: null,
+  // Lesehelfer (reading helper)
+  helperMode: 'rsvp', // plain | rsvp | chunks | pacer | highlight | column
+  helperWpm: { plain: 250, rsvp: 250, chunks: 300, pacer: 250, highlight: 250, column: 250 },
+  helperChunk: 3, // words per chunk in chunk mode (2 to 4)
+  helperHighlight: 2, // words highlighted at once (1 to 3)
+  helperRamp: true, // start 20 % slower and reach the target within 30 s
+  helperBreakMin: 20, // break reminder in minutes, 0 = off
+  helperNoteSeen: false,
 };
 
 export const useSettingsStore = defineStore('settings', () => {

@@ -4,6 +4,8 @@
     <p>{{ $t('privacy.intro') }}</p>
     <h2>{{ $t('privacy.storedTitle') }}</h2>
     <p>{{ $t('privacy.stored') }}</p>
+    <h2>{{ $t('privacy.helperTitle') }}</h2>
+    <p>{{ $t('privacy.helper') }}</p>
     <h2>{{ $t('privacy.externalTitle') }}</h2>
     <p>{{ $t('privacy.external') }}</p>
     <p>{{ $t('privacy.hosting') }}</p>

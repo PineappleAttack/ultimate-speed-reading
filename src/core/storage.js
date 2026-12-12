@@ -39,7 +39,7 @@ export const removeKey = (key) => ls.remove(key);
 export function createResultStore(opts = {}) {
   let dbPromise = null;
   let persistent = !opts.forceMemory;
-  const mem = { results: new Map(), seen: new Map() };
+  const mem = { results: new Map(), seen: new Map(), texts: new Map(), bodies: new Map(), progress: new Map(), sessions: new Map() };
 
   async function db() {
     if (!persistent) return null;
@@ -86,6 +86,83 @@ export function createResultStore(opts = {}) {
       const d = await db();
       if (d) { await d.clear('results'); await d.clear('seenContent'); }
       mem.results.clear(); mem.seen.clear();
+      await this.clearTexts();
+    },
+
+    // ---- Lesehelfer: own texts (stay in this browser) ----
+    /** @param {{ id:string, title:string, chapters:{title:string,text:string}[] } & Record<string, any>} doc */
+    async addText(doc) {
+      const { chapters, ...meta } = JSON.parse(JSON.stringify(doc));
+      const d = await db();
+      if (d) {
+        const tx = d.transaction(['texts', 'textBodies'], 'readwrite');
+        await Promise.all([tx.objectStore('texts').put(meta), tx.objectStore('textBodies').put({ id: meta.id, chapters }), tx.done]);
+      } else { mem.texts.set(meta.id, meta); mem.bodies.set(meta.id, { id: meta.id, chapters }); }
+      return meta;
+    },
+    /** Metadata only, newest first. */
+    async listTexts() {
+      const d = await db();
+      const all = d ? await d.getAll('texts') : [...mem.texts.values()];
+      return all.sort((a, b) => b.addedAt - a.addedAt);
+    },
+    /** Metadata plus chapters, or null. */
+    async getText(id) {
+      const d = await db();
+      const meta = d ? await d.get('texts', id) : mem.texts.get(id);
+      if (!meta) return null;
+      const body = d ? await d.get('textBodies', id) : mem.bodies.get(id);
+      return { ...meta, chapters: body?.chapters ?? [] };
+    },
+    async renameText(id, title) {
+      const d = await db();
+      const meta = d ? await d.get('texts', id) : mem.texts.get(id);
+      if (!meta) return;
+      const next = { ...meta, title };
+      if (d) await d.put('texts', next); else mem.texts.set(id, next);
+    },
+    async deleteText(id) {
+      const d = await db();
+      if (d) {
+        const tx = d.transaction(['texts', 'textBodies', 'readingProgress'], 'readwrite');
+        await Promise.all([tx.objectStore('texts').delete(id), tx.objectStore('textBodies').delete(id), tx.objectStore('readingProgress').delete(id), tx.done]);
+        const sessions = await d.getAllKeysFromIndex('helperSessions', 'textId', id);
+        for (const k of sessions) await d.delete('helperSessions', k);
+      }
+      mem.texts.delete(id); mem.bodies.delete(id); mem.progress.delete(id);
+      for (const [k, v] of mem.sessions) if (v.textId === id) mem.sessions.delete(k);
+    },
+    async clearTexts() {
+      const d = await db();
+      if (d) for (const n of ['texts', 'textBodies', 'readingProgress', 'helperSessions']) await d.clear(n);
+      mem.texts.clear(); mem.bodies.clear(); mem.progress.clear(); mem.sessions.clear();
+    },
+    /** @param {{ textId:string, index:number }} p */
+    async saveProgress(p) {
+      const entry = JSON.parse(JSON.stringify({ ...p, updatedAt: p.updatedAt ?? Date.now() }));
+      const d = await db();
+      if (d) await d.put('readingProgress', entry); else mem.progress.set(entry.textId, entry);
+    },
+    async getProgress(textId) {
+      const d = await db();
+      return (d ? await d.get('readingProgress', textId) : mem.progress.get(textId)) ?? null;
+    },
+    /** @returns {Promise<Record<string, any>>} textId -> progress */
+    async progressMap() {
+      const d = await db();
+      const all = d ? await d.getAll('readingProgress') : [...mem.progress.values()];
+      return Object.fromEntries(all.map((p) => [p.textId, p]));
+    },
+    /** Light reading sessions (words, ms). They never count as exercise results. */
+    async addHelperSession(session) {
+      const entry = JSON.parse(JSON.stringify(session));
+      const d = await db();
+      if (d) await d.put('helperSessions', entry); else mem.sessions.set(entry.id, entry);
+    },
+    async listHelperSessions() {
+      const d = await db();
+      const all = d ? await d.getAll('helperSessions') : [...mem.sessions.values()];
+      return all.sort((a, b) => a.timestamp - b.timestamp);
     },
   };
 }
@@ -103,14 +180,16 @@ export async function requestPersistence() {
  * Build an export object.
  * @param {{ settings:object, results:object[], seen:Record<string,number>, appVersion:string }} data
  */
-export function buildExport({ settings, results, seen, appVersion }) {
-  return { schemaVersion: SCHEMA_VERSION, exportedAt: Date.now(), appVersion, settings, results, seen };
+export function buildExport({ settings, results, seen, appVersion, texts }) {
+  const out = { schemaVersion: SCHEMA_VERSION, exportedAt: Date.now(), appVersion, settings, results, seen };
+  if (texts?.length) out.texts = texts; // opt-in: own texts can be large and private
+  return out;
 }
 
 /**
  * Validate an import file. Returns a preview, never writes anything.
  * @param {any} data
- * @returns {{ ok:boolean, error?:string, preview?:{ results:number, from:number|null, to:number|null, exerciseIds:string[] } }}
+ * @returns {{ ok:boolean, error?:string, preview?:{ results:number, from:number|null, to:number|null, exerciseIds:string[], texts:number } }}
  */
 export function validateImport(data) {
   if (!data || typeof data !== 'object') return { ok: false, error: 'Die Datei enthält kein gültiges JSON-Objekt.' };
@@ -118,6 +197,11 @@ export function validateImport(data) {
   if (!Array.isArray(data.results)) return { ok: false, error: 'Die Ergebnisliste fehlt.' };
   const bad = data.results.find((r) => !r || typeof r.id !== 'string' || typeof r.exerciseId !== 'string' || !Number.isFinite(r.timestamp));
   if (bad) return { ok: false, error: 'Mindestens ein Ergebnis ist beschädigt.' };
+  if (data.texts !== undefined) {
+    const okText = (t) => t && typeof t.id === 'string' && typeof t.title === 'string' && Array.isArray(t.chapters)
+      && t.chapters.every((c) => c && typeof c.text === 'string');
+    if (!Array.isArray(data.texts) || !data.texts.every(okText)) return { ok: false, error: 'Mindestens ein Text in der Datei ist beschädigt.' };
+  }
   const ts = data.results.map((r) => r.timestamp);
   return {
     ok: true,
@@ -126,6 +210,7 @@ export function validateImport(data) {
       from: ts.length ? Math.min(...ts) : null,
       to: ts.length ? Math.max(...ts) : null,
       exerciseIds: [...new Set(data.results.map((r) => r.exerciseId))],
+      texts: data.texts?.length ?? 0,
     },
   };
 }
