@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { setActivePinia, createPinia } from 'pinia';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import { i18n } from '@/i18n/index.js';
+import { makeEpub } from '../helpers/epubFixture.js';
 import HelperView from '@/views/HelperView.vue';
 import { useHelperStore } from '@/stores/helper.js';
 
@@ -93,12 +94,41 @@ describe('HelperView', () => {
 
   it('rejects non-text files', async () => {
     const w = await mountView();
-    const file = new File(['PK'], 'buch.epub', { type: 'application/epub+zip' });
+    const file = new File(['PK'], 'bild.pdf', { type: 'application/pdf' });
     const input = w.find('input[type=file]');
     Object.defineProperty(input.element, 'files', { value: [file], configurable: true });
     await input.trigger('change');
     await flushPromises();
     expect(w.find('[role=alert]').text()).toContain('.txt');
+  });
+
+  const pickFile = async (w, file) => {
+    const input = w.find('input[type=file]');
+    Object.defineProperty(input.element, 'files', { value: [file], configurable: true });
+    await input.trigger('change');
+  };
+
+  it('loads an .epub, shows its chapters and stores it with chapters', async () => {
+    const w = await mountView();
+    await pickFile(w, new File([makeEpub()], 'buch.epub', { type: 'application/epub+zip' }));
+    await vi.waitFor(() => expect(w.text()).toContain('E-Book mit 2 Kapiteln'));
+    expect(w.find('select').exists()).toBe(false); // no encoding choice for books
+    expect(w.find('input[type=text]').element.value).toBe('Testbuch');
+    await button(w, 'Speichern und lesen').trigger('click');
+    const helper = useHelperStore();
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('helper-read'));
+    expect(helper.texts[0]).toMatchObject({ source: 'epub', author: 'A. Autor', title: 'Testbuch' });
+    const doc = await helper.getDocument(helper.texts[0].id);
+    expect(doc.chapters.map((c) => c.title)).toEqual(['Erstes Kapitel', 'Zweites Kapitel']);
+  });
+
+  it('says clearly why an epub cannot be read', async () => {
+    const w = await mountView();
+    await pickFile(w, new File([makeEpub({ rights: true })], 'geschuetzt.epub'));
+    await vi.waitFor(() => expect(w.find('[role=alert]').text()).toContain('kopiergeschützt'));
+    await pickFile(w, new File(['PK-kaputt'], 'kaputt.epub'));
+    await vi.waitFor(() => expect(w.find('[role=alert]').text()).toContain('kein gültiges EPUB'));
+    expect(button(w, 'Speichern und lesen').attributes('disabled')).toBeDefined();
   });
 
   it('lists texts with progress, renames and deletes after a confirmation', async () => {

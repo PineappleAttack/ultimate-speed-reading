@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { makeEpub } from '../helpers/epubFixture.js';
 
 const SETTINGS = JSON.stringify({ onboardingDone: true, photosensitivityAccepted: true, firstRunAt: 1, helperRamp: false, helperNoteSeen: true });
 const TEXT = Array.from({ length: 40 }, (_, i) => `Satz ${i} handelt von einem kleinen Test mit genug Wörtern.`).join(' ');
@@ -68,6 +69,21 @@ test.describe('Lesehelfer', () => {
     await page.getByRole('button', { name: 'Alle eigenen Texte löschen' }).click();
     await page.goto('/#/helper');
     await expect(page.getByText('Noch keine Texte')).toBeVisible();
+  });
+
+  test('loads an .epub, offers chapters and reads without any network request', async ({ page }) => {
+    const external = [];
+    page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) external.push(r.url()); });
+    await page.goto('/#/helper');
+    await page.locator('input[type=file]').setInputFiles({ name: 'buch.epub', mimeType: 'application/epub+zip', buffer: Buffer.from(makeEpub()) });
+    await expect(page.getByText('E-Book mit 2 Kapiteln')).toBeVisible();
+    await page.getByRole('button', { name: 'Speichern und lesen' }).click();
+    await expect(page.getByRole('heading', { name: 'Testbuch' })).toBeVisible();
+    await page.getByRole('radio', { name: 'Normal' }).click();
+    await page.getByLabel('Kapitel').selectOption({ label: 'Zweites Kapitel' });
+    await expect(page.getByText('Hier beginnt das zweite Kapitel')).toBeVisible();
+    await expect(page.getByText('Das ist der erste Absatz')).toHaveCount(0);
+    expect(external).toEqual([]);
   });
 
   test('keeps working when the network drops', async ({ page, context }) => {

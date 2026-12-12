@@ -1,6 +1,6 @@
 # Plan: "Lesehelfer" (reading helper mode)
 
-Status: release 1 (phases 12 to 15, 17, 18) is implemented, release 2 (`.epub`, phase 16) is still open. Continues the phase numbering of the original plan (phases 0 to 11 are done).
+Status: release 1 (phases 12 to 15, 17, 18) and release 2 (`.epub`, phase 16) are implemented. Continues the phase numbering of the original plan (phases 0 to 11 are done).
 
 ## 1. Goal and what changes
 
@@ -126,6 +126,7 @@ Where the build differs from the plan above:
 - **Column mode** is the pacer bar in a narrow column. **Word highlight** was added as a softer alternative to the bar.
 - **Photosensitivity opt-in:** one word and chunk modes are capped at 600 WPM until the existing opt-in in settings is on.
 - **Defaults taken for the open questions:** no speed-gain comparison and no comprehension check, German and English texts both work, 50 million characters as a warning (no hard limit), texts are not in the backup unless chosen, later-idea modes stay out.
+- **Epub (release 2):** `fflate` is loaded lazily when a book is picked. A first pass reads only the zip's file list and refuses books that unpack to more than 100 MB; only the needed files are inflated afterwards. Parsing runs on the main thread and yields between chapters (a Web Worker has no `DOMParser`), with a progress percentage. Text is taken from `p`, headings, lists and similar blocks; scripts, styles, images, footnote asides and navigation are dropped, and no epub markup reaches the page. Chapter titles come from the EPUB 3 nav or the EPUB 2 NCX, then the first heading, then the number. Every chapter starts on a new page and the reader has a chapter menu. Files with `rights.xml` or encryption other than font obfuscation are refused as DRM.
 - **Pause on hidden tab:** playback stops when the tab is hidden.
 
 ## 11. Decisions and open questions

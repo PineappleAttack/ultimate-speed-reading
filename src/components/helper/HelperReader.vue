@@ -11,7 +11,7 @@ import { stepSpeed, SPEED_MAX } from '@/core/liveSpeed.js';
 import { msPerWord } from '@/core/wpm.js';
 import { orpIndex } from '@/core/text.js';
 import {
-  MODES, FAST_RSVP_WPM, prepareText, pageOf, paragraphsOf, buildSteps, applyRamp,
+  MODES, FAST_RSVP_WPM, prepareChapters, chapterOf, pageOf, paragraphsOf, buildSteps, applyRamp,
   prevSentenceStart, nextSentenceStart, percentOf, speedCap, isFlashMode,
 } from '@/core/helper/readerModel.js';
 
@@ -27,8 +27,7 @@ const wake = useWakeLock();
 const sched = createScheduler();
 
 // The prepared text is large and never changes, so it stays out of Vue's reactivity.
-const model = prepareText(props.doc.chapters.map((c) => c.text).join('\n\n'));
-const { toks, pages } = model;
+const { toks, pages, chapterStarts } = prepareChapters(props.doc.chapters);
 const total = toks.length;
 
 const clampIdx = (i) => Math.max(0, Math.min(total - 1, Math.floor(Number.isFinite(i) ? i : 0)));
@@ -50,6 +49,8 @@ const wpm = computed(() => Math.min(settings.helperWpm?.[mode.value] ?? 250, cap
 const capped = computed(() => isFlash.value && !settings.photosensitivityAccepted && wpm.value >= FAST_RSVP_WPM);
 const stepSize = computed(() => (mode.value === 'rsvp' ? 1 : mode.value === 'chunks' ? settings.helperChunk : settings.helperHighlight));
 const percent = computed(() => percentOf(index.value, total));
+const chapterIdx = computed(() => chapterOf(chapterStarts, index.value));
+const chapterList = props.doc.chapters.map((c, i) => ({ i, title: c.title || String(i + 1) }));
 
 function setWpm(v) { settings.helperWpm = { ...settings.helperWpm, [mode.value]: v }; }
 function change(dir) {
@@ -279,6 +280,11 @@ const pageLabel = computed(() => ({ n: pageIdx.value + 1, of: pages.length }));
   <div class="helper">
     <header class="helper__head">
       <h1 class="helper__title">{{ doc.title }}</h1>
+      <label v-if="chapterList.length > 1" class="opt">{{ $t('helper.chapter') }}
+        <select :value="chapterIdx" @change="seek(chapterStarts[Number($event.target.value)])">
+          <option v-for="c in chapterList" :key="c.i" :value="c.i">{{ c.title }}</option>
+        </select>
+      </label>
       <p class="muted num" role="status">{{ $t('helper.percent', { n: percent }) }}</p>
       <BaseButton variant="secondary" @click="leave">{{ $t('helper.leave') }}</BaseButton>
     </header>

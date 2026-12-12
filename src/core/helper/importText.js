@@ -82,26 +82,31 @@ export function decodeBytes(buffer, forced) {
 }
 
 /**
- * Check size limits and build the document that is stored. The body is kept as chapters,
- * so a later release can add epub books without changing the format.
- * @param {{ title?:string, text:string, source:'paste'|'txt', fileName?:string, id?:string, now?:number }} input
+ * Check size limits and build the document that is stored. The body is kept as chapters:
+ * pasted and .txt texts have one, an epub has one per section.
+ * @param {{ title?:string, text?:string, chapters?:{ title:string, text:string }[], author?:string, source:'paste'|'txt'|'epub', fileName?:string, id?:string, now?:number }} input
  */
-export function buildDocument({ title, text, source, fileName, id, now = Date.now() }) {
-  const body = normalizeText(text);
-  if (body.length > MAX_CHARS) throw new ImportError('tooLong', { max: MAX_CHARS });
-  const wordCount = countWords(body);
+export function buildDocument({ title, text, chapters, author, source, fileName, id, now = Date.now() }) {
+  const parts = (chapters ?? [{ title: '', text: text ?? '' }])
+    .map((c) => ({ title: c.title, text: normalizeText(c.text) }))
+    .filter((c) => c.text);
+  const chars = parts.reduce((n, c) => n + c.text.length, 0);
+  if (chars > MAX_CHARS) throw new ImportError('tooLong', { max: MAX_CHARS });
+  const wordCount = parts.reduce((n, c) => n + countWords(c.text), 0);
   if (wordCount < MIN_WORDS) throw new ImportError('tooShort', { min: MIN_WORDS });
-  const name = (title ?? '').trim() || (fileName ? fileName.replace(/\.[^.]+$/, '') : '') || titleFromText(body);
-  return {
+  const name = (title ?? '').trim() || (fileName ? fileName.replace(/\.[^.]+$/, '') : '') || titleFromText(parts[0].text);
+  const doc = {
     id: id ?? `t-${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     title: name.slice(0, 120),
-    lang: guessLang(body),
+    lang: guessLang(parts.slice(0, 5).map((c) => c.text).join(' ')),
     source,
     addedAt: now,
     wordCount,
-    chars: body.length,
-    chapters: [{ title: name.slice(0, 120), text: body }],
+    chars,
+    chapters: parts.map((c, i) => ({ title: (c.title || (parts.length > 1 ? `${i + 1}` : name)).slice(0, 120), text: c.text })),
   };
+  if (author) doc.author = author.slice(0, 120);
+  return doc;
 }
 
 /**
@@ -113,4 +118,10 @@ export async function readTextFile(file, forced) {
   if (file.size > MAX_FILE_BYTES) throw new ImportError('fileTooBig', { max: MAX_FILE_BYTES });
   const buffer = await file.arrayBuffer();
   return { buffer, ...decodeBytes(buffer, forced) };
+}
+
+/** Read a File as bytes (epub) with the size check. */
+export async function readBinaryFile(file) {
+  if (file.size > MAX_FILE_BYTES) throw new ImportError('fileTooBig', { max: MAX_FILE_BYTES });
+  return file.arrayBuffer();
 }

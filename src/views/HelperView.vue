@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import { useHelperStore } from '@/stores/helper.js';
-import { buildDocument, readTextFile, decodeBytes, ImportError, ENCODINGS, MAX_CHARS, MAX_FILE_BYTES, MIN_WORDS } from '@/core/helper/importText.js';
+import { buildDocument, readTextFile, readBinaryFile, decodeBytes, ImportError, ENCODINGS, MAX_CHARS, MAX_FILE_BYTES, MIN_WORDS } from '@/core/helper/importText.js';
 import { countWords } from '@/core/text.js';
 
 const router = useRouter();
@@ -14,7 +14,8 @@ const helper = useHelperStore();
 
 const title = ref('');
 const pasted = ref('');
-const file = ref(null); // { name, buffer, encoding, text }
+const file = ref(null); // txt: { name, buffer, encoding, text }, epub: { name, kind:'epub', title, author, chapters, text }
+const reading = ref(-1); // epub progress in percent, -1 = idle
 const error = ref('');
 const busy = ref(false);
 const dragging = ref(false);
@@ -31,7 +32,7 @@ const preview = computed(() => (file.value ? file.value.text.slice(0, 400) : '')
 
 function message(e) {
   if (e instanceof ImportError) {
-    const max = e.code === 'fileTooBig' ? Math.round(MAX_FILE_BYTES / 1048576) : e.code === 'tooLong' ? MAX_CHARS.toLocaleString('de-DE') : MIN_WORDS;
+    const max = e.code === 'fileTooBig' ? Math.round(MAX_FILE_BYTES / 1048576) : e.code === 'unzippedTooBig' ? Math.round(e.detail.max / 1048576) : e.code === 'tooLong' ? MAX_CHARS.toLocaleString('de-DE') : MIN_WORDS;
     return t(`helper.error.${e.code}`, { n: max });
   }
   if (e?.name === 'QuotaExceededError') return t('helper.error.quota');
@@ -41,12 +42,25 @@ function message(e) {
 async function loadFile(f) {
   error.value = '';
   if (!f) return;
-  if (!/\.txt$/i.test(f.name) && f.type && !f.type.startsWith('text/')) { error.value = t('helper.error.type'); return; }
+  const isEpub = /\.epub$/i.test(f.name);
+  if (!isEpub && !/\.txt$/i.test(f.name) && f.type && !f.type.startsWith('text/')) { error.value = t('helper.error.type'); return; }
+  if (isEpub) { await loadEpub(f); return; }
   try {
     const r = await readTextFile(f);
     file.value = { name: f.name, buffer: r.buffer, encoding: r.encoding, text: r.text };
     if (!title.value) title.value = f.name.replace(/\.[^.]+$/, '');
   } catch (e) { error.value = message(e); }
+}
+/** The epub reader (and its zip library) is only loaded when someone picks a book. */
+async function loadEpub(f) {
+  try {
+    reading.value = 0;
+    const buffer = await readBinaryFile(f);
+    const { parseEpub } = await import('@/core/helper/epub.js');
+    const book = await parseEpub(buffer, { onProgress: (x) => { reading.value = Math.round(x * 100); } });
+    file.value = { name: f.name, kind: 'epub', title: book.title, author: book.author, chapters: book.chapters, text: book.chapters.map((c) => c.text).join('\n\n') };
+    if (!title.value) title.value = book.title || f.name.replace(/\.[^.]+$/, '');
+  } catch (e) { error.value = message(e); } finally { reading.value = -1; }
 }
 const onPick = (e) => { loadFile(e.target.files?.[0]); e.target.value = ''; };
 const onDrop = (e) => { dragging.value = false; loadFile(e.dataTransfer?.files?.[0]); };
@@ -63,7 +77,8 @@ async function save() {
   busy.value = true;
   try {
     const doc = buildDocument({
-      title: title.value, text: draftText.value, source: file.value ? 'txt' : 'paste', fileName: file.value?.name,
+      title: title.value, source: file.value ? (file.value.kind === 'epub' ? 'epub' : 'txt') : 'paste', fileName: file.value?.name,
+      ...(file.value?.kind === 'epub' ? { chapters: file.value.chapters, author: file.value.author } : { text: draftText.value }),
     });
     await helper.addDocument(doc);
     await helper.savePosition(doc.id, { index: 0, finished: false, total: doc.wordCount });
@@ -105,23 +120,29 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         <label class="field">{{ $t('helper.pasteField') }}
           <textarea v-model="pasted" rows="8" :placeholder="$t('helper.pastePlaceholder')" />
         </label>
+        <p v-if="reading >= 0" role="status" class="muted num">{{ $t('helper.reading', { n: reading }) }}</p>
         <div
           class="drop" :class="{ 'drop--on': dragging }"
           @dragover.prevent="dragging = true" @dragleave="dragging = false" @drop.prevent="onDrop"
         >
-          <label class="file">{{ $t('helper.chooseFile') }}<input type="file" accept=".txt,text/plain" @change="onPick"></label>
+          <label class="file">{{ $t('helper.chooseFile') }}<input type="file" accept=".txt,.epub,text/plain,application/epub+zip" @change="onPick"></label>
           <span class="muted">{{ $t('helper.dropHint') }}</span>
         </div>
       </template>
       <div v-else class="stack">
         <p><strong>{{ file.name }}</strong> · <span class="num">{{ draftWords.toLocaleString('de-DE') }}</span> {{ $t('helper.words') }}</p>
         <p class="preview muted" lang="de">{{ preview }}…</p>
-        <label class="field">{{ $t('helper.encoding') }}
-          <select :value="file.encoding" @change="changeEncoding">
-            <option v-for="enc in ENCODINGS" :key="enc" :value="enc">{{ enc }}</option>
-          </select>
-        </label>
-        <p class="muted">{{ $t('helper.encodingHint') }}</p>
+        <template v-if="file.kind === 'epub'">
+          <p class="muted">{{ $t('helper.epubInfo', { n: file.chapters.length }) }}</p>
+        </template>
+        <template v-else>
+          <label class="field">{{ $t('helper.encoding') }}
+            <select :value="file.encoding" @change="changeEncoding">
+              <option v-for="enc in ENCODINGS" :key="enc" :value="enc">{{ enc }}</option>
+            </select>
+          </label>
+          <p class="muted">{{ $t('helper.encodingHint') }}</p>
+        </template>
         <BaseButton variant="ghost" @click="dropFile">{{ $t('helper.removeFile') }}</BaseButton>
       </div>
 

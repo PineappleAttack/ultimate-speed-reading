@@ -19,23 +19,57 @@ export const isTimedMode = (mode) => mode !== 'plain';
 export const isFlashMode = (mode) => mode === 'rsvp' || mode === 'chunks';
 
 /**
+ * Split tokens into pages. A page ends at a paragraph end once it is full, at a sentence end when well
+ * past that, always before a forced break (chapter start) and never later than 2.5 times the size.
+ * @param {ReturnType<typeof tokens>} toks
+ * @param {number} pageWords
+ * @param {Set<number>} [breaks] token indexes that must start a page
+ */
+function paginate(toks, pageWords, breaks = new Set()) {
+  const pages = [];
+  let start = 0;
+  for (let i = 0; i < toks.length; i++) {
+    const last = i === toks.length - 1;
+    const size = i - start + 1;
+    if (last || breaks.has(i + 1) || (size >= pageWords && toks[i].paragraphEnd) || (size >= pageWords * 1.5 && toks[i].endsSentence) || size >= pageWords * 2.5) {
+      pages.push({ start, end: i + 1 });
+      start = i + 1;
+    }
+  }
+  return pages;
+}
+
+/**
  * @param {string} text
  * @param {number} [pageWords]
  */
 export function prepareText(text, pageWords = PAGE_WORDS) {
   const toks = tokens(text);
-  const pages = [];
-  let start = 0;
-  for (let i = 0; i < toks.length; i++) {
-    const last = i === toks.length - 1;
-    // Break at a paragraph end once the page is full, or at a sentence end when well past it.
-    const size = i - start + 1;
-    if (last || (size >= pageWords && toks[i].paragraphEnd) || (size >= pageWords * 1.5 && toks[i].endsSentence) || size >= pageWords * 2.5) {
-      pages.push({ start, end: i + 1 });
-      start = i + 1;
-    }
-  }
-  return { toks, pages };
+  return { toks, pages: paginate(toks, pageWords), chapterStarts: [0] };
+}
+
+/**
+ * Like `prepareText`, for a book: every chapter starts on a new page, and the first token index of
+ * each chapter is returned so the reader can offer a chapter menu.
+ * @param {{ text:string }[]} chapters
+ * @param {number} [pageWords]
+ */
+export function prepareChapters(chapters, pageWords = PAGE_WORDS) {
+  const toks = [];
+  const chapterStarts = [];
+  chapters.forEach((c) => {
+    chapterStarts.push(toks.length);
+    const t = tokens(c.text);
+    for (const x of t) toks.push(x);
+  });
+  return { toks, pages: paginate(toks, pageWords, new Set(chapterStarts.slice(1))), chapterStarts };
+}
+
+/** Index of the chapter that holds token `index`. */
+export function chapterOf(chapterStarts, index) {
+  let c = 0;
+  for (let i = 0; i < chapterStarts.length; i++) if (chapterStarts[i] <= index) c = i;
+  return c;
 }
 
 /** Index of the page that holds token `index`. */
