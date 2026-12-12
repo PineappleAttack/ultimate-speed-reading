@@ -59,9 +59,10 @@ export const RING_POSITIONS = 8;
  * Normalised position of ring slot `i` (0 = top, clockwise), radius in [0, 1].
  * @param {number} i
  * @param {number} [radius]
+ * @param {number} [slots] number of places on the ring, 8 by default
  */
-export function ringPosition(i, radius = 1) {
-  const a = (2 * Math.PI * i) / RING_POSITIONS;
+export function ringPosition(i, radius = 1, slots = RING_POSITIONS) {
+  const a = (2 * Math.PI * i) / slots;
   return { x: Math.sin(a) * radius, y: -Math.cos(a) * radius };
 }
 
@@ -94,3 +95,71 @@ export function scoreSetRecall(lit, chosen) {
 
 /** Mean of trial scores, 0 when there are none. */
 export const meanScore = (scores) => (scores.length ? scores.reduce((s, x) => s + x, 0) / scores.length : 0);
+
+/** Positions on the clock face used by E12 (hours 0..11, 0 at the top). */
+export const CLOCK_SLOTS = 12;
+
+/**
+ * Rounds of a jumping marker on a clock face. Each jump moves 1 to 3 places, clockwise or
+ * back, and never lands where it just was.
+ * @param {number} seed
+ * @param {{ rounds:number, jumps:number }} cfg
+ * @returns {{ start:number, path:number[], end:number }[]}
+ */
+export function buildClockRounds(seed, { rounds, jumps }) {
+  const r = createRandom(seed);
+  return Array.from({ length: rounds }, () => {
+    const start = r.int(0, CLOCK_SLOTS - 1);
+    const path = [start];
+    for (let j = 0; j < jumps; j += 1) {
+      const step = r.int(1, 3) * (r.chance(0.5) ? 1 : -1);
+      path.push((((path.at(-1) + step) % CLOCK_SLOTS) + CLOCK_SLOTS) % CLOCK_SLOTS);
+    }
+    return { start, path, end: path.at(-1) };
+  });
+}
+
+/** Distance between two clock places, 0..6. */
+export const clockDistance = (a, b) => {
+  const d = Math.abs(a - b) % CLOCK_SLOTS;
+  return Math.min(d, CLOCK_SLOTS - d);
+};
+
+/** 1 for the exact place, 0.5 for a neighbour, 0 otherwise. */
+export const clockScore = (end, chosen) => (chosen === end ? 1 : clockDistance(end, chosen) === 1 ? 0.5 : 0);
+
+export const GAP_DIRECTIONS = ['up', 'right', 'down', 'left'];
+
+/**
+ * Trials for the gap-ring task: a ring with a gap in one of four directions.
+ * @param {number} seed
+ * @param {number} trials
+ * @returns {{ gap:string }[]} gap is one of GAP_DIRECTIONS; never the same twice in a row
+ */
+export function buildGapTrials(seed, trials) {
+  const r = createRandom(seed);
+  const out = [];
+  for (let i = 0; i < trials; i += 1) {
+    let gap;
+    do { gap = r.pick(GAP_DIRECTIONS); } while (gap === out.at(-1)?.gap);
+    out.push({ gap });
+  }
+  return out;
+}
+
+/**
+ * Trials for the double task (E14): a central shape and one peripheral target on a spoke.
+ * @param {number} seed
+ * @param {{ trials:number }} cfg
+ * @returns {{ shape:'circle'|'square', slot:number }[]}
+ */
+export function buildDoubleTrials(seed, { trials }) {
+  const r = createRandom(seed);
+  return Array.from({ length: trials }, () => ({
+    shape: r.chance(0.5) ? 'circle' : 'square',
+    slot: r.int(0, RING_POSITIONS - 1),
+  }));
+}
+
+/** One point for the central shape, one for the spoke; the trial score is their mean. */
+export const scoreDouble = (trial, shape, slot) => ((shape === trial.shape ? 1 : 0) + (slot === trial.slot ? 1 : 0)) / 2;

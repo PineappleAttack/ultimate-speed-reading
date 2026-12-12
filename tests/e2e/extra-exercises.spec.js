@@ -124,3 +124,57 @@ test('M11 pattern grid: six rounds, then a result', async ({ page }) => {
   }
   await expect(page.getByText('Genauigkeit')).toBeVisible();
 });
+
+test('E12 clock jumps: follow the marker, tap a number, eight rounds', async ({ page }) => {
+  await begin(page, 'eye-clock');
+  for (let i = 0; i < 8; i++) {
+    await stepUntilVisible(page, page.getByRole('button', { name: 'Zahl 12' }).and(page.locator(':enabled')), 200, 120);
+    await page.getByRole('button', { name: 'Zahl 12' }).click();
+  }
+  await expect(page.getByText('Genauigkeit')).toBeVisible();
+});
+
+test('E13 gap ring: sixteen trials answered with the arrow keys', async ({ page }) => {
+  await begin(page, 'eye-gap');
+  for (let i = 0; i < 16; i++) {
+    await stepUntilVisible(page, page.getByRole('button', { name: 'Oben' }).and(page.locator(':enabled')), 100, 60);
+    await page.keyboard.press('ArrowUp');
+  }
+  await expect(page.getByText('Richtige Richtungen')).toBeVisible();
+});
+
+test('E14 double task: shape and spoke, twelve trials', async ({ page }) => {
+  await begin(page, 'eye-double');
+  for (let i = 0; i < 12; i++) {
+    await stepUntilVisible(page, page.getByRole('button', { name: 'Kreis' }), 100, 80);
+    await page.getByRole('button', { name: 'Kreis' }).click();
+    await page.getByRole('button', { name: 'Oben', exact: true }).click();
+    await page.getByRole('button', { name: 'Bestätigen' }).click();
+  }
+  await expect(page.getByText('Genauigkeit')).toBeVisible();
+});
+
+test('M12 box updating: watch the changes, enter the numbers', async ({ page }) => {
+  await begin(page, 'memory-updating');
+  await page.clock.runFor(30000);
+  const inputs = page.getByRole('spinbutton');
+  await expect(inputs).toHaveCount(3);
+  for (let k = 0; k < 3; k++) await inputs.nth(k).fill('1');
+  await page.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(page.getByText('Richtige Kästchen')).toBeVisible();
+});
+
+test('M13 place memory: study the grid, then tap places', async ({ page }) => {
+  await begin(page, 'memory-places');
+  await page.clock.runFor(8000);
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Feld Zeile 1, Spalte 1' }).click();
+  await expect(page.getByText('Richtige Orte')).toBeVisible();
+});
+
+test('M14 order memory: see the words, put them in order', async ({ page }) => {
+  await begin(page, 'memory-order');
+  await page.clock.runFor(12000);
+  for (let i = 0; i < 5; i++) await page.locator('.ol__btn').first().click();
+  await page.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(page.getByText('Richtig geordnete Wortpaare')).toBeVisible();
+});
