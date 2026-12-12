@@ -1,8 +1,10 @@
+import { clamp } from './scoring.js';
+
 let ctx = null;
 let master = 0.6;
 
 /** Master volume 0..1, applied on top of each tone's own level. */
-export function setMasterVolume(v) { master = Math.min(1, Math.max(0, Number(v) || 0)); }
+export function setMasterVolume(v) { master = clamp(0, 1, Number(v) || 0); }
 
 /** Created only after a user gesture (autoplay policy). Returns null when unsupported. */
 export function unlockAudio() {

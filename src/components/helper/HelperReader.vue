@@ -10,6 +10,7 @@ import { useWakeLock } from '@/core/useWakeLock.js';
 import { stepSpeed, SPEED_MAX } from '@/core/liveSpeed.js';
 import { msPerWord } from '@/core/wpm.js';
 import { orpIndex } from '@/core/text.js';
+import { clamp } from '@/core/scoring.js';
 import { MS_PER_MINUTE, MS_PER_SECOND } from '@/core/time.js';
 import {
   MODES, FAST_RSVP_WPM, prepareChapters, chapterOf, pageOf, paragraphsOf, buildSteps, applyRamp,
@@ -31,7 +32,7 @@ const sched = createScheduler();
 const { toks, pages, chapterStarts } = prepareChapters(props.doc.chapters);
 const total = toks.length;
 
-const clampIdx = (i) => Math.max(0, Math.min(total - 1, Math.floor(Number.isFinite(i) ? i : 0)));
+const clampIdx = (i) => clamp(0, total - 1, Math.floor(Number.isFinite(i) ? i : 0));
 const index = ref(clampIdx(props.startIndex));
 const mode = ref(MODES.includes(settings.helperMode) ? settings.helperMode : 'rsvp');
 const playing = ref(false);
@@ -214,7 +215,7 @@ function seek(i) {
 const back = () => seek(prevSentenceStart(toks, index.value));
 const forward = () => seek(nextSentenceStart(toks, index.value));
 function goPage(delta) {
-  const p = Math.max(0, Math.min(pages.length - 1, pageIdx.value + delta));
+  const p = clamp(0, pages.length - 1, pageIdx.value + delta);
   seek(pages[p].start);
   window.scrollTo?.(0, 0);
 }

@@ -1,4 +1,5 @@
 import { ref, computed, onBeforeUnmount } from 'vue';
+import { clamp } from './scoring.js';
 
 /**
  * The single state machine for all exercises:
@@ -92,7 +93,7 @@ export function useExerciseRunner(opts = {}) {
       emit('stop');
     },
     reset() { state.value = 'idle'; progress.value = 0; elapsedMs.value = 0; },
-    setProgress(p) { progress.value = Math.min(1, Math.max(0, p)); },
+    setProgress(p) { progress.value = clamp(0, 1, p); },
     get elapsedMs() { return elapsedMs.value; },
   };
 
