@@ -2,17 +2,20 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import { buildGapTrials, GAP_DIRECTIONS } from '@/engines/ScanEngine.js';
 import { createScheduler } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useKeyboard } from '@/core/useKeyboard.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { trials, sizePx, showMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const trials = buildGapTrials(props.seed, props.params.trials);
 const sched = createScheduler();
+bindSpeed(props, sched);
 const i = ref(0);
 const phase = ref('wait'); // wait | show | choose
 let correct = 0;

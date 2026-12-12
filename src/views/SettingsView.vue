@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseToggle from '@/components/common/BaseToggle.vue';
+import { EYE_SPEED_KEYS } from '@/core/eyeSpeed.js';
 import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
 import { useHelperStore } from '@/stores/helper.js';
@@ -108,6 +109,12 @@ async function deleteTexts() {
         </select>
       </label>
       <p class="muted">{{ $t('settings.motionNote') }}</p>
+      <label class="field">{{ $t('settings.eyeSpeed') }}
+        <select v-model="s.eyeSpeed">
+          <option v-for="k in EYE_SPEED_KEYS" :key="k" :value="k">{{ $t(`eyeSpeed.${k}`) }}</option>
+        </select>
+      </label>
+      <p class="muted">{{ $t('eyeSpeed.settingsNote') }}</p>
       <label class="field">{{ $t('settings.font') }}
         <select v-model="s.readerFont">
           <option value="serif">{{ $t('settings.fontSerif') }}</option>

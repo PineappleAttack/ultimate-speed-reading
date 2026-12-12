@@ -3,12 +3,14 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import { saccadeJumps, countVowels, countAccuracy } from '@/engines/MovingTargetEngine.js';
 import { createScheduler, playTimeline } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { jumps, intervalMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
@@ -16,6 +18,7 @@ const reduced = useReducedMotion();
 const jumps = saccadeJumps(props.params.jumps, props.seed);
 const vowels = countVowels(jumps);
 const sched = createScheduler();
+bindSpeed(props, sched);
 const phase = ref('watch');
 const idx = ref(0);
 const answer = ref('');

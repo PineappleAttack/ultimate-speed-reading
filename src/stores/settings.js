@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS = {
   sound: true,
   volume: 0.6,
   motion: 'auto', // auto | reduce
+  eyeSpeed: 'normal', // slow | normal | fast: pace of eye exercises with motion or timing
   dailyGoalMin: 15,
   language: 'de',
   photosensitivityAccepted: false,

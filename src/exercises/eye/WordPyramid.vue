@@ -2,18 +2,21 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { buildPyramid } from '@/engines/PyramidEngine.js';
 import { createScheduler } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { blocks, rows, displayMs }
   seed: { type: Number, default: 0 },
   content: { type: Object, required: true }, // wordlists
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const pool = props.content.levels.flat();
 const blocks = buildPyramid(props.seed, pool, props.params);
 const sched = createScheduler();
+bindSpeed(props, sched);
 const b = ref(0);
 const phase = ref('show'); // show | ask
 const stage = ref(null);

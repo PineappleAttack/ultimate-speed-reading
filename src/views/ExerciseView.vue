@@ -20,6 +20,8 @@ import CountdownOverlay from '@/components/exercise/CountdownOverlay.vue';
 import ExerciseShell from '@/components/exercise/ExerciseShell.vue';
 import ExerciseResult from '@/components/exercise/ExerciseResult.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
+import EyeSpeedControl from '@/components/exercise/EyeSpeedControl.vue';
+import { normalizeEyeSpeed, speedFactor as factorFor, createSpeedLog } from '@/core/eyeSpeed.js';
 
 const route = useRoute();
 const router = useRouter();
@@ -30,6 +32,19 @@ const session = useSessionStore();
 const reduced = useReducedMotion();
 const wake = useWakeLock();
 const runner = useExerciseRunner();
+
+// Speed regulator for eye exercises: the choice is a setting, so it is remembered.
+// Reduced motion never allows "fast".
+const speedKey = computed({
+  get: () => {
+    const k = normalizeEyeSpeed(settings.eyeSpeed);
+    return reduced.value && k === 'fast' ? 'normal' : k;
+  },
+  set: (v) => { settings.eyeSpeed = normalizeEyeSpeed(v); },
+});
+const speedFactor = computed(() => factorFor(settings.eyeSpeed, reduced.value));
+const speedLog = createSpeedLog();
+watch(speedFactor, (f) => speedLog.note(f));
 
 const def = computed(() => getExercise(route.params.id));
 const level = ref(1);
@@ -93,6 +108,7 @@ function start() {
 }
 
 function begin() {
+  speedLog.reset(speedFactor.value);
   runner.start();
 }
 
@@ -228,7 +244,9 @@ async function onFinished(raw) {
   const passed = d.levelPassed(fullRaw, params.value);
   const score = scoreRun(d, raw);
   const durationMs = Math.round(runner.elapsedMs);
-  const storedRaw = { ...raw };
+  // A run that was ever slower than normal is an assisted run: it is kept, but it is not comparable.
+  const storedRaw = def.value.speedAdjustable ? { ...raw, ...speedLog.summary() } : { ...raw };
+  const assisted = storedRaw.assisted === true;
   const rec = {
     id: crypto.randomUUID(),
     exerciseId: d.id,
@@ -245,7 +263,7 @@ async function onFinished(raw) {
   };
   await progressStore.addResult(rec);
   const inSessionNow = inSession.value;
-  if (d.adaptive) {
+  if (d.adaptive && !assisted) {
     const bounds = { min: d.minLevel, max: d.maxLevel };
     if (isReading) {
       // Reading: passed at avg >= 70%, failed at avg < 50%, in between the level stays.
@@ -293,7 +311,11 @@ const st = computed(() => runner.state.value);
     <ExerciseIntro
       v-if="st === 'intro' || st === 'aborted'"
       :def="def" :level="level" :blocked="blocked" :reduced-motion="reduced" :eye-limit-reached="eyeLimitReached" :eye-minutes="Math.round(progressStore.todayEyeMinutes)" @start="start"
-    />
+    >
+      <template v-if="def.speedAdjustable" #speed>
+        <EyeSpeedControl v-model="speedKey" :reduced-motion="reduced" name="eye-speed-intro" />
+      </template>
+    </ExerciseIntro>
     <CountdownOverlay v-else-if="st === 'countdown'" @done="begin" />
     <ExerciseShell
       v-else-if="st === 'running' || st === 'paused' || st === 'evaluating'"
@@ -301,9 +323,12 @@ const st = computed(() => runner.state.value);
       :paused="st === 'paused'" :auto-paused="runner.autoPaused.value"
       @pause="runner.pause()" @resume="runner.resume()" @abort="abort"
     >
+      <template v-if="def.speedAdjustable" #tools>
+        <EyeSpeedControl v-model="speedKey" compact :reduced-motion="reduced" name="eye-speed-live" />
+      </template>
       <component
         :is="Component" :params="params" :seed="seed" :content="content" :paused="st === 'paused'"
-        @finished="onFinished" @progress="runner.setProgress($event)"
+        :speed="def.speedAdjustable ? speedFactor : undefined" @finished="onFinished" @progress="runner.setProgress($event)"
       />
     </ExerciseShell>
     <ExerciseResult
@@ -311,6 +336,7 @@ const st = computed(() => runner.state.value);
       :def="def" :result="result" :lines="lines" :best="bestBefore" :previous="previousScore"
       :level-change="levelChange" :next-to="next" :next-label="sessionMode ? $t('session.next') : ''" :saved="saved" @again="again"
     >
+      <p v-if="result.raw.assisted" class="muted" role="note">{{ $t('eyeSpeed.assistedNote') }}</p>
       <div v-if="suggestion" class="suggest stack">
         <h2>{{ $t('plan.suggestTitle') }}</h2>
         <p>{{ $t('plan.suggestText', { plan: $t(PLANS.find((p) => p.id === suggestion).titleKey) }) }}</p>

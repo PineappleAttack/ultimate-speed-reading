@@ -20,6 +20,7 @@ defineEmits(['start']);
     <p>{{ $t(def.instructionsKey) }}</p>
     <p v-if="def.adaptive" class="muted num">{{ $t('exercise.level', { n: level }) }}</p>
     <p class="muted num">{{ $t('exercise.duration', { min: Math.max(1, Math.round(def.estimatedSec / 60)) }) }}</p>
+    <slot name="speed" />
     <p v-if="reducedMotion && def.category === 'eye'" class="warn" role="note">{{ $t('exercise.reducedMotionWarning') }}</p>
     <p v-if="def.landscapeHint" class="warn landscape" role="note">{{ $t('exercise.landscapeHint') }}</p>
     <p v-if="eyeLimitReached" class="warn" role="note">{{ $t('exercise.eyeLimit', { n: eyeMinutes }) }}</p>

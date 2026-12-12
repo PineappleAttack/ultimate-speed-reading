@@ -16,7 +16,7 @@ export function categoryAverages(results, exercises, perExercise = 5) {
   for (const cat of Object.keys(out)) {
     const scores = [];
     for (const e of exercises.filter((x) => x.category === cat && x.scored)) {
-      const runs = results.filter((r) => r.exerciseId === e.id).sort((a, b) => a.timestamp - b.timestamp).slice(-perExercise);
+      const runs = results.filter((r) => r.exerciseId === e.id && r.raw?.assisted !== true).sort((a, b) => a.timestamp - b.timestamp).slice(-perExercise);
       scores.push(...runs.map((r) => r.progressScore));
     }
     if (scores.length) out[cat] = Math.round(scores.reduce((s, x) => s + x, 0) / scores.length);

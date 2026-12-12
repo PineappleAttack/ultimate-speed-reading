@@ -18,6 +18,7 @@ import { readingVerdict, readingWpmForLevel } from '@/core/staircase.js';
  * @property {{zero:number, hundred:number}} anchors
  * @property {boolean} scored
  * @property {boolean} flashing
+ * @property {boolean} [speedAdjustable] eye exercise with motion or timing that offers the speed regulator
  * @property {boolean} adaptive
  * @property {number} estimatedSec
  * @property {null|{ pool:'baseline'|'training'|'wordlists'|'sentences'|'stories', questions?:number }} content
@@ -153,6 +154,7 @@ export const exercises = [
   },
   {
     id: 'eye-saccade',
+    speedAdjustable: true,
     code: 'E2',
     category: 'eye',
     priority: 'must',
@@ -169,6 +171,7 @@ export const exercises = [
   },
   {
     id: 'eye-pursuit',
+    speedAdjustable: true,
     code: 'E3',
     category: 'eye',
     priority: 'must',
@@ -185,6 +188,7 @@ export const exercises = [
   },
   {
     id: 'eye-eight',
+    speedAdjustable: true,
     code: 'E4',
     category: 'eye',
     priority: 'must',
@@ -221,6 +225,7 @@ export const exercises = [
   },
   {
     id: 'eye-pyramid',
+    speedAdjustable: true,
     code: 'E6',
     category: 'eye',
     priority: 'must',
@@ -237,6 +242,7 @@ export const exercises = [
   },
   {
     id: 'eye-zigzag',
+    speedAdjustable: true,
     code: 'E7',
     category: 'eye',
     priority: 'should',
@@ -253,6 +259,7 @@ export const exercises = [
   },
   {
     id: 'eye-focus',
+    speedAdjustable: true,
     code: 'E8',
     category: 'eye',
     priority: 'should',
@@ -269,6 +276,7 @@ export const exercises = [
   },
   {
     id: 'eye-search',
+    speedAdjustable: true,
     code: 'E9',
     category: 'eye',
     priority: 'should',
@@ -287,6 +295,7 @@ export const exercises = [
   },
   {
     id: 'eye-steady',
+    speedAdjustable: true,
     code: 'E10',
     category: 'eye',
     priority: 'should',
@@ -303,6 +312,7 @@ export const exercises = [
   },
   {
     id: 'eye-ring',
+    speedAdjustable: true,
     code: 'E11',
     category: 'eye',
     priority: 'should',
@@ -320,6 +330,7 @@ export const exercises = [
   },
   {
     id: 'eye-clock',
+    speedAdjustable: true,
     code: 'E12',
     category: 'eye',
     priority: 'should',
@@ -336,6 +347,7 @@ export const exercises = [
   },
   {
     id: 'eye-gap',
+    speedAdjustable: true,
     code: 'E13',
     category: 'eye',
     priority: 'should',
@@ -352,6 +364,7 @@ export const exercises = [
   },
   {
     id: 'eye-double',
+    speedAdjustable: true,
     code: 'E14',
     category: 'eye',
     priority: 'should',
@@ -384,6 +397,7 @@ export const exercises = [
   },
   {
     id: 'eye-swinging',
+    speedAdjustable: true,
     code: 'E16',
     category: 'eye',
     priority: 'should',
@@ -400,6 +414,7 @@ export const exercises = [
   },
   {
     id: 'eye-shifting',
+    speedAdjustable: true,
     code: 'E17',
     category: 'eye',
     priority: 'should',
@@ -432,6 +447,7 @@ export const exercises = [
   },
   {
     id: 'eye-nearfar',
+    speedAdjustable: true,
     code: 'E19',
     category: 'eye',
     priority: 'should',

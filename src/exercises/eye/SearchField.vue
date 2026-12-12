@@ -4,18 +4,21 @@ import BaseButton from '@/components/common/BaseButton.vue';
 import { buildSearchField } from '@/engines/ScanEngine.js';
 import { countAccuracy } from '@/engines/MovingTargetEngine.js';
 import { createScheduler, playTimeline } from '@/core/useScheduler.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { rows, cols, targets, rowMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const reduced = useReducedMotion();
 const field = buildSearchField(props.seed, props.params);
 const sched = createScheduler();
+bindSpeed(props, sched);
 const phase = ref('search');
 const row = ref(0);
 const answer = ref('');

@@ -2,17 +2,20 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { breathing } from '@/engines/MovingTargetEngine.js';
 import { createClock } from '@/core/useClock.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 
 const props = defineProps({
   params: { type: Object, required: true }, // { durationMs, periodMs }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const reduced = useReducedMotion();
 const clock = createClock();
+bindSpeed(props, clock);
 const scale = ref(0.2);
 const inhale = ref(true);
 const period = props.params.periodMs * (reduced.value ? 1.5 : 1);

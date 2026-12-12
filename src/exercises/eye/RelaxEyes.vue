@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { createClock } from '@/core/useClock.js';
+import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 import { swingX, SHIFT_POINTS, shiftIndex, blinkPhase, nearFar, secondsLeft, edgeFade } from '@/engines/RelaxEngine.js';
 
@@ -12,11 +13,13 @@ const props = defineProps({
   params: { type: Object, required: true }, // { mode, durationMs, ... }
   seed: { type: Number, default: 0 },
   paused: Boolean,
+  speed: { type: Number, default: 1 }, // pace factor, see core/eyeSpeed.js
 });
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const reduced = useReducedMotion();
 const clock = createClock();
+bindSpeed(props, clock);
 const mode = props.params.mode;
 const duration = props.params.durationMs;
 // With reduced motion everything runs a bit slower and without gliding.
