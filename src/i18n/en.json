@@ -357,6 +357,26 @@
     "m14": {
       "title": "Remember the order",
       "instructions": "Words appear one after another. Afterwards you see them mixed up and tap them in the order in which they appeared. The score is how many word pairs you put in the right order."
+    },
+    "e15": {
+      "title": "Palming",
+      "instructions": "The screen turns dark and a countdown runs for one minute. Rub your hands together to warm them, then cup them gently over your closed eyes without pressing on them. Rest your elbows on a table, breathe calmly and let your eyes relax. This is a relaxation break for tired eyes. It does not improve eyesight or correct vision problems."
+    },
+    "e16": {
+      "title": "Swinging",
+      "instructions": "A dot glides slowly from side to side. Let your head and shoulders sway gently with it, keep your breathing calm and follow the dot softly without straining. Blink whenever you like. This is a relaxation break for tired eyes. It does not improve eyesight or correct vision problems."
+    },
+    "e17": {
+      "title": "Shifting",
+      "instructions": "A dot moves calmly from corner to corner every few seconds. Move your gaze slowly and softly to the new spot each time, and notice how your eyes feel while you do it. This is a relaxation break for tired eyes. It does not improve eyesight or correct vision problems."
+    },
+    "e18": {
+      "title": "Blinking",
+      "instructions": "Every few seconds the app reminds you to blink softly. Close your eyes lightly, open them again and let your face relax. We blink less while reading on a screen, so this helps against dry, tired eyes. This is a relaxation break for tired eyes. It does not improve eyesight or correct vision problems."
+    },
+    "e19": {
+      "title": "Near and far",
+      "instructions": "First look at the large dot as your near point, then look at the small dot and let your gaze go far, ideally at the farthest thing you can see, for example out of a window. The two alternate every few seconds. This is a break from close-up work. This is a relaxation break for tired eyes. It does not improve eyesight or correct vision problems."
     }
   },
   "r1": {
@@ -794,5 +814,30 @@
     "left": "Words not yet chosen",
     "undo": "Back",
     "submit": "Evaluate"
+  },
+  "relax": {
+    "instruction": {
+      "palming": "Cover your closed eyes with your cupped hands, without pressure. Let the darkness be calm.",
+      "swinging": "Sway gently with the dot and breathe calmly.",
+      "shifting": "Move your gaze softly from spot to spot.",
+      "blinking": "Blink softly and breathe calmly.",
+      "nearfar": "Let your gaze change between near and far."
+    },
+    "stage": {
+      "palming": "A dark screen with a countdown. This relaxation exercise is purely visual.",
+      "swinging": "A dot glides slowly from side to side. This relaxation exercise is purely visual.",
+      "shifting": "A dot moves calmly from corner to corner. This relaxation exercise is purely visual.",
+      "blinking": "A soft cue reminds you to blink. This relaxation exercise is purely visual.",
+      "nearfar": "A large and a small dot alternate. This relaxation exercise is purely visual."
+    },
+    "palming": {
+      "hint": "Cup your hands over your closed eyes. Keep breathing calmly."
+    },
+    "blink": {
+      "rest": "Rest your gaze",
+      "blink": "Blink softly"
+    },
+    "near": "Look near: the large dot",
+    "far": "Look far: into the distance"
   }
 }

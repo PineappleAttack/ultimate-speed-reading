@@ -357,6 +357,26 @@
     "m14": {
       "title": "Reihenfolge merken",
       "instructions": "Wörter erscheinen nacheinander. Danach siehst du sie durcheinander und tippst sie in der Reihenfolge an, in der sie erschienen sind. Gewertet wird, wie viele Wortpaare du in die richtige Reihenfolge gebracht hast."
+    },
+    "e15": {
+      "title": "Palmieren",
+      "instructions": "Der Bildschirm wird dunkel und ein Countdown läuft eine Minute lang. Reibe die Hände aneinander, bis sie warm sind, und lege sie dann locker über die geschlossenen Augen, ohne auf sie zu drücken. Stütze die Ellbogen auf einem Tisch ab, atme ruhig und lass die Augen entspannen. Das ist eine Entspannungspause für müde Augen. Sie verbessert die Sehschärfe nicht und korrigiert keine Fehlsichtigkeit."
+    },
+    "e16": {
+      "title": "Schwingen",
+      "instructions": "Ein Punkt gleitet langsam hin und her. Lass Kopf und Schultern sanft mitschwingen, atme ruhig und folge dem Punkt weich und ohne Anstrengung. Blinzle, wann immer du magst. Das ist eine Entspannungspause für müde Augen. Sie verbessert die Sehschärfe nicht und korrigiert keine Fehlsichtigkeit."
+    },
+    "e17": {
+      "title": "Blickwechsel",
+      "instructions": "Ein Punkt wechselt alle paar Sekunden ruhig von Ecke zu Ecke. Führe deinen Blick jedes Mal langsam und weich zur neuen Stelle und achte darauf, wie sich deine Augen dabei anfühlen. Das ist eine Entspannungspause für müde Augen. Sie verbessert die Sehschärfe nicht und korrigiert keine Fehlsichtigkeit."
+    },
+    "e18": {
+      "title": "Blinzeln",
+      "instructions": "Alle paar Sekunden erinnert dich die App daran, sanft zu blinzeln. Schließe die Augen leicht, öffne sie wieder und entspanne dein Gesicht. Am Bildschirm blinzeln wir seltener, das hilft gegen trockene, müde Augen. Das ist eine Entspannungspause für müde Augen. Sie verbessert die Sehschärfe nicht und korrigiert keine Fehlsichtigkeit."
+    },
+    "e19": {
+      "title": "Nah und fern",
+      "instructions": "Schaue zuerst auf den großen Punkt als Nahpunkt, dann auf den kleinen Punkt und lass den Blick in die Ferne gehen, am besten auf das Entfernteste, das du sehen kannst, zum Beispiel aus dem Fenster. Beides wechselt alle paar Sekunden. Das ist eine Pause von der Naharbeit. Das ist eine Entspannungspause für müde Augen. Sie verbessert die Sehschärfe nicht und korrigiert keine Fehlsichtigkeit."
     }
   },
   "r1": {
@@ -794,5 +814,30 @@
     "left": "Noch nicht gewählte Wörter",
     "undo": "Zurück",
     "submit": "Auswerten"
+  },
+  "relax": {
+    "instruction": {
+      "palming": "Bedecke die geschlossenen Augen mit den hohlen Händen, ohne Druck. Lass die Dunkelheit ruhig sein.",
+      "swinging": "Schwinge sanft mit dem Punkt mit und atme ruhig.",
+      "shifting": "Führe den Blick weich von Stelle zu Stelle.",
+      "blinking": "Blinzle sanft und atme ruhig.",
+      "nearfar": "Lass den Blick zwischen nah und fern wechseln."
+    },
+    "stage": {
+      "palming": "Ein dunkler Bildschirm mit Countdown. Diese Entspannungsübung ist rein visuell.",
+      "swinging": "Ein Punkt gleitet langsam hin und her. Diese Entspannungsübung ist rein visuell.",
+      "shifting": "Ein Punkt wechselt ruhig von Ecke zu Ecke. Diese Entspannungsübung ist rein visuell.",
+      "blinking": "Ein sanfter Hinweis erinnert dich ans Blinzeln. Diese Entspannungsübung ist rein visuell.",
+      "nearfar": "Ein großer und ein kleiner Punkt wechseln sich ab. Diese Entspannungsübung ist rein visuell."
+    },
+    "palming": {
+      "hint": "Lege die hohlen Hände über die geschlossenen Augen. Atme weiter ruhig."
+    },
+    "blink": {
+      "rest": "Lass den Blick ruhen",
+      "blink": "Blinzle sanft"
+    },
+    "near": "Schau nah: der große Punkt",
+    "far": "Schau fern: in die Weite"
   }
 }

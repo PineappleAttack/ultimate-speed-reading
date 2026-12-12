@@ -166,6 +166,13 @@ function lineSet(d, raw) {
     case 'eye-focus': return [
       { label: t('res.breaths'), value: f(raw.breaths) },
     ];
+    case 'eye-palming':
+    case 'eye-swinging':
+    case 'eye-shifting':
+    case 'eye-blinking':
+    case 'eye-nearfar': return [
+      { label: t('res.time'), value: `${Math.round(raw.durationMs / 1000)} s` },
+    ];
     case 'memory-sentence': return [
       { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
       { label: t('res.words'), value: `${raw.wordsHit} / ${raw.wordsTotal}` },
