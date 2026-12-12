@@ -1,0 +1,62 @@
+{
+  "id": "de-tr-008",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Werther: Lottes Mutter",
+  "source": "Johann Wolfgang von Goethe: Die Leiden des jungen Werther (1787). Projekt Gutenberg-DE, gemeinfrei (Autor † 1832)",
+  "license": "public domain",
+  "text": "– Sie sagte das! O Wilhelm, wer kann wiederholen, was sie sagte! Wie kann der kalte, tote Buchstabe diese himmlische Blüte des Geistes darstellen! Albert fiel ihr sanft in die Rede: »es greift zu stark an, liebe Lotte! Ich weiß, Ihre Seele hängt sehr nach diesen Ideen, aber ich bitte Sie«. – »O Albert«, sagte sie, »ich weiß, du vergissest nicht die Abende, da wir zusammensaßen an dem kleinen, runden Tischchen, wenn der Papa verreist war, und wir die Kleinen schlafen geschickt hatten. Du hattest oft ein gutes Buch und kannst so selten dazu, etwas zu lesen – war der Umgang dieser herrlichen Seele nicht mehr als alles? Die schöne, sanfte, muntere und immer tätige Frau! Gott kennt meine Tränen, mit denen ich mich oft in meinem Bette vor ihn hinwarf: er möchte mich ihr gleich machen«.\n\n»Lotte!« rief ich aus, indem ich mich vor sie hinwarf, ihre Hand nahm und mit tausend Tränen netzte, »Lotte! Der Segen Gottes ruht über dir und der Geist deiner Mutter!« »Wenn Sie sie gekannt hätten«, sagte sie, indem sie mir die Hand drückte, – »sie war wert, von Ihnen gekannt zu sein!« – ich glaubte zu vergehen.\n\nNie war ein größeres, stolzeres Wort über mich ausgesprochen worden – und sie fuhr fort: »und diese Frau mußte in der Blüte ihrer Jahre dahin, da ihr jüngster Sohn nicht sechs Monate alt war! Ihre Krankheit dauerte nicht lange; sie war ruhig, hingegeben, nur ihre Kinder taten ihr weh, besonders das kleine. Wie es gegen das Ende ging und sie zu mir sagte: ›bringe mir sie herauf!‹ und wie ich sie hereinführte, die kleinen, die nicht wußten, und die ältesten, die ohne Sinne waren, wie sie ums Bette standen, und wie sie die Hände aufhob und über sie betete, und sie küßte nach einander und sie wegschickte und zu mir sagte: ›sei ihre Mutter!‹ – Ich gab ihr die Hand drauf! – ›Du versprichst viel, meine Tochter', sagte sie, ›das Herz einer Mutter und das Aug' einer Mutter. Ich habe oft an deinen dankbaren Tränen gesehen, daß du fühlst, was das sei. Habe es für deine Geschwister, und für deinen Vater die Treue und den Gehorsam einer Frau. Du wirst ihn trösten.‹ – Sie fragte nach ihm, er war ausgegangen, um uns den unerträglichen Kummer zu verbergen, den er fühlte, der Mann war ganz zerrissen.",
+  "questions": [
+    {
+      "q": "Wer fällt Lotte sanft in die Rede?",
+      "options": [
+        "Wilhelm",
+        "der Vater",
+        "Albert",
+        "ein Gast"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Woran erinnert Lotte Albert?",
+      "options": [
+        "an die Abende am kleinen runden Tisch",
+        "an eine Reise im Sommer",
+        "an ihre Hochzeit in der Kirche",
+        "an einen Streit mit dem Vater"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie alt war der jüngste Sohn, als die Mutter starb?",
+      "options": [
+        "nicht ganz sechs Monate",
+        "genau zwei Jahre",
+        "ungefähr fünf Jahre",
+        "über zehn Jahre"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was sagte die Mutter zu Lotte am Ende?",
+      "options": [
+        "Verlass das Haus.",
+        "Heirate bald.",
+        "Sei ihre Mutter.",
+        "Gib das Buch zurück."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum war der Vater ausgegangen?",
+      "options": [
+        "um Besorgungen zu machen",
+        "um den Arzt zu holen",
+        "um seinen Kummer zu verbergen",
+        "um die Kinder abzuholen"
+      ],
+      "answer": 2
+    }
+  ]
+}

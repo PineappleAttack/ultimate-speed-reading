@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-003",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Schlaf und Gedächtnis",
+  "source": "self-written",
+  "text": "Wer nachts schläft, ruht nicht einfach aus. Das Gehirn arbeitet in dieser Zeit weiter und ordnet, was der Tag an Eindrücken gebracht hat. Forscher unterscheiden dabei mehrere Phasen, die sich in einer Nacht vier- bis sechsmal wiederholen. Ein solcher Zyklus dauert etwa neunzig Minuten.\n\nBeim Einschlafen beginnt die Leichtschlafphase. Die Muskeln entspannen sich, die Atmung wird gleichmäßiger, und Geräusche dringen nur noch gedämpft ins Bewusstsein. Nach wenigen Minuten folgt der Tiefschlaf. In ihm sind die Hirnströme langsam und groß, und es ist besonders schwer, einen Menschen zu wecken. Man vermutet, dass in dieser Phase Erlebnisse, die das Gehirn zunächst im Hippocampus, einer Art Zwischenspeicher, abgelegt hat, in die Großhirnrinde übertragen werden. Dort bleiben sie langfristig erhalten. Wer vor einer Prüfung lernt und anschließend schläft, behält den Stoff deshalb meist besser als jemand, der die ganze Nacht wach bleibt.\n\nDie dritte Phase ist der REM-Schlaf, der seinen Namen von den schnellen Bewegungen der Augen unter den geschlossenen Lidern erhält. In dieser Zeit träumen wir am intensivsten. Der Körper ist dabei fast völlig gelähmt, sodass wir die Bewegungen aus dem Traum nicht ausführen. Der REM-Schlaf scheint vor allem für das Verknüpfen von Wissen und für den Umgang mit Gefühlen wichtig zu sein. Die Phasen sind in der Nacht ungleich verteilt: Am Anfang überwiegt der Tiefschlaf, gegen Morgen werden die REM-Phasen länger.\n\nAus diesem Wechsel ergibt sich ein praktischer Rat. Wer nur fünf Stunden schläft, verliert vor allem die späten, traumreichen Anteile der Nacht. Studien zeigen, dass schon einige kurze Nächte die Konzentration, die Reaktionszeit und die Stimmung spürbar verschlechtern. Dabei merken Betroffene selbst oft nicht, wie sehr ihre Leistung nachgelassen hat.\n\nAls Faustregel gilt, dass Erwachsene sieben bis neun Stunden Schlaf benötigen, wobei der individuelle Bedarf schwankt. Hilfreich sind feste Zeiten zum Zubettgehen, ein kühles, dunkles Schlafzimmer und der Verzicht auf Bildschirme in der letzten Stunde vor dem Einschlafen. Auch Koffein am späten Nachmittag kann den Schlaf stören, weil es erst nach vielen Stunden abgebaut ist. Ein kurzer Mittagsschlaf von zwanzig Minuten kann dagegen frisch machen, ohne die Nacht zu beeinträchtigen. Wer dauerhaft schlecht schläft, sollte ärztlichen Rat suchen.\n\nAuch Tageslicht hilft. Wer tagsüber draußen ist, schläft nachts meist tiefer. Das Licht stellt die innere Uhr. Sie sitzt im Gehirn und gibt vor, wann wir müde werden. Am Abend steigt der Spiegel des Hormons Melatonin. Es macht schläfrig. Helles Licht am Abend bremst diesen Anstieg. Kinder brauchen mehr Schlaf als Erwachsene. Bei Neugeborenen sind es mehr als vierzehn Stunden am Tag. Mit dem Alter sinkt der Bedarf langsam.",
+  "questions": [
+    {
+      "q": "Wie lange dauert ein Schlafzyklus ungefähr?",
+      "options": [
+        "etwa dreißig Minuten",
+        "etwa sechzig Minuten",
+        "etwa neunzig Minuten",
+        "etwa zwei Stunden"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie oft wiederholen sich die Phasen in einer Nacht?",
+      "options": [
+        "zweimal",
+        "vier- bis sechsmal",
+        "zehnmal",
+        "nur einmal"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was wird im Tiefschlaf vermutlich übertragen?",
+      "options": [
+        "Träume in den Zwischenspeicher",
+        "Muskelspannung in die Beine",
+        "Erlebnisse vom Hippocampus in die Großhirnrinde",
+        "Geräusche ins Bewusstsein"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Woher hat der REM-Schlaf seinen Namen?",
+      "options": [
+        "von den schnellen Augenbewegungen",
+        "von der tiefen Atmung",
+        "von den Träumen",
+        "vom Herzschlag"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was geschieht mit dem Körper im REM-Schlaf?",
+      "options": [
+        "Er zuckt stark.",
+        "Er ist fast völlig gelähmt.",
+        "Er kühlt stark ab.",
+        "Er wird sehr warm."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wann werden die REM-Phasen länger?",
+      "options": [
+        "am Anfang der Nacht",
+        "um Mitternacht",
+        "gegen Morgen",
+        "nach dem Mittagsschlaf"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie viel Schlaf benötigen Erwachsene laut Faustregel?",
+      "options": [
+        "fünf bis sechs Stunden",
+        "sieben bis neun Stunden",
+        "zehn bis zwölf Stunden",
+        "vier bis fünf Stunden"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum kann Koffein am späten Nachmittag den Schlaf stören?",
+      "options": [
+        "Es macht das Zimmer heller.",
+        "Es senkt die Körpertemperatur.",
+        "Es wird erst nach vielen Stunden abgebaut.",
+        "Es beschleunigt die Träume."
+      ],
+      "answer": 2
+    }
+  ]
+}

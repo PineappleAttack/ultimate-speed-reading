@@ -1,0 +1,128 @@
+import { defineStore } from 'pinia';
+import { ref, computed } from 'vue';
+import { createResultStore, loadJson, saveJson, removeKey, buildExport } from '@/core/storage.js';
+import { stepStaircase } from '@/core/staircase.js';
+import { useSettingsStore } from './settings.js';
+import { exercises } from '@/exercises/registry.js';
+import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction } from '@/core/progressStats.js';
+
+/** Daily limit for eye exercises in minutes. */
+export const EYE_DAILY_LIMIT_MIN = 10;
+
+const LEVELS_KEY = 'speedr.levels.v1';
+export const APP_VERSION = '0.1.0';
+const DAY = 86400000;
+
+export const dayKey = (ts) => {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+export const useProgressStore = defineStore('progress', () => {
+  const store = createResultStore();
+  const results = ref([]);
+  const seen = ref({});
+  const levels = ref(loadJson(LEVELS_KEY, {})); // exerciseId -> { level, streak }
+  const loaded = ref(false);
+  const persistent = ref(true);
+
+  async function load() {
+    persistent.value = await store.init();
+    results.value = await store.listResults();
+    seen.value = await store.seenMap();
+    loaded.value = true;
+  }
+
+  async function addResult(result) {
+    await store.addResult(result);
+    results.value = [...results.value, result].sort((a, b) => a.timestamp - b.timestamp);
+    if (result.contentId) {
+      await store.markSeen(result.contentId, result.timestamp);
+      seen.value = { ...seen.value, [result.contentId]: result.timestamp };
+    }
+  }
+
+  const levelOf = (id, fallback = 1) => levels.value[id]?.level ?? fallback;
+
+  /** Apply the staircase for one run and persist the new level. */
+  function advance(id, passed, bounds, startLevel) {
+    const cur = levels.value[id] ?? { level: startLevel, streak: 0 };
+    const next = stepStaircase(cur, passed, bounds);
+    levels.value = { ...levels.value, [id]: { level: next.level, streak: next.streak } };
+    saveJson(LEVELS_KEY, levels.value);
+    return next;
+  }
+
+  function setLevel(id, level) {
+    levels.value = { ...levels.value, [id]: { level, streak: 0 } };
+    saveJson(LEVELS_KEY, levels.value);
+  }
+
+  const forExercise = (id) => results.value.filter((r) => r.exerciseId === id);
+  const best = (id) => forExercise(id).reduce((m, r) => Math.max(m, r.progressScore ?? 0), 0);
+
+  /** Valid R1 runs: text not repeated, comprehension passed. */
+  const baselineRuns = computed(() => forExercise('reading-normal').filter((r) => !r.repeated && r.passed));
+  const baselineWpm = computed(() => baselineRuns.value[0]?.raw.transferWpm ?? null);
+  const latestWpm = computed(() => baselineRuns.value.at(-1)?.raw.transferWpm ?? null);
+  const wpmGain = computed(() => (baselineWpm.value && latestWpm.value ? latestWpm.value / baselineWpm.value - 1 : null));
+
+  const streak = computed(() => {
+    const days = new Set(results.value.map((r) => dayKey(r.timestamp)));
+    let n = 0;
+    let t = Date.now();
+    if (!days.has(dayKey(t))) t -= DAY; // today may still be open
+    while (days.has(dayKey(t))) { n += 1; t -= DAY; }
+    return n;
+  });
+
+  const todayMinutes = computed(() => {
+    const k = dayKey(Date.now());
+    return results.value.filter((r) => dayKey(r.timestamp) === k).reduce((s, r) => s + r.durationMs, 0) / 60000;
+  });
+
+  const todayEyeMinutes = computed(() => {
+    const k = dayKey(Date.now());
+    const eyeIds = new Set(exercises.filter((e) => e.category === 'eye').map((e) => e.id));
+    return results.value.filter((r) => eyeIds.has(r.exerciseId) && dayKey(r.timestamp) === k).reduce((s, r) => s + r.durationMs, 0) / 60000;
+  });
+
+  const weeklyTestDue = computed(() => {
+    const last = forExercise('reading-normal').at(-1);
+    return !last || Date.now() - last.timestamp > 7 * DAY;
+  });
+
+  const categoryScores = computed(() => categoryAverages(results.value, exercises));
+  const recommended = computed(() => recommendNext(results.value, exercises, { weeklyDue: weeklyTestDue.value }));
+  const goalProgress = computed(() => goalFraction(todayMinutes.value, useSettingsStore().dailyGoalMin));
+  const backupDue = computed(() => {
+    const s = useSettingsStore();
+    return isBackupDue({ lastExportAt: s.lastExportAt, firstRunAt: s.firstRunAt, resultCount: results.value.length });
+  });
+
+  async function exportData() {
+    const settings = useSettingsStore();
+    const data = buildExport({ settings: settings.snapshot(), results: results.value, seen: seen.value, appVersion: APP_VERSION });
+    settings.lastExportAt = Date.now();
+    return data;
+  }
+
+  async function importData(data) {
+    for (const r of data.results) await store.addResult(r);
+    for (const [id, ts] of Object.entries(data.seen ?? {})) await store.markSeen(id, ts);
+    await load();
+  }
+
+  async function wipe() {
+    await store.clearAll();
+    results.value = []; seen.value = {}; levels.value = {};
+    removeKey(LEVELS_KEY);
+  }
+
+  return {
+    results, seen, levels, loaded, persistent,
+    load, addResult, levelOf, advance, setLevel, forExercise, best,
+    baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, todayEyeMinutes, weeklyTestDue, categoryScores, recommended, goalProgress, backupDue,
+    exportData, importData, wipe,
+  };
+});

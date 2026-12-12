@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-002",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Der Weg des Wassers",
+  "source": "self-written",
+  "text": "Das Wasser auf der Erde ist immer unterwegs. Es verlässt das Meer, fällt als Regen auf das Land und fließt zurück. Diesen Weg nennt man den Wasserkreislauf. Er läuft ohne Pause, seit es Wasser auf der Erde gibt.\n\nAlles beginnt mit der Sonne. Sie wärmt die Meere, die Seen und die Flüsse. Ein Teil des Wassers verdunstet. Es steigt als unsichtbarer Dampf in die Luft. Auch Pflanzen geben Wasser ab. Sie tun es über ihre Blätter. In einem Wald kommt so an einem warmen Tag sehr viel Feuchtigkeit zusammen.\n\nWeiter oben ist die Luft kalt. Der Dampf kühlt ab und wird wieder flüssig. Es bilden sich winzige Tropfen. Sie sind so leicht, dass sie in der Luft schweben. Viele Tropfen zusammen sehen wir als Wolke. Wenn die Tropfen größer und schwerer werden, fallen sie herab. Das nennen wir Niederschlag. Ist es sehr kalt, wird daraus Schnee oder Hagel.\n\nDas Wasser, das auf den Boden trifft, hat verschiedene Wege. Ein Teil fließt in Bächen und Flüssen zurück zum Meer. Ein anderer Teil sickert in die Erde. Dort sammelt er sich als Grundwasser. Aus dem Grundwasser speisen sich Brunnen und Quellen. Im Gebirge bleibt der Schnee oft monatelang liegen. Im Frühling schmilzt er und füllt die Flüsse.\n\nEin Wassertropfen kann sehr lange unterwegs sein. Manche bleiben nur wenige Tage in der Luft. Andere liegen tausende Jahre als Eis in den Polargebieten. Dennoch geht kein Tropfen verloren. Das Wasser wird immer wieder neu genutzt. Darum ist es wichtig, die Flüsse und das Grundwasser sauber zu halten.\n\nAuch in der Stadt gibt es einen Kreislauf. Das Regenwasser fließt dort in die Kanäle und wird in einer Kläranlage gereinigt. Danach kehrt es in einen Fluss zurück. Versiegelte Flächen wie Straßen lassen kaum Wasser in den Boden sickern. Darum legen manche Städte Grünflächen an, die den Regen wie ein Schwamm aufnehmen. So sinkt die Gefahr von Überschwemmungen.",
+  "questions": [
+    {
+      "q": "Womit beginnt der Wasserkreislauf laut Text?",
+      "options": [
+        "mit dem Regen",
+        "mit der Sonne",
+        "mit dem Wind",
+        "mit dem Grundwasser"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie gelangt Wasser aus den Pflanzen in die Luft?",
+      "options": [
+        "über ihre Wurzeln",
+        "über die Blätter",
+        "über die Blüten",
+        "über die Rinde"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was geschieht, wenn der Dampf in der Höhe abkühlt?",
+      "options": [
+        "Er wird wieder flüssig.",
+        "Er gefriert sofort zu Hagel.",
+        "Er sinkt als Nebel zu Boden.",
+        "Er verschwindet."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was ist Grundwasser?",
+      "options": [
+        "Wasser, das im Boden versickert",
+        "Wasser, das aus dem Meer stammt",
+        "Wasser, das in Wolken schwebt",
+        "Wasser, das in einem Bach fließt"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie lange liegt Wasser manchmal als Eis in den Polargebieten?",
+      "options": [
+        "wenige Wochen",
+        "einige Monate",
+        "tausende Jahre",
+        "ein Jahr"
+      ],
+      "answer": 2
+    }
+  ]
+}

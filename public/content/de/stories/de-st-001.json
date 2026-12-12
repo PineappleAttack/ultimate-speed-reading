@@ -1,0 +1,61 @@
+{
+  "id": "de-st-001",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Der Markt am Fluss",
+  "source": "self-written",
+  "text": "Jeden Donnerstag baut Frau Okafor ihren Stand am Fluss auf. Um sechs Uhr morgens ist es noch kühl, und der Nebel hängt über dem Wasser. Sie verkauft Honig, Marmelade und kleine Kerzen aus Bienenwachs. Ihr Honig kommt von zwölf Bienenvölkern, die auf einer Wiese hinter dem Dorf stehen. Besonders beliebt ist der Lindenhonig, der nur in warmen Jahren gelingt. Heute hat sie zum ersten Mal Birnenmarmelade mitgebracht, nach einem Rezept ihrer Großmutter. Eine Kundin im grünen Mantel probiert einen Löffel und kauft gleich drei Gläser. Gegen zehn Uhr kommt ein Junge mit einem roten Fahrrad vorbei und fragt, ob er die Kerzen anfassen darf. Frau Okafor lacht und schenkt ihm eine kleine. Am Mittag ist fast alles verkauft, und sie packt die leeren Kisten in ihren weißen Lieferwagen.",
+  "questions": [
+    {
+      "q": "An welchem Wochentag steht Frau Okafor am Fluss?",
+      "options": [
+        "Montag",
+        "Mittwoch",
+        "Donnerstag",
+        "Samstag"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie viele Bienenvölker hat sie?",
+      "options": [
+        "sechs",
+        "acht",
+        "zehn",
+        "zwölf"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was ist neu in ihrem Angebot?",
+      "options": [
+        "Birnenmarmelade",
+        "Lindenhonig",
+        "Honigkuchen",
+        "Kräutertee"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Welche Farbe hat der Mantel der Kundin?",
+      "options": [
+        "blau",
+        "grün",
+        "rot",
+        "grau"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was schenkt sie dem Jungen?",
+      "options": [
+        "ein Glas Honig",
+        "einen Löffel",
+        "eine kleine Kerze",
+        "eine Kiste"
+      ],
+      "answer": 2
+    }
+  ]
+}

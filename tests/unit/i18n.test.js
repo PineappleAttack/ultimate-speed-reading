@@ -1,0 +1,33 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import de from '@/i18n/de.json';
+
+const has = (key) => key.split('.').reduce((o, k) => (o && k in o ? o[k] : undefined), de) !== undefined;
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+describe('i18n', () => {
+  it('has every literal key used in the source', () => {
+    const files = walk('src').filter((f) => /\.(vue|js)$/.test(f));
+    const missing = [];
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8');
+      for (const m of src.matchAll(/(?<![\w.])\$?t\(\s*'([a-zA-Z0-9_.]+)'/g)) {
+        if (!has(m[1])) missing.push(`${f}: ${m[1]}`);
+      }
+      for (const m of src.matchAll(/(?:titleKey|instructionsKey):\s*'([a-zA-Z0-9_.]+)'/g)) {
+        if (!has(m[1])) missing.push(`${f}: ${m[1]}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+  it('has category names for all categories', () => {
+    for (const c of ['reading', 'eye', 'memory']) expect(has(`category.${c}`)).toBe(true);
+  });
+});

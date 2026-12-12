@@ -1,0 +1,131 @@
+import { openSpeedrDb } from './db.js';
+
+export const SETTINGS_KEY = 'speedr.settings.v1';
+export const SESSION_KEY = 'speedr.session.v1';
+export const SCHEMA_VERSION = 1;
+
+/** In-memory stand-in for localStorage when it is blocked. */
+const memoryLs = new Map();
+const ls = {
+  get(key) {
+    try { return window.localStorage.getItem(key); } catch { return memoryLs.get(key) ?? null; }
+  },
+  set(key, value) {
+    try { window.localStorage.setItem(key, value); } catch { memoryLs.set(key, value); }
+  },
+  remove(key) {
+    try { window.localStorage.removeItem(key); } catch { memoryLs.delete(key); }
+  },
+};
+
+/** Read JSON from localStorage and merge it over defaults (new keys stay compatible). */
+export function loadJson(key, defaults) {
+  try {
+    const raw = ls.get(key);
+    if (!raw) return structuredClone(defaults);
+    const parsed = JSON.parse(raw);
+    return { ...structuredClone(defaults), ...parsed };
+  } catch {
+    return structuredClone(defaults);
+  }
+}
+export const saveJson = (key, value) => ls.set(key, JSON.stringify(value));
+export const removeKey = (key) => ls.remove(key);
+
+/**
+ * Result storage. Uses IndexedDB, falls back to memory (and says so via `persistent`).
+ * @param {{ dbName?: string, forceMemory?: boolean }} [opts]
+ */
+export function createResultStore(opts = {}) {
+  let dbPromise = null;
+  let persistent = !opts.forceMemory;
+  const mem = { results: new Map(), seen: new Map() };
+
+  async function db() {
+    if (!persistent) return null;
+    if (!dbPromise) {
+      // Opening can throw at once (sandboxed frames, some private modes), so start it inside a promise.
+      dbPromise = new Promise((resolve) => {
+        if (typeof indexedDB === 'undefined') throw new Error('no idb');
+        resolve(openSpeedrDb(opts.dbName));
+      }).catch(() => { persistent = false; return null; });
+    }
+    return dbPromise;
+  }
+
+  return {
+    get persistent() { return persistent; },
+    /** Resolves to true when IndexedDB works. */
+    async init() { await db(); return persistent; },
+    async addResult(input) {
+      // Strip Vue proxies and other non-cloneable values before storing.
+      const result = JSON.parse(JSON.stringify(input));
+      const d = await db();
+      if (d) await d.put('results', result); else mem.results.set(result.id, result);
+      return result;
+    },
+    async listResults(exerciseId) {
+      const d = await db();
+      let all;
+      if (d) all = exerciseId ? await d.getAllFromIndex('results', 'exerciseId', exerciseId) : await d.getAll('results');
+      else all = [...mem.results.values()].filter((r) => !exerciseId || r.exerciseId === exerciseId);
+      return all.sort((a, b) => a.timestamp - b.timestamp);
+    },
+    async markSeen(contentId, timestamp = Date.now()) {
+      const entry = { contentId, timestamp };
+      const d = await db();
+      if (d) await d.put('seenContent', entry); else mem.seen.set(contentId, entry);
+    },
+    /** @returns {Promise<Record<string, number>>} contentId -> last seen timestamp */
+    async seenMap() {
+      const d = await db();
+      const all = d ? await d.getAll('seenContent') : [...mem.seen.values()];
+      return Object.fromEntries(all.map((e) => [e.contentId, e.timestamp]));
+    },
+    async clearAll() {
+      const d = await db();
+      if (d) { await d.clear('results'); await d.clear('seenContent'); }
+      mem.results.clear(); mem.seen.clear();
+    },
+  };
+}
+
+/** Ask the browser not to evict our data. Safari may delete IndexedDB otherwise. */
+export async function requestPersistence() {
+  try {
+    return (await navigator.storage?.persist?.()) ?? false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Build an export object.
+ * @param {{ settings:object, results:object[], seen:Record<string,number>, appVersion:string }} data
+ */
+export function buildExport({ settings, results, seen, appVersion }) {
+  return { schemaVersion: SCHEMA_VERSION, exportedAt: Date.now(), appVersion, settings, results, seen };
+}
+
+/**
+ * Validate an import file. Returns a preview, never writes anything.
+ * @param {any} data
+ * @returns {{ ok:boolean, error?:string, preview?:{ results:number, from:number|null, to:number|null, exerciseIds:string[] } }}
+ */
+export function validateImport(data) {
+  if (!data || typeof data !== 'object') return { ok: false, error: 'Die Datei enthält kein gültiges JSON-Objekt.' };
+  if (data.schemaVersion !== SCHEMA_VERSION) return { ok: false, error: `Nicht unterstützte Version: ${data.schemaVersion}.` };
+  if (!Array.isArray(data.results)) return { ok: false, error: 'Die Ergebnisliste fehlt.' };
+  const bad = data.results.find((r) => !r || typeof r.id !== 'string' || typeof r.exerciseId !== 'string' || !Number.isFinite(r.timestamp));
+  if (bad) return { ok: false, error: 'Mindestens ein Ergebnis ist beschädigt.' };
+  const ts = data.results.map((r) => r.timestamp);
+  return {
+    ok: true,
+    preview: {
+      results: data.results.length,
+      from: ts.length ? Math.min(...ts) : null,
+      to: ts.length ? Math.max(...ts) : null,
+      exerciseIds: [...new Set(data.results.map((r) => r.exerciseId))],
+    },
+  };
+}

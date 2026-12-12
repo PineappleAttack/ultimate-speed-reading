@@ -1,0 +1,493 @@
+{
+  "app": {
+    "name": "Ultimate Speed Reading"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Start",
+    "dashboard": "Fortschritt",
+    "statistics": "Statistik",
+    "plan": "Plan",
+    "catalog": "Übungen",
+    "settings": "Einstellungen",
+    "about": "Über die App",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "skip": "Zum Inhalt springen"
+  },
+  "category": {
+    "reading": "Lesen",
+    "eye": "Augen",
+    "memory": "Gedächtnis"
+  },
+  "home": {
+    "title": "Heute trainieren",
+    "start": "Übung starten",
+    "testDue": "Wöchentlicher Lesetest fällig",
+    "recommended": "Empfohlene Übung",
+    "today": "Heute trainiert",
+    "dailyGoal": "Tagesziel",
+    "baseline": "Transfer-WPM (erster Test)",
+    "gain": "{n} % gegenüber dem ersten Test",
+    "streak": "kein Trainingstag in Folge | {n} Trainingstag in Folge | {n} Trainingstage in Folge",
+    "streakHint": "Tage in Folge mit mindestens einer Übung"
+  },
+  "storage": {
+    "memoryBanner": "Dein Browser erlaubt keinen dauerhaften Speicher. Ergebnisse werden nicht gespeichert und gehen beim Schließen verloren."
+  },
+  "catalog": {
+    "title": "Alle Übungen",
+    "open": "Öffnen",
+    "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen."
+  },
+  "plan": {
+    "title": "Trainingsplan",
+    "intro": "Ein Plan führt dich durch eine Einheit: erst die Augen aufwärmen, dann Lesen, dann Gedächtnis, zum Schluss eine ruhige Augenübung. Die Übungen laufen in deiner aktuellen Stufe.",
+    "beginner": "Einsteiger",
+    "beginnerDesc": "Kurze Einheit mit den Grundlagen aus allen drei Bereichen.",
+    "intermediate": "Fortgeschritten",
+    "intermediateDesc": "Mehr Lesetempo und Arbeitsgedächtnis, mit Lesebalken und Innerer-Stimme-Training.",
+    "advanced": "Profi",
+    "advancedDesc": "Lange Einheit mit Randsehen, Spannen und allen Lesetechniken.",
+    "minutes": "etwa {n} Min.",
+    "planned": "Geplant: etwa {n} Min. reine Übungszeit, dazu kurze Pausen",
+    "suggested": "Empfohlen",
+    "current": "Aktuell",
+    "start": "Plan starten",
+    "testIncluded": "Dein wöchentlicher Lesetest ist fällig und steht am Anfang der Einheit.",
+    "resumeTitle": "Du hast eine Einheit angefangen",
+    "resumeText": "{n} von {total} Schritten sind erledigt.",
+    "resume": "Weitermachen",
+    "discard": "Verwerfen",
+    "suggestTitle": "Dein erster Plan",
+    "suggestText": "Nach deinem Lesetest empfehlen wir den Plan „{plan}“. Du kannst ihn jederzeit wechseln.",
+    "suggestAction": "Plan ansehen"
+  },
+  "phase": {
+    "test": "Wochentest",
+    "warmup": "Aufwärmen",
+    "reading": "Lesen",
+    "memory": "Gedächtnis",
+    "cooldown": "Abkühlen"
+  },
+  "session": {
+    "progress": "Fortschritt der Einheit",
+    "step": "Schritt {n} von {total}",
+    "break": "Kurze Pause. Entspanne die Augen. Noch {n} s.",
+    "skipBreak": "Pause überspringen",
+    "begin": "Los geht’s",
+    "skip": "Schritt überspringen",
+    "stop": "Einheit beenden",
+    "next": "Nächster Schritt",
+    "doneTitle": "Einheit geschafft",
+    "doneText": "Du hast {steps} Übungen in etwa {min} Minuten gemacht.",
+    "finish": "Fertig"
+  },
+  "notify": {
+    "weekly": "Dein wöchentlicher Lesetest ist fällig."
+  },
+  "backup": {
+    "text": "Du hast seit mehr als 14 Tagen keine Sicherung gespeichert. Browser können gespeicherte Daten löschen. Sichere deinen Fortschritt als Datei.",
+    "action": "Jetzt sichern"
+  },
+  "stats": {
+    "title": "Statistik",
+    "trainingWpm": "Trainingstempo (WPM)",
+    "radar": "Stärken nach Bereich",
+    "radarNote": "Durchschnitt der letzten Läufe jeder Übung, 0 bis 100.",
+    "history": "Verlauf einer Übung",
+    "empty": "Noch keine Daten. Mach eine Übung, dann erscheint hier dein Verlauf."
+  },
+  "dashboard": {
+    "dueBadge": "Fällig",
+    "vsBaseline": "Transfer-Tempo gegenüber dem ersten Test",
+    "toStatistics": "Zur Statistik",
+    "title": "Dein Fortschritt",
+    "transferTitle": "Transfer-WPM",
+    "noBaseline": "Mache den Lesetest, um deine erste Messung zu sehen. Er zählt nur mit mindestens 70 % Verständnis.",
+    "transferNote": "Gemessen im normalen Lesetest mit neuen Texten, umgerechnet auf mittlere Textschwierigkeit. Wiederholte Texte zählen nicht.",
+    "perExercise": "Übungen im Überblick",
+    "exercise": "Übung",
+    "runs": "Läufe",
+    "last": "Zuletzt",
+    "best": "Beste",
+    "recent": "Letzte Läufe"
+  },
+  "exercise": {
+    "start": "Los geht’s",
+    "back": "Zurück",
+    "level": "Stufe {n}",
+    "duration": "Dauer: etwa {min} Min.",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "abort": "Abbrechen",
+    "paused": "Pausiert",
+    "autoPaused": "Die Übung wurde pausiert, weil du den Tab verlassen hast.",
+    "progress": "Fortschritt der Übung",
+    "loading": "Text wird geladen …",
+    "contentError": "Der Text konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
+    "needsOptIn": "Diese Übung zeigt schnelle Lichtwechsel. Schalte sie in den Einstellungen frei.",
+    "reducedMotionWarning": "Dein Gerät ist auf weniger Bewegung eingestellt. Die Übung läuft langsamer.",
+    "notFound": "Diese Übung gibt es nicht.",
+    "eyeLimit": "Du hast heute schon etwa {n} Minuten Augenübungen gemacht. Mehr als etwa 10 Minuten am Tag sind nicht nötig. Gönne deinen Augen eine Pause.",
+    "landscapeHint": "Tipp: Halte dein Gerät quer. Dann haben die Blicksprünge mehr Platz."
+  },
+  "quiz": {
+    "title": "Verständnisfragen",
+    "progress": "Fortschritt der Fragen",
+    "question": "Frage {n} von {total}",
+    "next": "Nächste Frage",
+    "finish": "Auswerten"
+  },
+  "result": {
+    "passed": "Stufe geschafft",
+    "notPassed": "Stufe noch nicht geschafft",
+    "levelUp": "Du steigst eine Stufe auf.",
+    "levelDown": "Die nächste Übung wird eine Stufe leichter.",
+    "repeated": "Dieser Text war dir schon bekannt. Das Ergebnis zählt nicht für den Transfer-Wert.",
+    "best": "Bestwert: {n}",
+    "previous": "Letztes Mal: {n}",
+    "notSaved": "Dieses Ergebnis wird nicht dauerhaft gespeichert.",
+    "eyeTip": "Tipp: Schau jetzt 20 Sekunden lang auf etwas, das mindestens 6 Meter entfernt ist.",
+    "again": "Nochmal",
+    "next": "Zur Startseite"
+  },
+  "res": {
+    "transferWpm": "Transfer-WPM",
+    "rawWpm": "Wörter pro Minute",
+    "comprehension": "Richtige Antworten",
+    "lix": "Lesbarkeit (LIX)",
+    "trainingWpm": "Trainingstempo (WPM)",
+    "time": "Zeit",
+    "errors": "Fehler",
+    "accuracy": "Genauigkeit",
+    "recalled": "Erinnerte Wörter",
+    "intrusions": "Falsche Wörter",
+    "moves": "Züge",
+    "optimum": "Bestwert {n}",
+    "dprime": "Trennschärfe (d′)",
+    "falseAlarms": "Falsche Alarme",
+    "vowels": "Vokale (gezählt / tatsächlich)",
+    "hits": "Erkannt",
+    "falsePresses": "Falsche Tasten",
+    "accuracyFar": "Treffer weit außen",
+    "accuracyNear": "Treffer näher",
+    "maxSpan": "Längste Folge",
+    "trials": "Richtige Versuche",
+    "sum": "Summe (eingegeben / tatsächlich)",
+    "breaths": "Atemzüge",
+    "words": "Richtige Wörter",
+    "displayTime": "Anzeigedauer"
+  },
+  "ex": {
+    "r1": {
+      "title": "Normaler Lesetest",
+      "instructions": "Lies den Text in deinem natürlichen Tempo und verstehe ihn. Tippe auf „Fertig“, sobald du am Ende bist. Danach beantwortest du 8 Fragen. Dieser Test misst dein Lesetempo."
+    },
+    "r2": {
+      "title": "Wort für Wort lesen",
+      "instructions": "Die Wörter erscheinen nacheinander an einer festen Stelle. Der markierte Buchstabe ist dein Blickpunkt. Danach folgen 5 Fragen zum Text."
+    },
+    "r3": {
+      "title": "Wortgruppen lesen",
+      "instructions": "Mehrere Wörter erscheinen zusammen, jeweils als sinnvolle Gruppe. Nimm die ganze Gruppe mit einem Blick auf. Danach folgen 5 Fragen zum Text."
+    },
+    "r4": {
+      "title": "Lesebalken",
+      "instructions": "Ein Balken wandert Zeile für Zeile über den Text. Lies die Zeile, die er markiert, und bleib im Tempo des Balkens. Danach folgen 5 Fragen."
+    },
+    "r5": {
+      "title": "Schmale Spalte",
+      "instructions": "Der Text steht in einer schmalen Spalte, sodass jede Zeile mit einem einzigen Blick erfasst wird. Der Balken gibt das Tempo vor. Danach folgen 5 Fragen."
+    },
+    "r6": {
+      "title": "Innere Stimme ausbremsen",
+      "instructions": "Die Wörter erscheinen schnell, und ein gleichmäßiger Takt läuft mit. Er beschäftigt die innere Stimme, damit du den Sinn direkt aufnimmst. Danach folgen 5 Fragen."
+    },
+    "e2": {
+      "title": "Blicksprünge",
+      "instructions": "Ein Buchstabe springt zwischen links und rechts hin und her. Folge ihm nur mit den Augen und zähle, wie viele Vokale (A, E, I, O, U) du siehst. Am Ende gibst du die Zahl ein."
+    },
+    "e3": {
+      "title": "Folgebewegung",
+      "instructions": "Ein Punkt gleitet in einer Schleife über die Fläche. Folge ihm mit den Augen, ohne den Kopf zu bewegen. Wird er zum roten Viereck, drücke die Leertaste oder die Taste."
+    },
+    "e4": {
+      "title": "Liegende Acht",
+      "instructions": "Der Punkt zeichnet eine liegende Acht und wechselt alle 30 Sekunden die Richtung. Folge ihm mit den Augen. Wird er zum roten Viereck, drücke die Leertaste oder die Taste."
+    },
+    "e5": {
+      "title": "Randsehen",
+      "instructions": "Fixiere das Kreuz in der Mitte. Ein Buchstabe blitzt kurz am Rand auf. Wähle danach, welcher es war. Die Blitze sind kurz und kommen höchstens einmal pro Sekunde."
+    },
+    "e6": {
+      "title": "Wortpyramide",
+      "instructions": "Wortpaare stehen in Zeilen immer weiter auseinander. Schau nur auf die Mittellinie und nimm die Wörter links und rechts mit dem Randsehen auf. Danach folgt eine Frage dazu."
+    },
+    "m2": {
+      "title": "Wortliste merken",
+      "instructions": "Wörter erscheinen nacheinander. Merke dir so viele wie möglich und schreibe sie danach in beliebiger Reihenfolge auf. Kleine Tippfehler sind erlaubt."
+    },
+    "m3": {
+      "title": "Memory-Paare",
+      "instructions": "Decke zwei Karten auf. Passen die Symbole zusammen, bleiben sie offen. Finde alle Paare mit möglichst wenigen Zügen."
+    },
+    "m4": {
+      "title": "N-Back",
+      "instructions": "Buchstaben erscheinen nacheinander. Drücke die Taste A oder den Knopf, wenn der Buchstabe derselbe ist wie der vor n Schritten. Das Tempo bleibt gleich, auch wenn du dich irrst."
+    },
+    "m5": {
+      "title": "Simon-Folge",
+      "instructions": "Vier Felder leuchten nacheinander auf, mit Farbe, Form, Platz und Ton. Tippe die Folge in derselben Reihenfolge nach. Sie wird jede Runde um ein Feld länger."
+    },
+    "m6": {
+      "title": "Corsi-Blöcke",
+      "instructions": "Neun Blöcke liegen unregelmäßig auf der Fläche. Einige leuchten nacheinander auf. Tippe sie in derselben Reihenfolge an. In der schwereren Stufe gehst du sie rückwärts durch."
+    },
+    "e1": {
+      "title": "Schulte-Tabelle",
+      "instructions": "Tippe die Zahlen der Reihe nach an, von 1 aufwärts. Halte den Blick dabei auf der Mitte der Tabelle und nimm die übrigen Zahlen mit dem Randsehen wahr."
+    },
+    "m1": {
+      "title": "Zahlenspanne",
+      "instructions": "Zahlen erscheinen nacheinander. Gib sie danach in derselben Reihenfolge ein. Die Folge wird länger, solange du sie richtig wiedergibst. In der schwereren Stufe gibst du sie rückwärts ein."
+    },
+    "e7": {
+      "title": "Zickzack-Zeilen",
+      "instructions": "Eine Zahl läuft Zeile für Zeile von links nach rechts und springt dann an den Anfang der nächsten Zeile. Folge ihr nur mit den Augen und addiere alle Zahlen, die du siehst. Am Ende gibst du die Summe ein."
+    },
+    "e8": {
+      "title": "Fokuswechsel",
+      "instructions": "Ein Ring wird langsam größer und wieder kleiner, im Rhythmus eines ruhigen Atemzugs. Lass den Blick weich auf dem Punkt in der Mitte ruhen und atme mit. Diese Übung entspannt die Augen und wird nicht bewertet."
+    },
+    "m7": {
+      "title": "Blitzsatz",
+      "instructions": "Ein kurzer Satz erscheint nur für einen Moment. Danach tippst du ihn so genau wie möglich aus dem Gedächtnis ein. Mit jeder Stufe wird die Anzeigezeit kürzer."
+    },
+    "m8": {
+      "title": "Geschichte mit Details",
+      "instructions": "Lies eine kurze Geschichte in der Zeit, die dir die Stufe gibt. Danach beantwortest du 5 Fragen zu Einzelheiten, ohne den Text noch einmal zu sehen."
+    }
+  },
+  "r1": {
+    "hint": "Lies in deinem normalen Tempo. Es zählt, dass du den Text verstehst.",
+    "done": "Fertig"
+  },
+  "r2": {
+    "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell."
+  },
+  "recall": {
+    "stage": "Wörter erscheinen nacheinander. Diese Übung ist rein visuell.",
+    "ask": "Welche der {n} Wörter weißt du noch?",
+    "label": "Ein Wort pro Zeile oder mit Komma getrennt",
+    "submit": "Auswerten"
+  },
+  "memory": {
+    "moves": "Züge: {n}",
+    "match": "Paar gefunden",
+    "miss": "Kein Paar",
+    "card": "Karte {n}",
+    "hidden": "verdeckt"
+  },
+  "nback": {
+    "rule": "Drücke, wenn der Buchstabe derselbe ist wie vor {n} Schritten.",
+    "stage": "Ein Buchstabe erscheint kurz. Diese Übung ist rein visuell.",
+    "same": "Gleich wie vorher",
+    "pressed": "Gedrückt",
+    "key": "Taste: A"
+  },
+  "board": {
+    "length": "Länge: {n}",
+    "watch": "Schau zu.",
+    "repeat": "Tippe die Folge nach: {n} von {total}.",
+    "repeatBackward": "Tippe die Folge rückwärts nach: {n} von {total}."
+  },
+  "simon": {
+    "topLeft": "Rotes Dreieck, oben links",
+    "topRight": "Blauer Kreis, oben rechts",
+    "bottomLeft": "Grünes Quadrat, unten links",
+    "bottomRight": "Oranger Rhombus, unten rechts"
+  },
+  "corsi": {
+    "block": "Block {n}"
+  },
+  "saccade": {
+    "instruction": "Folge dem Buchstaben nur mit den Augen und zähle die Vokale.",
+    "stage": "Ein Buchstabe springt zwischen links und rechts. Diese Übung ist rein visuell.",
+    "ask": "Wie viele Vokale hast du gezählt?",
+    "label": "Anzahl der Vokale",
+    "submit": "Auswerten"
+  },
+  "pursuit": {
+    "instruction": "Folge dem Punkt mit den Augen. Wird er rot und eckig, drücke die Leertaste.",
+    "press": "Jetzt rot",
+    "hit": "Erkannt.",
+    "miss": "Da war nichts."
+  },
+  "flash": {
+    "instruction": "Schau auf das Kreuz. Gleich blitzt am Rand ein Buchstabe auf.",
+    "stage": "Ein Kreuz in der Mitte. Am Rand blitzt kurz ein Buchstabe auf. Diese Übung ist rein visuell.",
+    "which": "Welcher Buchstabe war es?",
+    "trial": "Durchgang {n} von {total}"
+  },
+  "pyramid": {
+    "instruction": "Schau nur auf die Mittellinie.",
+    "stage": "Wortpaare in Zeilen, die weiter auseinander stehen. Diese Übung ist rein visuell.",
+    "askLeft": "Welches Wort stand in Zeile {n} links?",
+    "askRight": "Welches Wort stand in Zeile {n} rechts?",
+    "block": "Block {n} von {total}"
+  },
+  "e1": {
+    "next": "Gesucht: {n}",
+    "found": "{n}, gefunden",
+    "errors": "Fehler: {n}",
+    "fixation": "Der Blick bleibt auf der Mitte. Die App kann das nicht prüfen, es liegt an dir."
+  },
+  "m1": {
+    "forward": "Vorwärts",
+    "backward": "Rückwärts",
+    "length": "{n} Zahlen",
+    "watch": "Merke dir die Zahlen.",
+    "typeForward": "Gib die Zahlen in der gezeigten Reihenfolge ein.",
+    "typeBackward": "Gib die Zahlen in umgekehrter Reihenfolge ein.",
+    "entered": "Deine Eingabe",
+    "correct": "Richtig.",
+    "wrong": "Nicht ganz.",
+    "was": "Gesucht war: {seq}",
+    "delete": "Letzte Zahl löschen",
+    "submit": "Prüfen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "display": "Anzeige",
+    "theme": "Farbschema",
+    "themeAuto": "Wie das Gerät",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSepia": "Sepia",
+    "font": "Schrift im Text",
+    "fontSerif": "Mit Serifen",
+    "fontSans": "Ohne Serifen",
+    "fontSize": "Schriftgröße",
+    "lineHeight": "Zeilenabstand",
+    "columnWidth": "Spaltenbreite",
+    "preview": "So sieht dein Lesetext aus. Passe Schrift, Größe und Zeilenabstand an, bis er sich ruhig und klar liest.",
+    "training": "Training",
+    "sound": "Töne einschalten",
+    "photosensitivity": "Übungen mit schnellen Lichtwechseln erlauben",
+    "dailyGoal": "Tagesziel",
+    "notify": "Erinnerung an den Wochentest",
+    "notifyNote": "Die Erinnerung erscheint nur, wenn du die App öffnest. Es gibt keinen Server, der dir Nachrichten schicken könnte.",
+    "data": "Deine Daten",
+    "dataText": "Alle Daten bleiben in diesem Browser. Sichere sie regelmäßig als Datei, denn Browser können gespeicherte Daten löschen.",
+    "export": "Daten exportieren",
+    "import": "Daten importieren",
+    "importPreview": "Die Datei enthält {n} Ergebnisse.",
+    "importConfirm": "Importieren",
+    "wipe": "Alle Daten löschen",
+    "wipeWarning": "Alle Ergebnisse und Einstellungen werden unwiderruflich gelöscht.",
+    "wipeConfirm": "Endgültig löschen",
+    "cancel": "Abbrechen",
+    "themeContrast": "Hoher Kontrast",
+    "motion": "Bewegung",
+    "motionAuto": "Wie das Gerät",
+    "motionReduce": "Reduzieren",
+    "motionNote": "Reduziert Animationen der Oberfläche. Übungen mit bewegten Zielen zeigen dann Sprünge statt gleitender Bewegung.",
+    "volume": "Lautstärke",
+    "a11yLinks": "Alle Bedienelemente funktionieren mit Tab, Enter und Leertaste. Einige Übungen haben zusätzliche Tasten, die du in der Anleitung findest."
+  },
+  "onboarding": {
+    "step": "Schritt {n} von {total}",
+    "next": "Weiter",
+    "welcomeTitle": "Schneller lesen, ohne den Faden zu verlieren",
+    "welcomeText": "Ultimate Speed Reading trainiert Lesetempo, Augenbewegung und Gedächtnis. Alles läuft in deinem Browser, ohne Konto und ohne Tracking.",
+    "howTitle": "So funktioniert es",
+    "howText": "Zuerst misst ein Lesetest dein Tempo. Danach trainierst du in kurzen Einheiten.",
+    "how1": "Verständnis geht vor Tempo: Schneller wird es erst, wenn du mindestens 70 % der Fragen richtig beantwortest.",
+    "how2": "Jede Woche misst derselbe Test mit einem neuen Text, wie viel du dazugewonnen hast.",
+    "how3": "Realistisch sind 30 bis 80 % mehr Lesetempo bei gleichem Verständnis.",
+    "healthTitle": "Deine Augen",
+    "healthText": "Mach nach jeder Augenübung eine Pause und trainiere höchstens etwa 10 Minuten täglich Augenübungen. Höre auf, wenn deine Augen schmerzen. Die App ist kein medizinisches Produkt.",
+    "photoOptIn": "Ich erlaube Übungen mit schnellen Lichtwechseln (höchstens 3 pro Sekunde)",
+    "photoNote": "Wenn du lichtempfindlich bist oder Epilepsie hast, lass das aus.",
+    "storageTitle": "Dein erster Lesetest",
+    "storageText": "Wir bitten den Browser, deine Daten dauerhaft zu speichern. So löscht er sie nicht von selbst.",
+    "baselineText": "Gleich liest du einen Text und beantwortest 8 Fragen. Lies so, wie du sonst auch liest.",
+    "startTest": "Lesetest starten"
+  },
+  "about": {
+    "title": "Über die App",
+    "intro": "Ultimate Speed Reading ist ein Trainingsprogramm für Lesetempo, Blicksteuerung und Gedächtnis. Es läuft vollständig in deinem Browser und funktioniert auch offline.",
+    "kpiTitle": "Woran wir Fortschritt messen",
+    "kpi": "Die wichtigste Zahl ist das Transfer-Tempo: Wörter pro Minute im normalen Lesetest mit einem neuen Text, bei mindestens 70 % richtigen Antworten und umgerechnet auf die Schwierigkeit des Textes. Alle anderen Tempo-Werte sind reine Trainingswerte.",
+    "honestyTitle": "Was realistisch ist",
+    "honesty": "Die Forschung zeigt einen Zielkonflikt zwischen Tempo und Verständnis. Mit Training sind etwa 30 bis 80 % mehr Lesetempo bei gleichem Verständnis ein realistisches Ziel. Garantien gibt es nicht.",
+    "healthTitle": "Gesundheit",
+    "health": "Die App ist kein medizinisches Produkt. Mach regelmäßig Pausen und höre auf, wenn deine Augen schmerzen oder ermüden. Schnelle Lichtwechsel bleiben bei höchstens 3 pro Sekunde und sind abschaltbar.",
+    "a11yTitle": "Barrierefreiheit",
+    "a11y": "Die Tempoübungen sind von Natur aus visuell und für Screenreader nur begrenzt nutzbar. Alle Bedienelemente funktionieren mit Tastatur und Touch.",
+    "credits": "Lizenzen und Quellen",
+    "creditsText": "Schriften: Atkinson Hyperlegible und Literata (SIL Open Font License), lokal eingebunden. Texte: eigene Trainingstexte sowie gemeinfreie Auszüge von Johann Wolfgang von Goethe aus dem Projekt Gutenberg-DE. Die Quelle steht bei jedem Text."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "intro": "Kurz gesagt: Deine Daten bleiben auf deinem Gerät. Die App hat kein Benutzerkonto, kein Backend, kein Tracking und setzt keine Cookies.",
+    "storedTitle": "Was im Browser gespeichert wird",
+    "stored": "Ergebnisse, Einstellungen, Fortschritt und eine laufende Trainingseinheit liegen in IndexedDB und im lokalen Speicher deines Browsers. Sie verlassen dein Gerät nicht. Du kannst sie in den Einstellungen als Datei exportieren, importieren oder vollständig löschen.",
+    "externalTitle": "Externe Dienste",
+    "external": "Die App lädt keine Schriften, Skripte oder Bilder von Dritten. Alles wird von derselben Adresse ausgeliefert und nach dem ersten Besuch offline zwischengespeichert.",
+    "notifyTitle": "Erinnerung",
+    "notify": "Die optionale Erinnerung an den wöchentlichen Lesetest ist eine lokale Benachrichtigung deines Browsers. Es werden keine Daten an einen Server gesendet.",
+    "hosting": "Beim Aufruf der Seite kann der Hosting-Anbieter technisch notwendige Server-Logs speichern, zum Beispiel deine IP-Adresse und den Zeitpunkt des Aufrufs.",
+    "rightsTitle": "Deine Rechte",
+    "rights": "Weil die App selbst keine personenbezogenen Daten erhebt, kannst du alles selbst einsehen und löschen. Für Server-Logs wende dich an den Betreiber (siehe Impressum).",
+    "todo": "Hinweis für den Betreiber: Name, Anschrift und Hosting-Anbieter müssen vor der Veröffentlichung ergänzt werden."
+  },
+  "imprint": {
+    "title": "Impressum",
+    "todo": "Hinweis für den Betreiber: Vor der Veröffentlichung müssen hier die Anbieterangaben nach § 5 DDG stehen, also Name, ladungsfähige Anschrift und eine Kontaktmöglichkeit.",
+    "placeholder": "Name: [wird ergänzt]",
+    "placeholder2": "Anschrift: [wird ergänzt]",
+    "placeholder3": "E-Mail: [wird ergänzt]",
+    "liabilityTitle": "Haftung für Inhalte",
+    "liability": "Die Trainingsinhalte dienen der persönlichen Übung. Sie ersetzen keine medizinische oder pädagogische Beratung."
+  },
+  "zigzag": {
+    "instruction": "Folge der Zahl nur mit den Augen und addiere alle Zahlen im Kopf.",
+    "stage": "Eine Zahl springt zeilenweise über die Fläche. Diese Übung ist rein visuell.",
+    "ask": "Wie groß ist die Summe aller Zahlen?",
+    "label": "Summe",
+    "submit": "Auswerten"
+  },
+  "focus": {
+    "instruction": "Atme ein, wenn der Ring wächst, und aus, wenn er kleiner wird.",
+    "stage": "Ein Ring wird langsam größer und kleiner. Diese Entspannungsübung ist rein visuell.",
+    "in": "Einatmen",
+    "out": "Ausatmen"
+  },
+  "flashsentence": {
+    "stage": "Gleich erscheint kurz ein Satz. Diese Übung ist rein visuell.",
+    "ask": "Welcher Satz war das? Tippe ihn so genau wie möglich ein.",
+    "trial": "Satz {n} von {total}",
+    "next": "Nächster Satz",
+    "finish": "Auswerten"
+  },
+  "story": {
+    "timeLeft": "Verbleibende Lesezeit",
+    "done": "Fertig gelesen",
+    "quizTitle": "Fragen zur Geschichte"
+  },
+  "speed": {
+    "label": "Tempo anpassen",
+    "slower": "Langsamer",
+    "faster": "Schneller",
+    "unit": "WPM",
+    "hint": "Pfeiltasten ↑ ↓ ändern das Tempo."
+  },
+  "pwa": {
+    "update": "Eine neue Version ist verfügbar.",
+    "reload": "Jetzt aktualisieren",
+    "dismiss": "Später",
+    "offlineReady": "Die App ist bereit und funktioniert jetzt auch ohne Internet."
+  }
+}

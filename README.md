@@ -1,2 +1,53 @@
-# ultimate-speed-reading
+# Ultimate Speed Reading
+
 Ultimate Speed Reading combines speed reading drills, eye movement exercises, and memory training in one program. Read faster, understand more, and remember longer. Take a baseline test, follow a personalized plan, train with your own texts, and track your progress. Ideal for students, professionals, and book lovers.
+
+Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, no cookies: all data stays in the browser. The UI is German in v1, English follows in v1.1.
+
+## Status
+
+Phases 0 to 11 of the plan are in: all 6 reading, 8 eye and 8 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, M7 flash sentence, M8 story details), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
+
+| Category | Exercises |
+| --- | --- |
+| Reading | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker |
+| Eyes | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid |
+| Memory | M1 digit span, M2 word recall, M3 memory pairs, M4 N-back, M5 Simon sequence, M6 Corsi blocks |
+
+Content: 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), one word list set.
+
+Still to do: operator details in the legal pages, real-device checks, and recalibration after user tests (phase 3b).
+
+## Develop
+
+```sh
+npm install
+npm run dev            # dev server
+npm run lint
+npm run validate-content
+npm test               # unit and component tests
+npm run coverage       # core coverage gate (90%)
+npm run build
+npm run ci             # lint, validate-content, tests, build
+```
+
+End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first time, run `npx playwright install chromium`.
+
+## Layout
+
+- `src/core`: scheduler, exercise state machine, text/LIX, WPM, scoring, staircase, storage
+- `src/engines`: pure logic shared by exercises (RSVP schedule, grid, span)
+- `src/exercises`: registry plus one view per exercise
+- `public/content/de`: German texts, checked by `scripts/validate-content.mjs`
+
+## Deploying to GitHub Pages
+
+The workflow `.github/workflows/deploy.yml` builds and publishes the app when a version tag is pushed.
+
+1. In the repository go to Settings, Pages, and set "Source" to "GitHub Actions".
+2. Tag a release and push the tag: `git tag v1.0.0 && git push origin v1.0.0`.
+3. The workflow lints, validates the content, runs the unit tests with coverage, builds, and deploys. The address is shown in the workflow run and under Settings, Pages.
+
+The build uses relative paths and hash routing, so it works under `https://<user>.github.io/<repo>/` without further settings. Fill in the operator details in the Imprint and Privacy pages (`src/i18n/de.json`) before the first public release.
+
+Lighthouse on a local production build (mobile profile): Performance 95 to 97, Accessibility 100, Best Practices 100, SEO 91.

@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-004",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Das Licht an der Küste",
+  "source": "self-written",
+  "text": "Für Seeleute war der Leuchtturm über Jahrhunderte ein Zeichen, dass das rettende Ufer nahe ist, aber auch eine Warnung vor gefährlichen Riffen und Sandbänken. Schon in der Antike gab es Feuer auf Türmen. Das bekannteste stand vor der ägyptischen Stadt Alexandria und zählte zu den sieben Weltwundern. Man weiß wenig über seine Technik, doch sein Name wurde in manchen Sprachen zum Wort für Leuchtturm.\n\nLange Zeit brannten auf den Türmen offene Feuer aus Holz oder Kohle. Sie waren hell, verbrauchten aber ungeheure Mengen an Brennstoff, und Wind und Regen machten ihnen zu schaffen. Später kamen Öllampen mit Hohlspiegeln auf. Einen großen Sprung brachte erst das Jahr 1822, als der französische Physiker Augustin Fresnel eine neue Linse vorstellte. Sie besteht nicht aus einem dicken Glasblock, sondern aus vielen ringförmigen Stufen, die das Licht der Lampe bündeln. Dadurch ist sie leicht, und trotzdem lenkt sie das Licht fast vollständig in einen schmalen Strahl, der viele Kilometer weit reicht.\n\nDamit Schiffe einen Leuchtturm erkennen, hat jeder sein eigenes Muster. Man nennt es die Kennung. Ein Turm blinkt zum Beispiel alle zehn Sekunden einmal, ein anderer zeigt zwei kurze Blitze und danach eine lange Pause. Der Kapitän vergleicht das, was er sieht, mit der Seekarte und weiß so, welchen Turm er vor sich hat. Zusätzlich können farbige Sektoren anzeigen, ob das Schiff im sicheren Fahrwasser liegt. Befindet es sich im weißen Sektor, ist der Weg frei, im roten Sektor droht Gefahr.\n\nFrüher lebten Leuchtturmwärter mit ihren Familien oft monatelang auf kleinen Felsen oder Inseln. Sie mussten die Lampe jede Nacht entzünden, die Linse putzen, das Uhrwerk aufziehen, das die Linse drehte, und bei Nebel zusätzlich ein Signal geben. Heute arbeiten die meisten Türme automatisch und werden aus der Ferne überwacht. Die Wärter sind verschwunden, und mit ihnen ein Stück Seefahrerromantik.\n\nAuch die Bauweise folgt dem Zweck. Viele Türme sind rund und leicht kegelförmig, weil diese Form dem Sturm wenig Fläche bietet. Die Mauern sind an der Basis oft mehrere Meter dick. Auf besonders ungeschützten Felsen mussten die Baumeister die Steine mit Eisenklammern verbinden, damit die Wellen sie nicht herausreißen konnten. Ein berühmtes Beispiel ist der Turm auf dem Eddystone-Riff vor der englischen Küste, der mehrfach zerstört und wieder aufgebaut wurde.\n\nObwohl Radar und Satellitennavigation das Steuern heute sehr sicher machen, bleiben die Leuchttürme in Betrieb. Elektronik kann ausfallen, und ein sichtbares Signal ist ein verlässlicher Reserveplan. Viele Türme sind außerdem zu Museen oder Aussichtsplattformen geworden, die Besucher aus aller Welt anziehen. Manche kann man sogar für eine Nacht mieten, um das Licht aus nächster Nähe zu erleben.",
+  "questions": [
+    {
+      "q": "Wo stand der bekannteste Leuchtturm der Antike?",
+      "options": [
+        "bei Rom",
+        "bei Athen",
+        "bei Alexandria",
+        "bei Karthago"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was war ein Nachteil der offenen Feuer?",
+      "options": [
+        "Sie waren zu dunkel.",
+        "Sie verbrauchten sehr viel Brennstoff.",
+        "Sie waren zu laut.",
+        "Sie brannten nur im Sommer."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer stellte 1822 eine neue Linse vor?",
+      "options": [
+        "ein englischer Seemann",
+        "ein ägyptischer Baumeister",
+        "ein deutscher Uhrmacher",
+        "der Physiker Augustin Fresnel"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Woraus besteht die Fresnel-Linse?",
+      "options": [
+        "aus einem dicken Glasblock",
+        "aus vielen ringförmigen Stufen",
+        "aus einem Metallspiegel",
+        "aus gefärbtem Kunststoff"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was versteht man unter der Kennung eines Leuchtturms?",
+      "options": [
+        "den Namen der Küste",
+        "die Höhe des Turms",
+        "sein eigenes Lichtmuster",
+        "die Stärke der Lampe"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was bedeutet der rote Sektor?",
+      "options": [
+        "Es droht Gefahr.",
+        "Der Weg ist frei.",
+        "Der Hafen ist nahe.",
+        "Es herrscht Nebel."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Welche Aufgabe gehörte nicht zu den Pflichten der früheren Wärter?",
+      "options": [
+        "die Lampe entzünden",
+        "das Uhrwerk aufziehen",
+        "bei Nebel ein Signal geben",
+        "Schiffe durch den Hafen lotsen"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum bleiben Leuchttürme trotz Radar in Betrieb?",
+      "options": [
+        "Sie sind ein verlässlicher Reserveplan.",
+        "Das Gesetz schreibt es vor.",
+        "Sie senken die Steuern.",
+        "Sie ersetzen den Funk."
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-001",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Das Jahr der Honigbiene",
+  "source": "self-written",
+  "text": "Ein Bienenvolk lebt nicht nur im Sommer, sondern das ganze Jahr hindurch, und jede Jahreszeit stellt es vor andere Aufgaben. Im Frühling beginnt die Königin, täglich bis zu tausend Eier zu legen. Die Arbeiterinnen, die den Winter überstanden haben, fliegen aus und sammeln den ersten Nektar und Pollen von Weiden, Krokussen und Obstbäumen. Der Pollen liefert das Eiweiß, das die junge Brut zum Wachsen braucht.\n\nIm Frühsommer erreicht das Volk seine größte Stärke. In einem gut entwickelten Stock leben dann bis zu fünfzigtausend Tiere. Weil der Platz knapp wird, bereiten die Arbeiterinnen neue Königinnen vor. Dazu bauen sie besonders große Zellen und füttern die Larven darin ausschließlich mit Futtersaft. Kurz bevor die erste junge Königin schlüpft, verlässt die alte Königin mit etwa der Hälfte des Volkes den Stock. Diesen Vorgang nennen Imker Schwärmen. Der Schwarm hängt oft zunächst an einem Ast und wartet, bis Kundschafterinnen eine geeignete Höhle gefunden haben.\n\nZu den Aufgaben des Hochsommers gehört auch die Verteidigung. Wächterinnen am Flugloch prüfen jede heimkehrende Biene am Geruch. Fremde Tiere, die Honig stehlen wollen, werden abgewiesen. Bei Gefahr gibt eine Wächterin einen Duftstoff ab, der weitere Verteidigerinnen alarmiert.\n\nIm Hochsommer tragen die Bienen so viel Nektar ein, dass sie ihn nicht sofort verbrauchen können. Sie verarbeiten ihn zu Honig, indem sie ihm Wasser entziehen und körpereigene Stoffe zufügen. Wenn der Honig reif ist, verschließen sie die Wabenzellen mit einem dünnen Deckel aus Wachs. Ein einzelnes Tier erzeugt in seinem ganzen Leben nur etwa einen halben Teelöffel Honig, und deshalb ist die Arbeit des gesamten Volkes nötig, um einen Vorrat von mehreren Kilogramm anzulegen.\n\nDer Herbst bringt eine radikale Veränderung. Die männlichen Bienen, die Drohnen, werden nicht mehr gebraucht und aus dem Stock gedrängt. Gleichzeitig schlüpfen die sogenannten Winterbienen. Sie leben nicht wenige Wochen wie die Sommerbienen, sondern mehrere Monate, weil sie fast keine Kraft in Brutpflege und Sammelflüge stecken müssen.\n\nIm Winter bilden die Bienen in der Mitte des Stocks eine dichte Traube. Die Tiere am Rand halten die Kälte ab, während die Tiere im Inneren ihre Flugmuskeln zittern lassen und dadurch Wärme erzeugen. In der Mitte der Traube bleibt es auf diese Weise auch bei Frost um die zwanzig Grad warm. Immer wieder wechseln die Bienen die Plätze, damit keines zu lange außen sitzen muss. Von Zeit zu Zeit wandert die Traube über die Waben zu neuen Honigvorräten. Erst wenn im Februar die ersten Pollen blühen, beginnt der Kreislauf von vorn.",
+  "questions": [
+    {
+      "q": "Wie viele Eier legt die Königin im Frühling täglich höchstens?",
+      "options": [
+        "etwa hundert",
+        "bis zu tausend",
+        "rund fünftausend",
+        "bis zu fünfzigtausend"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wofür braucht die junge Brut den Pollen?",
+      "options": [
+        "als Eiweiß zum Wachsen",
+        "als Material für das Wachs",
+        "als Wärmequelle im Winter",
+        "als Futter für die Drohnen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was geschieht kurz bevor die erste junge Königin schlüpft?",
+      "options": [
+        "Die Drohnen verlassen den Stock.",
+        "Die alte Königin zieht mit einem Teil des Volkes aus.",
+        "Die Arbeiterinnen verschließen die Zellen mit Wachs.",
+        "Das Volk bildet eine Wintertraube."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie nennen Imker den Auszug eines Teils des Volkes?",
+      "options": [
+        "Schwärmen",
+        "Sammeln",
+        "Brüten",
+        "Wandern"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie viel Honig erzeugt ein einzelnes Tier in seinem Leben?",
+      "options": [
+        "ein Kilogramm",
+        "ein Glas",
+        "etwa einen halben Teelöffel",
+        "etwa einen Esslöffel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum leben Winterbienen länger als Sommerbienen?",
+      "options": [
+        "Sie werden besser gefüttert.",
+        "Sie leben in einer wärmeren Umgebung.",
+        "Sie schlafen den ganzen Winter.",
+        "Sie stecken fast keine Kraft in Brutpflege und Sammelflüge."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wie erzeugen die Bienen in der Wintertraube Wärme?",
+      "options": [
+        "durch Zittern der Flugmuskeln",
+        "durch Reibung am Wachs",
+        "durch Fressen von Pollen",
+        "durch Flügelschlagen am Eingang"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wann beginnt der Kreislauf laut Text von vorn?",
+      "options": [
+        "im Januar bei den ersten Frosttagen",
+        "im Februar mit den ersten Pollen",
+        "im März nach dem Schwärmen",
+        "im April mit der Obstblüte"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-002",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Wie das Fahrrad zu seiner Form fand",
+  "source": "self-written",
+  "text": "Das Fahrrad, wie wir es heute kennen, ist das Ergebnis von fast hundert Jahren Erfindungen und Irrwegen. Am Anfang stand 1817 ein Förster aus Baden, Karl von Drais. Er baute in Mannheim eine Laufmaschine aus Holz, die zwei Räder hintereinander hatte und vorn lenkbar war. Pedale besaß sie nicht. Der Fahrer stieß sich mit den Füßen vom Boden ab und rollte auf ebenen Wegen schneller, als er hätte gehen können. Die Idee war eine Antwort auf einen Notfall, denn nach Missernten waren viele Pferde verhungert, und man suchte nach einem Ersatz für das Reittier.\n\nDie entscheidende Neuerung kam um das Jahr 1860 in Paris. Dort befestigte man Kurbeln mit Pedalen direkt an der Achse des Vorderrades. Diese Fahrzeuge nannte man Velociped, und ihre Rahmen waren oft aus Eisen. Weil Gummi noch fehlte, rumpelten die Räder auf Pflastersteinen, was den Spitznamen Knochenschüttler einbrachte. Um schneller zu werden, vergrößerte man das Vorderrad immer mehr. So entstand das Hochrad, dessen Sitz fast zwei Meter über dem Boden lag. Ein Sturz nach vorn gehörte zu den größten Gefahren, und viele Fahrer trugen deshalb Kleidung, die sie vor Verletzungen schützen sollte.\n\nDer Durchbruch zum Alltagsgerät gelang in den achtziger Jahren des neunzehnten Jahrhunderts mit dem Sicherheitsniederrad. Es hatte zwei gleich große Räder, und eine Kette übertrug die Kraft der Pedale auf das Hinterrad. Der Fahrer saß nun tief und sicher zwischen den Rädern und konnte mit den Füßen den Boden erreichen. Kurz danach erfand der Schotte John Boyd Dunlop den Luftreifen. Er hatte ihn eigentlich für das Dreirad seines Sohnes entwickelt, damit es auf holprigen Wegen weniger stößt. Der Erfolg war so groß, dass bald fast alle Räder mit Luft gefüllte Reifen trugen.\n\nAuch die Ausrüstung rund ums Rad entwickelte sich. Die ersten Lampen brannten mit Öl oder Karbid, und eine Klingel am Lenker warnte Fußgänger, die an schnelle Fahrzeuge nicht gewöhnt waren. Später ersetzte der Nabendynamo die Flamme und lieferte Strom aus der Bewegung des Rades selbst.\n\nDas neue Fahrrad veränderte das Leben der Menschen. Arbeiter erreichten ihre Fabrik schneller, Landbewohner kamen leichter in die Stadt, und auch Frauen gewannen ein Stück Freiheit. Manche Kämpferinnen für die Frauenrechte sahen im Rad sogar ein Mittel der Befreiung, weil es allein und ohne Begleitung gefahren werden konnte. Die Kleidung musste sich ändern, denn lange Röcke verfingen sich leicht in den Speichen.\n\nSeither wurde die Grundform kaum noch verändert. Verbessert haben sich vor allem die Materialien, die Bremsen und die Schaltung. Mit dem Elektroantrieb, der seit einigen Jahren immer häufiger zu sehen ist, erlebt das Fahrrad nun eine weitere Wende, die auch längere Strecken für viele Menschen möglich macht.",
+  "questions": [
+    {
+      "q": "Woher stammte Karl von Drais?",
+      "options": [
+        "aus Baden",
+        "aus Paris",
+        "aus Schottland",
+        "aus Sachsen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was fehlte der Laufmaschine von 1817?",
+      "options": [
+        "die Lenkung",
+        "das Hinterrad",
+        "die Pedale",
+        "der Sattel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welcher Anlass führte laut Text zur Suche nach einem Ersatz für Pferde?",
+      "options": [
+        "ein Krieg",
+        "hohe Steuern",
+        "der Bau von Eisenbahnen",
+        "Missernten, nach denen viele Pferde verhungerten"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wo wurden um 1860 Pedale an das Vorderrad montiert?",
+      "options": [
+        "in Mannheim",
+        "in Paris",
+        "in Glasgow",
+        "in Wien"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Welchen Spitznamen bekamen die ersten Pedalfahrzeuge?",
+      "options": [
+        "Eisenpferd",
+        "Stadtläufer",
+        "Knochenschüttler",
+        "Blechesel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was kennzeichnete das Sicherheitsniederrad?",
+      "options": [
+        "ein riesiges Vorderrad",
+        "zwei gleich große Räder und eine Kette zum Hinterrad",
+        "drei Räder",
+        "einen Elektromotor"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wofür hatte Dunlop den Luftreifen ursprünglich entwickelt?",
+      "options": [
+        "für das Dreirad seines Sohnes",
+        "für eine Postkutsche",
+        "für ein Hochrad",
+        "für ein Rennrad"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum musste sich die Kleidung von Frauen ändern?",
+      "options": [
+        "Röcke verfingen sich leicht.",
+        "Hosen waren verboten.",
+        "Die Mode wurde bunter.",
+        "Es gab zu wenig Stoff."
+      ],
+      "answer": 0
+    }
+  ]
+}

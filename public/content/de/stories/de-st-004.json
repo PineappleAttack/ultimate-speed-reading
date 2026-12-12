@@ -1,0 +1,61 @@
+{
+  "id": "de-st-004",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Ein Abend in der Bibliothek",
+  "source": "self-written",
+  "text": "Die Stadtbibliothek schließt normalerweise um achtzehn Uhr, doch an diesem Freitag blieb sie bis dreiundzwanzig Uhr geöffnet. Es war die lange Nacht der Bücher. Im Eingang begrüßte eine Frau mit roter Brille die Besucher und gab jedem einen Zettel mit einem Rätsel. Wer es löste, bekam ein Lesezeichen. Im ersten Stock las ein Schauspieler Märchen vor, und die Kinder saßen auf bunten Kissen. Im Keller konnte man alte Zeitungen aus dem Jahr 1950 durchblättern. Besonders voll war der Raum mit den Krimis, in dem es leise nach Kaffee roch. Gegen zweiundzwanzig Uhr gab es für alle eine Suppe aus einem riesigen Topf. Als das Licht ausging, hatten mehr als fünfhundert Gäste die Bibliothek besucht, und die Leiterin versprach, die Nacht im nächsten Jahr zu wiederholen.",
+  "questions": [
+    {
+      "q": "Bis wann blieb die Bibliothek geöffnet?",
+      "options": [
+        "bis zweiundzwanzig Uhr",
+        "bis dreiundzwanzig Uhr",
+        "bis Mitternacht",
+        "bis ein Uhr"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was bekam, wer das Rätsel löste?",
+      "options": [
+        "ein Buch",
+        "einen Gutschein",
+        "ein Lesezeichen",
+        "eine Tasche"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was machte der Schauspieler?",
+      "options": [
+        "Er las Märchen vor.",
+        "Er spielte Theater.",
+        "Er zeigte einen Film.",
+        "Er sang Lieder."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Aus welchem Jahr stammten die alten Zeitungen?",
+      "options": [
+        "1920",
+        "1950",
+        "1975",
+        "1990"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie viele Gäste kamen?",
+      "options": [
+        "über hundert",
+        "etwa dreihundert",
+        "mehr als fünfhundert",
+        "über tausend"
+      ],
+      "answer": 2
+    }
+  ]
+}

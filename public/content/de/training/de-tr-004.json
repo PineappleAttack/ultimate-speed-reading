@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-004",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Der Mond und die Gezeiten",
+  "source": "self-written",
+  "text": "Wer am Meer lebt, kennt das Schauspiel zweimal am Tag: Das Wasser steigt, erreicht einen Höchststand und zieht sich wieder zurück. Die Küstenbewohner nennen das Flut und Ebbe, den ganzen Wechsel Gezeiten. Verantwortlich dafür ist vor allem der Mond, der die Erde mit seiner Schwerkraft anzieht.\n\nDer Mond zieht das Wasser auf der ihm zugewandten Seite der Erde stärker an als die Erde selbst. Dort bildet sich ein Flutberg. Ein zweiter Berg entsteht auf der gegenüberliegenden Seite, weil dort die Anziehung schwächer ist als im Erdmittelpunkt und das Wasser gleichsam zurückbleibt. Während sich die Erde einmal um sich selbst dreht, wandert jeder Ort durch beide Berge. Das erklärt, warum es meistens zwei Fluten pro Tag gibt.\n\nWeil der Mond die Erde in rund neunundzwanzig Tagen umkreist, verschiebt sich der Zeitpunkt der Flut jeden Tag um etwa fünfzig Minuten. Ein Fischer, der heute um acht Uhr morgens ausläuft, findet morgen also um kurz vor neun den gleichen Wasserstand vor. Wer an der Nordsee Wanderungen durch das Wattenmeer plant, muss deshalb immer in einer Tabelle nachsehen.\n\nAuch die Sonne wirkt auf das Wasser, allerdings viel schwächer, weil sie so weit entfernt ist. Bei Voll- und Neumond stehen Sonne, Erde und Mond in einer Linie. Ihre Kräfte addieren sich, und es kommt zu einer Springflut mit besonders hohem Wasserstand. Bei Halbmond arbeiten die beiden Kräfte gegeneinander. Dann fällt der Unterschied zwischen Ebbe und Flut kleiner aus, man spricht von Nipptide.\n\nWie stark die Gezeiten ausfallen, hängt von der Form der Küste ab. An der Nordsee beträgt der Unterschied etwa drei bis vier Meter. In der Bucht von Fundy in Kanada steigt das Wasser dagegen um mehr als zehn Meter. Im Mittelmeer ist der Hub nur wenige Zentimeter groß, sodass man ihn kaum bemerkt. Manche Kraftwerke nutzen die Bewegung des Wassers, um Strom zu erzeugen.",
+  "questions": [
+    {
+      "q": "Was ist hauptsächlich für die Gezeiten verantwortlich?",
+      "options": [
+        "die Sonne",
+        "der Wind",
+        "der Mond",
+        "die Drehung des Meeres"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie viele Fluten gibt es meistens pro Tag?",
+      "options": [
+        "eine",
+        "zwei",
+        "drei",
+        "vier"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Um wie viel verschiebt sich die Flut täglich etwa?",
+      "options": [
+        "um fünf Minuten",
+        "um zwanzig Minuten",
+        "um fünfzig Minuten",
+        "um zwei Stunden"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wann entsteht eine Springflut?",
+      "options": [
+        "bei Halbmond",
+        "bei Voll- und Neumond",
+        "nur im Winter",
+        "bei Sturm"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wo ist der Unterschied zwischen Ebbe und Flut besonders groß?",
+      "options": [
+        "im Mittelmeer",
+        "an der Ostsee",
+        "in der Bucht von Fundy",
+        "am Bodensee"
+      ],
+      "answer": 2
+    }
+  ]
+}
