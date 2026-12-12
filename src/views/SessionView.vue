@@ -7,6 +7,7 @@ import BaseProgressBar from '@/components/common/BaseProgressBar.vue';
 import { getExercise } from '@/exercises/registry.js';
 import { useSessionStore } from '@/stores/session.js';
 import { useProgressStore } from '@/stores/progress.js';
+import { MS_PER_MINUTE } from '@/core/time.js';
 
 const BREAK_S = 15;
 const router = useRouter();
@@ -18,7 +19,7 @@ let timer = null;
 const def = computed(() => (session.current ? getExercise(session.current.exerciseId) : null));
 const minutes = computed(() => {
   const ids = new Set(session.state.resultIds);
-  return Math.max(1, Math.round(progress.results.filter((r) => ids.has(r.id)).reduce((s, r) => s + r.durationMs, 0) / 60000));
+  return Math.max(1, Math.round(progress.results.filter((r) => ids.has(r.id)).reduce((s, r) => s + r.durationMs, 0) / MS_PER_MINUTE));
 });
 
 function startTimer() {

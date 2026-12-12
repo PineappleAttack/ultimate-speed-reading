@@ -178,3 +178,21 @@ test('M14 order memory: see the words, put them in order', async ({ page }) => {
   await page.getByRole('button', { name: 'Auswerten' }).click();
   await expect(page.getByText('Richtig geordnete Wortpaare')).toBeVisible();
 });
+
+test('E15 palming: dark countdown, finishes by itself, no score', async ({ page }) => {
+  await begin(page, 'eye-palming');
+  await expect(page.getByRole('img')).toBeVisible();
+  await page.clock.runFor(62000);
+  await expect(page.getByText('Zeit')).toBeVisible();
+  await expect(page.locator('.res__score')).toHaveCount(0);
+});
+
+for (const id of ['eye-swinging', 'eye-shifting', 'eye-blinking', 'eye-nearfar']) {
+  test(`${id} relaxation break finishes by itself, no score`, async ({ page }) => {
+    await begin(page, id);
+    await expect(page.getByRole('img')).toBeVisible();
+    await page.clock.runFor(62000);
+    await expect(page.getByText('Zeit')).toBeVisible();
+    await expect(page.locator('.res__score')).toHaveCount(0);
+  });
+}

@@ -3,7 +3,7 @@ import { reactive, computed, toRefs } from 'vue';
 import { loadJson, saveJson, removeKey, SESSION_KEY } from '@/core/storage.js';
 import { getPlan, buildSteps } from '@/data/plans.js';
 import { exercises } from '@/exercises/registry.js';
-import { dayKey } from '@/stores/progress.js';
+import { dayKey } from '@/core/time.js';
 
 const EMPTY = { active: false, planId: null, steps: [], index: 0, startedAt: null, day: null, resultIds: [] };
 
