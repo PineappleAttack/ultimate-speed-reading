@@ -36,6 +36,36 @@ test.describe('first run to training plan', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wie es jetzt weitergeht');
   });
 
+  test('language switch works in the introduction and the setup and is saved', async ({ page }) => {
+    await page.goto('/');
+    const group = page.getByRole('group', { name: 'Sprache / Language' });
+    await expect(group.getByRole('button', { name: 'Deutsch' })).toHaveAttribute('aria-pressed', 'true');
+    await group.getByRole('button', { name: 'English' }).click();
+    await expect(group.getByRole('button', { name: 'English' })).toBeFocused();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is this app?');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.getByRole('button', { name: 'Skip introduction' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^(?!Schneller)/);
+    await expect(group).toBeVisible();
+    await group.getByRole('button', { name: 'Deutsch' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Schneller lesen, ohne den Faden zu verlieren');
+    await page.getByRole('button', { name: 'Weiter' }).click();
+    await page.getByRole('button', { name: 'Weiter' }).click();
+    await page.getByRole('button', { name: 'Weiter' }).click();
+    await page.getByRole('button', { name: 'Lesetest starten' }).click();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('speedr.settings.v1')));
+    expect(saved.language).toBe('de');
+    expect(saved.onboardingDone).toBe(true);
+  });
+
+  test('first run follows an English browser', async ({ browser }) => {
+    const ctx = await browser.newContext({ locale: 'en-US' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is this app?');
+    await ctx.close();
+  });
+
   test('heading gets focus and page title is set after navigation', async ({ page }) => {
     await page.goto('/#/about');
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();

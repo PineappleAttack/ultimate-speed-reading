@@ -519,6 +519,7 @@
     "jumpHelper": "Lesehelfer"
   },
   "onboarding": {
+    "language": "Sprache / Language",
     "introStep": "Einführung {n} von {total}",
     "introLabel": "Einführung",
     "skipIntro": "Einführung überspringen",
