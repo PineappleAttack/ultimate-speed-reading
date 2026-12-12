@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-009",
+  "lang": "en",
+  "pool": "training",
+  "level": 3,
+  "title": "The Measurement of Time",
+  "source": "self-written",
+  "text": "Throughout history, societies have organised their lives around the movements of celestial bodies, and the earliest calendars were therefore based on observation of the sky. The most obvious natural unit is the day, which results from the rotation of the Earth. The month approximates the cycle of the Moon, while the year corresponds to one complete orbit around the Sun. Unfortunately, these three periods do not divide evenly into each other, and this mismatch has created difficulties for every civilisation that tried to build a reliable calendar.\n\nThe Egyptians were among the first to propose a solution. They adopted a year of three hundred and sixty-five days, divided into twelve months of thirty days with five additional days at the end. The true length of the solar year, however, is approximately a quarter of a day longer, and so their calendar gradually drifted away from the seasons. Over several centuries, the discrepancy became considerable.\n\nIn 46 before our era, Julius Caesar introduced a reform that added one extra day every fourth year. This produced an average of three hundred and sixty-five and a quarter days, and the arrangement served Europe for more than fifteen hundred years. Nevertheless, the actual solar year is slightly shorter than that figure, by about eleven minutes. By the sixteenth century, the accumulated error amounted to ten days, which disturbed the calculation of religious festivals.\n\nPope Gregory the Thirteenth therefore ordered a further correction in 1582. Ten days were removed from the calendar, and a new rule was established: century years would be leap years only when they were divisible by four hundred. Consequently, the year 1900 was not a leap year, although the year 2000 was. Protestant and Orthodox countries accepted the Gregorian calendar only gradually, and Britain did not adopt it until 1752.\n\nThe division of the day into hours, minutes and seconds has equally ancient origins. The Babylonians used a counting system based on the number sixty, which is divisible by many other numbers, and this tradition survives in our clocks. For centuries, time was measured by sundials, water clocks and candles, but none of these devices was accurate enough for science or navigation.\n\nThe decisive improvement came with the pendulum clock, developed by Christiaan Huygens in 1656, which lost only a few seconds each day. Today atomic clocks measure time by the vibrations of atoms, and the best of them would neither gain nor lose a second in many millions of years. The satellite navigation system in a mobile telephone depends on such precision.",
+  "questions": [
+    {
+      "q": "What natural event does the year correspond to?",
+      "options": [
+        "One rotation of the Earth",
+        "One orbit around the Sun",
+        "The cycle of the Moon",
+        "The tides"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why did the Egyptian calendar drift away from the seasons?",
+      "options": [
+        "The real solar year is about a quarter of a day longer than 365 days",
+        "It had too many months",
+        "It ignored the Moon",
+        "It was too complicated"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did Julius Caesar's reform introduce?",
+      "options": [
+        "A shorter hour",
+        "A thirteenth month",
+        "A new week",
+        "An extra day every fourth year"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why was the year 1900 not a leap year?",
+      "options": [
+        "It was divisible by four hundred",
+        "Britain had not adopted the calendar",
+        "Century years are leap years only if divisible by four hundred",
+        "It was an error"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What did Christiaan Huygens develop?",
+      "options": [
+        "The atomic clock",
+        "The pendulum clock",
+        "The sundial",
+        "The water clock"
+      ],
+      "answer": 1
+    }
+  ]
+}

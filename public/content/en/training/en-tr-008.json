@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-008",
+  "lang": "en",
+  "pool": "training",
+  "level": 2,
+  "title": "Why Aeroplanes Can Fly",
+  "source": "self-written",
+  "text": "A large passenger aircraft weighs several hundred tonnes, yet it rises into the air as easily as a bird. For a long time, people believed that a machine heavier than air could never fly. The answer lies in the careful shape of the wings and in four forces that act on the aircraft at the same time.\n\nThe first force is weight, which is caused by gravity and pulls the aeroplane toward the ground. The opposite force is lift, which pushes the aircraft up. To fly, lift must be at least as large as weight. The other two forces act along the direction of flight. Thrust, produced by the engines, pushes the aircraft forward, while drag, which is caused by air resistance, slows it down.\n\nLift comes from the wings. If you cut a wing in half, you see that its top is curved while the underside is flatter. The wing is also tilted slightly upward against the oncoming air. As air flows past, the wing pushes the air downward. According to Newton's third law, when the wing pushes the air down, the air pushes the wing up. In addition, the air moving over the curved top travels faster and has lower pressure than the air beneath, which also helps to lift the wing.\n\nLift grows with speed. That is why an aeroplane needs a long runway. Only when it has reached a speed of around two hundred and fifty kilometres per hour is the lift large enough to overcome its weight. The pilot then pulls back on the controls, the nose rises, and the aircraft leaves the ground.\n\nPilots control the aircraft with movable surfaces on the wings and the tail. Flaps on the rear edge of the wings can be extended to increase lift during take-off and landing. Small flaps called ailerons make the plane roll to the left or the right, and the rudder on the tail turns the nose sideways.\n\nModern airliners cruise at heights of about ten thousand metres, where the air is thin and the resistance is low. The cabin is pressurised so that passengers can breathe normally, and the engines pull in the thin air and compress it before burning fuel.",
+  "questions": [
+    {
+      "q": "Which force pulls the aeroplane toward the ground?",
+      "options": [
+        "Lift",
+        "Weight",
+        "Thrust",
+        "Drag"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What produces thrust?",
+      "options": [
+        "The engines",
+        "The wings",
+        "The rudder",
+        "The wheels"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How does the wing create lift?",
+      "options": [
+        "It floats on clouds",
+        "It is heavier than air",
+        "It sucks air in",
+        "It pushes air downward and the air pushes it up"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why does an aeroplane need a long runway?",
+      "options": [
+        "The tyres are slow",
+        "Air is thin near the ground",
+        "Lift grows with speed",
+        "The engines need warming"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What do ailerons do?",
+      "options": [
+        "Slow the engines",
+        "Make the plane roll left or right",
+        "Open the doors",
+        "Increase thrust"
+      ],
+      "answer": 1
+    }
+  ]
+}

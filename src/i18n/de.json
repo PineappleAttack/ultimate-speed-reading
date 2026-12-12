@@ -455,7 +455,7 @@
   "settings": {
     "title": "Einstellungen",
     "language": "Sprache",
-    "languageNote": "Ändert Oberfläche und Übungstexte. Texte, die es noch nicht auf Englisch gibt, bleiben deutsch.",
+    "languageNote": "Ändert Oberfläche und Übungstexte. Neue Texte gibt es auf Englisch noch nicht in gleicher Zahl wie auf Deutsch.",
     "display": "Anzeige",
     "theme": "Farbschema",
     "themeAuto": "Wie das Gerät",

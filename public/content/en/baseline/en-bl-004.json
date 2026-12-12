@@ -1,0 +1,91 @@
+{
+  "id": "en-bl-004",
+  "lang": "en",
+  "pool": "baseline",
+  "level": null,
+  "title": "How a Thunderstorm Forms",
+  "source": "self-written",
+  "text": "A summer thunderstorm can seem to appear out of nowhere. One moment the sky is blue, and an hour later dark clouds are towering above the town, the wind is rising and the first heavy drops are falling. Behind this sudden show lies a clear chain of events, and it all begins with warm, damp air.\n\nOn a hot day the sun heats the ground, and the ground warms the air above it. Warm air is lighter than cold air, so it starts to rise, a little like a hot-air balloon. As the air climbs, it cools down. Cool air cannot hold as much water vapour as warm air, so the vapour turns into tiny drops of water. These drops form a cloud. When the vapour changes into water, it also gives off heat, and this extra warmth pushes the air up even higher.\n\nIf the air is very damp and very warm, the rising current can become strong enough to lift the cloud up to ten kilometres or more. At that height it is far below freezing, and the cloud contains ice crystals and frozen drops. Meteorologists call a cloud like this a cumulonimbus. It looks like a huge tower, often with a flat top that spreads out like an anvil.\n\nInside the cloud, strong currents carry the small ice pieces up and down. They crash into each other and rub against each other, and in the process they pick up electric charge. Over time the lighter pieces, which carry a positive charge, collect near the top. The heavier ones, which carry a negative charge, gather near the bottom. The ground below the cloud then receives a positive charge, which builds up the difference.\n\nWhen the difference in charge becomes too large, the air can no longer hold the two apart. A giant spark leaps between them. This spark is lightning. It heats the air around it to about thirty thousand degrees, which is several times hotter than the surface of the sun. The air expands explosively, and the shock wave that results is the thunder we hear.\n\nLight travels almost a million times faster than sound, so we see the flash before we hear the sound. You can use this to judge how far away a storm is. Count the seconds between the flash and the thunder, and divide the number by three. The result is the distance in kilometres.\n\nA storm can be dangerous. If you are outside when one approaches, you should avoid open fields, lone trees and water. A car or a solid building offers good protection, because the current flows around the outside and into the ground. Most storms pass in less than an hour, leaving cooler, fresher air behind them.",
+  "questions": [
+    {
+      "q": "What does a thunderstorm need to start?",
+      "options": [
+        "Warm, damp air",
+        "Cold, dry air",
+        "Strong winds from the sea",
+        "Freezing rain"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why does warm air rise?",
+      "options": [
+        "It is attracted by the sun",
+        "It is heavier than cold air",
+        "It is pushed by the clouds",
+        "It is lighter than cold air"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What happens to water vapour as the rising air cools?",
+      "options": [
+        "It disappears",
+        "It turns into smoke",
+        "It turns into tiny drops of water",
+        "It turns into wind"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What is the name of the tall storm cloud?",
+      "options": [
+        "Cirrus",
+        "Cumulonimbus",
+        "Stratus",
+        "Nimbus minor"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Where does the negative charge gather in the cloud?",
+      "options": [
+        "Near the bottom",
+        "Near the top",
+        "On the sides",
+        "Outside the cloud"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How hot does lightning make the air around it?",
+      "options": [
+        "About three thousand degrees",
+        "About three million degrees",
+        "About three hundred degrees",
+        "About thirty thousand degrees"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How can you estimate the distance of a storm in kilometres?",
+      "options": [
+        "Count the flashes in a minute",
+        "Multiply the seconds by ten",
+        "Count the seconds between flash and thunder and divide by three",
+        "Measure the wind speed"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why is a car a good shelter in a storm?",
+      "options": [
+        "Its tyres are made of rubber only",
+        "The current flows around the outside into the ground",
+        "It is higher than most trees",
+        "It has windows that close"
+      ],
+      "answer": 1
+    }
+  ]
+}

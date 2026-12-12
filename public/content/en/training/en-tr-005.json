@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-005",
+  "lang": "en",
+  "pool": "training",
+  "level": 2,
+  "title": "From Tree to Sheet of Paper",
+  "source": "self-written",
+  "text": "Paper is so common that we hardly notice it. We write on it, wrap presents in it, and blow our noses into it. Yet the journey from a living tree to a clean white sheet is a complicated process that involves chemistry, heavy machinery and a great deal of water.\n\nThe story begins in a forest or on a plantation, where trees are grown for the purpose. The most popular species are spruce, pine, eucalyptus and birch, because their wood contains long, strong fibres. After the trees are cut down, the trunks are taken to a mill, where machines remove the bark and chop the wood into small chips about the size of a coin.\n\nThe chips are cooked in huge pressure vessels together with chemicals. The heat and the chemicals dissolve a sticky substance called lignin, which holds the fibres together inside the wood. What remains is a soft, brownish mass of loose fibres, known as pulp. If the paper is meant to be white, the pulp is bleached. Modern mills use methods that are less harmful to rivers than the chlorine bleaching that was common in the past.\n\nNext, the pulp is mixed with a great amount of water, so that it becomes a thin liquid that is about ninety-nine percent water. This mixture is sprayed onto a fast-moving wire screen. Most of the water drains away through the mesh, and the fibres settle into a thin, wet mat. Presses and heated rollers squeeze out more water and dry the sheet, until only about five percent remains. At the end of the machine, the paper is wound onto enormous reels that can be several metres wide.\n\nFinally, the paper may be coated with a thin layer of clay or chalk to make it smooth and glossy, and then it is cut to size. Some sheets will become books or newspapers, and others will become cardboard boxes.\n\nA great deal of paper is recycled. Used paper is collected, mixed with water and broken up again into fibres. Each time, however, the fibres become a little shorter and weaker, so paper can be recycled only five to seven times. Because of this, fresh wood fibre will always be needed. Recycling saves energy and water, and it reduces the amount of waste that is buried or burned.",
+  "questions": [
+    {
+      "q": "Why are spruce and pine popular for papermaking?",
+      "options": [
+        "They grow very fast",
+        "Their wood contains long, strong fibres",
+        "They have no bark",
+        "They are cheap to transport"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What is lignin?",
+      "options": [
+        "A sticky substance that holds fibres together",
+        "A kind of chalk",
+        "A bleaching chemical",
+        "A type of wire screen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is pulp?",
+      "options": [
+        "A type of ink",
+        "Wet bark",
+        "A glossy coating",
+        "A mass of loose wood fibres"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "About how much of the pulp mixture is water when it is sprayed onto the screen?",
+      "options": [
+        "Ten percent",
+        "Fifty percent",
+        "Ninety-nine percent",
+        "Five percent"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why can paper be recycled only a limited number of times?",
+      "options": [
+        "Ink cannot be removed",
+        "The fibres become shorter and weaker",
+        "Machines cannot handle it",
+        "Water is too expensive"
+      ],
+      "answer": 1
+    }
+  ]
+}

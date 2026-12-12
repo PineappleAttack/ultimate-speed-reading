@@ -1,0 +1,61 @@
+{
+  "id": "en-st-004",
+  "lang": "en",
+  "pool": "stories",
+  "level": null,
+  "title": "An Evening in the Library",
+  "source": "self-written",
+  "text": "The town library stayed open until eight on Thursdays. At six o'clock, Nina climbed the stairs to the second floor, where the quiet reading room was. She needed a book about frogs for a school project, and she had a list of questions in her notebook.\n\nA librarian with round glasses showed her to a shelf near the window. \"The best one is the green book on the top row,\" she whispered. Nina had to stand on her toes to reach it. It had large photographs of frogs from all over the world, and she copied the names of seven kinds into her notebook.\n\nAt a table next to her, an old man was reading a newspaper with a magnifying glass. He smiled at Nina and pointed at the picture of a red frog with blue legs. \"I saw one of those in Costa Rica,\" he whispered.\n\nWhen the lights flickered at ten to eight, Nina closed her notebook. She borrowed the green book, and the librarian stamped the date inside the cover.",
+  "questions": [
+    {
+      "q": "On which floor was the reading room?",
+      "options": [
+        "The first",
+        "The second",
+        "The third",
+        "The ground floor"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What was Nina's project about?",
+      "options": [
+        "Frogs",
+        "Birds",
+        "Fish",
+        "Insects"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What colour was the book?",
+      "options": [
+        "Red",
+        "Blue",
+        "Yellow",
+        "Green"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How many kinds of frogs did she write down?",
+      "options": [
+        "Three",
+        "Five",
+        "Seven",
+        "Ten"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Where had the old man seen the red frog?",
+      "options": [
+        "In Brazil",
+        "In Costa Rica",
+        "In Peru",
+        "In Mexico"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "en-st-005",
+  "lang": "en",
+  "pool": "stories",
+  "level": null,
+  "title": "The Garden on the Roof",
+  "source": "self-written",
+  "text": "On top of the old office building in the city centre, there is a garden. A group of neighbours started it three years ago, when the roof was empty and covered in grey gravel. They carried up sacks of soil, one by one, in the lift.\n\nToday, the garden has twelve wooden boxes. Tomatoes grow in four of them, and in the others there are lettuce, beans, strawberries and herbs. Next to the boxes stand two small beehives, and on warm days, the bees fly over the traffic to the parks.\n\nEvery Tuesday and Saturday, someone waters the plants. A retired teacher named Mrs Kovac is in charge of the schedule. She has pinned a list to the door, and everyone writes their name next to a date.\n\nIn August, the neighbours have a dinner on the roof. They put a long table between the boxes, and everyone brings a dish. The view over the red roofs and the church tower is, they say, better than any restaurant.",
+  "questions": [
+    {
+      "q": "How long ago was the garden started?",
+      "options": [
+        "One year",
+        "Three years",
+        "Two years",
+        "Ten years"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many wooden boxes are there?",
+      "options": [
+        "Twelve",
+        "Eight",
+        "Four",
+        "Twenty"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What stands next to the boxes?",
+      "options": [
+        "A bench",
+        "A greenhouse",
+        "A fountain",
+        "Two small beehives"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Who is in charge of the schedule?",
+      "options": [
+        "Clara",
+        "Mr Weber",
+        "Mrs Kovac",
+        "Nina"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In which month do the neighbours have dinner on the roof?",
+      "options": [
+        "June",
+        "August",
+        "July",
+        "September"
+      ],
+      "answer": 1
+    }
+  ]
+}

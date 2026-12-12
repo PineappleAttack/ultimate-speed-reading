@@ -455,7 +455,7 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
-    "languageNote": "Changes the interface and the exercise texts. Texts that are not yet available in English stay in German.",
+    "languageNote": "Changes the interface and the exercise texts. There are fewer English texts than German ones for now.",
     "display": "Display",
     "theme": "Colour scheme",
     "themeAuto": "Same as device",

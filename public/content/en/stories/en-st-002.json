@@ -1,0 +1,61 @@
+{
+  "id": "en-st-002",
+  "lang": "en",
+  "pool": "stories",
+  "level": null,
+  "title": "The Late Ferry",
+  "source": "self-written",
+  "text": "On Friday evening, Mr Weber stood on the pier and looked at his watch. The last ferry to the island should have left at six, but it was already a quarter past, and no boat was in sight. Behind him, five other passengers were waiting with their suitcases.\n\nA sailor in a yellow coat came out of the ticket office. \"The ferry is late,\" he said. \"There is thick fog near the lighthouse, and the captain has to go slowly.\" Everyone groaned.\n\nMr Weber sat down on his suitcase and took an apple from his pocket. A little girl nearby was drawing a seagull on a piece of paper, and she showed it to him. He told her it was the best seagull he had ever seen.\n\nAt last, at half past six, a low horn sounded in the mist. The grey shape of the ferry slid up to the pier. Mr Weber picked up his suitcase, and the passengers walked up the ramp together. The captain apologised, and the little girl gave her drawing to the sailor.",
+  "questions": [
+    {
+      "q": "At what time should the ferry have left?",
+      "options": [
+        "At five",
+        "At six",
+        "At seven",
+        "At half past six"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What colour was the sailor's coat?",
+      "options": [
+        "Yellow",
+        "Black",
+        "Blue",
+        "Red"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why was the ferry late?",
+      "options": [
+        "A storm",
+        "Engine trouble",
+        "A strike",
+        "Thick fog"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What was the little girl drawing?",
+      "options": [
+        "A boat",
+        "A lighthouse",
+        "A seagull",
+        "A suitcase"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "At what time did the ferry arrive?",
+      "options": [
+        "At a quarter past six",
+        "At half past six",
+        "At seven",
+        "At eight"
+      ],
+      "answer": 1
+    }
+  ]
+}

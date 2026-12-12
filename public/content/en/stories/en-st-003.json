@@ -1,0 +1,61 @@
+{
+  "id": "en-st-003",
+  "lang": "en",
+  "pool": "stories",
+  "level": null,
+  "title": "The New Bicycle",
+  "source": "self-written",
+  "text": "For his tenth birthday, Leo got a bicycle. It was dark blue, with a silver bell and a small basket at the front. His father had hidden it in the garage for two weeks, and Leo had not noticed anything.\n\nAfter breakfast, they took the bicycle to the empty car park behind the school. Leo's father held the saddle and ran alongside. \"Don't look at your feet,\" he said. \"Look straight ahead.\" Leo wobbled twice, and the second time he fell into the grass and laughed.\n\nThe third time, his father let go without telling him. Leo rode across the whole car park, past a bench and a lamp post, before he noticed that nobody was holding him. He rang the bell three times in joy.\n\nIn the afternoon his sister Mia came to watch. She was eight, and she wanted to try as well. Leo showed her how to hold the handlebars. By evening, they were taking turns, and the basket was full of the horse chestnuts they had found under the trees.",
+  "questions": [
+    {
+      "q": "How old was Leo?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Nine",
+        "Twelve"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What colour was the bicycle?",
+      "options": [
+        "Dark blue",
+        "Red",
+        "Black",
+        "Green"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Where did Leo practise riding?",
+      "options": [
+        "In the park",
+        "In the garage",
+        "On a country road",
+        "In a car park behind the school"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How many times did Leo ring the bell?",
+      "options": [
+        "Once",
+        "Twice",
+        "Three times",
+        "Five times"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What was in the basket in the evening?",
+      "options": [
+        "Apples",
+        "Horse chestnuts",
+        "Books",
+        "Flowers"
+      ],
+      "answer": 1
+    }
+  ]
+}

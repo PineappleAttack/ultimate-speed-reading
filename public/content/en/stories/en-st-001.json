@@ -1,0 +1,61 @@
+{
+  "id": "en-st-001",
+  "lang": "en",
+  "pool": "stories",
+  "level": null,
+  "title": "The Market by the River",
+  "source": "self-written",
+  "text": "Every Saturday morning, Clara walked to the market by the river with her grandmother. They always arrived at eight o'clock, when the stalls were just opening. Her grandmother carried a green basket, and Clara carried a small cloth bag.\n\nFirst they went to the baker, a tall man with a white apron. Grandmother bought two loaves of dark bread and a bag of seeded rolls. Then they walked past the flower stall, where an old woman was arranging yellow tulips in a bucket. Clara loved their smell, but today they only had time to wave.\n\nAt the fruit stand, a boy named Tom was stacking pears into a neat pyramid. \"Three pears for a euro,\" he called. Grandmother chose six, and Clara put them carefully into the bag so they would not be bruised.\n\nOn the way home, they stopped at the bridge to watch the boats. A red boat with a blue flag floated slowly past, and the captain waved at them. Clara waved back with both hands.",
+  "questions": [
+    {
+      "q": "When did Clara and her grandmother arrive at the market?",
+      "options": [
+        "At seven o'clock",
+        "At eight o'clock",
+        "At nine o'clock",
+        "At noon"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What colour was the grandmother's basket?",
+      "options": [
+        "Green",
+        "Red",
+        "Brown",
+        "Yellow"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did the old woman at the flower stall have?",
+      "options": [
+        "Red roses",
+        "Purple violets",
+        "White lilies",
+        "Yellow tulips"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How many pears did the grandmother buy?",
+      "options": [
+        "Three",
+        "Four",
+        "Six",
+        "Ten"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What colour was the flag on the boat?",
+      "options": [
+        "Green",
+        "Blue",
+        "Red",
+        "White"
+      ],
+      "answer": 1
+    }
+  ]
+}

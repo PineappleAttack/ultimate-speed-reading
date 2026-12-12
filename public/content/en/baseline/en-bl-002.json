@@ -1,0 +1,91 @@
+{
+  "id": "en-bl-002",
+  "lang": "en",
+  "pool": "baseline",
+  "level": null,
+  "title": "From Coffee Bush to Cup",
+  "source": "self-written",
+  "text": "Every morning, millions of people around the world start their day with a cup of coffee. Few of them think about the long journey that the coffee has made. It usually begins on a small farm, high up on a mountain slope in a warm country, and it takes many months before the drink reaches the table.\n\nCoffee grows on an evergreen bush that can reach a height of several metres. Farmers usually keep the bushes much smaller so that the berries are easy to pick. The plant likes warm weather, plenty of rain and a shady place, so most coffee grows in the belt around the equator, in countries such as Brazil, Vietnam, Ethiopia and Colombia. A young bush needs about three years before it bears fruit. After that, it can give berries for twenty years or more.\n\nThe berries are small and green at first. As they ripen they turn bright red, and that is the sign that they are ready to pick. In many places the harvest is still done by hand, because the berries on one branch do not all ripen at the same time. A good picker can fill several large baskets in a day. On flat land, machines sometimes shake the bushes and collect the fruit that falls.\n\nInside each red berry lie two seeds, which we call coffee beans. To reach them, the farmers must remove the fruit around them. One way is the dry method. The berries are spread out in the sun for several weeks and turned regularly until they are hard. Then the dry husk is rubbed away. The other way is the wet method. Here the fruit is washed off with water, and the beans are left to dry afterwards. The wet method takes more water, but it often gives a cleaner and brighter taste.\n\nAt this stage the beans are pale green and hardly smell of coffee at all. The familiar aroma comes from roasting. In a large rotating drum, the beans are heated to about two hundred degrees. They slowly turn yellow, then brown, and after some minutes they crack open with a sound like popcorn. Light roasting keeps more of the original fruity flavour, while a dark roast tastes stronger and more bitter. The roaster must watch carefully, because a few extra seconds can spoil a whole batch.\n\nOnce the beans are cool, they are packed and sent to shops and cafés. Coffee tastes best when it is ground just before brewing, because the aroma escapes quickly from ground powder. Hot water is then passed through the powder. It can be poured through a paper filter, pressed with a plunger, or forced through under high pressure to make espresso.\n\nCoffee is now one of the most traded goods in the world, and millions of families depend on it for their income. Prices can change quickly, however, and a bad harvest or a drop in price can cause real hardship. For this reason, many buyers now pay a fixed, fair price to farmers who meet certain standards.",
+  "questions": [
+    {
+      "q": "In which kind of climate does coffee grow best?",
+      "options": [
+        "Cold and dry",
+        "Hot desert",
+        "Warm with plenty of rain",
+        "Windy coast"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How long does a young coffee bush take to bear fruit?",
+      "options": [
+        "About one year",
+        "About three years",
+        "About ten years",
+        "About twenty years"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why is coffee often picked by hand?",
+      "options": [
+        "The berries do not ripen at the same time",
+        "Machines are not allowed",
+        "The bushes are too tall",
+        "Workers are cheaper than baskets"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What do the red berries contain?",
+      "options": [
+        "Only juice",
+        "One large stone",
+        "A dozen small pips",
+        "Two seeds"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What is one difference of the wet method compared with the dry method?",
+      "options": [
+        "It needs no beans",
+        "It takes several weeks in the sun",
+        "It uses more water",
+        "It gives a darker colour"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What happens to the beans during roasting?",
+      "options": [
+        "They turn red and then white",
+        "They turn from green to yellow, then brown",
+        "They become soft and wet",
+        "They lose their husks"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why is coffee best ground just before brewing?",
+      "options": [
+        "The aroma escapes quickly from ground powder",
+        "Whole beans are cheaper",
+        "Ground coffee is always bitter",
+        "It is easier to wash"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why do many buyers pay a fixed, fair price to farmers?",
+      "options": [
+        "Roasters demand it",
+        "Farmers refuse to sell otherwise",
+        "Coffee has become very rare",
+        "Prices can change quickly and cause hardship"
+      ],
+      "answer": 3
+    }
+  ]
+}

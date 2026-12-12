@@ -1,0 +1,91 @@
+{
+  "id": "en-bl-001",
+  "lang": "en",
+  "pool": "baseline",
+  "level": null,
+  "title": "The Light on the Coast",
+  "source": "self-written",
+  "text": "For hundreds of years, sailors have relied on lighthouses to keep them away from rocks and shallow water. A lighthouse is a tall tower with a powerful lamp at the top, built on a dangerous stretch of coast or on a small island. Its job is simple: to tell a ship where the land is, even on the darkest night.\n\nThe first famous lighthouse stood on the island of Pharos, near the Egyptian city of Alexandria. It was built more than two thousand years ago and was said to be over one hundred metres tall. A fire burned at the top, and polished metal mirrors threw the light far out to sea. The tower stood for many centuries before earthquakes finally brought it down.\n\nFor a long time, lighthouses used open fires, and later oil lamps and candles. These lights were weak, and a lot of their glow was wasted. In 1822, a French engineer named Augustin Fresnel invented a new kind of lens. It was built from many rings of glass, each one cut at a slightly different angle. The rings bent the light from a small lamp into one strong beam. A Fresnel lens could be seen from forty kilometres away, yet it was much lighter and thinner than a solid glass lens of the same power.\n\nEach lighthouse has its own pattern, so that a captain can tell which one he is looking at. Some lights flash once every ten seconds. Others flash twice in a row, then stay dark for a while. Some shine in red or green instead of white. Sailors look up the pattern in a book, compare it with what they see, and so work out where they are.\n\nFog creates a different problem, because even a bright beam cannot cut through thick mist. For this reason, many lighthouses also have a loud horn or a bell. Before electric horns existed, keepers sometimes fired a small cannon at regular times, and the sound travelled over the water to warn passing ships.\n\nThe keeper's work was lonely and hard. Every evening he had to climb the steps to the lamp room, light the lamp and make sure it did not go out. During the day he cleaned the glass, trimmed the wicks and filled the lamps with oil. In stormy weather he often stayed awake all night. Keepers usually lived in the tower with their families, and on remote rocks the supply boat came only once every few weeks. When a storm kept the boat away, the family had to live on whatever food was in the cupboard.\n\nToday most lighthouses work without anyone inside. Electric lamps switch on by themselves when it gets dark, and a sensor turns them off at sunrise. Satellite navigation has also changed the sea. A modern ship knows its position to within a few metres, and the captain reads it from a screen. Even so, lighthouses have not disappeared. Satellite systems can fail, and a simple light on a rock is still the most reliable warning there is.\n\nMany towers have now found a second life. Some are museums, some are guest houses, and others are simply popular places to watch the waves. People climb the narrow spiral stairs, step out onto the gallery and look at the sea that the keepers watched for so long.",
+  "questions": [
+    {
+      "q": "Where did the first famous lighthouse stand?",
+      "options": [
+        "On the coast of France",
+        "On the island of Pharos",
+        "On a rock near Greece",
+        "In the harbour of Rome"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How did the tower at Pharos send its light out to sea?",
+      "options": [
+        "With a fire and polished metal mirrors",
+        "With a glass lens made of rings",
+        "With an electric lamp",
+        "With rows of candles behind windows"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did Augustin Fresnel invent in 1822?",
+      "options": [
+        "A louder fog horn",
+        "A brighter kind of oil",
+        "A way to build towers on rocks",
+        "A lens made of many glass rings"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What is an advantage of the Fresnel lens over a solid glass lens?",
+      "options": [
+        "It is cheaper to colour",
+        "It never needs cleaning",
+        "It is lighter and thinner",
+        "It works only in fog"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How can a captain tell which lighthouse he is looking at?",
+      "options": [
+        "By its height",
+        "By the pattern of its light",
+        "By the sound of its bell",
+        "By the colour of its walls"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What did keepers sometimes use to warn ships in fog before electric horns?",
+      "options": [
+        "A small cannon",
+        "A large drum",
+        "A row of lanterns",
+        "A flag on the roof"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why did families on remote rocks sometimes have to live on the food in the cupboard?",
+      "options": [
+        "The keeper forgot to order supplies",
+        "Fishermen took their food",
+        "The sea froze around the tower",
+        "Storms kept the supply boat away"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why have lighthouses not disappeared, according to the text?",
+      "options": [
+        "Ships have no screens",
+        "Sailors refuse to use satellites",
+        "Satellite systems can fail",
+        "They are cheaper than satellites"
+      ],
+      "answer": 2
+    }
+  ]
+}
