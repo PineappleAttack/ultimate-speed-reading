@@ -1,0 +1,61 @@
+{
+  "id": "de-st-010",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Das Konzert in der Kirche",
+  "source": "self-written",
+  "text": "Jeden Dezember gibt der Kinderchor aus Marienthal ein Konzert in der alten Kirche. In diesem Jahr sollte auch Tamara mitsingen, die erst im Herbst in die Stadt gezogen war. Sie war sehr aufgeregt und übte jeden Abend vor dem Spiegel. Der Chorleiter, Herr Vogel, trug immer eine gestreifte Weste und dirigierte mit einem dünnen Holzstab. Drei Tage vor dem Konzert wurde die Sängerin des Solos krank, und Herr Vogel fragte Tamara, ob sie einspringen könne. Sie zögerte lange, sagte aber schließlich ja. Am Abend war die Kirche voll, und hunderte Kerzen brannten. Tamara trat nach vorn, atmete tief durch und begann leise zu singen. Ihre Stimme wurde mit jeder Zeile fester, und am Ende herrschte einen Augenblick lang völlige Stille. Dann klatschten alle, und ihre Großeltern, die extra aus Leipzig angereist waren, wischten sich Tränen von den Wangen. Nach dem Konzert gab es heißen Kakao und Lebkuchen im Gemeindehaus.",
+  "questions": [
+    {
+      "q": "Wann findet das Konzert jedes Jahr statt?",
+      "options": [
+        "im Juni",
+        "im April",
+        "im Oktober",
+        "im Dezember"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum sprang Tamara beim Solo ein?",
+      "options": [
+        "Die eigentliche Sängerin wurde krank.",
+        "Herr Vogel wollte sie bestrafen.",
+        "Die Sängerin zog weg.",
+        "Niemand sonst wollte singen."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was trug der Chorleiter immer?",
+      "options": [
+        "eine rote Krawatte",
+        "eine gestreifte Weste",
+        "einen grünen Hut",
+        "einen schwarzen Mantel"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Woher reisten Tamaras Großeltern an?",
+      "options": [
+        "aus Dresden",
+        "aus Hamburg",
+        "aus Leipzig",
+        "aus München"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was gab es nach dem Konzert?",
+      "options": [
+        "Suppe und Brot",
+        "Tee und Plätzchen",
+        "Limonade und Kuchen",
+        "heißen Kakao und Lebkuchen"
+      ],
+      "answer": 3
+    }
+  ]
+}

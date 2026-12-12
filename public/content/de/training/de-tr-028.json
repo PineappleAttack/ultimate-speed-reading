@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-028",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Penicillin: Ein Zufall verändert die Medizin",
+  "source": "self-written",
+  "text": "Im September des Jahres 1928 kehrte der schottische Bakteriologe Alexander Fleming aus dem Urlaub in sein Labor in London zurück und bemerkte auf einer Kulturschale mit Staphylokokken eine Verunreinigung durch Schimmel. Rund um die Kolonie des Pilzes waren die Bakterien verschwunden, während sie weiter entfernt ungehindert wuchsen. Fleming erkannte, dass der Schimmel einen Stoff absonderte, der Bakterien abtötete, und nannte ihn nach dem Namen der Pilzgattung Penicillin.\n\nObwohl die Entdeckung außergewöhnlich war, gelang es Fleming nicht, den Wirkstoff in reiner Form zu gewinnen, und er veröffentlichte seine Beobachtung, ohne dass sie größere Aufmerksamkeit fand. Erst gegen Ende der dreißiger Jahre nahmen der Pathologe Howard Florey und der Biochemiker Ernst Boris Chain, ein aus Berlin geflohener Wissenschaftler, in Oxford die Forschung wieder auf. Ihnen gelang es, das Penicillin zu reinigen und seine Wirkung im Tierversuch zu belegen.\n\nDer erste Patient, der damit behandelt wurde, war ein Polizist, der sich an einem Rosendorn verletzt hatte und an einer schweren Blutvergiftung litt. Sein Zustand besserte sich zunächst deutlich, aber der Vorrat an Wirkstoff reichte nicht aus, und er starb. Weil die Herstellung in Großbritannien während des Krieges kaum möglich war, verlagerten die Forscher die Produktion in die Vereinigten Staaten, wo man mit Hilfe von Gärtanks schließlich große Mengen erzeugte.\n\nAls im Juni 1944 die alliierten Truppen in der Normandie landeten, stand genug Penicillin bereit, um die Verwundeten zu behandeln. Infektionen, die bis dahin oft tödlich verlaufen waren, ließen sich nun heilen, und die Sterblichkeit nach Verletzungen sank erheblich. Im Jahr 1945 erhielten Fleming, Florey und Chain gemeinsam den Nobelpreis für Medizin.\n\nAllerdings warnte schon Fleming davor, dass Bakterien gegen das Mittel unempfindlich werden könnten, wenn man es unsachgemäß einsetzt. Diese Befürchtung hat sich bestätigt. Durch den häufigen und oft unnötigen Gebrauch von Antibiotika sind zahlreiche Erreger widerstandsfähig geworden, und die Forschung sucht dringend nach neuen Wirkstoffen, um den Vorsprung gegenüber den Krankheitserregern zu wahren.",
+  "questions": [
+    {
+      "q": "Was bemerkte Fleming im Jahr 1928 auf einer Kulturschale?",
+      "options": [
+        "Die Schale war leer.",
+        "Der Schimmel hatte die Bakterien in seiner Umgebung abgetötet.",
+        "Die Bakterien hatten sich verfärbt.",
+        "Die Bakterien wuchsen besonders schnell."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum fand Flemings Veröffentlichung zunächst wenig Beachtung?",
+      "options": [
+        "Er veröffentlichte erst viele Jahre später.",
+        "Andere Forscher hielten ihn für einen Betrüger.",
+        "Er konnte den Wirkstoff nicht in reiner Form gewinnen.",
+        "Die Zeitschrift lehnte den Text ab."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wer reinigte das Penicillin in Oxford?",
+      "options": [
+        "Robert Koch und Paul Ehrlich",
+        "Louis Pasteur und Joseph Lister",
+        "Alexander Fleming allein",
+        "Howard Florey und Ernst Boris Chain"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum verlagerte man die Produktion in die Vereinigten Staaten?",
+      "options": [
+        "In Großbritannien war die Herstellung während des Krieges kaum möglich.",
+        "Fleming zog dorthin um.",
+        "Die Forscher wollten Steuern sparen.",
+        "Dort gab es mehr Schimmelpilze."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wovor warnte Fleming schon früh?",
+      "options": [
+        "Der Pilz sei ausgestorben.",
+        "Bakterien könnten unempfindlich gegen das Mittel werden.",
+        "Penicillin könne giftig wirken.",
+        "Das Mittel sei zu teuer."
+      ],
+      "answer": 1
+    }
+  ]
+}

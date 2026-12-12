@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-013",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Wie der Regenbogen entsteht",
+  "source": "self-written",
+  "text": "Nach einem Regenschauer sieht man manchmal einen Regenbogen. Er leuchtet in vielen Farben am Himmel. Die Farben sind immer gleich geordnet. Außen ist er rot, in der Mitte gelb und grün, und innen ist er violett.\n\nDas Licht der Sonne sieht weiß aus. In Wirklichkeit enthält es alle Farben. Das kann man mit einem Glasprisma zeigen. Fällt ein Strahl Sonnenlicht durch ein Prisma, so wird er aufgefächert. Auf der anderen Seite sieht man dann ein buntes Band. Jede Farbe wird dabei verschieden stark gebrochen. Rotes Licht wird am wenigsten abgelenkt, violettes am meisten.\n\nIm Regenbogen übernehmen die Regentropfen die Rolle des Prismas. Ein Sonnenstrahl trifft auf einen Tropfen. Er geht in den Tropfen hinein und wird dabei gebrochen. Dann trifft er die Rückseite des Tropfens und wird dort zurückgeworfen. Beim Austritt wird er noch einmal gebrochen. So wird das Licht in seine Farben zerlegt. Jeder Tropfen schickt die Farben in verschiedene Richtungen.\n\nDamit man einen Regenbogen sieht, braucht man zwei Dinge. Die Sonne muss scheinen, und gleichzeitig müssen Regentropfen in der Luft hängen. Außerdem muss man mit dem Rücken zur Sonne stehen. Der Regenbogen erscheint dann auf der gegenüberliegenden Seite des Himmels. Die Sonne darf nicht zu hoch stehen, sonst liegt der Bogen unter dem Horizont. Darum sieht man Regenbogen oft am Morgen oder am Abend.\n\nManchmal gibt es einen zweiten Bogen über dem ersten. Er ist blasser. Bei ihm wird das Licht zweimal im Tropfen zurückgeworfen. Deshalb sind seine Farben umgekehrt. Außen ist er violett, und innen ist er rot.\n\nAuch an einem Wasserfall oder an einem Rasensprenger kann ein Regenbogen entstehen. Man kann ihn selbst herstellen. Dafür braucht man einen Gartenschlauch und einen sonnigen Tag. Man stellt sich mit dem Rücken zur Sonne und sprüht feines Wasser in die Luft. Wenn man Glück hat, erscheinen die Farben im Sprühnebel.\n\nEinen Regenbogen kann man übrigens nie erreichen. Er ist kein Gegenstand, der an einem Ort steht. Wer sich ihm nähert, sieht ihn immer in der gleichen Entfernung. Jeder Mensch sieht außerdem seinen eigenen Regenbogen.",
+  "questions": [
+    {
+      "q": "Welche Farbe liegt beim Regenbogen außen?",
+      "options": [
+        "gelb",
+        "violett",
+        "rot",
+        "grün"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was zeigt ein Glasprisma?",
+      "options": [
+        "Regen kann gefrieren.",
+        "Licht ist schneller als Schall.",
+        "Weißes Licht ist kalt.",
+        "Sonnenlicht enthält alle Farben."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Welche Rolle haben die Regentropfen im Regenbogen?",
+      "options": [
+        "Sie zerlegen das Licht in Farben.",
+        "Sie färben die Luft.",
+        "Sie erzeugen das Licht.",
+        "Sie wärmen die Sonne."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie muss man stehen, um einen Regenbogen zu sehen?",
+      "options": [
+        "mit dem Gesicht zur Sonne",
+        "mit dem Rücken zur Sonne",
+        "im Schatten eines Baumes",
+        "direkt unter einer Wolke"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie sind die Farben im zweiten Bogen angeordnet?",
+      "options": [
+        "genau gleich wie im ersten Bogen",
+        "nur in Grau",
+        "umgekehrt, außen violett",
+        "nur in Blau und Gelb"
+      ],
+      "answer": 2
+    }
+  ]
+}

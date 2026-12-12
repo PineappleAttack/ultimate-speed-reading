@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-006",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Gutenberg und der Buchdruck",
+  "source": "self-written",
+  "text": "Bis ins fünfzehnte Jahrhundert wurden Bücher in Europa von Hand abgeschrieben. Mönche saßen in den Schreibstuben der Klöster und kopierten Seite für Seite, oft jahrelang an einem einzigen Band. Ein solches Buch war so kostbar, dass es in der Bibliothek mit einer Kette am Pult befestigt wurde. Nur wenige Menschen konnten sich eines leisten. Noch weniger konnten überhaupt lesen. Wissen war ein Schatz, den nur wenige besaßen.\n\nUm das Jahr 1450 entwickelte der Mainzer Goldschmied Johannes Gutenberg ein neues Verfahren. Seine Idee bestand darin, jeden Buchstaben einzeln aus Metall zu gießen. Die einzelnen Lettern ließen sich zu Zeilen und Seiten zusammensetzen, nach dem Druck wieder auseinandernehmen und für die nächste Seite neu verwenden. Das war der entscheidende Unterschied zu früheren Holztafeln, bei denen für jede Seite ein ganzer Block geschnitzt werden musste.\n\nGutenberg musste viele Probleme lösen. Für die Lettern brauchte er eine Legierung, die schnell erstarrte und trotzdem hart genug für tausende Abdrücke war. Er fand sie in einer Mischung aus Blei, Zinn und Antimon. Das war ein Erfolg. Auch die Farbe stellte ihn vor eine Aufgabe, denn die wasserhaltige Tinte der Schreiber blieb auf dem Metall nicht haften. Er entwickelte deshalb eine ölhaltige Druckerschwärze, die gleichmäßig am Metall klebte und auf dem Papier trocknete. Als Vorbild für die Presse diente vermutlich die Weinpresse, die in der Gegend am Rhein weit verbreitet war.\n\nSein berühmtestes Werk ist die Bibel mit zweiundvierzig Zeilen je Seite, die um 1455 fertig wurde. Man nimmt an, dass etwa hundertachtzig Exemplare entstanden, von denen heute noch rund fünfzig erhalten sind. Gutenberg selbst wurde damit nicht reich. Das Geschäft lief schlecht. Er hatte sich das Geld für seine Werkstatt von dem Kaufmann Johannes Fust geliehen und konnte es nicht rechtzeitig zurückzahlen. Fust übernahm daraufhin einen Teil der Werkstatt.\n\nDie neue Technik verbreitete sich dennoch in rasantem Tempo. Schon um das Jahr 1500 gab es in mehr als zweihundert europäischen Städten Druckereien, und man schätzt, dass bis dahin etwa zwanzig Millionen Bücher gedruckt worden waren. Ein gedrucktes Buch kostete nur noch einen Bruchteil einer Handschrift. Das war neu. Es gab bald viele Bücher. Dadurch konnten auch Studenten, Kaufleute und Handwerker eigene Bücher besitzen.\n\nDie Folgen waren enorm. Die Welt veränderte sich. Wissen verbreitete sich schneller, weil Forscher ihre Ergebnisse veröffentlichen und miteinander vergleichen konnten. Flugschriften trugen politische und religiöse Ideen in kurzer Zeit durch das ganze Land. Außerdem wuchs der Bedarf an Lesekundigen, sodass im Lauf der Zeit immer mehr Schulen gegründet wurden.\n\nManche Zeitgenossen sahen die Entwicklung auch kritisch. Sie fürchteten, die Flut an Büchern könnte die Menschen überfordern und falsche Lehren verbreiten. Diese Sorge klingt heute vertraut, wenn über neue Medien gesprochen wird.",
+  "questions": [
+    {
+      "q": "Wie wurden Bücher vor Gutenberg hergestellt?",
+      "options": [
+        "Sie wurden in Holztafeln geschnitten.",
+        "Sie wurden in Werkstätten gegossen.",
+        "Sie wurden mit einer Weinpresse gedruckt.",
+        "Mönche schrieben sie von Hand ab."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum wurde ein Buch in der Bibliothek an einer Kette befestigt?",
+      "options": [
+        "Es war sehr kostbar.",
+        "Es sollte nicht verrutschen.",
+        "Es sollte nicht nass werden.",
+        "Es war besonders schwer."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was war Gutenbergs entscheidende Idee?",
+      "options": [
+        "Er schnitzte ganze Seiten in Holz.",
+        "Er goss jeden Buchstaben einzeln aus Metall.",
+        "Er druckte nur noch Bilder.",
+        "Er ersetzte das Papier durch Pergament."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Woraus bestand die Legierung für die Lettern?",
+      "options": [
+        "aus Zinn und Messing",
+        "aus Eisen und Kupfer",
+        "aus Blei, Zinn und Antimon",
+        "aus Gold und Silber"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum brauchte Gutenberg eine neue Farbe?",
+      "options": [
+        "Die Mönche wollten bunte Seiten.",
+        "Die alte Farbe war zu teuer.",
+        "Die alte Farbe trocknete nicht auf Papier.",
+        "Die wasserhaltige Tinte haftete nicht auf Metall."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Welches Gerät diente vermutlich als Vorbild für die Presse?",
+      "options": [
+        "die Weinpresse",
+        "die Ölpresse",
+        "die Getreidemühle",
+        "die Töpferscheibe"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum wurde Gutenberg mit seiner Bibel nicht reich?",
+      "options": [
+        "Kaum jemand wollte die Bibel kaufen.",
+        "Er konnte sein geliehenes Geld nicht rechtzeitig zurückzahlen.",
+        "Die Kirche verbot den Verkauf.",
+        "Die Bibel war nach wenigen Wochen zerstört."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Welche Folge hatte der Buchdruck laut Text?",
+      "options": [
+        "Die Zahl der Klöster stieg.",
+        "Die Schulen wurden geschlossen.",
+        "Wissen verbreitete sich schneller.",
+        "Bücher wurden wieder teurer."
+      ],
+      "answer": 2
+    }
+  ]
+}

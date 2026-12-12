@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-018",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Wie Vulkane entstehen",
+  "source": "self-written",
+  "text": "Ein Vulkan ist eine Stelle der Erdoberfläche, an der Gestein, Asche und Gase aus dem Inneren der Erde austreten. Die Erde besteht aus mehreren Schichten. Ganz innen liegt ein Kern aus Eisen, darum herum der Mantel aus heißem, zähem Gestein und außen eine dünne feste Kruste. Diese Kruste ist in große Platten zerbrochen, die sich langsam bewegen, im Durchschnitt nur wenige Zentimeter im Jahr.\n\nAn den Rändern dieser Platten entstehen die meisten Vulkane. Wenn zwei Platten aufeinandertreffen, schiebt sich oft die schwerere unter die leichtere. Man nennt diesen Vorgang Subduktion. Die abtauchende Platte gerät in große Hitze und enthält Wasser, das die Schmelztemperatur des Gesteins senkt. So bildet sich Magma, eine glühende Schmelze, die leichter ist als ihre Umgebung. Sie steigt nach oben und sammelt sich in einer Magmakammer unter dem Vulkan.\n\nWenn der Druck in der Kammer zu groß wird, kommt es zum Ausbruch. Das Magma wird durch einen Schlot nach oben gedrückt. Sobald es austritt, heißt es Lava. Sie kann dünnflüssig sein und in langen Strömen den Hang hinabfließen, wie auf Hawaii. Ist sie dagegen zäh, bleiben die Gase im Inneren gefangen und sprengen den Vulkan explosionsartig. Dann schleudern gewaltige Kräfte Asche und Gesteinsbrocken kilometerhoch in die Luft.\n\nVulkane können erhebliche Schäden anrichten. Im Jahr 79 nach Christus begrub der Vesuv die römischen Städte Pompeji und Herculaneum unter Asche und Bimsstein. Die Katastrophe hat die Städte aber auch erstaunlich gut erhalten, sodass Forscher heute viel über das Leben der Römer erfahren. Der Ausbruch des Tambora in Indonesien im Jahr 1815 war noch stärker. Die Asche in der Atmosphäre schwächte das Sonnenlicht, und in Europa fiel das Jahr 1816 als Jahr ohne Sommer in die Geschichte ein.\n\nEs gibt aber auch Vulkane, die nicht an Plattenrändern liegen. Sie befinden sich über sogenannten Hotspots, heißen Stellen im Erdmantel. Die Hawaii-Inseln sind auf diese Weise entstanden. Weil die Platte über den Hotspot hinwegwandert, bildet sich eine ganze Kette von Vulkaninseln.\n\nHeute überwachen Forscher gefährliche Vulkane mit Messgeräten. Sie registrieren kleine Beben, Veränderungen der Form des Berges und die Menge der ausströmenden Gase. So können sie Ausbrüche oft Tage oder Wochen vorher erkennen. Trotzdem leben Millionen Menschen in der Nähe von Vulkanen, denn die Böden sind sehr fruchtbar.",
+  "questions": [
+    {
+      "q": "Wie bewegen sich die Platten der Erdkruste?",
+      "options": [
+        "gar nicht",
+        "schnell, mehrere Meter am Tag",
+        "nur während Ausbrüchen",
+        "langsam, wenige Zentimeter im Jahr"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was bedeutet Subduktion?",
+      "options": [
+        "Eine Platte schiebt sich unter eine andere.",
+        "Lava erstarrt am Hang.",
+        "Zwei Platten entfernen sich voneinander.",
+        "Ein Vulkan wird von Wasser überflutet."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie heißt Magma, sobald es austritt?",
+      "options": [
+        "Bimsstein",
+        "Lava",
+        "Asche",
+        "Schlot"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Welche Folge hatte der Ausbruch des Tambora im Jahr 1815?",
+      "options": [
+        "Pompeji wurde zerstört.",
+        "Hawaii entstand.",
+        "Das Jahr 1816 war in Europa ein Jahr ohne Sommer.",
+        "Der Vesuv wurde erloschen."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie entstanden die Hawaii-Inseln?",
+      "options": [
+        "an einem Plattenrand",
+        "durch einen Meteoriteneinschlag",
+        "durch Subduktion",
+        "über einem Hotspot im Erdmantel"
+      ],
+      "answer": 3
+    }
+  ]
+}

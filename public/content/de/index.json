@@ -5,7 +5,14 @@
     "de-bl-002.json",
     "de-bl-003.json",
     "de-bl-004.json",
-    "de-bl-005.json"
+    "de-bl-005.json",
+    "de-bl-006.json",
+    "de-bl-007.json",
+    "de-bl-008.json",
+    "de-bl-009.json",
+    "de-bl-010.json",
+    "de-bl-011.json",
+    "de-bl-012.json"
   ],
   "training": [
     "de-tr-001.json",
@@ -18,7 +25,26 @@
     "de-tr-008.json",
     "de-tr-009.json",
     "de-tr-010.json",
-    "de-tr-011.json"
+    "de-tr-011.json",
+    "de-tr-012.json",
+    "de-tr-013.json",
+    "de-tr-014.json",
+    "de-tr-015.json",
+    "de-tr-016.json",
+    "de-tr-017.json",
+    "de-tr-018.json",
+    "de-tr-019.json",
+    "de-tr-020.json",
+    "de-tr-021.json",
+    "de-tr-022.json",
+    "de-tr-023.json",
+    "de-tr-024.json",
+    "de-tr-025.json",
+    "de-tr-026.json",
+    "de-tr-027.json",
+    "de-tr-028.json",
+    "de-tr-029.json",
+    "de-tr-030.json"
   ],
   "wordlists": "wordlists.json",
   "stories": [
@@ -27,7 +53,11 @@
     "de-st-003.json",
     "de-st-004.json",
     "de-st-005.json",
-    "de-st-006.json"
+    "de-st-006.json",
+    "de-st-007.json",
+    "de-st-008.json",
+    "de-st-009.json",
+    "de-st-010.json"
   ],
   "sentences": "sentences.json"
 }

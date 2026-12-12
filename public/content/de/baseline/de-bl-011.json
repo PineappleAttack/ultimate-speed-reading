@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-011",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Das geheime Leben der Pilze",
+  "source": "self-written",
+  "text": "Pilze sind weder Pflanzen noch Tiere, sondern bilden ein eigenes Reich der Lebewesen, das Forscher heute Fungi nennen. Anders als Pflanzen können sie kein Sonnenlicht nutzen, um Nahrung herzustellen. Sie müssen ihre Nährstoffe aus der Umgebung aufnehmen, ähnlich wie Tiere. Allerdings fressen sie im eigentlichen Sinn nicht, sondern scheiden Stoffe aus, die ihre Nahrung außerhalb des Körpers auflösen, und saugen die Brühe dann auf.\n\nWas wir im Wald sammeln, ist nur ein kleiner Teil des Pilzes. Der größte Teil lebt unsichtbar im Boden. Er besteht aus feinen Fäden, die man Hyphen nennt und die sich zu einem dichten Geflecht verbinden, dem Myzel. Ein solches Netz kann sich über viele Meter ausdehnen. Der Hut mit dem Stiel, den wir meist für den ganzen Pilz halten, ist nur der Fruchtkörper. Er dient dazu, Sporen zu verbreiten, die winzigen Keime für neue Pilze.\n\nManche Pilze leben in enger Gemeinschaft mit Bäumen. Man nennt diese Partnerschaft Mykorrhiza. Das Myzel umgibt die Wurzeln und vergrößert ihre Oberfläche gewaltig. Dadurch kann der Baum mehr Wasser und Mineralstoffe aufnehmen. Als Gegenleistung gibt er dem Pilz Zucker ab, den er mit Hilfe der Blätter herstellt. Steinpilze, Pfifferlinge und Fliegenpilze leben auf diese Weise und lassen sich deshalb kaum züchten.\n\nAndere Pilze sind Zersetzer. Sie bauen totes Holz, Laub und Pflanzenreste ab und führen die Nährstoffe in den Kreislauf der Natur zurück. Ohne sie würden sich abgestorbene Bäume über Jahrhunderte im Wald anhäufen, und der Boden würde immer ärmer an Nährstoffen werden. Im Garten übernehmen Schimmelpilze und Hefen ähnliche Aufgaben. Auch wir nutzen sie seit Jahrtausenden, denn Hefe lässt den Teig im Brot aufgehen und verwandelt Zucker in Alkohol, wenn Bier oder Wein entstehen. Edelschimmel reift Käse wie Camembert oder Gorgonzola.\n\nEinen besonderen Fall bildet der Hallimasch. Ein Exemplar in den Blue Mountains im US-Bundesstaat Oregon bedeckt mehr als neunhundert Hektar und ist wohl mehrere tausend Jahre alt. Damit gilt es als eines der größten Lebewesen der Erde. Gesehen hat man es aber kaum, denn das Netz verläuft fast ganz unter der Erde. Nur im Herbst zeigen sich an der Oberfläche die honiggelben Fruchtkörper.\n\nWer Pilze sammelt, braucht gute Artenkenntnisse. Das ist wichtig. Einige Arten sind giftig, und manche ähneln essbaren Pilzen so stark, dass Anfänger sie leicht verwechseln. Der Grüne Knollenblätterpilz verursacht die meisten tödlichen Vergiftungen, weil sein Gift die Leber zerstört und die Anzeichen oft erst spät auftreten. Wer unsicher ist, lässt den Pilz stehen oder zeigt ihn einem Fachmann. Außerdem gilt die Regel, dass man nur so viel sammelt, wie man selbst verbrauchen kann.",
+  "questions": [
+    {
+      "q": "Wozu zählen Pilze nach dem Text?",
+      "options": [
+        "zu einem eigenen Reich der Lebewesen",
+        "zu den Pflanzen",
+        "zu den Bakterien",
+        "zu den Tieren"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie nehmen Pilze Nahrung auf?",
+      "options": [
+        "Sie fressen kleine Tiere.",
+        "Sie lösen sie außerhalb des Körpers auf und saugen sie auf.",
+        "Sie holen sie über die Blätter.",
+        "Sie stellen sie mit Sonnenlicht selbst her."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was ist der Fruchtkörper?",
+      "options": [
+        "das unterirdische Geflecht",
+        "ein Teil der Spore",
+        "der Hut mit dem Stiel",
+        "die Wurzel des Baumes"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wozu dient der Fruchtkörper?",
+      "options": [
+        "zum Zersetzen von Holz",
+        "zum Aufnehmen von Wasser",
+        "zum Schutz vor Kälte",
+        "zum Verbreiten der Sporen"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was gibt der Baum bei der Mykorrhiza an den Pilz ab?",
+      "options": [
+        "Zucker",
+        "Mineralstoffe",
+        "Wasser",
+        "Sporen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum lassen sich Steinpilze kaum züchten?",
+      "options": [
+        "Sie brauchen sehr viel Licht.",
+        "Sie leben in Gemeinschaft mit Bäumen.",
+        "Sie wachsen nur im Winter.",
+        "Sie sind zu teuer."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was bewirkt Hefe im Brotteig?",
+      "options": [
+        "Der Teig wird sauer.",
+        "Der Teig wird haltbar.",
+        "Der Teig geht auf.",
+        "Der Teig wird dunkel."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum ist der Grüne Knollenblätterpilz so gefährlich?",
+      "options": [
+        "Er sieht immer wie ein Steinpilz aus.",
+        "Er wächst nur an giftigen Bäumen.",
+        "Schon eine Berührung wirkt tödlich.",
+        "Sein Gift zerstört die Leber, und die Anzeichen treten spät auf."
+      ],
+      "answer": 3
+    }
+  ]
+}

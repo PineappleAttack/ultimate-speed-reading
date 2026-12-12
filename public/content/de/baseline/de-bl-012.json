@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-012",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Der Panamakanal",
+  "source": "self-written",
+  "text": "Wer mit dem Schiff von New York nach San Francisco fahren wollte, musste früher den ganzen amerikanischen Kontinent umrunden. Die Reise um das stürmische Kap Hoorn an der Südspitze Südamerikas war gefährlich und dauerte oft mehrere Monate. Die Strecke betrug etwa vierzehntausend Seemeilen. Kapitäne und Matrosen fürchteten das Wetter dort sehr. Schon seit Jahrhunderten träumten Kaufleute und Herrscher deshalb von einer Wasserstraße durch die schmale Landbrücke von Panama.\n\nIm Jahr 1881 begannen die Franzosen unter Ferdinand de Lesseps mit dem Bau. Er hatte zuvor den Suezkanal gebaut, der 1869 eröffnet worden war, und war überzeugt, dass er auch dieses Vorhaben bewältigen würde. Aber Panama ist anders als die Wüste von Ägypten. Es gibt dichten Urwald, heftigen Regen und Berge, die man durchstechen musste. Die Arbeiter litten außerdem unter Gelbfieber und Malaria. Zehntausende starben, und nach knapp zehn Jahren ging die Baugesellschaft pleite.\n\nDie Vereinigten Staaten übernahmen das Projekt im Jahr 1904. Diesmal bekämpften die Ärzte zuerst die Krankheiten. Man trocknete Sümpfe aus, ölte stehendes Wasser und stellte fest, dass Stechmücken die Erreger übertrugen. Die Zahl der Todesfälle sank schnell. Außerdem entschieden die Ingenieure, keinen Kanal auf Meereshöhe zu graben. Stattdessen stauten sie den Fluss Chagres zu einem großen See auf und bauten Schleusen, die die Schiffe wie in einem Aufzug anheben und wieder absenken.\n\nDie Arbeit war riesig. Mehr als dreißigtausend Arbeiter bewegten über Jahre hinweg gewaltige Mengen an Erde und Gestein. Dampfbagger gruben sich durch den Berg bei Culebra, und Eisenbahnzüge fuhren den Schutt fort. Immer wieder rutschten Hänge ab und verschütteten die Baustelle. Am fünfzehnten August 1914 passierte das erste Schiff den Kanal, das Frachtschiff Ancon. Der Krieg in Europa begann kurz zuvor und nahm der Eröffnung viel von ihrem Glanz.\n\nDer Kanal ist etwa achtzig Kilometer lang, und ein Schiff braucht für die Durchfahrt ungefähr zehn Stunden. Dabei wird es in drei Stufen auf eine Höhe von etwa sechsundzwanzig Metern über dem Meer gehoben, durchquert den See und wird auf der anderen Seite wieder gesenkt. Jede Durchfahrt verbraucht Millionen Liter Süßwasser, das aus dem See stammt. Bei Regen füllt sich der See wieder, und die Schleusen können weiterarbeiten. Das war eine kluge Planung.\n\nIm Jahr 2016 wurde eine dritte, größere Schleusenanlage eröffnet, damit auch die ganz großen Containerschiffe hindurchpassen. Der Kanal gehört seit 1999 dem Staat Panama und bringt dem Land hohe Einnahmen. In trockenen Jahren leidet er allerdings unter Wassermangel, weil der See nicht mehr genug Wasser liefert.",
+  "questions": [
+    {
+      "q": "Welchen Weg musste man vor dem Kanal zwischen den Küsten Amerikas nehmen?",
+      "options": [
+        "durch den Suezkanal",
+        "um den ganzen Kontinent herum",
+        "quer durch die Wüste",
+        "über den Nordpol"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer begann 1881 mit dem Bau?",
+      "options": [
+        "die Briten unter Königin Viktoria",
+        "die Vereinigten Staaten",
+        "die Franzosen unter Ferdinand de Lesseps",
+        "die Spanier"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Warum scheiterte der erste Versuch unter anderem?",
+      "options": [
+        "Es fehlte Sand für den Bau.",
+        "Der Kanal war zu flach.",
+        "Es gab zu viel Verkehr.",
+        "Viele Arbeiter starben an Krankheiten."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wie bekämpften die Ärzte die Krankheiten?",
+      "options": [
+        "Sie trockneten Sümpfe aus und ölten stehendes Wasser.",
+        "Sie schickten die Kranken nach Hause.",
+        "Sie impften alle Arbeiter.",
+        "Sie bauten Krankenhäuser auf Schiffen."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wozu dienen die Schleusen?",
+      "options": [
+        "Sie schützen vor Sturmwellen.",
+        "Sie heben die Schiffe an und senken sie wieder ab.",
+        "Sie messen das Gewicht der Schiffe.",
+        "Sie reinigen das Wasser."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wann passierte das erste Schiff den Kanal?",
+      "options": [
+        "im Jahr 1904",
+        "im Jahr 1881",
+        "am 15. August 1914",
+        "im Jahr 1999"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie lange braucht ein Schiff ungefähr für die Durchfahrt?",
+      "options": [
+        "etwa drei Tage",
+        "etwa zwei Stunden",
+        "etwa eine Woche",
+        "etwa zehn Stunden"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was gilt seit 1999 für den Kanal?",
+      "options": [
+        "Er gehört dem Staat Panama.",
+        "Er gehört den Vereinigten Staaten.",
+        "Er wurde geschlossen.",
+        "Er wird nur noch für Fähren genutzt."
+      ],
+      "answer": 0
+    }
+  ]
+}

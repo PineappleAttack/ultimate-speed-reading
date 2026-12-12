@@ -117,7 +117,7 @@ describe('content', () => {
   it('passes the validator', () => {
     const { errors, stats } = validateContent('public/content/de');
     expect(errors).toEqual([]);
-    expect(stats.filter((s) => s.pool === 'baseline')).toHaveLength(5);
+    expect(stats.filter((s) => s.pool === 'baseline')).toHaveLength(12);
   });
 });
 
