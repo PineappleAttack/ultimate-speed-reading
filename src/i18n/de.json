@@ -177,7 +177,11 @@
     "sum": "Summe (eingegeben / tatsächlich)",
     "breaths": "Atemzüge",
     "words": "Richtige Wörter",
-    "displayTime": "Anzeigedauer"
+    "displayTime": "Anzeigedauer",
+    "targets": "Anzahl (eingegeben / tatsächlich)",
+    "letters": "Richtige Buchstaben",
+    "sums": "Richtige Rechnungen",
+    "pairs": "Richtige Paare"
   },
   "ex": {
     "r1": {
@@ -267,6 +271,30 @@
     "m8": {
       "title": "Geschichte mit Details",
       "instructions": "Lies eine kurze Geschichte in der Zeit, die dir die Stufe gibt. Danach beantwortest du 5 Fragen zu Einzelheiten, ohne den Text noch einmal zu sehen."
+    },
+    "e9": {
+      "title": "Buchstabensuche",
+      "instructions": "Ein Feld voller ähnlicher Buchstaben erscheint. Ein Rahmen wandert Zeile für Zeile nach unten. Folge ihm mit den Augen, suche den genannten Buchstaben und zähle, wie oft er vorkommt. Am Ende gibst du die Anzahl ein."
+    },
+    "e10": {
+      "title": "Ruhiger Blick",
+      "instructions": "Halte den Blick fest auf der Zahl in der Mitte. Am Rand schweben ruhige Punkte, die dich nicht ablenken sollen. Zähle, wie oft die genannte Zahl in der Mitte erscheint, und gib die Anzahl am Ende ein."
+    },
+    "e11": {
+      "title": "Randkreis",
+      "instructions": "Schau auf das Kreuz in der Mitte. Auf einem Kreis um das Kreuz leuchten kurz einige Punkte auf. Danach tippst du die Stellen an, an denen sie geleuchtet haben. Falsch angetippte Stellen ziehen Punkte ab. Pro Durchgang kommt nur eine Anzeige, es gibt kein Flackern."
+    },
+    "m9": {
+      "title": "Rechnen und merken",
+      "instructions": "Du siehst eine einfache Rechnung und sagst, ob sie stimmt. Danach erscheint ein Buchstabe, den du dir merkst. Nach einer Reihe tippst du die Buchstaben in der richtigen Reihenfolge ein. Die Reihen werden länger. Achte auf die Rechnungen, sie zählen mit."
+    },
+    "m10": {
+      "title": "Namen und Zahlen",
+      "instructions": "Vornamen erscheinen nacheinander mit je einer zweistelligen Zahl. Merke dir, welche Zahl zu welchem Namen gehört. Danach wird dir jeder Name in neuer Reihenfolge gezeigt und du gibst die Zahl ein."
+    },
+    "m11": {
+      "title": "Muster merken",
+      "instructions": "Auf einem Raster leuchten einige Felder kurz auf. Danach tippst du genau diese Felder an und bestätigst. Falsch angetippte Felder ziehen Punkte ab. Das Raster wird mit den Stufen größer."
     }
   },
   "r1": {
@@ -494,5 +522,61 @@
     "reload": "Jetzt aktualisieren",
     "dismiss": "Später",
     "offlineReady": "Die App ist bereit und funktioniert jetzt auch ohne Internet."
+  },
+  "search": {
+    "target": "Gesucht:",
+    "instruction": "Folge dem Rahmen mit den Augen und zähle den Buchstaben {letter}.",
+    "stage": "Ein Feld aus Buchstaben, in dem der Buchstabe {letter} gezählt wird. Diese Übung ist rein visuell.",
+    "ask": "Wie oft kam der Buchstabe {letter} vor?",
+    "label": "Anzahl",
+    "submit": "Auswerten"
+  },
+  "gaze": {
+    "target": "Zähle die Zahl",
+    "instruction": "Schau nur auf die Mitte und zähle, wie oft die Zahl {digit} erscheint.",
+    "stage": "Eine Zahl in der Mitte wechselt langsam, am Rand schweben ruhige Punkte. Gezählt wird die Zahl {digit}. Diese Übung ist rein visuell.",
+    "ask": "Wie oft kam die Zahl {digit} vor?",
+    "label": "Anzahl",
+    "submit": "Auswerten"
+  },
+  "ring": {
+    "instruction": "Schau auf das Kreuz. Gleich leuchten einige Punkte auf dem Kreis auf.",
+    "stage": "Ein Kreuz in der Mitte und acht Stellen auf einem Kreis darum. Diese Übung ist rein visuell.",
+    "choose": "Tippe die Stellen an, die geleuchtet haben ({n} Stück).",
+    "confirm": "Bestätigen",
+    "pos": {
+      "top": "Oben",
+      "topRight": "Oben rechts",
+      "right": "Rechts",
+      "bottomRight": "Unten rechts",
+      "bottom": "Unten",
+      "bottomLeft": "Unten links",
+      "left": "Links",
+      "topLeft": "Oben links"
+    }
+  },
+  "opspan": {
+    "set": "Reihe {n} von {total}, {size} Buchstaben",
+    "check": "Stimmt die Rechnung?",
+    "right": "Stimmt",
+    "wrong": "Stimmt nicht",
+    "remember": "Merke dir den Buchstaben.",
+    "ask": "Welche {n} Buchstaben waren es?",
+    "label": "Buchstaben in der Reihenfolge",
+    "submit": "Weiter"
+  },
+  "names": {
+    "ask": "Welche Zahl gehörte zu welchem Namen?",
+    "numberFor": "Zahl für {name}",
+    "submit": "Auswerten"
+  },
+  "pattern": {
+    "round": "Runde {n} von {total}",
+    "stage": "Ein Raster aus Feldern. Diese Übung ist rein visuell.",
+    "cell": "Zeile {row}, Spalte {col}",
+    "watch": "Merke dir die leuchtenden Felder.",
+    "ready": "Gleich leuchten Felder auf.",
+    "choose": "Tippe die Felder an, die geleuchtet haben ({n} Stück).",
+    "confirm": "Bestätigen"
   }
 }
