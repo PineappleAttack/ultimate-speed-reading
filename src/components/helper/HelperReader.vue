@@ -10,6 +10,7 @@ import { useWakeLock } from '@/core/useWakeLock.js';
 import { stepSpeed, SPEED_MAX } from '@/core/liveSpeed.js';
 import { msPerWord } from '@/core/wpm.js';
 import { orpIndex } from '@/core/text.js';
+import { MS_PER_MINUTE, MS_PER_SECOND } from '@/core/time.js';
 import {
   MODES, FAST_RSVP_WPM, prepareChapters, chapterOf, pageOf, paragraphsOf, buildSteps, applyRamp,
   prevSentenceStart, nextSentenceStart, percentOf, speedCap, isFlashMode,
@@ -102,6 +103,9 @@ let sWords = 0;
 let sMs = 0;
 let recorded = 0;
 let breakMs = 0;
+/** Shorter reading stretches are not reported as a session. */
+const MIN_SESSION_MS = MS_PER_SECOND;
+
 let runId = 0;
 let cancelPlay = () => {};
 const now = () => performance.now();
@@ -118,8 +122,8 @@ function halt() {
   wake.release();
 }
 function flush() {
-  if (sWords > 0 && sMs >= 1000) {
-    emit('session', { words: sWords, ms: Math.round(sMs), wpm: Math.round((sWords / sMs) * 60000), mode: mode.value });
+  if (sWords > 0 && sMs >= MIN_SESSION_MS) {
+    emit('session', { words: sWords, ms: Math.round(sMs), wpm: Math.round((sWords / sMs) * MS_PER_MINUTE), mode: mode.value });
   }
   sWords = 0; sMs = 0;
 }
@@ -174,7 +178,7 @@ function onStep(s) {
   if (fresh > 0) { sWords += fresh; recorded = s.b; }
   if (!isFlash.value) follow(s.a);
   emit('position', { index: s.a, total, finished: false, wpm: wpm.value, mode: mode.value, stop: false });
-  const limit = settings.helperBreakMin * 60000;
+  const limit = settings.helperBreakMin * MS_PER_MINUTE;
   if (limit > 0 && breakMs + (now() - segStart) >= limit) { breakDue.value = true; pause(); }
 }
 

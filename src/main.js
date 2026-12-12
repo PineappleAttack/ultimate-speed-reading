@@ -13,7 +13,7 @@ import { useSettingsStore } from './stores/settings.js';
 import { useProgressStore } from './stores/progress.js';
 import { initRefreshRate } from './core/useRefreshRate.js';
 import { notifyWeeklyTest } from './core/notify.js';
-import { dayKey } from './stores/progress.js';
+import { dayKey } from './core/time.js';
 
 const app = createApp(App);
 const pinia = createPinia();

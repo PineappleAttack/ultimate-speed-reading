@@ -2,6 +2,13 @@
  * Text processing: the single source of truth for the app and the content validator.
  */
 
+/** Words with at least this many letters tolerate one typo when matched. */
+const FUZZY_MIN_WORD_LENGTH = 5;
+/** LIX counts words longer than this as long. */
+const LIX_LONG_WORD_LETTERS = 6;
+/** Placeholder for the dot of an abbreviation while sentences are split. */
+const ABBREVIATION_DOT = '\uE000';
+
 const WORD_RE = /[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu;
 
 /**
@@ -51,11 +58,11 @@ export function countWords(text) {
  */
 export function sentences(text) {
   const protectedText = text
-    .replace(/\b(z|d|u|v|bzw|ca|usw|etc|Nr|Dr|Prof|vgl|ggf|evtl|bspw|inkl|sog)\.\s?(?=[\p{L}\d])/gu, (m) => m.replace('.', '\uE000'))
-    .replace(/(\d)\.\s(?=\p{Ll})/gu, '$1\uE000 ');
+    .replace(/\b(z|d|u|v|bzw|ca|usw|etc|Nr|Dr|Prof|vgl|ggf|evtl|bspw|inkl|sog)\.\s?(?=[\p{L}\d])/gu, (m) => m.replace('.', ABBREVIATION_DOT))
+    .replace(/(\d)\.\s(?=\p{Ll})/gu, `$1${ABBREVIATION_DOT} `);
   return protectedText
     .split(/(?<=[.!?…]["»“”')\]]*)\s+(?=[\p{Lu}\d„"»(])/u)
-    .map((s) => s.replace(/\uE000/g, '.').trim())
+    .map((s) => s.replaceAll(ABBREVIATION_DOT, '.').trim())
     .filter((s) => words(s).length > 0);
 }
 
@@ -68,7 +75,7 @@ export function lix(text) {
   const w = words(text);
   const s = sentences(text);
   if (!w.length || !s.length) return 0;
-  const long = w.filter((x) => x.replace(/[^\p{L}\p{N}]/gu, '').length > 6).length;
+  const long = w.filter((x) => x.replace(/[^\p{L}\p{N}]/gu, '').length > LIX_LONG_WORD_LETTERS).length;
   return w.length / s.length + (long * 100) / w.length;
 }
 
@@ -94,7 +101,7 @@ export function levenshtein(a, b) {
 }
 
 /**
- * Does a typed word match the target? Words of 5+ letters allow one typo.
+ * Does a typed word match the target? Words of `FUZZY_MIN_WORD_LENGTH`+ letters allow one typo.
  * @param {string} typed
  * @param {string} target
  */
@@ -103,7 +110,7 @@ export function fuzzyMatch(typed, target) {
   const b = target.trim().toLocaleLowerCase('de');
   if (!a) return false;
   if (a === b) return true;
-  return b.length >= 5 && levenshtein(a, b) <= 1;
+  return b.length >= FUZZY_MIN_WORD_LENGTH && levenshtein(a, b) <= 1;
 }
 
 /**
