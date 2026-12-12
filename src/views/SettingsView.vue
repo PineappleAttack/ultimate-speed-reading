@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseToggle from '@/components/common/BaseToggle.vue';
@@ -19,6 +20,7 @@ const textsDeleted = ref(false);
 const importPreview = ref(null);
 const importData = ref(null);
 const importError = ref('');
+const { t } = useI18n();
 const confirmWipe = ref(false);
 
 async function doExport() {
@@ -38,7 +40,7 @@ async function pickFile(e) {
     if (!v.ok) { importError.value = v.error; return; }
     importData.value = json; importPreview.value = v.preview;
   } catch {
-    importError.value = 'Die Datei ist kein gültiges JSON.';
+    importError.value = t('settings.invalidJson');
   }
 }
 async function confirmImport() {

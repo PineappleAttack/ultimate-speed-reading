@@ -4,7 +4,7 @@ import { useSettingsStore } from '@/stores/settings.js';
 const routes = [
   { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
   { path: '/onboarding', name: 'onboarding', component: () => import('@/views/OnboardingView.vue'), meta: { bare: true } },
-  { path: '/dashboard', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
+  { path: '/dashboard', redirect: '/' }, // merged into the home page
   { path: '/plan', name: 'plan', component: () => import('@/views/PlanView.vue') },
   { path: '/session', name: 'session', component: () => import('@/views/SessionView.vue'), meta: { bare: true } },
   { path: '/statistics', name: 'statistics', component: () => import('@/views/StatisticsView.vue') },

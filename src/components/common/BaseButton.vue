@@ -1,6 +1,6 @@
 <script setup>
 defineProps({
-  variant: { type: String, default: 'primary' }, // primary | secondary | ghost
+  variant: { type: String, default: 'primary' }, // primary | secondary | ghost | danger
   type: { type: String, default: 'button' },
   disabled: Boolean,
 });
@@ -30,6 +30,7 @@ defineProps({
   &:disabled { opacity: 0.5; cursor: not-allowed; }
   &--primary { background: var(--c-accent); color: var(--c-accent-ink); }
   &--secondary { background: transparent; color: var(--c-ink); border-color: var(--c-ink); }
+  &--danger { background: transparent; color: var(--c-bad); border-color: var(--c-bad); }
   &--ghost { background: transparent; color: var(--c-ink-soft); }
 }
 </style>

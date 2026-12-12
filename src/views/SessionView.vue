@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, RouterLink } from 'vue-router';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseProgressBar from '@/components/common/BaseProgressBar.vue';
@@ -40,6 +40,7 @@ function leave() { session.clear(); router.push('/'); }
 <template>
   <main v-if="session.state.active" class="page stack session">
     <template v-if="!session.finished">
+      <p><RouterLink class="back" to="/plan">← {{ $t('session.toPlan') }}</RouterLink></p>
       <BaseProgressBar :value="session.state.index / session.total" :label="$t('session.progress')" />
       <p class="muted num">{{ $t('session.step', { n: session.state.index + 1, total: session.total }) }} · {{ $t(`phase.${session.current.phase}`) }}</p>
       <BaseCard class="stack">
@@ -51,6 +52,7 @@ function leave() { session.clear(); router.push('/'); }
           <BaseButton variant="ghost" @click="session.skip()">{{ $t('session.skip') }}</BaseButton>
           <BaseButton variant="ghost" @click="leave">{{ $t('session.stop') }}</BaseButton>
         </div>
+        <p class="muted hint">{{ $t('session.stopHint') }}</p>
       </BaseCard>
     </template>
     <BaseCard v-else class="stack">
@@ -67,4 +69,6 @@ function leave() { session.clear(); router.push('/'); }
 
 <style scoped lang="scss">
 .session { max-width: 40rem; }
+.back { min-height: 44px; display: inline-flex; align-items: center; }
+.hint { margin: 0; font-size: var(--fs-sm); }
 </style>
