@@ -3,6 +3,8 @@ import { openSpeedrDb } from './db.js';
 export const SETTINGS_KEY = 'speedr.settings.v1';
 export const SESSION_KEY = 'speedr.session.v1';
 export const SCHEMA_VERSION = 1;
+export const MAX_IMPORT_RESULTS = 200_000;
+export const MAX_IMPORT_TEXTS = 500;
 
 /** In-memory stand-in for localStorage when it is blocked. */
 const memoryLs = new Map();
@@ -195,11 +197,17 @@ export function validateImport(data) {
   if (!data || typeof data !== 'object') return { ok: false, error: 'Die Datei enthält kein gültiges JSON-Objekt.' };
   if (data.schemaVersion !== SCHEMA_VERSION) return { ok: false, error: `Nicht unterstützte Version: ${data.schemaVersion}.` };
   if (!Array.isArray(data.results)) return { ok: false, error: 'Die Ergebnisliste fehlt.' };
+  if (data.results.length > MAX_IMPORT_RESULTS) return { ok: false, error: 'Die Datei enthält zu viele Ergebnisse.' };
+  if (data.seen !== undefined) {
+    const seen = data.seen;
+    if (!seen || typeof seen !== 'object' || Array.isArray(seen) || !Object.values(seen).every((v) => Number.isFinite(v))) return { ok: false, error: 'Die Liste gesehener Inhalte ist beschädigt.' };
+  }
   const bad = data.results.find((r) => !r || typeof r.id !== 'string' || typeof r.exerciseId !== 'string' || !Number.isFinite(r.timestamp));
   if (bad) return { ok: false, error: 'Mindestens ein Ergebnis ist beschädigt.' };
   if (data.texts !== undefined) {
     const okText = (t) => t && typeof t.id === 'string' && typeof t.title === 'string' && Array.isArray(t.chapters)
       && t.chapters.every((c) => c && typeof c.text === 'string');
+    if (Array.isArray(data.texts) && data.texts.length > MAX_IMPORT_TEXTS) return { ok: false, error: 'Die Datei enthält zu viele Texte.' };
     if (!Array.isArray(data.texts) || !data.texts.every(okText)) return { ok: false, error: 'Mindestens ein Text in der Datei ist beschädigt.' };
   }
   const ts = data.results.map((r) => r.timestamp);

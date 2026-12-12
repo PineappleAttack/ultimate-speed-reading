@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import { createResultStore } from '@/core/storage.js';
+import { buildDocument } from '@/core/helper/importText.js';
 
 /** Above this many characters in all texts together, the library shows a storage warning. */
 export const STORAGE_WARN_CHARS = 50_000_000;
@@ -73,7 +74,16 @@ export const useHelperStore = defineStore('helper', () => {
   }
 
   async function importTexts(list) {
-    for (const t of list) await addDocument({ ...t, addedAt: t.addedAt ?? Date.now() });
+    // Rebuild every text through buildDocument, so size limits and field types hold for imported files too.
+    for (const t of list) {
+      let doc;
+      try {
+        const source = ['paste', 'txt', 'epub'].includes(t.source) ? t.source : 'paste';
+        const now = Number.isFinite(t.addedAt) ? t.addedAt : Date.now();
+        doc = buildDocument({ id: t.id.slice(0, 80), title: t.title, author: typeof t.author === 'string' ? t.author : undefined, chapters: t.chapters.map((c) => ({ title: String(c.title ?? ''), text: c.text })), source, now });
+      } catch { continue; } // skip a text that breaks the limits
+      await addDocument(doc);
+    }
   }
 
   const totalChars = computed(() => texts.value.reduce((n, t) => n + (t.chars ?? 0), 0));

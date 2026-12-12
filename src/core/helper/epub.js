@@ -8,6 +8,9 @@ import { countWords } from '@/core/text.js';
 import { ImportError, MAX_CHARS } from '@/core/helper/importText.js';
 
 export const MAX_UNZIPPED_BYTES = 100 * 1024 * 1024;
+/** One entry may not inflate beyond this, and a zip may not hold more entries than this. */
+export const MAX_ENTRY_BYTES = 20 * 1024 * 1024;
+export const MAX_ENTRIES = 5000;
 
 /** Encryption that only scrambles fonts is harmless. Anything else means DRM. */
 const FONT_OBFUSCATION = new Set([
@@ -29,7 +32,9 @@ const first = (root, name) => byName(root, name)[0] ?? null;
 
 const dirOf = (path) => (path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '');
 function resolve(base, href) {
-  const clean = decodeURIComponent(href.split('#')[0].split('?')[0]);
+  const raw = href.split('#')[0].split('?')[0];
+  let clean = raw;
+  try { clean = decodeURIComponent(raw); } catch { /* keep the undecoded path */ }
   const parts = (clean.startsWith('/') ? clean.slice(1) : base + clean).split('/');
   const out = [];
   for (const p of parts) {
@@ -111,6 +116,7 @@ export async function parseEpub(buffer, opts = {}) {
   try {
     unzipSync(data, { filter: (f) => { entries.push(f); return false; } });
   } catch { throw new ImportError('notEpub'); }
+  if (entries.length > MAX_ENTRIES || entries.some((f) => f.originalSize > MAX_ENTRY_BYTES)) throw new ImportError('unzippedTooBig', { max: MAX_ENTRY_BYTES });
   if (entries.reduce((n, f) => n + f.originalSize, 0) > maxUnzipped) throw new ImportError('unzippedTooBig', { max: maxUnzipped });
 
   const names = new Map(entries.map((f) => [f.name.toLowerCase(), f.name]));
