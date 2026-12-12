@@ -1,0 +1,61 @@
+{
+  "id": "de-st-008",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Die Reise nach Hamburg",
+  "source": "self-written",
+  "text": "Im Juli fuhren Jonas und seine Großmutter mit dem Zug nach Hamburg. Sie wollten die Cousine Irene besuchen, die dort seit fünf Jahren wohnt. Der Zug fuhr um sieben Uhr dreißig ab, und Jonas hatte einen Fensterplatz. Unterwegs sah er Kühe, Windräder und einen langen Kanal. Seine Großmutter strickte an einem blauen Schal und erzählte ihm von ihrer ersten Reise in die Stadt. Damals war sie noch ein Mädchen und fuhr mit einem Dampfzug. In Hannover stieg ein Mann mit einer Geige ein und spielte leise ein Lied. Alle Fahrgäste klatschten, als er fertig war. Um elf Uhr kamen sie in Hamburg an, und Irene wartete schon am Bahnsteig. Zusammen fuhren sie mit der Fähre über die Elbe und aßen ein Fischbrötchen am Hafen. Jonas durfte sogar den Kapitän begrüßen. Am Abend sagte er, dass es der schönste Tag des Sommers gewesen sei, und schlief auf der Rückfahrt sofort ein.",
+  "questions": [
+    {
+      "q": "Wie reisten Jonas und seine Großmutter nach Hamburg?",
+      "options": [
+        "mit dem Schiff",
+        "mit dem Zug",
+        "mit dem Auto",
+        "mit dem Flugzeug"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was sah Jonas unterwegs?",
+      "options": [
+        "Burgen und Ritter",
+        "Berge und Seen",
+        "Kühe, Windräder und einen Kanal",
+        "Wüsten und Kamele"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was strickte die Großmutter?",
+      "options": [
+        "ein gelbes Tuch",
+        "eine rote Mütze",
+        "einen grünen Pullover",
+        "einen blauen Schal"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wer spielte in Hannover Musik?",
+      "options": [
+        "ein Mann mit einer Geige",
+        "ein Kind mit einer Flöte",
+        "ein Junge mit einer Trommel",
+        "eine Frau mit einer Gitarre"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was aßen sie am Hafen?",
+      "options": [
+        "eine Bratwurst",
+        "ein Fischbrötchen",
+        "eine Suppe",
+        "ein Eis"
+      ],
+      "answer": 1
+    }
+  ]
+}

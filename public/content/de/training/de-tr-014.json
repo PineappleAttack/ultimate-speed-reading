@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-014",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Vom Korn zum Brot",
+  "source": "self-written",
+  "text": "Brot gehört zu den ältesten Nahrungsmitteln der Menschen. Schon vor vielen tausend Jahren buken Menschen flache Fladen aus Getreide. Auch heute ist Brot in vielen Ländern ein wichtiger Teil der Mahlzeiten. In Deutschland gibt es mehr als dreitausend verschiedene Brotsorten.\n\nDer Weg des Brotes beginnt auf dem Feld. Der Bauer sät das Korn im Herbst oder im Frühjahr aus. Roggen und Weizen sind in Deutschland die wichtigsten Getreidearten. Im Sommer sind die Ähren reif und goldgelb. Dann kommt der Mähdrescher. Er schneidet die Halme ab und trennt die Körner von den Ähren.\n\nDie Körner kommen in die Mühle. Dort werden sie gereinigt und gemahlen. Früher trieb ein Wasserrad die Mühlsteine an. Heute übernehmen große Maschinen die Arbeit. Aus den Körnern wird Mehl. Helles Mehl besteht nur aus dem Inneren des Korns. Vollkornmehl enthält auch die äußere Schale. Darum ist es dunkler und hat mehr Ballaststoffe.\n\nBeim Bäcker wird aus dem Mehl ein Teig. Man braucht dafür nur Mehl, Wasser und Salz. Dazu kommt Hefe oder Sauerteig. Beide sorgen dafür, dass der Teig aufgeht. Sie bilden ein Gas, das den Teig lockert. Kleine Blasen entstehen und machen ihn weich und luftig. Darum hat Brot später feine Poren.\n\nDer Bäcker knetet den Teig lange. Dann lässt er ihn ruhen. Je nach Sorte dauert das ein paar Stunden. Manche Bäcker lassen den Teig sogar über Nacht gehen. Danach formt er die Laibe und legt sie in den Ofen. Bei großer Hitze backt das Brot etwa eine Stunde. Dabei entsteht die braune Kruste. Sie schmeckt kräftig und knusprig.\n\nEin frisches Brot duftet wunderbar. Wer es anschneidet, hört die Kruste knacken. Brot sollte man trocken und luftig aufbewahren. In einem Brotkasten bleibt es mehrere Tage frisch. Altes Brot muss man nicht wegwerfen. Man kann es zu Semmelbröseln reiben oder für einen Auflauf verwenden. So gehen die Körner nicht verloren, die Bauern mit viel Mühe angebaut haben.",
+  "questions": [
+    {
+      "q": "Welche Getreidearten sind in Deutschland am wichtigsten?",
+      "options": [
+        "Reis und Mais",
+        "Hirse und Hafer",
+        "Gerste und Buchweizen",
+        "Roggen und Weizen"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was unterscheidet Vollkornmehl von hellem Mehl?",
+      "options": [
+        "Es enthält auch die äußere Schale des Korns.",
+        "Es ist sehr fein gemahlen.",
+        "Es wird aus Kartoffeln gemacht.",
+        "Es enthält kein Wasser."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wozu dient die Hefe im Teig?",
+      "options": [
+        "Sie färbt die Kruste.",
+        "Sie sorgt dafür, dass der Teig aufgeht.",
+        "Sie macht den Teig süß.",
+        "Sie hält den Teig frisch."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie lange backt ein Brot ungefähr?",
+      "options": [
+        "etwa einen halben Tag",
+        "etwa fünf Minuten",
+        "etwa eine Stunde",
+        "mehr als drei Tage"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was kann man aus altem Brot machen?",
+      "options": [
+        "frisches Mehl",
+        "neue Hefe",
+        "Sauerteig",
+        "Semmelbrösel"
+      ],
+      "answer": 3
+    }
+  ]
+}

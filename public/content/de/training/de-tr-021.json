@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-021",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Seidenstraße",
+  "source": "self-written",
+  "text": "Als Seidenstraße bezeichnet man ein Netz von Handelswegen, das China mit dem Mittelmeer verband. Der Name wurde erst im neunzehnten Jahrhundert vom deutschen Geografen Ferdinand von Richthofen geprägt, doch der Handel selbst ist viel älter. Er erreichte seinen Höhepunkt vor etwa zweitausend Jahren, als in China die Han-Dynastie und im Westen das Römische Reich herrschten.\n\nDie Strecke betrug mehr als sechstausend Kilometer. Sie führte durch Wüsten wie die Taklamakan, über Hochgebirge wie den Pamir und durch fruchtbare Oasen, in denen die Reisenden Wasser und Nahrung fanden. Kaum ein Händler legte den gesamten Weg zurück. Stattdessen wurden die Waren von Station zu Station weitergereicht, und bei jedem Wechsel stieg der Preis. Am Ende kosteten sie ein Vielfaches.\n\nDas wichtigste Gut war die Seide. Die Chinesen hatten die Kunst entdeckt, aus den Fäden der Seidenraupe feinen Stoff zu weben, und hielten das Verfahren lange geheim. In Rom galt Seide als Zeichen von Reichtum. Daneben reisten Gewürze, Porzellan, Tee, Papier und Edelsteine nach Westen, während Gold, Glas, Wolle, Pferde und Wein in den Osten gelangten. Auch Ideen, Religionen und Krankheiten wanderten mit. So kam der Buddhismus von Indien nach China, und im vierzehnten Jahrhundert wurde die Pest wahrscheinlich über Handelswege nach Europa getragen.\n\nKarawanen aus Kamelen waren das wichtigste Transportmittel. Das zweihöckrige Trampeltier kann Kälte und Hitze ertragen, tagelang ohne Wasser auskommen und Lasten von mehr als zweihundert Kilogramm tragen. In den Oasenstädten, etwa in Samarkand oder Kaschgar, entstanden Karawansereien, Herbergen mit Stallungen für Tiere und Waren. Dort trafen Menschen aus vielen Völkern aufeinander und tauschten Nachrichten aus.\n\nDie Seidenstraße verlor an Bedeutung, als im fünfzehnten Jahrhundert die Seewege nach Asien erschlossen wurden. Schiffe konnten größere Mengen billiger befördern, und die Herrscher in Zentralasien erhoben hohe Zölle.\n\nHeute erinnert man sich gern an dieses frühe Beispiel für weltweiten Austausch. Mehrere Abschnitte der Seidenstraße gehören zum Weltkulturerbe, und Staaten planen neue Handelsrouten, die den alten Namen tragen.",
+  "questions": [
+    {
+      "q": "Wer prägte den Namen Seidenstraße?",
+      "options": [
+        "Alexander der Große",
+        "Kaiser Augustus",
+        "Ferdinand von Richthofen",
+        "Marco Polo"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie wurden die Waren meist transportiert?",
+      "options": [
+        "Sie reisten mit der Eisenbahn.",
+        "Sie wurden mit Schiffen verschickt.",
+        "Ein einziger Händler brachte sie ans Ziel.",
+        "Sie wurden von Station zu Station weitergereicht."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum galt Seide in Rom als wertvoll?",
+      "options": [
+        "Sie war ein Zeichen von Reichtum.",
+        "Sie war ein Heilmittel.",
+        "Sie wurde in Italien hergestellt.",
+        "Sie war sehr leicht zu waschen."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was waren Karawansereien?",
+      "options": [
+        "Werkstätten für Seide",
+        "Herbergen mit Stallungen für Tiere und Waren",
+        "Lager für Edelsteine",
+        "Zollstationen an der Grenze"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum verlor die Seidenstraße an Bedeutung?",
+      "options": [
+        "Die Wüsten wurden unpassierbar.",
+        "China schloss die Grenzen.",
+        "Die Seewege nach Asien wurden erschlossen.",
+        "Die Seide wurde wertlos."
+      ],
+      "answer": 2
+    }
+  ]
+}

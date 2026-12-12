@@ -1,0 +1,61 @@
+{
+  "id": "de-st-007",
+  "lang": "de",
+  "pool": "stories",
+  "level": null,
+  "title": "Der verlorene Schlüssel",
+  "source": "self-written",
+  "text": "Am Montagmorgen stand Lena vor ihrer Haustür und fand den Schlüssel nicht. Sie suchte in der Jackentasche, im Rucksack und sogar in ihrer Brotdose. Nichts. Ihr Bus fuhr in zehn Minuten, und sie hatte um acht Uhr eine Mathematikarbeit. Zum Glück kam ihr Nachbar Herr Brandt gerade mit seinem Hund aus dem Haus. Er hatte einen Zweitschlüssel, den Lenas Mutter ihm für Notfälle gegeben hatte, doch der lag in seiner Wohnung im dritten Stock. Herr Brandt lief los, und der Hund bellte laut. Lena rannte zur Haltestelle und erwischte den Bus gerade noch, aber ihre Hausaufgaben steckten im Rucksack, und der war zugeschlossen im Flur. Nach der Schule fand sie den Schlüssel dann doch. Er lag in der Tasche ihrer Sportjacke, die sie am Sonntag getragen hatte. Seitdem hängt er an einem roten Band an ihrem Rucksack, damit er nie wieder verschwindet. Herr Brandt bekam eine Tafel Schokolade als Dank für seine Hilfe.",
+  "questions": [
+    {
+      "q": "Wo stand Lena am Montagmorgen?",
+      "options": [
+        "vor ihrer Haustür",
+        "in der Küche",
+        "an der Bushaltestelle",
+        "im Klassenzimmer"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was hatte Lena um acht Uhr?",
+      "options": [
+        "ein Vorspiel",
+        "eine Mathematikarbeit",
+        "einen Arzttermin",
+        "eine Sportstunde"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer half ihr?",
+      "options": [
+        "ihre Mutter",
+        "der Busfahrer",
+        "der Nachbar Herr Brandt",
+        "ihr Bruder"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wo fand sie den Schlüssel am Ende?",
+      "options": [
+        "in der Brotdose",
+        "im Briefkasten",
+        "im Rucksack",
+        "in ihrer Sportjacke"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was bekam Herr Brandt zum Dank?",
+      "options": [
+        "eine Tafel Schokolade",
+        "einen Kuchen",
+        "einen Blumenstrauß",
+        "eine Flasche Saft"
+      ],
+      "answer": 0
+    }
+  ]
+}

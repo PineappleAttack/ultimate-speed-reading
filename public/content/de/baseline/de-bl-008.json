@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-008",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Wie ein Kompass die Richtung findet",
+  "source": "self-written",
+  "text": "Die Erde verhält sich wie ein riesiger Magnet. Das merkt man nicht sofort. Man kann es aber messen. Tief im Inneren des Planeten fließt flüssiges Eisen und erzeugt dabei ein Magnetfeld, das bis weit in den Weltraum reicht. Die Feldlinien verlaufen ungefähr von Süden nach Norden und umhüllen die Erde wie ein unsichtbarer Mantel. An diesem Feld richtet sich die Nadel eines Kompasses aus.\n\nEine Kompassnadel ist nichts anderes als ein kleiner, leicht beweglicher Magnet. Sie sitzt auf einer feinen Spitze oder schwimmt in einer Flüssigkeit, damit sie sich fast ohne Reibung drehen kann. Weil ungleiche Pole sich anziehen, zeigt das eine Ende der Nadel immer zum magnetischen Nordpol der Erde. Aus Gewohnheit färbt man dieses Ende rot ein und nennt es den Nordpol der Nadel. Eigentlich müsste der Pol im Norden der Erde, physikalisch betrachtet, ein Südpol sein, doch diese Verwirrung stört beim Gebrauch kaum.\n\nDie Chinesen kannten die Wirkung der Magnete schon vor mehr als zweitausend Jahren. Zunächst nutzten sie den Magnetstein, um Gebäude nach den Himmelsrichtungen auszurichten. Im elften Jahrhundert beschrieben chinesische Gelehrte dann Kompasse, mit denen man auch Schiffe steuern konnte. Über arabische Händler gelangte das Wissen nach Europa, wo die Seeleute den Kompass etwa im zwölften Jahrhundert zu verwenden begannen. Mit seiner Hilfe wagten sie sich weit auf das offene Meer hinaus, ohne ständig die Küste im Blick zu behalten.\n\nEin Kompass hat allerdings Grenzen. Er ist nicht perfekt. Der magnetische Nordpol liegt nicht genau am geografischen Nordpol, an dem sich alle Längengrade treffen. Er wandert außerdem langsam, zeitweise mit mehr als fünfzig Kilometern pro Jahr in Richtung Sibirien. Den Winkel zwischen den beiden Richtungen nennt man Missweisung. Sie hängt vom Ort ab und muss bei genauer Navigation berücksichtigt werden. Auch Eisen und Stahl in der Nähe verfälschen die Anzeige. Wer mit dem Kompass wandert, sollte ihn daher nicht neben ein Messer oder ein Mobiltelefon halten.\n\nHeute navigieren die meisten Menschen mit Satelliten. Das ist bequem. Das Satellitensystem bestimmt die Position auf wenige Meter genau, aber es braucht Strom und freie Sicht zum Himmel. Ein Kompass kommt ohne Batterie aus, funktioniert auch im Wald oder in einem Tal und fällt nicht aus, wenn ein Gerät versagt. Bergsteiger, Segler und Pfadfinder tragen ihn deshalb nach wie vor als Reserve bei sich.\n\nAuch viele Tiere nutzen das Magnetfeld. Sie brauchen dafür keinen Kompass. Zugvögel, Meeresschildkröten und manche Fische können es wahrnehmen und finden dadurch über tausende Kilometer ihren Weg. Wie genau sie das machen, ist noch nicht abschließend geklärt. Forscher vermuten, dass besondere Eiweiße in den Augen oder winzige Eisenteilchen im Körper dabei eine Rolle spielen.",
+  "questions": [
+    {
+      "q": "Wodurch entsteht das Magnetfeld der Erde?",
+      "options": [
+        "durch Gesteine an der Oberfläche",
+        "durch flüssiges Eisen im Erdinneren",
+        "durch die Strahlung der Sonne",
+        "durch die Drehung des Mondes"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum dreht sich die Kompassnadel fast ohne Reibung?",
+      "options": [
+        "Sie ist an einer Feder befestigt.",
+        "Sie besteht aus besonders leichtem Kunststoff.",
+        "Sie sitzt auf einer feinen Spitze oder schwimmt in Flüssigkeit.",
+        "Sie wird von einer Batterie angetrieben."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie wird das nach Norden zeigende Ende der Nadel meist gefärbt?",
+      "options": [
+        "schwarz",
+        "blau",
+        "grün",
+        "rot"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wofür nutzten die Chinesen den Magnetstein zuerst?",
+      "options": [
+        "um Gebäude nach den Himmelsrichtungen auszurichten",
+        "um Schiffe zu steuern",
+        "um Entfernungen zu messen",
+        "um Metall zu reinigen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Auf welchem Weg kam das Wissen nach Europa?",
+      "options": [
+        "über römische Soldaten",
+        "über arabische Händler",
+        "über russische Pelzjäger",
+        "über Wandermönche"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was bezeichnet man als Missweisung?",
+      "options": [
+        "die Stärke des Magnetfelds",
+        "den Fehler durch ein defektes Gerät",
+        "den Winkel zwischen magnetischem und geografischem Norden",
+        "die Wanderung der Zugvögel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was verfälscht die Anzeige eines Kompasses?",
+      "options": [
+        "Licht von einer Lampe",
+        "Regen und Nebel",
+        "Kälte im Winter",
+        "Eisen und Stahl in der Nähe"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum tragen Bergsteiger den Kompass noch als Reserve?",
+      "options": [
+        "Er braucht keine Batterie und fällt nicht aus.",
+        "Er wiegt weniger als jedes andere Gerät.",
+        "Er ist genauer als ein Satellitensystem.",
+        "Er zeigt auch die Höhe an."
+      ],
+      "answer": 0
+    }
+  ]
+}

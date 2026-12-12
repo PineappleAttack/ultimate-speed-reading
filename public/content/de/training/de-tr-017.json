@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-017",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Von der Kakaobohne zur Schokolade",
+  "source": "self-written",
+  "text": "Schokolade ist bei Kindern und Erwachsenen sehr beliebt. In Deutschland isst jeder Mensch im Jahr etwa zehn Kilogramm davon. Doch woher kommt sie eigentlich? Sie beginnt als Frucht an einem Baum, dem Kakaobaum.\n\nDer Kakaobaum wächst nur in warmen und feuchten Ländern. Er braucht viel Regen und Schatten. Die wichtigsten Gebiete liegen in Westafrika, vor allem in der Elfenbeinküste und in Ghana. Auch in Südamerika und in Indonesien gibt es große Plantagen. Dort arbeiten viele Familien. Die Früchte hängen direkt am Stamm und an dicken Ästen. Sie sind groß wie kleine Rugbybälle und gelb oder rot.\n\nIn jeder Frucht liegen etwa dreißig bis vierzig Bohnen. Sie sind von weißem, süßem Fruchtfleisch umgeben. Die Arbeiter schlagen die Früchte mit einem Messer auf und holen die Bohnen heraus. Dann lagert man sie einige Tage in Kisten oder unter Bananenblättern. Dabei gären sie. Das ist wichtig. Erst dabei entsteht der typische Geschmack. Danach trocknet man die Bohnen in der Sonne.\n\nDie getrockneten Bohnen werden in Säcken verschickt. In der Schokoladenfabrik werden sie geröstet. Dabei entwickelt sich ein kräftiger Duft. Danach bricht man die Schalen ab. Zurück bleiben kleine Stücke, die Kakaonibs. Man mahlt sie zu einer dickflüssigen Masse. Diese Kakaomasse enthält viel Fett, die Kakaobutter.\n\nFür Milchschokolade mischt man Kakaomasse mit Zucker und Milchpulver. Für dunkle Schokolade nimmt man weniger Zucker und mehr Kakao. Weiße Schokolade enthält nur die Kakaobutter und keine Kakaomasse. Man rührt die Mischung stundenlang, bis sie ganz glatt ist. Das nennt man Conchieren. Zum Schluss wird die Masse erwärmt, abgekühlt und in Formen gegossen. Dann ist die Tafel fertig.\n\nDer Kakao hat eine lange Geschichte. Schon die Maya und die Azteken tranken ihn als bitteres Getränk. Die Spanier brachten ihn im sechzehnten Jahrhundert nach Europa. Dort süßte man ihn mit Zucker. Bei Hof wurde er bald zu einem Luxus. Feste Tafelschokolade gibt es erst seit dem neunzehnten Jahrhundert.",
+  "questions": [
+    {
+      "q": "Wo wächst der Kakaobaum?",
+      "options": [
+        "in trockenen Wüsten",
+        "in kühlen Gebirgen",
+        "in warmen und feuchten Ländern",
+        "auf kalten Inseln"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wo hängen die Früchte des Kakaobaums?",
+      "options": [
+        "im Boden",
+        "nur an den Zweigspitzen",
+        "an langen Ranken",
+        "am Stamm und an dicken Ästen"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum lässt man die Bohnen gären?",
+      "options": [
+        "Dabei entsteht der typische Geschmack.",
+        "Dadurch werden sie größer.",
+        "Dadurch wird die Schale härter.",
+        "Dabei verlieren sie ihre Farbe."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Woraus besteht weiße Schokolade?",
+      "options": [
+        "aus gerösteten Nibs",
+        "aus Kakaobutter, ohne Kakaomasse",
+        "aus Milchpulver allein",
+        "aus Kakaopulver und Wasser"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer trank Kakao schon als bitteres Getränk?",
+      "options": [
+        "die Wikinger",
+        "die alten Römer",
+        "die Maya und die Azteken",
+        "die Chinesen"
+      ],
+      "answer": 2
+    }
+  ]
+}

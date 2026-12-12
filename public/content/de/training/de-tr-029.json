@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-029",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Gewaltenteilung als Schutz der Freiheit",
+  "source": "self-written",
+  "text": "Wenn alle staatliche Macht in den Händen einer einzigen Person oder Institution liegt, besteht die Gefahr, dass sie missbraucht wird, weil niemand da ist, der sie kontrollieren und begrenzen könnte. Aus dieser Überlegung entwickelte der französische Staatsdenker Montesquieu in seinem Werk über den Geist der Gesetze von 1748 den Grundsatz der Gewaltenteilung, der zu den wichtigsten Bausteinen moderner Verfassungsstaaten zählt.\n\nMontesquieu unterschied drei Gewalten: die gesetzgebende, die ausführende und die rechtsprechende. Die erste beschließt allgemeine Regeln, die zweite setzt sie im Alltag durch, und die dritte entscheidet in Streitfällen, ob ein Gesetz richtig angewendet wurde. Er forderte, dass diese Aufgaben verschiedenen Organen zugewiesen werden, die sich gegenseitig überwachen, denn nur wenn Macht der Macht Grenzen setze, könne die Freiheit der Bürger gesichert werden.\n\nIn der Bundesrepublik Deutschland ist dieses Prinzip im Grundgesetz verankert. Die Gesetzgebung obliegt dem Bundestag, der von den Wahlberechtigten gewählt wird, und in vielen Fällen wirken auch die Länder über den Bundesrat mit. Die Regierung mit dem Bundeskanzler führt die Gesetze aus und verwaltet den Staat. Die Rechtsprechung liegt bei unabhängigen Gerichten, deren Richter nur dem Gesetz unterworfen sind und nicht abgesetzt werden dürfen, wenn ihnen eine Entscheidung missfällt.\n\nAllerdings sind die Gewalten nicht vollständig voneinander getrennt. Der Kanzler wird vom Parlament gewählt und kann von ihm abgelöst werden, die Minister sind meist selbst Abgeordnete, und das Bundesverfassungsgericht prüft, ob Gesetze mit der Verfassung vereinbar sind. Gerade diese Verschränkung soll bewirken, dass jede Gewalt auf die anderen einwirken kann, ohne sie zu beherrschen.\n\nZur klassischen Teilung hat sich in der Gegenwart eine weitere Instanz gesellt. Die Medien, die über Missstände berichten und politische Entscheidungen kritisch begleiten, bezeichnet man häufig als vierte Gewalt, obwohl sie rechtlich keine Befugnisse besitzen. Ihr Einfluss beruht allein auf der Öffentlichkeit, die sie herstellen. Eine freie Presse gilt deshalb als unverzichtbare Voraussetzung dafür, dass die übrigen Gewalten wirksam kontrolliert werden.",
+  "questions": [
+    {
+      "q": "Wer entwickelte den Grundsatz der Gewaltenteilung?",
+      "options": [
+        "Rousseau",
+        "Platon",
+        "Montesquieu",
+        "Kant"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welche drei Gewalten unterschied Montesquieu?",
+      "options": [
+        "königliche, adlige und bürgerliche",
+        "politische, wirtschaftliche und kulturelle",
+        "religiöse, weltliche und militärische",
+        "gesetzgebende, ausführende und rechtsprechende"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wer führt in Deutschland die Gesetze aus?",
+      "options": [
+        "die Regierung mit dem Bundeskanzler",
+        "der Bundesrat allein",
+        "der Bundestag",
+        "das Bundesverfassungsgericht"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum sind die Gewalten nicht vollständig getrennt?",
+      "options": [
+        "Es fehlt an unabhängigen Richtern.",
+        "Sie sollen aufeinander einwirken und sich kontrollieren können.",
+        "Das Grundgesetz verbietet jede Trennung.",
+        "Die Länder wollen es so."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was versteht man unter der vierten Gewalt?",
+      "options": [
+        "die Polizei",
+        "die Wirtschaft",
+        "die Medien",
+        "die Armee"
+      ],
+      "answer": 2
+    }
+  ]
+}

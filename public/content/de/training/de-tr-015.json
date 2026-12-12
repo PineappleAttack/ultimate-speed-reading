@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-015",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Die Biber und ihre Burgen",
+  "source": "self-written",
+  "text": "Der Biber ist das größte Nagetier in Europa. Er kann mehr als einen Meter lang werden und wiegt bis zu dreißig Kilogramm. Sein Fell ist dicht und wasserdicht. Der breite Schwanz heißt Kelle. Mit ihm steuert der Biber beim Schwimmen. Bei Gefahr schlägt er damit laut aufs Wasser, um andere Tiere zu warnen.\n\nBiber leben an Flüssen, Bächen und Seen. Sie sind sehr gute Schwimmer und Taucher. Bis zu fünfzehn Minuten bleiben sie unter Wasser. Ihre Ohren und ihre Nase können sie dabei verschließen. Meist sind sie nachts unterwegs. Tagsüber ruhen sie in ihrem Bau.\n\nBekannt sind Biber vor allem für ihre Zähne. Die vorderen Zähne sind groß und orange. Sie wachsen ein Leben lang nach. Damit nagt der Biber Bäume um. Dünne Stämme schafft er in wenigen Minuten. Er frisst die Rinde und die zarten Triebe. Besonders gern mag er Weiden und Pappeln. Im Sommer isst er auch Gras, Kräuter und Wasserpflanzen.\n\nAus den Ästen baut der Biber seine Burg. Sie besteht aus einem Haufen aus Zweigen, Schlamm und Steinen. Der Eingang liegt unter Wasser. So können Feinde nicht hinein. Innen gibt es eine trockene Kammer. Dort ist es auch im Winter warm. Manchmal gräbt der Biber auch einen Bau ins Ufer.\n\nWenn das Wasser zu flach ist, baut der Biber einen Damm. Er stapelt dafür Äste und Schlamm quer über den Bach. Hinter dem Damm steigt das Wasser. So entsteht ein kleiner Teich. In ihm ist der Eingang zur Burg immer unter Wasser. Der Teich bietet auch vielen anderen Tieren einen Lebensraum. Frösche, Fische, Libellen und Wasservögel profitieren davon.\n\nFrüher wurden Biber stark gejagt. Man wollte ihr Fell und ein Sekret, das man Bibergeil nennt. Um 1900 gab es in Deutschland nur noch wenige Tiere. Heute stehen sie unter Schutz, und ihre Zahl hat wieder zugenommen. Manchmal gibt es Streit, weil Biber Felder überfluten. Dann suchen Fachleute nach Lösungen.",
+  "questions": [
+    {
+      "q": "Wie heißt der breite Schwanz des Bibers?",
+      "options": [
+        "Kelle",
+        "Ruder",
+        "Flosse",
+        "Schaufel"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie lange kann ein Biber unter Wasser bleiben?",
+      "options": [
+        "etwa eine Minute",
+        "bis zu fünfzehn Minuten",
+        "etwa eine Stunde",
+        "nur wenige Sekunden"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wo liegt der Eingang zur Biberburg?",
+      "options": [
+        "im Wald",
+        "auf dem Dach",
+        "unter Wasser",
+        "hinter einem Stein"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wozu baut der Biber einen Damm?",
+      "options": [
+        "Er will den Bach verlegen.",
+        "Er will Fische fangen.",
+        "Er braucht Holz für den Winter.",
+        "Das Wasser soll höher steigen."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum wurden Biber früher stark gejagt?",
+      "options": [
+        "wegen des Fells und des Bibergeils",
+        "wegen ihrer Zähne",
+        "wegen ihres Fleisches",
+        "weil sie Felder zerstörten"
+      ],
+      "answer": 0
+    }
+  ]
+}

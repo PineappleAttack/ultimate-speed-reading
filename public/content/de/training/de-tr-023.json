@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-023",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Der Mount Everest",
+  "source": "self-written",
+  "text": "Der Mount Everest ist mit einer Höhe von 8849 Metern der höchste Berg der Erde, gemessen vom Meeresspiegel. Er liegt im Himalaya an der Grenze zwischen Nepal und Tibet. Die Einheimischen kennen ihn schon lange. In Tibet heißt er Chomolungma, was Göttin Mutter der Welt bedeutet, und in Nepal Sagarmatha. Den heutigen Namen bekam er im Jahr 1865 zu Ehren von Sir George Everest, einem britischen Landvermesser.\n\nDer Himalaya entstand, weil die indische Platte nach Norden gegen die eurasische Platte drückt. Seit etwa fünfzig Millionen Jahren schiebt sich das Gestein in die Höhe, und noch heute wächst das Gebirge um wenige Millimeter pro Jahr. Interessant ist, dass man auf dem Gipfel Fossilien von Meerestieren finden kann, denn das Gestein lag einst auf dem Grund eines Ozeans.\n\nDie erste erfolgreiche Besteigung gelang am neunundzwanzigsten Mai 1953 dem Neuseeländer Edmund Hillary und dem Sherpa Tenzing Norgay. Davor hatten viele Expeditionen versucht, den Gipfel zu erreichen. Bereits im Jahr 1924 waren die Briten George Mallory und Andrew Irvine in der Nähe des Gipfels verschwunden. Ob sie ihn erreicht haben, ist bis heute nicht geklärt.\n\nDie Gefahren am Everest sind gewaltig. Ab einer Höhe von etwa achttausend Metern spricht man von der Todeszone, weil die Luft so dünn ist, dass der Körper nicht mehr genug Sauerstoff aufnehmen kann. Dort hält man sich nur kurz auf. Dazu kommen Temperaturen von bis zu minus vierzig Grad, Stürme und Lawinen. Die meisten Bergsteiger nutzen deshalb Flaschen mit zusätzlichem Sauerstoff und lassen sich über Wochen an die Höhe gewöhnen.\n\nEine wichtige Rolle spielen die Sherpa. Dieses Volk lebt im Hochgebirge von Nepal und ist an die Höhe gut angepasst. Sherpa tragen die Ausrüstung, sichern die Route mit Seilen und Leitern und führen Gäste zum Gipfel. Sie gehen dabei große Risiken ein, und jedes Jahr kommen einige von ihnen ums Leben.\n\nIn den letzten Jahrzehnten ist der Berg sehr beliebt geworden. In der Hauptsaison im Frühling stehen manchmal hunderte Menschen an den schmalen Stellen der Route Schlange. Mit den Besuchern wächst auch der Müll, und Freiwillige sammeln jedes Jahr Tonnen an Abfall von den Hängen ein.",
+  "questions": [
+    {
+      "q": "Wie hoch ist der Mount Everest?",
+      "options": [
+        "8849 Meter",
+        "6190 Meter",
+        "10 200 Meter",
+        "4809 Meter"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was bedeutet der tibetische Name Chomolungma?",
+      "options": [
+        "Dach des Himmels",
+        "Göttin Mutter der Welt",
+        "Weißer Riese",
+        "Berg der Winde"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum findet man auf dem Gipfel Fossilien von Meerestieren?",
+      "options": [
+        "Die Tiere lebten dort in Seen.",
+        "Sie wurden von Bergsteigern mitgebracht.",
+        "Das Gestein lag einst auf dem Grund eines Ozeans.",
+        "Meeresvögel haben sie dorthin gebracht."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wer bestieg den Berg 1953 als Erste?",
+      "options": [
+        "zwei britische Landvermesser",
+        "Sir George Everest und ein Sherpa",
+        "George Mallory und Andrew Irvine",
+        "Edmund Hillary und Tenzing Norgay"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was versteht man unter der Todeszone?",
+      "options": [
+        "den Bereich ab etwa 8000 Metern mit extrem dünner Luft",
+        "die Route durch die Gletscherspalten",
+        "das Basislager am Fuß des Berges",
+        "den Gipfelbereich bei Lawinengefahr"
+      ],
+      "answer": 0
+    }
+  ]
+}

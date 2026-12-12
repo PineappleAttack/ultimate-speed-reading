@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" font-family="system-ui,sans-serif" role="img" aria-label="Wireframe: Übungsrahmen (Intro, Lauf, Pause)"><title>Wireframe: Übungsrahmen (Intro, Lauf, Pause)</title><rect width="720" height="640" fill="#fff"/>
+<text x="24" y="34" font-size="16" font-weight="bold" fill="#222" text-anchor="start">A  Intro (ExerciseIntro)</text>
+<rect x="24" y="48" width="320" height="220" rx="10" fill="#f7f7f7" stroke="#999" stroke-width="1.5"/>
+<text x="40" y="76" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Lesen · R2</text>
+<text x="40" y="104" font-size="20" font-weight="bold" fill="#222" text-anchor="start">RSVP-Lesen</text>
+<text x="40" y="128" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Anweisungstext …</text>
+<text x="40" y="150" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Stufe 3  ·  Dauer: etwa 3 Min.</text>
+<text x="40" y="172" font-size="11" font-weight="normal" fill="#c05621" text-anchor="start">⚠ Hinweise (Bewegung / quer halten / Augenlimit)</text>
+<rect x="40" y="200" width="130" height="40" rx="20" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="105.0" y="225.0" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Los geht’s</text>
+<rect x="180" y="200" width="100" height="40" rx="20" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="230.0" y="225.0" font-size="14" font-weight="bold" fill="#2b6cb0" text-anchor="middle">Zurück</text>
+<circle cx="330" cy="60" r="11" fill="#c05621"/>
+<text x="330" y="65" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="380" y="34" font-size="16" font-weight="bold" fill="#222" text-anchor="start">B  Lauf (ExerciseShell, bare layout)</text>
+<rect x="380" y="48" width="316" height="300" rx="10" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="392" y="72" font-size="13" font-weight="bold" fill="#222" text-anchor="start">RSVP-Lesen</text>
+<text x="520" y="72" font-size="12" font-weight="normal" fill="#666" text-anchor="start">1:24</text>
+<text x="586" y="77" font-size="12" font-weight="bold" fill="#2b6cb0" text-anchor="middle">Pause</text>
+<text x="654" y="77" font-size="12" font-weight="bold" fill="#2b6cb0" text-anchor="middle">Abbr.</text>
+<rect x="392" y="92" width="292" height="8" rx="4" fill="#eee" stroke="#ccc" stroke-width="1.5"/>
+<rect x="392" y="92" width="110" height="8" rx="4" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="1.5"/>
+<rect x="392" y="112" width="292" height="224" rx="6" fill="#fff" stroke="#bbb" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="538" y="224" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Stimulus</text>
+<text x="538" y="248" font-size="12" font-weight="normal" fill="#666" text-anchor="middle">(engine-specific)</text>
+<circle cx="370" cy="72" r="11" fill="#c05621"/>
+<text x="370" y="77" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="538" cy="96" r="11" fill="#c05621"/>
+<text x="538" y="101" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="700" cy="224" r="11" fill="#c05621"/>
+<text x="700" y="229" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="24" y="300" font-size="16" font-weight="bold" fill="#222" text-anchor="start">C  Pause-Overlay</text>
+<rect x="24" y="314" width="320" height="160" rx="10" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="184" y="360" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Pausiert</text>
+<text x="184" y="384" font-size="11" font-weight="normal" fill="#666" text-anchor="middle">(Tab verlassen → Auto-Pause-Hinweis)</text>
+<rect x="54" y="404" width="110" height="40" rx="20" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="109.0" y="429.0" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Weiter</text>
+<rect x="184" y="404" width="110" height="40" rx="20" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="239.0" y="429.0" font-size="14" font-weight="bold" fill="#2b6cb0" text-anchor="middle">Abbrechen</text>
+<circle cx="332" cy="326" r="11" fill="#c05621"/>
+<text x="332" y="331" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="24" y="520" font-size="14" font-weight="bold" fill="#222" text-anchor="start">D  Countdown-Overlay → Lauf → Verständnisfragen (Quiz) → Ergebnis</text>
+<rect x="24" y="534" width="150" height="60" rx="10" fill="#f7f7f7" stroke="#999" stroke-width="1.5"/>
+<text x="99" y="569" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">Countdown 3·2·1</text>
+<rect x="194" y="534" width="150" height="60" rx="10" fill="#f7f7f7" stroke="#999" stroke-width="1.5"/>
+<text x="269" y="569" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">Lauf</text>
+<rect x="364" y="534" width="150" height="60" rx="10" fill="#f7f7f7" stroke="#999" stroke-width="1.5"/>
+<text x="439" y="569" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">Quiz (nur Lesen)</text>
+<rect x="534" y="534" width="150" height="60" rx="10" fill="#f7f7f7" stroke="#999" stroke-width="1.5"/>
+<text x="609" y="569" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">Ergebnis</text>
+</svg>

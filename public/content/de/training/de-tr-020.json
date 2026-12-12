@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-020",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Warum Flugzeuge fliegen",
+  "source": "self-written",
+  "text": "Ein modernes Passagierflugzeug wiegt mehrere hundert Tonnen und bleibt dennoch in der Luft. Das wirkt auf den ersten Blick erstaunlich. Wie ist das möglich? Die Antwort liegt in der Form der Tragflächen. Sie sind oben gewölbt und unten flacher. Man nennt dieses Profil einen Tragflügel.\n\nWenn das Flugzeug vorwärts rollt, strömt die Luft an den Flügeln entlang. Wegen der Form muss die Luft auf der Oberseite einen längeren Weg zurücklegen als auf der Unterseite und strömt dort schneller. Nach dem Gesetz von Bernoulli ist der Druck dort, wo die Luft schneller strömt, geringer. Über dem Flügel entsteht also ein Unterdruck, und unter ihm bleibt ein höherer Druck. Der Unterschied erzeugt eine Kraft nach oben, den Auftrieb.\n\nAußerdem lenkt der Flügel die Luft nach unten ab. Weil jede Kraft eine Gegenkraft hat, drückt die abgelenkte Luft den Flügel nach oben. Beide Erklärungen beschreiben denselben Vorgang aus unterschiedlichen Blickwinkeln. Der Auftrieb wächst, wenn das Flugzeug schneller wird oder wenn der Flügel schräger zur Strömung steht. Deshalb heben Piloten bei Start und Landung die Klappen an den Flügeln aus. Sie vergrößern die Fläche und verstärken die Wölbung, damit das Flugzeug auch bei langsamer Geschwindigkeit genug Auftrieb hat.\n\nBeim Fliegen wirken vier Kräfte zusammen. Der Auftrieb hebt das Flugzeug nach oben, die Schwerkraft zieht es nach unten. Der Schub der Triebwerke treibt es nach vorn, und der Luftwiderstand bremst es. Im Reiseflug sind alle Kräfte im Gleichgewicht, sodass das Flugzeug mit konstanter Geschwindigkeit in gleicher Höhe fliegt.\n\nGesteuert wird mit beweglichen Teilen an den Flügeln und am Heck. Die Querruder an den Flügeln lassen das Flugzeug sich zur Seite neigen. Das Höhenruder am Heck hebt oder senkt die Nase, und das Seitenruder dreht das Flugzeug um die Hochachse. Der Pilot bewegt sie über Steuerhebel und Pedale, heute meist mit Hilfe von Computern.\n\nDie ersten Menschen, denen ein Motorflug gelang, waren die Brüder Wilbur und Orville Wright im Jahr 1903. Ihr erster Flug dauerte zwölf Sekunden und führte nur etwa vierzig Meter weit. Seitdem hat sich die Technik enorm entwickelt.",
+  "questions": [
+    {
+      "q": "Wie ist das Profil des Tragflügels geformt?",
+      "options": [
+        "unten gewölbt, oben flacher",
+        "oben gewölbt, unten flacher",
+        "völlig flach",
+        "auf beiden Seiten spitz"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was entsteht über dem Flügel laut dem Gesetz von Bernoulli?",
+      "options": [
+        "ein Überdruck",
+        "eine Welle",
+        "ein Unterdruck",
+        "ein Sog nach hinten"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wozu dienen die Klappen bei Start und Landung?",
+      "options": [
+        "Sie kühlen die Triebwerke.",
+        "Sie bremsen das Flugzeug am Boden.",
+        "Sie leuchten die Landebahn aus.",
+        "Sie sorgen bei geringer Geschwindigkeit für genug Auftrieb."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Welche vier Kräfte wirken beim Fliegen?",
+      "options": [
+        "Auftrieb, Schwerkraft, Schub und Luftwiderstand",
+        "Schub, Wind, Gewicht und Kälte",
+        "Schwerkraft, Magnetismus, Schub und Wind",
+        "Auftrieb, Druck, Hitze und Reibung"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was bewirken die Querruder?",
+      "options": [
+        "Das Flugzeug dreht sich um die Hochachse.",
+        "Das Flugzeug neigt sich zur Seite.",
+        "Das Fahrwerk wird ausgefahren.",
+        "Die Nase hebt sich."
+      ],
+      "answer": 1
+    }
+  ]
+}

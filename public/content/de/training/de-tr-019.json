@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-019",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Das Herz arbeitet ohne Pause",
+  "source": "self-written",
+  "text": "Das Herz ist ein Muskel von der Größe einer Faust. Es liegt in der Mitte des Brustkorbs, etwas nach links verschoben. Sein Gewicht beträgt bei Erwachsenen etwa dreihundert Gramm. Es hat die Aufgabe, das Blut durch den Körper zu pumpen und so alle Organe mit Sauerstoff und Nährstoffen zu versorgen.\n\nIm Inneren ist das Herz durch eine Scheidewand in eine linke und eine rechte Hälfte geteilt. Jede Hälfte besteht aus einem Vorhof und einer Kammer. Zwischen Vorhof und Kammer sowie am Ausgang jeder Kammer sitzen Klappen. Sie wirken wie Ventile und sorgen dafür, dass das Blut nur in eine Richtung fließt. Das typische Pochen, das man mit dem Stethoskop hört, entsteht, wenn sich diese Klappen schließen.\n\nDer Blutkreislauf besteht aus zwei Teilen. Im kleinen Kreislauf pumpt die rechte Herzhälfte das sauerstoffarme Blut zur Lunge. Dort nimmt es Sauerstoff auf und gibt Kohlendioxid ab. Danach fließt es zurück zur linken Herzhälfte. Von dort aus schickt die kräftigere linke Kammer das frische Blut durch die Hauptschlagader in den ganzen Körper. Das ist der große Kreislauf. Die Adern verzweigen sich immer weiter, bis sie so fein sind wie ein Haar. Danach kehrt das Blut über die Venen zum Herzen zurück.\n\nIn Ruhe schlägt das Herz eines Erwachsenen etwa siebzigmal in der Minute. Bei körperlicher Anstrengung steigt der Puls deutlich an, weil die Muskeln mehr Sauerstoff brauchen. Bei Sportlern ist der Ruhepuls oft niedriger, denn ihr Herz ist stärker und pumpt mit jedem Schlag mehr Blut. Im Laufe eines Lebens schlägt es mehr als zwei Milliarden Mal, ohne dass wir etwas dafür tun müssen.\n\nDamit das Herz im richtigen Takt arbeitet, besitzt es einen eigenen Schrittmacher. Das ist eine kleine Gruppe von Zellen im rechten Vorhof, die in regelmäßigen Abständen elektrische Impulse aussendet. Sie breiten sich über das Herz aus und lösen das Zusammenziehen der Muskeln aus. Das Gehirn kann diesen Takt beschleunigen oder verlangsamen, wenn wir uns aufregen oder entspannen.\n\nEin gesundes Herz erhält man vor allem durch Bewegung. Schon dreißig Minuten flottes Gehen am Tag helfen. Wichtig sind außerdem eine ausgewogene Ernährung und der Verzicht auf Rauchen. Wer regelmäßig seinen Blutdruck kontrolliert, kann Gefahren früh erkennen.",
+  "questions": [
+    {
+      "q": "Wie schwer ist das Herz eines Erwachsenen etwa?",
+      "options": [
+        "dreihundert Gramm",
+        "dreißig Gramm",
+        "drei Kilogramm",
+        "ein Kilogramm"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wozu dienen die Herzklappen?",
+      "options": [
+        "Sie reinigen das Blut.",
+        "Sie lassen das Blut nur in eine Richtung fließen.",
+        "Sie erzeugen den Herzschlag.",
+        "Sie versorgen den Herzmuskel mit Sauerstoff."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wohin pumpt die rechte Herzhälfte das Blut?",
+      "options": [
+        "zu den Beinen",
+        "zum Gehirn",
+        "zur Lunge",
+        "zur Leber"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie oft schlägt das Herz in Ruhe etwa pro Minute?",
+      "options": [
+        "zweihundertmal",
+        "zehnmal",
+        "dreißigmal",
+        "siebzigmal"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wo sitzt der Schrittmacher des Herzens?",
+      "options": [
+        "im rechten Vorhof",
+        "in der linken Kammer",
+        "im Gehirn",
+        "in der Hauptschlagader"
+      ],
+      "answer": 0
+    }
+  ]
+}

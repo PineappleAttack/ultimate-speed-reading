@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-012",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Der Igel im Winter",
+  "source": "self-written",
+  "text": "Der Igel ist ein kleines Tier mit einem Stachelkleid. Auf seinem Rücken sitzen etwa sechstausend Stacheln. Wenn er Angst hat, rollt er sich zu einer Kugel zusammen. Dann kann ihm kaum ein Feind etwas tun.\n\nIgel sind meist in der Dämmerung und in der Nacht unterwegs. Sie suchen im Garten nach Futter. Am liebsten fressen sie Käfer, Regenwürmer, Schnecken und Raupen. Mit ihrer spitzen Nase finden sie das Futter auch im Dunkeln. Sehen können sie nicht besonders gut, aber ihr Geruchssinn ist sehr fein.\n\nIm Herbst beginnt für den Igel eine wichtige Zeit. Er muss sich Speck anfressen. Das ist sein Vorrat für den Winter, denn dann findet er kaum Nahrung. Ein gesunder Igel soll im November mindestens fünfhundert Gramm wiegen. Ist er leichter, kommt er nur schwer durch die kalte Zeit.\n\nWenn es kalt wird, sucht der Igel einen Platz für sein Nest. Er baut es aus Laub, Moos und Gras. Gern nutzt er einen Haufen aus Reisig oder einen Platz unter einer Hecke. Dort hält er seinen Winterschlaf. Er schläft von November bis März oder April.\n\nIm Winterschlaf ändert sich sein Körper stark. Das Herz schlägt nur noch wenige Male in der Minute. Auch die Atmung wird sehr langsam. Die Körpertemperatur sinkt von etwa fünfunddreißig auf wenige Grad. So verbraucht der Igel kaum Energie. Er lebt von seinem Fett. Bis zum Frühling verliert er oft ein Drittel seines Gewichts.\n\nManchmal wacht ein Igel im Winter auf. Dann sucht er sich ein neues Nest. Das kostet ihn viel Kraft. Darum sollte man ihn nicht stören. Wer im Garten einen Laubhaufen liegen lässt, hilft den Tieren. Auch ein Schälchen mit Wasser ist nützlich. Milch bekommt dem Igel dagegen nicht. Er verträgt sie nicht und bekommt davon Bauchschmerzen.\n\nIm Frühling kommt der Igel wieder aus seinem Versteck. Er ist dann müde und hungrig. Bald beginnt die Paarungszeit. Die Jungen werden im Sommer geboren. Sie sind anfangs ganz weich. Erst nach einigen Stunden wachsen ihre ersten Stacheln.",
+  "questions": [
+    {
+      "q": "Was tut der Igel, wenn er Angst hat?",
+      "options": [
+        "Er gräbt sich ein.",
+        "Er rollt sich zu einer Kugel zusammen.",
+        "Er läuft schnell davon.",
+        "Er klettert auf einen Baum."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was frisst der Igel am liebsten?",
+      "options": [
+        "Beeren und Nüsse",
+        "Gras und Blätter",
+        "Käfer, Regenwürmer, Schnecken und Raupen",
+        "Mäuse und kleine Vögel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wie viel sollte ein gesunder Igel im November mindestens wiegen?",
+      "options": [
+        "hundert Gramm",
+        "zwei Kilogramm",
+        "fünf Kilogramm",
+        "fünfhundert Gramm"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Woraus baut der Igel sein Winternest?",
+      "options": [
+        "aus Laub, Moos und Gras",
+        "aus Steinen und Erde",
+        "aus Ästen und Lehm",
+        "aus Federn und Fell"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was verträgt der Igel nicht?",
+      "options": [
+        "Käfer",
+        "Milch",
+        "Wasser",
+        "Laub"
+      ],
+      "answer": 1
+    }
+  ]
+}

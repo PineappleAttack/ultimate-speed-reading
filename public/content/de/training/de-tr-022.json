@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-022",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Die Geschichte des Schachspiels",
+  "source": "self-written",
+  "text": "Schach gilt als eines der ältesten Brettspiele der Welt und wird heute von Millionen Menschen gespielt. Die Regeln sind einfach zu lernen, doch das Spiel ist so vielschichtig, dass man ein ganzes Leben lang dazulernen kann. Zwei Spieler führen je sechzehn Figuren auf einem Brett mit vierundsechzig Feldern. Ziel ist es, den gegnerischen König so zu bedrohen, dass er nicht mehr entkommen kann. Das nennt man Schachmatt.\n\nSeinen Ursprung hat das Spiel wahrscheinlich in Indien. Dort entstand im sechsten Jahrhundert ein Spiel namens Chaturanga, das vier Teile des Heeres darstellte: Fußsoldaten, Reiter, Elefanten und Streitwagen. Aus diesen Figuren entwickelten sich später Bauer, Springer, Läufer und Turm. Im Persischen Reich wurde das Spiel weiter ausgebaut. Von dem persischen Ausruf shah mat, was etwa der König ist hilflos bedeutet, stammt unser Wort Schachmatt.\n\nÜber die arabische Welt kam das Spiel nach Spanien und Italien. Im Mittelalter zählte Schach zu den sieben Tugenden eines Ritters. Die Figuren veränderten sich noch einmal gründlich. Die Dame, die ursprünglich nur ein Feld weit ziehen durfte, wurde um das Jahr 1500 zur stärksten Figur auf dem Brett. Seitdem gelten im Kern die heutigen Regeln.\n\nIm neunzehnten Jahrhundert fanden die ersten Turniere statt. Der Wettkampf wurde ernster, und man begann, die Spielzeit mit Schachuhren zu begrenzen. Im Jahr 1886 wurde Wilhelm Steinitz der erste offizielle Weltmeister. Später prägten Spieler wie José Raúl Capablanca, Garri Kasparow und Magnus Carlsen die Geschichte des Spiels.\n\nEin Meilenstein war die Partie zwischen Kasparow und dem Computer Deep Blue im Jahr 1997. Zum ersten Mal besiegte eine Maschine den amtierenden Weltmeister in einem Wettkampf unter Turnierbedingungen. Heute spielen Programme auf einem Niveau, das kein Mensch erreichen kann. Trotzdem verlor das Spiel nicht an Reiz. Viele Spieler nutzen die Computer als Trainingspartner und untersuchen ihre Partien mit ihnen.\n\nSchach fördert Konzentration und vorausschauendes Denken. Deshalb wird es in vielen Ländern als Schulfach angeboten. Wer es lernen will, braucht nur ein Brett und Geduld.",
+  "questions": [
+    {
+      "q": "Wie viele Felder hat ein Schachbrett?",
+      "options": [
+        "hundert",
+        "zweiundfünfzig",
+        "sechsunddreißig",
+        "vierundsechzig"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "In welchem Land entstand das Spiel wahrscheinlich?",
+      "options": [
+        "in Indien",
+        "in Spanien",
+        "in Ägypten",
+        "in Italien"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Woher stammt das Wort Schachmatt?",
+      "options": [
+        "aus dem Griechischen für Spiel",
+        "aus dem Persischen, vom Ausruf shah mat",
+        "aus dem Arabischen für Burg",
+        "aus dem Lateinischen"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was veränderte sich um das Jahr 1500?",
+      "options": [
+        "Der König durfte nicht mehr ziehen.",
+        "Das Brett wurde größer.",
+        "Die Dame wurde zur stärksten Figur.",
+        "Der Turm wurde abgeschafft."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was geschah im Jahr 1997?",
+      "options": [
+        "Steinitz wurde Weltmeister.",
+        "Schach wurde Schulfach.",
+        "Das erste Turnier fand statt.",
+        "Ein Computer besiegte den Weltmeister Kasparow."
+      ],
+      "answer": 3
+    }
+  ]
+}

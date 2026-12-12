@@ -6,7 +6,7 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Status
 
-Phases 0 to 11 of the plan are in: all 6 reading, 8 eye and 8 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, M7 flash sentence, M8 story details), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
+Phases 0 to 11 of the plan are in: all 6 reading, 14 eye and 14 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, M7 flash sentence, M8 story details, M9 calculate and remember, M10 names and numbers, M11 pattern grid, M12 box updating, M13 place memory, M14 order memory), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
 
 | Category | Exercises |
 | --- | --- |

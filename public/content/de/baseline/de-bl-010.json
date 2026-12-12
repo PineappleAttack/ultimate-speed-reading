@@ -1,0 +1,91 @@
+{
+  "id": "de-bl-010",
+  "lang": "de",
+  "pool": "baseline",
+  "level": null,
+  "title": "Wie ein Gewitter entsteht",
+  "source": "self-written",
+  "text": "Ein Gewitter beginnt meist an einem warmen Sommertag. Die Sonne erhitzt den Boden, und die Luft darüber wird warm und leicht. Warme Luft steigt nach oben, und je höher sie kommt, desto mehr kühlt sie ab. Dabei kondensiert der Wasserdampf zu winzigen Tröpfchen, und auf diese Weise bilden sich Wolken. Wenn der Aufwind kräftig genug ist, wächst eine kleine Haufenwolke zu einem mächtigen Turm heran, der bis in zehn Kilometer Höhe reichen kann, und der Himmel wird dunkel.\n\nIn dieser Gewitterwolke herrscht ein ständiges Auf und Ab. Wassertröpfchen und Eiskristalle werden von starken Winden durcheinandergewirbelt und stoßen immer wieder zusammen. Dabei geben sie elektrische Ladungen ab. Die kleinen, leichten Teilchen sammeln sich oben in der Wolke und tragen eine positive Ladung. Die schweren Teilchen sinken nach unten und laden die Wolkenunterseite negativ auf. So entsteht eine gewaltige elektrische Spannung.\n\nIrgendwann ist die Spannung so groß, dass sie sich entlädt. Zwischen Wolke und Erde oder auch innerhalb der Wolke springt ein Funke über. Dieser Vorgang heißt Blitz, und in seiner Bahn wird die Luft auf bis zu dreißigtausend Grad aufgeheizt, also deutlich heißer als die Oberfläche der Sonne. Die Luft dehnt sich dabei schlagartig aus und erzeugt eine gewaltige Druckwelle. Wir hören sie als Donner.\n\nLicht ist viel schneller als Schall, deshalb sieht man den Blitz zuerst und hört den Donner erst später. Mit einer einfachen Regel kann man abschätzen, wie weit das Gewitter entfernt ist. Man zählt die Sekunden zwischen Blitz und Donner und teilt sie durch drei, und das Ergebnis zeigt die Entfernung in Kilometern. Sind es weniger als drei Sekunden, ist das Gewitter sehr nah.\n\nBei einem Gewitter sollte man vorsichtig sein. Am sichersten ist man in einem Haus oder in einem Auto, denn das Metall leitet den Strom um die Insassen herum. Wer im Freien überrascht wird, sollte offene Flächen verlassen und sich nicht unter einen einzelnen Baum stellen. Besser ist es, in die Hocke zu gehen und die Füße eng zusammenzustellen. Auch Wasser ist gefährlich, deshalb muss man Seen und Schwimmbäder sofort verlassen.\n\nEin Blitzableiter schützt Gebäude vor den Folgen eines Einschlags. Er besteht aus einer Metallstange auf dem Dach, die über ein dickes Kabel mit der Erde verbunden ist. Schlägt der Blitz ein, fließt der Strom über das Kabel in den Boden, und das Haus bleibt unversehrt. Benjamin Franklin erfand ihn um das Jahr 1752, nachdem er die elektrische Natur des Blitzes erforscht hatte.\n\nNach dem Gewitter ist die Luft oft angenehm frisch. Der Regen hat Staub aus der Luft gewaschen und die Hitze vertrieben. Manchmal erscheint am Himmel ein Regenbogen, wenn die Sonne wieder durch die Wolken scheint.",
+  "questions": [
+    {
+      "q": "Warum steigt warme Luft nach oben?",
+      "options": [
+        "Sie wird vom Wind getragen.",
+        "Sie enthält mehr Wasser.",
+        "Sie wird vom Boden angezogen.",
+        "Sie ist leichter als kalte Luft."
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was geschieht mit dem Wasserdampf in der aufsteigenden Luft?",
+      "options": [
+        "Er kondensiert zu winzigen Tröpfchen.",
+        "Er gefriert zu großen Hagelkörnern.",
+        "Er sinkt sofort zur Erde zurück.",
+        "Er verwandelt sich in Staub."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wie entsteht die elektrische Spannung in der Wolke?",
+      "options": [
+        "Der Wind reibt die Wolke an den Bergen.",
+        "Tröpfchen und Eiskristalle stoßen zusammen und geben Ladungen ab.",
+        "Die Sonne lädt die Wolke direkt auf.",
+        "Die Erde sendet Strom nach oben."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie heiß wird die Luft in der Bahn eines Blitzes?",
+      "options": [
+        "genau so heiß wie ein Backofen",
+        "etwa hundert Grad",
+        "bis zu dreißigtausend Grad",
+        "rund tausend Grad"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Wodurch entsteht der Donner?",
+      "options": [
+        "durch den Blitzableiter",
+        "durch das Zusammenstoßen von Wolken",
+        "durch den Aufprall des Regens",
+        "durch die Druckwelle der ausgedehnten Luft"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wie schätzt man die Entfernung eines Gewitters ab?",
+      "options": [
+        "Man zählt die Sekunden zwischen Blitz und Donner und teilt durch drei.",
+        "Man misst die Dauer des Regens.",
+        "Man vergleicht die Lautstärke mit einer Sirene.",
+        "Man schätzt die Höhe der Wolke."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum ist ein Auto bei Gewitter ein sicherer Ort?",
+      "options": [
+        "Die Reifen bestehen aus Gummi.",
+        "Das Metall leitet den Strom um die Insassen herum.",
+        "Der Motor erzeugt ein Schutzfeld.",
+        "Das Auto steht meist unter Bäumen."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wer erfand den Blitzableiter?",
+      "options": [
+        "Isaac Newton",
+        "Alessandro Volta",
+        "Benjamin Franklin",
+        "Albert Einstein"
+      ],
+      "answer": 2
+    }
+  ]
+}

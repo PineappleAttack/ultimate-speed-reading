@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildRsvpSchedule } from '@/engines/RsvpEngine.js';
+import { planBeats } from '@/engines/BeatEngine.js';
 import { createSchulte } from '@/engines/GridEngine.js';
 import { createSpanSession, digits } from '@/engines/SpanEngine.js';
 import { exercises, getExercise, scoreRun } from '@/exercises/registry.js';
@@ -58,7 +59,7 @@ describe('SpanEngine', () => {
 
 describe('registry', () => {
   it('defines one exercise per category plus R1 with valid anchors', () => {
-    expect(exercises.map((e) => e.code)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8']);
+    expect(exercises.map((e) => e.code)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E11', 'E12', 'E13', 'E14', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'M13', 'M14']);
     expect(getExercise('reading-normal').adaptive).toBe(false);
     for (const e of exercises) {
       expect(e.minLevel).toBeLessThanOrEqual(e.startLevel);
@@ -108,6 +109,7 @@ describe('reading variants', () => {
     const r6 = getExercise('reading-subvocal');
     expect(r6.paramsForLevel(r6.startLevel)).toMatchObject({ wpm: 450, metronome: true });
     expect(r6.minLevel).toBe(12);
+    expect(r6.paramsForLevel(r6.startLevel).countBeats).toBe(true);
   });
 });
 
@@ -115,6 +117,29 @@ describe('content', () => {
   it('passes the validator', () => {
     const { errors, stats } = validateContent('public/content/de');
     expect(errors).toEqual([]);
-    expect(stats.filter((s) => s.pool === 'baseline')).toHaveLength(5);
+    expect(stats.filter((s) => s.pool === 'baseline')).toHaveLength(12);
+  });
+});
+
+describe('BeatEngine (R6 counting task)', () => {
+  it('is deterministic and plans a countable number of accents', () => {
+    const a = planBeats(60000, 500, 3);
+    expect(planBeats(60000, 500, 3)).toEqual(a);
+    expect(a.count).toBe(120);
+    expect(a.accents).toHaveLength(120);
+    expect(a.accents.filter(Boolean)).toHaveLength(a.accentCount);
+    expect(a.accentCount).toBeGreaterThanOrEqual(3);
+    expect(a.accentCount).toBeLessThanOrEqual(12);
+  });
+  it('never accents the first beat or two neighbours', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const { accents } = planBeats(30000, 500, seed);
+      expect(accents[0]).toBe(false);
+      accents.forEach((x, i) => { if (x) expect(accents[i + 1]).toBeFalsy(); });
+    }
+  });
+  it('handles very short runs', () => {
+    expect(planBeats(0, 500, 1)).toEqual({ count: 0, accents: [], accentCount: 0 });
+    expect(planBeats(1000, 500, 1).accentCount).toBeLessThanOrEqual(2);
   });
 });
