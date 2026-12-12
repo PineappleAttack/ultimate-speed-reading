@@ -42,10 +42,10 @@ End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first
 
 ## Deploying to GitHub Pages
 
-The workflow `.github/workflows/deploy.yml` builds and publishes the app when a version tag is pushed.
+The workflow `.github/workflows/deploy.yml` builds and publishes the app on every push to `main` and when a version tag is pushed.
 
 1. In the repository go to Settings, Pages, and set "Source" to "GitHub Actions".
-2. Tag a release and push the tag: `git tag v1.0.0 && git push origin v1.0.0`.
+2. Merge to `main`, or tag a release and push the tag: `git tag v1.0.0 && git push origin v1.0.0`. Tag deploys need a rule for the tag pattern `v*` under Settings, Environments, github-pages, Deployment branches and tags.
 3. The workflow lints, validates the content, runs the unit tests with coverage, builds, and deploys. The address is shown in the workflow run and under Settings, Pages.
 
 The build uses relative paths and hash routing, so it works under `https://<user>.github.io/<repo>/` without further settings. Fill in the operator details in the Imprint and Privacy pages (`src/i18n/de.json`) before the first public release.
