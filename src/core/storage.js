@@ -44,8 +44,11 @@ export function createResultStore(opts = {}) {
   async function db() {
     if (!persistent) return null;
     if (!dbPromise) {
-      dbPromise = (typeof indexedDB === 'undefined' ? Promise.reject(new Error('no idb')) : openSpeedrDb(opts.dbName))
-        .catch(() => { persistent = false; return null; });
+      // Opening can throw at once (sandboxed frames, some private modes), so start it inside a promise.
+      dbPromise = new Promise((resolve) => {
+        if (typeof indexedDB === 'undefined') throw new Error('no idb');
+        resolve(openSpeedrDb(opts.dbName));
+      }).catch(() => { persistent = false; return null; });
     }
     return dbPromise;
   }

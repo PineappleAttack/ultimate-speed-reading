@@ -6,6 +6,13 @@ const cache = new Map();
 
 async function getJson(url) {
   if (cache.has(url)) return cache.get(url);
+  if (__SINGLE_FILE__) {
+    const { inlineContent } = await import('./contentInline.js');
+    const data = inlineContent(url.slice(url.indexOf('content/') + 'content/'.length));
+    if (!data) throw new Error(`Inhalt konnte nicht geladen werden: ${url}`);
+    cache.set(url, data);
+    return data;
+  }
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Inhalt konnte nicht geladen werden: ${url}`);
   const json = await res.json();

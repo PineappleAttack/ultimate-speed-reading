@@ -251,6 +251,18 @@ describe('storage', () => {
     expect(await s.seenMap()).toEqual({ x: 5 });
     await s.clearAll(); expect(await s.listResults()).toHaveLength(0);
   });
+  it('falls back to memory when opening IndexedDB throws at once (sandboxed frame)', async () => {
+    const real = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+    Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: { open() { throw new DOMException('denied', 'SecurityError'); } } });
+    try {
+      const s = createResultStore({ dbName: 'blocked' });
+      await s.addResult({ id: 'm', exerciseId: 'a', timestamp: 1 });
+      expect(s.persistent).toBe(false);
+      expect(await s.listResults('a')).toHaveLength(1);
+    } finally {
+      Object.defineProperty(globalThis, 'indexedDB', real);
+    }
+  });
   it('merges saved json over defaults', () => {
     saveJson('k', { a: 2 });
     expect(loadJson('k', { a: 1, b: 3 })).toEqual({ a: 2, b: 3 });

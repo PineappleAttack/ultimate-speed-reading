@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createRouter, createWebHashHistory, createMemoryHistory } from 'vue-router';
 import { useSettingsStore } from '@/stores/settings.js';
 
 const routes = [
@@ -19,7 +19,8 @@ const routes = [
 
 export const router = createRouter({
   // Hash history keeps the app working on any static host and offline.
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  // The single-file preview may run in a sandboxed frame that owns the address bar, so it keeps the route in memory.
+  history: __SINGLE_FILE__ ? createMemoryHistory() : createWebHashHistory(import.meta.env.BASE_URL),
   routes,
 });
 

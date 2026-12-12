@@ -16,6 +16,7 @@ const preloadFonts = {
 
 export default defineConfig({
   base: './',
+  define: { __SINGLE_FILE__: false },
   plugins: [
     vue(),
     preloadFonts,

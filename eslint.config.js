@@ -12,7 +12,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
-      globals: { ...globals.browser, ...globals.node },
+      globals: { ...globals.browser, ...globals.node, __SINGLE_FILE__: 'readonly' },
     },
     plugins: { '@stylistic': stylistic },
     rules: {
