@@ -21,6 +21,7 @@ const progress = useProgressStore();
         <RouterLink to="/dashboard">{{ $t('nav.dashboard') }}</RouterLink>
         <RouterLink to="/statistics">{{ $t('nav.statistics') }}</RouterLink>
         <RouterLink to="/catalog">{{ $t('nav.catalog') }}</RouterLink>
+        <RouterLink to="/helper">{{ $t('nav.helper') }}</RouterLink>
         <RouterLink to="/settings">{{ $t('nav.settings') }}</RouterLink>
       </nav>
       <p class="streak num" :title="$t('home.streakHint')">
@@ -43,7 +44,7 @@ const progress = useProgressStore();
 .nav a {
   color: var(--c-ink-soft); text-decoration: none; padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-pill); min-height: 44px; display: inline-flex; align-items: center;
-  &.router-link-exact-active { color: var(--c-ink); background: var(--c-paper); font-weight: 700; }
+  &.router-link-active { color: var(--c-ink); background: var(--c-paper); font-weight: 700; }
 }
 .streak { margin: 0; color: var(--c-ink-soft); font-size: var(--fs-sm); span { color: var(--c-accent); } }
 </style>

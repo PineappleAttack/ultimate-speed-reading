@@ -1,7 +1,7 @@
 import { openDB } from 'idb';
 
 export const DB_NAME = 'speedr';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 /**
  * Open the IndexedDB. Migrations live in `upgrade`, one block per version.
@@ -16,7 +16,16 @@ export function openSpeedrDb(name = DB_NAME) {
         results.createIndex('timestamp', 'timestamp');
         db.createObjectStore('seenContent', { keyPath: 'contentId' });
       }
-      // if (oldVersion < 2) { ... future migrations ... }
+      if (oldVersion < 2) {
+        // Lesehelfer: own texts (metadata and bodies apart, so the library list stays light), position, sessions.
+        const texts = db.createObjectStore('texts', { keyPath: 'id' });
+        texts.createIndex('addedAt', 'addedAt');
+        db.createObjectStore('textBodies', { keyPath: 'id' });
+        db.createObjectStore('readingProgress', { keyPath: 'textId' });
+        const sessions = db.createObjectStore('helperSessions', { keyPath: 'id' });
+        sessions.createIndex('textId', 'textId');
+      }
+      // if (oldVersion < 3) { ... future migrations ... }
     },
   });
 }

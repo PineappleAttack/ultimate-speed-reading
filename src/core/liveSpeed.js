@@ -3,9 +3,9 @@ export const SPEED_STEP = 25;
 export const SPEED_MIN = 100;
 export const SPEED_MAX = 1200;
 
-/** @param {number} wpm @param {number} dir +1 or -1 */
-export function stepSpeed(wpm, dir) {
-  return Math.min(SPEED_MAX, Math.max(SPEED_MIN, wpm + dir * SPEED_STEP));
+/** @param {number} wpm @param {number} dir +1 or -1 @param {number} [max] upper limit (default SPEED_MAX) */
+export function stepSpeed(wpm, dir, max = SPEED_MAX) {
+  return Math.min(max, Math.max(SPEED_MIN, wpm + dir * SPEED_STEP));
 }
 
 /**

@@ -5,19 +5,27 @@ import BaseButton from '@/components/common/BaseButton.vue';
 import BaseToggle from '@/components/common/BaseToggle.vue';
 import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
+import { useHelperStore } from '@/stores/helper.js';
+import { MODES } from '@/core/helper/readerModel.js';
 import { validateImport } from '@/core/storage.js';
 import { downloadJson } from '@/core/exportFile.js';
 import { notificationsSupported, requestNotifications } from '@/core/notify.js';
 
 const s = useSettingsStore();
 const progress = useProgressStore();
+const helper = useHelperStore();
+const includeTexts = ref(false);
+const textsDeleted = ref(false);
 const importPreview = ref(null);
 const importData = ref(null);
 const importError = ref('');
 const confirmWipe = ref(false);
 
 async function doExport() {
-  downloadJson(await progress.exportData());
+  if (!helper.loaded) await helper.load();
+  const data = await progress.exportData();
+  if (includeTexts.value) data.texts = await helper.exportTexts();
+  downloadJson(data);
 }
 
 async function pickFile(e) {
@@ -35,6 +43,7 @@ async function pickFile(e) {
 }
 async function confirmImport() {
   await progress.importData(importData.value);
+  if (importData.value.texts?.length) { if (!helper.loaded) await helper.load(); await helper.importTexts(importData.value.texts); }
   importPreview.value = null;
 }
 const notifySupported = notificationsSupported();
@@ -43,7 +52,10 @@ async function toggleNotify(on) {
 }
 
 async function wipe() {
-  await progress.wipe(); s.reset(); confirmWipe.value = false;
+  await progress.wipe(); await helper.clearAll(); s.reset(); confirmWipe.value = false;
+}
+async function deleteTexts() {
+  await helper.clearAll(); textsDeleted.value = true;
 }
 </script>
 
@@ -102,16 +114,33 @@ async function wipe() {
       <p class="muted">{{ $t('settings.a11yLinks') }}</p>
     </BaseCard>
     <BaseCard class="stack">
+      <h2>{{ $t('helper.settings.title') }}</h2>
+      <label class="field">{{ $t('helper.settings.mode') }}
+        <select v-model="s.helperMode">
+          <option v-for="m in MODES" :key="m" :value="m">{{ $t(`helper.mode.${m}`) }}</option>
+        </select>
+      </label>
+      <BaseToggle v-model="s.helperRamp" :label="$t('helper.settings.ramp')" />
+      <label class="field">{{ s.helperBreakMin ? $t('helper.settings.breakMin', { n: s.helperBreakMin }) : $t('helper.settings.breakOff') }}
+        <input v-model.number="s.helperBreakMin" type="range" min="0" max="60" step="5">
+      </label>
+    </BaseCard>
+    <BaseCard class="stack">
       <h2>{{ $t('settings.data') }}</h2>
       <p>{{ $t('settings.dataText') }}</p>
+      <BaseToggle v-model="includeTexts" :label="$t('helper.settings.includeTexts')" />
       <div class="row">
         <BaseButton variant="secondary" @click="doExport">{{ $t('settings.export') }}</BaseButton>
         <label class="file">{{ $t('settings.import') }}<input type="file" accept="application/json" @change="pickFile"></label>
       </div>
       <p v-if="importError" role="alert" class="bad">{{ importError }}</p>
       <div v-if="importPreview" class="stack" role="status">
-        <p>{{ $t('settings.importPreview', { n: importPreview.results }) }}</p>
+        <p>{{ $t('settings.importPreview', { n: importPreview.results }) }} <template v-if="importPreview.texts">{{ $t('settings.importPreviewTexts', { n: importPreview.texts }) }}</template></p>
         <BaseButton @click="confirmImport">{{ $t('settings.importConfirm') }}</BaseButton>
+      </div>
+      <div class="row">
+        <BaseButton variant="ghost" @click="deleteTexts">{{ $t('helper.settings.deleteTexts') }}</BaseButton>
+        <span v-if="textsDeleted" role="status" class="muted">{{ $t('helper.settings.textsDeleted') }}</span>
       </div>
       <div v-if="!confirmWipe"><BaseButton variant="ghost" @click="confirmWipe = true">{{ $t('settings.wipe') }}</BaseButton></div>
       <div v-else class="stack" role="alertdialog" :aria-label="$t('settings.wipe')">

@@ -13,7 +13,8 @@
     "about": "Über die App",
     "privacy": "Datenschutz",
     "imprint": "Impressum",
-    "skip": "Zum Inhalt springen"
+    "skip": "Zum Inhalt springen",
+    "helper": "Lesehelfer"
   },
   "category": {
     "reading": "Lesen",
@@ -455,7 +456,8 @@
     "motionReduce": "Reduzieren",
     "motionNote": "Reduziert Animationen der Oberfläche. Übungen mit bewegten Zielen zeigen dann Sprünge statt gleitender Bewegung.",
     "volume": "Lautstärke",
-    "a11yLinks": "Alle Bedienelemente funktionieren mit Tab, Enter und Leertaste. Einige Übungen haben zusätzliche Tasten, die du in der Anleitung findest."
+    "a11yLinks": "Alle Bedienelemente funktionieren mit Tab, Enter und Leertaste. Einige Übungen haben zusätzliche Tasten, die du in der Anleitung findest.",
+    "importPreviewTexts": "und {n} eigene Texte"
   },
   "onboarding": {
     "step": "Schritt {n} von {total}",
@@ -502,7 +504,9 @@
     "hosting": "Beim Aufruf der Seite kann der Hosting-Anbieter technisch notwendige Server-Logs speichern, zum Beispiel deine IP-Adresse und den Zeitpunkt des Aufrufs.",
     "rightsTitle": "Deine Rechte",
     "rights": "Weil die App selbst keine personenbezogenen Daten erhebt, kannst du alles selbst einsehen und löschen. Für Server-Logs wende dich an den Betreiber (siehe Impressum).",
-    "todo": "Hinweis für den Betreiber: Name, Anschrift und Hosting-Anbieter müssen vor der Veröffentlichung ergänzt werden."
+    "todo": "Hinweis für den Betreiber: Name, Anschrift und Hosting-Anbieter müssen vor der Veröffentlichung ergänzt werden.",
+    "helperTitle": "Eigene Texte im Lesehelfer",
+    "helper": "Texte, die du einfügst oder als .txt-Datei lädst, werden nur lokal in der Datenbank deines Browsers (IndexedDB) gespeichert, zusammen mit deiner Leseposition und kurzen Lesesitzungen (Wörter und Zeit). Sie werden nicht hochgeladen und kommen nicht in die Statistik. In der JSON-Sicherung sind sie nur enthalten, wenn du das ausdrücklich wählst. Du kannst jeden Text einzeln oder alle auf einmal löschen."
   },
   "imprint": {
     "title": "Impressum",
@@ -550,6 +554,97 @@
     "reload": "Jetzt aktualisieren",
     "dismiss": "Später",
     "offlineReady": "Die App ist bereit und funktioniert jetzt auch ohne Internet."
+  },
+  "helper": {
+    "title": "Lesehelfer",
+    "intro": "Füge einen eigenen Text ein oder lade eine .txt-Datei und lies ihn mit Lesehilfen: einzelne Wörter, Wortgruppen, Zeilenführer, Markierung oder schmale Spalte. Tempo und Modus kannst du jederzeit ändern.",
+    "privacy": "Deine Texte bleiben in diesem Browser. Nichts wird hochgeladen.",
+    "privacyLink": "Mehr im Datenschutz",
+    "memoryOnly": "Der Browser blockiert die dauerhafte Speicherung. Deine Texte gehen verloren, wenn du den Tab schließt.",
+    "storageWarning": "Deine Texte belegen etwa {n} Mio. Zeichen. Lösche nicht mehr benötigte Texte, damit der Browser nichts verwirft.",
+    "add": "Text hinzufügen",
+    "titleField": "Titel (optional)",
+    "titlePlaceholder": "Wird sonst aus dem Anfang des Textes gebildet",
+    "pasteField": "Text einfügen",
+    "pastePlaceholder": "Text hier einfügen …",
+    "chooseFile": "Datei wählen (.txt)",
+    "dropHint": "oder eine .txt-Datei hierher ziehen",
+    "words": "Wörter",
+    "encoding": "Zeichenkodierung",
+    "encodingHint": "Falsche Zeichen, zum Beispiel bei Umlauten? Wähle eine andere Kodierung. Meist hilft windows-1252.",
+    "removeFile": "Datei entfernen",
+    "saveRead": "Speichern und lesen",
+    "save": "Speichern",
+    "library": "Meine Texte",
+    "empty": "Noch keine Texte. Füge oben einen hinzu.",
+    "progress": "{n} % gelesen",
+    "read": "Lesen",
+    "continue": "Weiterlesen",
+    "rename": "Umbenennen",
+    "delete": "Löschen",
+    "deleteWarning": "Text und Leseposition werden endgültig gelöscht.",
+    "deleteConfirm": "Ja, löschen",
+    "notFound": "Text nicht gefunden",
+    "back": "Zurück zum Lesehelfer",
+    "loading": "Text wird geladen …",
+    "error": {
+      "tooShort": "Der Text ist zu kurz. Er braucht mindestens {n} Wörter.",
+      "tooLong": "Der Text ist zu lang. Erlaubt sind höchstens {n} Zeichen.",
+      "fileTooBig": "Die Datei ist zu groß. Erlaubt sind höchstens {n} MB.",
+      "type": "Das ist keine Textdatei. Es werden nur .txt-Dateien unterstützt.",
+      "quota": "Der Speicher des Browsers ist voll. Lösche andere Texte und versuche es erneut.",
+      "generic": "Der Text konnte nicht gespeichert werden."
+    },
+    "stage": "Leseanzeige",
+    "stageLabel": "Wortanzeige. Für Screenreader ist der Modus Normal gedacht.",
+    "percent": "{n} %",
+    "leave": "Beenden",
+    "speedNote": "Ab etwa 400 bis 500 Wörtern pro Minute sinkt das Verständnis meist. Starte langsam und steigere das Tempo, solange du noch folgen kannst.",
+    "noteOk": "Verstanden",
+    "capNote": "Einzelne Wörter und Wortgruppen sind auf {n} WPM begrenzt.",
+    "capLink": "Schnellere Wechsel in den Einstellungen erlauben",
+    "breakText": "Du liest seit {n} Minuten. Zeit für eine Pause: kurz in die Ferne blicken und die Augen ausruhen.",
+    "breakContinue": "Weiterlesen",
+    "finished": "Geschafft, der Text ist zu Ende.",
+    "again": "Von vorn",
+    "modeLabel": "Lesemodus",
+    "key": "Taste {k}",
+    "mode": {
+      "plain": "Normal",
+      "rsvp": "Einzelwort",
+      "chunks": "Wortgruppen",
+      "pacer": "Zeilenführer",
+      "highlight": "Markierung",
+      "column": "Spalte"
+    },
+    "modeHint": {
+      "plain": "Normaler Text ohne Hilfe, Seite für Seite.",
+      "rsvp": "Ein Wort nach dem anderen an einer Stelle. Der rote Buchstabe ist der Blickpunkt.",
+      "chunks": "Mehrere Wörter auf einmal, an Satzzeichen getrennt.",
+      "pacer": "Ein Balken führt dich Zeile für Zeile durch den Text.",
+      "highlight": "Wenige Wörter im Text sind markiert und wandern weiter.",
+      "column": "Schmale Spalte mit Zeilenführer: kürzere Wege für die Augen."
+    },
+    "start": "Start",
+    "pause": "Pause",
+    "sentenceBack": "Satz zurück",
+    "sentenceForward": "Satz vor",
+    "chunkSize": "Wörter pro Gruppe",
+    "highlightWidth": "Markierte Wörter",
+    "position": "Position im Text",
+    "page": "Seite {n} von {of}",
+    "prevPage": "Zurück",
+    "nextPage": "Weiter",
+    "settings": {
+      "title": "Lesehelfer",
+      "mode": "Standardmodus",
+      "ramp": "Sanfter Start (die ersten 30 Sekunden etwas langsamer)",
+      "breakMin": "Pausenhinweis alle {n} Minuten",
+      "breakOff": "Pausenhinweis aus",
+      "includeTexts": "Eigene Texte in die Sicherung aufnehmen (kann groß werden)",
+      "deleteTexts": "Alle eigenen Texte löschen",
+      "textsDeleted": "Alle eigenen Texte wurden gelöscht."
+    }
   },
   "search": {
     "target": "Gesucht:",
