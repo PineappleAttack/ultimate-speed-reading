@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseProgressBar from '@/components/common/BaseProgressBar.vue';
 
@@ -10,7 +10,16 @@ const props = defineProps({
   paused: Boolean,
   autoPaused: Boolean,
 });
-defineEmits(['pause', 'resume', 'abort']);
+const emit = defineEmits(['pause', 'resume', 'abort']);
+
+// Aborting throws the run away, so it needs a second, explicit step. The run is paused meanwhile.
+const confirming = ref(false);
+const keepBtn = ref(null);
+watch(() => props.paused && confirming.value, async (c) => { if (c) { await nextTick(); keepBtn.value?.$el?.focus(); } });
+function askAbort() { if (!props.paused) emit('pause'); confirming.value = true; }
+function keepGoing() { confirming.value = false; emit('resume'); }
+function doAbort() { confirming.value = false; emit('abort'); }
+watch(() => props.paused, (p) => { if (!p && confirming.value) confirming.value = false; });
 
 const clock = computed(() => {
   const s = Math.floor(props.elapsedMs / 1000);
@@ -26,17 +35,25 @@ const clock = computed(() => {
       <BaseButton variant="ghost" @click="paused ? $emit('resume') : $emit('pause')">
         {{ paused ? $t('exercise.resume') : $t('exercise.pause') }}
       </BaseButton>
-      <BaseButton variant="ghost" @click="$emit('abort')">{{ $t('exercise.abort') }}</BaseButton>
+      <BaseButton variant="danger" @click="askAbort">{{ $t('exercise.abort') }}</BaseButton>
     </div>
     <BaseProgressBar :value="progress" :label="$t('exercise.progress')" />
     <div class="shell__stage">
       <slot />
-      <div v-if="paused" class="shell__pause" role="dialog" :aria-label="$t('exercise.paused')">
+      <div v-if="paused && confirming" class="shell__pause" role="alertdialog" :aria-label="$t('exercise.abortTitle')">
+        <h2>{{ $t('exercise.abortTitle') }}</h2>
+        <p>{{ $t('exercise.abortText') }}</p>
+        <div class="row">
+          <BaseButton ref="keepBtn" @click="keepGoing">{{ $t('exercise.abortKeep') }}</BaseButton>
+          <BaseButton variant="danger" @click="doAbort">{{ $t('exercise.abortConfirm') }}</BaseButton>
+        </div>
+      </div>
+      <div v-else-if="paused" class="shell__pause" role="dialog" :aria-label="$t('exercise.paused')">
         <h2>{{ $t('exercise.paused') }}</h2>
         <p v-if="autoPaused">{{ $t('exercise.autoPaused') }}</p>
         <div class="row">
           <BaseButton @click="$emit('resume')">{{ $t('exercise.resume') }}</BaseButton>
-          <BaseButton variant="secondary" @click="$emit('abort')">{{ $t('exercise.abort') }}</BaseButton>
+          <BaseButton variant="danger" @click="confirming = true">{{ $t('exercise.abort') }}</BaseButton>
         </div>
       </div>
     </div>

@@ -35,3 +35,9 @@ Found by reading the code against the app's own goals. Not checked on a device o
 11. **Header nav wraps on narrow screens.** Six links plus the streak wrap into several rows (`flex-wrap`), pushing content down on phones. A bottom tab bar or a menu would suit mobile better.
 
 The plan document itself is not in the repository, so gaps are judged against general usability, not line by line against the plan.
+
+## Status after the navigation update
+
+Fixed: 1 (dashboard merged into home, `/dashboard` redirects), 2 and 3 (abort asks first, red danger button, from the bar and the pause overlay), 5 (session has a "Zurück zum Plan" link and says that finished steps stay saved), 7 (results link to all exercises outside a session), 10 (settings message is translated), 11 (five-item nav; bottom tab bar on phones, settings gear and logo top right).
+
+Left open: 4, 6, 8, 9. The wireframe SVGs still show the old header and dashboard.

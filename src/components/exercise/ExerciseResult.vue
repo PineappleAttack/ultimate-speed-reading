@@ -41,9 +41,10 @@ defineEmits(['again']);
     <p v-if="!saved" class="muted">{{ $t('result.notSaved') }}</p>
     <slot />
     <p v-if="def.category === 'eye'" class="muted">{{ $t('result.eyeTip') }}</p>
-    <div class="row">
+    <div class="row" data-test="result-actions">
       <BaseButton @click="$emit('again')">{{ $t('result.again') }}</BaseButton>
       <BaseButton variant="secondary" @click="$router.push(nextTo || '/')">{{ nextLabel || $t('result.next') }}</BaseButton>
+      <BaseButton v-if="!nextLabel" variant="ghost" @click="$router.push('/catalog')">{{ $t('home.moreExercises') }}</BaseButton>
     </div>
   </BaseCard>
 </template>

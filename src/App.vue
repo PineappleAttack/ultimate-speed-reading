@@ -35,10 +35,12 @@ watch(() => route.fullPath, () => afterNavigation(), { flush: 'post' });
     <RouterView />
   </div>
   <AppFooter v-if="!bare" />
+  <div v-if="!bare" class="nav-spacer" aria-hidden="true"></div>
   <UpdatePrompt v-if="!bare" />
 </template>
 
 <style>
 .skip:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip: auto; background: var(--c-surface); padding: 8px 12px; z-index: 100; }
+@media (max-width: 40rem) { .nav-spacer { height: calc(60px + env(safe-area-inset-bottom)); } }
 #main:focus, #main h1:focus { outline: none; }
 </style>

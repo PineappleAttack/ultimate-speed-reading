@@ -14,7 +14,10 @@
     "privacy": "Datenschutz",
     "imprint": "Impressum",
     "skip": "Zum Inhalt springen",
-    "helper": "Lesehelfer"
+    "helper": "Lesehelfer",
+    "primary": "Hauptmenü",
+    "settingsShort": "Einstellungen öffnen",
+    "logoHome": "Ultimate Speed Reading, zur Startseite"
   },
   "category": {
     "reading": "Lesen",
@@ -31,7 +34,9 @@
     "baseline": "Transfer-WPM (erster Test)",
     "gain": "{n} % gegenüber dem ersten Test",
     "streak": "kein Trainingstag in Folge | {n} Trainingstag in Folge | {n} Trainingstage in Folge",
-    "streakHint": "Tage in Folge mit mindestens einer Übung"
+    "streakHint": "Tage in Folge mit mindestens einer Übung",
+    "toStatistics": "Gesamten Fortschritt ansehen",
+    "moreExercises": "Alle Übungen"
   },
   "storage": {
     "memoryBanner": "Dein Browser erlaubt keinen dauerhaften Speicher. Ergebnisse werden nicht gespeichert und gehen beim Schließen verloren."
@@ -79,6 +84,8 @@
     "begin": "Los geht’s",
     "skip": "Schritt überspringen",
     "stop": "Einheit beenden",
+    "stopHint": "Bereits abgeschlossene Übungen bleiben gespeichert. Die Einheit beginnst du später neu.",
+    "toPlan": "Zurück zum Plan",
     "next": "Nächster Schritt",
     "doneTitle": "Einheit geschafft",
     "doneText": "Du hast {steps} Übungen in etwa {min} Minuten gemacht.",
@@ -122,6 +129,10 @@
     "pause": "Pause",
     "resume": "Weiter",
     "abort": "Abbrechen",
+    "abortTitle": "Übung abbrechen?",
+    "abortText": "Das Ergebnis dieser Durchführung wird nicht gespeichert.",
+    "abortConfirm": "Ja, abbrechen",
+    "abortKeep": "Weiter üben",
     "paused": "Pausiert",
     "autoPaused": "Die Übung wurde pausiert, weil du den Tab verlassen hast.",
     "progress": "Fortschritt der Übung",
@@ -444,6 +455,7 @@
     "dataText": "Alle Daten bleiben in diesem Browser. Sichere sie regelmäßig als Datei, denn Browser können gespeicherte Daten löschen.",
     "export": "Daten exportieren",
     "import": "Daten importieren",
+    "invalidJson": "Die Datei ist kein gültiges JSON.",
     "importPreview": "Die Datei enthält {n} Ergebnisse.",
     "importConfirm": "Importieren",
     "wipe": "Alle Daten löschen",
