@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "build:single": "vite build --config vite.single.config.js",
+    "build:single": "vite build --config vite.single.config.js && node scripts/finish-single.mjs",
     "e2e": "playwright test --trace off",
     "ci": "npm run lint && npm run validate-content && npm test && npm run build"
   },
