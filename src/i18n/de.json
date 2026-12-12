@@ -506,7 +506,7 @@
     "rights": "Weil die App selbst keine personenbezogenen Daten erhebt, kannst du alles selbst einsehen und löschen. Für Server-Logs wende dich an den Betreiber (siehe Impressum).",
     "todo": "Hinweis für den Betreiber: Name, Anschrift und Hosting-Anbieter müssen vor der Veröffentlichung ergänzt werden.",
     "helperTitle": "Eigene Texte im Lesehelfer",
-    "helper": "Texte, die du einfügst oder als .txt-Datei lädst, werden nur lokal in der Datenbank deines Browsers (IndexedDB) gespeichert, zusammen mit deiner Leseposition und kurzen Lesesitzungen (Wörter und Zeit). Sie werden nicht hochgeladen und kommen nicht in die Statistik. In der JSON-Sicherung sind sie nur enthalten, wenn du das ausdrücklich wählst. Du kannst jeden Text einzeln oder alle auf einmal löschen."
+    "helper": "Texte, die du einfügst oder als .txt- oder .epub-Datei lädst, werden nur lokal in der Datenbank deines Browsers (IndexedDB) gespeichert, zusammen mit deiner Leseposition und kurzen Lesesitzungen (Wörter und Zeit). E-Books werden direkt im Browser entpackt und gelesen. Nichts wird hochgeladen, und die Texte kommen nicht in die Statistik. In der JSON-Sicherung sind sie nur enthalten, wenn du das ausdrücklich wählst. Du kannst jeden Text einzeln oder alle auf einmal löschen."
   },
   "imprint": {
     "title": "Impressum",
@@ -557,7 +557,7 @@
   },
   "helper": {
     "title": "Lesehelfer",
-    "intro": "Füge einen eigenen Text ein oder lade eine .txt-Datei und lies ihn mit Lesehilfen: einzelne Wörter, Wortgruppen, Zeilenführer, Markierung oder schmale Spalte. Tempo und Modus kannst du jederzeit ändern.",
+    "intro": "Füge einen eigenen Text ein oder lade eine .txt- oder .epub-Datei und lies ihn mit Lesehilfen: einzelne Wörter, Wortgruppen, Zeilenführer, Markierung oder schmale Spalte. Tempo und Modus kannst du jederzeit ändern.",
     "privacy": "Deine Texte bleiben in diesem Browser. Nichts wird hochgeladen.",
     "privacyLink": "Mehr im Datenschutz",
     "memoryOnly": "Der Browser blockiert die dauerhafte Speicherung. Deine Texte gehen verloren, wenn du den Tab schließt.",
@@ -567,8 +567,8 @@
     "titlePlaceholder": "Wird sonst aus dem Anfang des Textes gebildet",
     "pasteField": "Text einfügen",
     "pastePlaceholder": "Text hier einfügen …",
-    "chooseFile": "Datei wählen (.txt)",
-    "dropHint": "oder eine .txt-Datei hierher ziehen",
+    "chooseFile": "Datei wählen (.txt, .epub)",
+    "dropHint": "oder eine .txt- oder .epub-Datei hierher ziehen",
     "words": "Wörter",
     "encoding": "Zeichenkodierung",
     "encodingHint": "Falsche Zeichen, zum Beispiel bei Umlauten? Wähle eine andere Kodierung. Meist hilft windows-1252.",
@@ -591,9 +591,13 @@
       "tooShort": "Der Text ist zu kurz. Er braucht mindestens {n} Wörter.",
       "tooLong": "Der Text ist zu lang. Erlaubt sind höchstens {n} Zeichen.",
       "fileTooBig": "Die Datei ist zu groß. Erlaubt sind höchstens {n} MB.",
-      "type": "Das ist keine Textdatei. Es werden nur .txt-Dateien unterstützt.",
+      "type": "Das ist keine unterstützte Datei. Es werden nur .txt- und .epub-Dateien unterstützt.",
       "quota": "Der Speicher des Browsers ist voll. Lösche andere Texte und versuche es erneut.",
-      "generic": "Der Text konnte nicht gespeichert werden."
+      "generic": "Der Text konnte nicht gespeichert werden.",
+      "notEpub": "Die Datei ist kein gültiges EPUB.",
+      "drm": "Dieses E-Book ist kopiergeschützt (DRM) und kann nicht gelesen werden.",
+      "epubEmpty": "In diesem E-Book wurde kein lesbarer Text gefunden.",
+      "unzippedTooBig": "Das E-Book ist entpackt zu groß. Erlaubt sind höchstens {n} MB."
     },
     "stage": "Leseanzeige",
     "stageLabel": "Wortanzeige. Für Screenreader ist der Modus Normal gedacht.",
@@ -644,7 +648,11 @@
       "includeTexts": "Eigene Texte in die Sicherung aufnehmen (kann groß werden)",
       "deleteTexts": "Alle eigenen Texte löschen",
       "textsDeleted": "Alle eigenen Texte wurden gelöscht."
-    }
+    },
+    "chapter": "Kapitel",
+    "chapters": "Kapitel",
+    "reading": "Buch wird gelesen … {n} %",
+    "epubInfo": "E-Book mit {n} Kapiteln. Bilder und Fußnoten werden nicht übernommen."
   },
   "search": {
     "target": "Gesucht:",

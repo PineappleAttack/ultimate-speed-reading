@@ -16,7 +16,7 @@ Phases 0 to 11 of the plan are in: all 6 reading, 14 eye and 14 memory exercises
 
 Content: 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), one word list set.
 
-**Lesehelfer (release 1):** paste a text or load a `.txt` file and read it with aids: plain, one word at a time, word chunks, pacer bar, word highlight and column mode. The mode can be switched while reading and is remembered, as are speed and chunk size per mode. Texts and reading position stay in the browser (IndexedDB); they are left out of the JSON backup unless you opt in. Reading time does not count toward the daily goal or any score. `.epub` follows in release 2. Plan: [docs/plan-lesehelfer.md](docs/plan-lesehelfer.md).
+**Lesehelfer (release 1):** paste a text or load a `.txt` or `.epub` file and read it with aids: plain, one word at a time, word chunks, pacer bar, word highlight and column mode. The mode can be switched while reading and is remembered, as are speed and chunk size per mode. Texts and reading position stay in the browser (IndexedDB); they are left out of the JSON backup unless you opt in. Reading time does not count toward the daily goal or any score. E-books are unpacked in the browser (DRM-protected files are refused), with a chapter menu. Plan: [docs/plan-lesehelfer.md](docs/plan-lesehelfer.md).
 
 Still to do: operator details in the legal pages, real-device checks, and recalibration after user tests (phase 3b).
 

@@ -195,6 +195,27 @@ describe('HelperReader', () => {
     w.unmount();
   });
 
+  it('offers a chapter menu for books and jumps to the chapter', async () => {
+    settings.helperMode = 'plain';
+    const book = { id: 'b', title: 'Buch', lang: 'de', chapters: [{ title: 'Eins', text: text(3) }, { title: 'Zwei', text: text(3) }, { title: 'Drei', text: text(3) }] };
+    const w = mountReader({ doc: book });
+    const sel = w.find('.helper__head select');
+    expect(sel.findAll('option').map((o) => o.text())).toEqual(['Eins', 'Zwei', 'Drei']);
+    await sel.setValue('2');
+    expect(lastEmit(w, 'position').index).toBe(48);
+    await nextTick();
+    expect(sel.element.value).toBe('2');
+    expect(w.find('[data-i="48"]').exists()).toBe(true);
+    expect(w.find('[data-i="0"]').exists()).toBe(false); // chapters are separate pages
+    w.unmount();
+  });
+
+  it('shows no chapter menu for a single text', () => {
+    const w = mountReader();
+    expect(w.find('.helper__head select').exists()).toBe(false);
+    w.unmount();
+  });
+
   it('leaves with the Escape key and stops playing', async () => {
     const w = mountReader();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
