@@ -231,3 +231,14 @@ describe('export and import of texts', () => {
     expect(validateImport(buildExport(base)).preview.texts).toBe(0);
   });
 });
+
+describe('import hardening', () => {
+  const base = { schemaVersion: 1, results: [] };
+  it('rejects bad seen maps and oversized lists', () => {
+    expect(validateImport({ ...base, seen: { a: 'x' } }).ok).toBe(false);
+    expect(validateImport({ ...base, seen: [1] }).ok).toBe(false);
+    expect(validateImport({ ...base, seen: { a: 5 } }).ok).toBe(true);
+    const texts = Array.from({ length: 501 }, (_, i) => ({ id: `t${i}`, title: 'x', chapters: [{ text: 'a' }] }));
+    expect(validateImport({ ...base, texts }).ok).toBe(false);
+  });
+});
