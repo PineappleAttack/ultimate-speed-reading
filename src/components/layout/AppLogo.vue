@@ -1,25 +1,24 @@
 <script setup>
-// The mark: a page of text lines with the optimal recognition point (the sunny dot) and the two
-// fixation ticks above and below it. Colours come from theme tokens, so it follows light, dark,
-// sepia and high contrast. public/icon.svg is the fixed-colour copy for favicon and PWA.
+// The mark: lines of text with one highlighted chunk being read ahead and an arrow for direction
+// (reading + speed). Tile and lines come from the --c-brand theme tokens, so it follows light, dark,
+// sepia and high contrast; the chunk stays sunny yellow with navy ink in every theme.
+// public/icon.svg is the fixed-colour copy for favicon and PWA; scripts/build-logo.mjs generates it.
+// Alternative concepts live in docs/logo/.
 defineProps({ size: { type: Number, default: 36 } });
 </script>
 
 <template>
   <svg class="logo" :width="size" :height="size" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
     <rect class="logo__tile" x="2" y="2" width="60" height="60" rx="15" />
-    <path class="logo__line" d="M12 20h14M38 20h14M12 44h10M42 44h10" />
-    <path class="logo__tick" d="M32 8v11M32 45v11" />
-    <path class="logo__line logo__line--soft" d="M12 32h13M39 32h13" />
-    <circle class="logo__dot" cx="32" cy="32" r="7" />
+    <path class="logo__line" d="M12 18h28M12 46h20" />
+    <rect class="logo__chunk" x="9" y="25" width="36" height="14" rx="7" />
+    <path class="logo__arrow" d="M49 26l7 6-7 6" />
   </svg>
 </template>
 
 <style scoped lang="scss">
-// Bright accent tile, text lines in the tile's ink colour, a sunny dot at the recognition point.
 .logo { display: block; flex: none; }
-.logo__tile { fill: var(--c-accent); stroke: var(--c-ink); stroke-width: 2; }
-.logo__line, .logo__tick { fill: none; stroke: var(--c-accent-ink); stroke-width: 4; stroke-linecap: round; }
-.logo__line--soft { opacity: 0.8; }
-.logo__dot { fill: #ffd43b; stroke: var(--c-ink); stroke-width: 2.5; }
+.logo__tile { fill: var(--c-brand); stroke: var(--c-ink); stroke-width: 2; }
+.logo__line, .logo__arrow { fill: none; stroke: var(--c-brand-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.logo__chunk { fill: #ffd43b; stroke: #1d2433; stroke-width: 2.5; }
 </style>
