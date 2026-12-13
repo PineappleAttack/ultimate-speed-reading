@@ -24,7 +24,7 @@ Run a single test: `npx vitest run tests/unit/core.test.js` (add `-t "name"` to 
 
 ## Layout
 
-- `src/core`: pure logic and composables (scheduler, text/LIX, WPM, scoring, staircase, storage). `src/core/helper` holds Lesehelfer import and reader model.
+- `src/core`: pure logic and composables (scheduler, text/LIX, WPM, scoring, staircase, weekly plan, achievements, progress stats, storage, backup encryption). `src/core/helper` holds Lesehelfer import (PDF parsing runs in a Web Worker), the saved text library and reader model.
 - `src/engines`: pure logic shared by several exercises.
 - `src/exercises/registry.js`: one definition per exercise (id, category, levels, scoring). Views live in `src/exercises/{reading,eye,memory}`.
 - `src/stores`, `src/views`, `src/components`, `src/router`, `src/i18n`, `src/data/plans.js`.
@@ -38,8 +38,11 @@ Run a single test: `npx vitest run tests/unit/core.test.js` (add `-t "name"` to 
 - Put logic in `src/core` or `src/engines` as pure, tested functions and keep Vue components thin. New code there must keep the coverage gate green.
 - Every user-visible string goes into both `src/i18n/de.json` and `src/i18n/en.json`; `tests/unit/i18n.test.js` checks they match. Never hard-code UI text.
 - Accessibility is tested (`tests/unit/a11y.test.js`): keep labels, focus handling, reduced-motion and the contrast theme working.
+- Imported backups are untrusted input: extend the validation in `src/core/storage.js` (and `backupCrypto.js`) with tests when the format changes. Settings are not exported.
+- Service worker: pdf.js and OpenDyslexic are excluded from the precache and cached at runtime (`vite.config.js`). Keep new large optional assets out of the precache the same way.
+- `npm run build:single` makes a single-file build (`vite.single.config.js`, stubs in `src/single`); keep it working when adding workers or PWA code.
 - Privacy is a feature: do not add network calls, analytics, cookies or third-party requests. The CSP uses `connect-src 'self'`. User-imported texts must stay out of scores and, by default, out of the JSON backup.
-- Adding an exercise: add its definition to `registry.js`, a view in the matching folder, i18n keys in both languages, and tests.
+- The registry currently holds 42 exercises (9 reading, 19 eye, 14 memory); update the counts in `README.md` when it changes. Adding an exercise: add its definition to `registry.js`, a view in the matching folder, i18n keys in both languages, and tests.
 - Adding content: files are named `<id>.json`, listed in the language's `index.json`, and must pass `npm run validate-content` (word counts, question counts, LIX bands). Texts must be self-written or public domain, with `source` set.
 - The eye comfort breaks (E15 to E19) make no claim to improve eyesight; keep wording that way.
 
