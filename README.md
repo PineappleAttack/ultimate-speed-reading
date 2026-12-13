@@ -7,10 +7,12 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 ## Features
 
 - **42 exercises** in three categories (see the table below), each with adaptive levels, instructions and a result screen.
-- **Baseline test and training plans:** onboarding with a reading baseline (Transfer WPM), personalised plans, a resumable session player and a weekly test.
-- **Dashboard and statistics:** goal ring, streak, gain since baseline, recommendation, charts.
-- **Lesehelfer (reading helper):** read your own text with aids. Paste text or load a `.txt`, `.pdf`, `.epub` or saved web page (`.html`) file, then read it plain, one word at a time, in chunks, with a pacer bar, word highlight or column mode. The mode can be switched while reading and is remembered, as are speed and chunk size per mode. Texts and reading position stay in the browser (IndexedDB) and are left out of the JSON backup unless you opt in. Reading time does not count toward the daily goal or any score. E-books are unpacked in the browser (DRM-protected files are refused) with a chapter menu. PDFs are text only (no scans/OCR, max 2000 pages) and are read in a background worker, with progress and a cancel button. The app never fetches URLs (CSP `connect-src 'self'`). Plan: [docs/plan-lesehelfer.md](docs/plan-lesehelfer.md).
-- **Settings and data:** German and English UI, themes (including high contrast), opt-in reminder, JSON export/import with backup reminder, installable PWA that works offline.
+- **Baseline test and training plans:** onboarding with a reading baseline (Transfer WPM, Escape or Skip leaves the intro), personalised plans, a resumable session player and a weekly test.
+- **Adaptive weekly plan:** the next seven days build on the chosen plan and shift towards your weakest or most neglected area, with the reason shown for each choice. Eye work stays under the daily limit and rest days are built in.
+- **Exercise catalog:** search, filter and pin favourite exercises (stars) to the top of their category.
+- **Dashboard, statistics and achievements:** goal ring, streak, gain since baseline, recommendation, and charts for activity, score history, Transfer WPM, comprehension and category balance. Achievements are derived from stored results, so a restored backup brings them back.
+- **Lesehelfer (reading helper):** read your own text with aids. Paste text or load a `.txt`, `.pdf`, `.epub` or saved web page (`.html`) file, then read it plain, one word at a time, in chunks, with a pacer bar, word highlight or column mode. The mode can be switched while reading and is remembered, as are speed and chunk size per mode. Imported texts go into a saved text library (with reading position) in the browser (IndexedDB) and are left out of the JSON backup unless you opt in. Reading time does not count toward the daily goal or any score. E-books are unpacked in the browser (DRM-protected files are refused) with a chapter menu. PDFs are text only (no scans/OCR, max 2000 pages) and are read in a Web Worker, with progress and a cancel button. The app never fetches URLs (CSP `connect-src 'self'`). Plan: [docs/plan-lesehelfer.md](docs/plan-lesehelfer.md).
+- **Settings and data:** German and English UI; themes (auto, light, dark, sepia, high contrast); reader fonts including the dyslexia-friendly OpenDyslexic; opt-in daily reminder (in-app, optionally a browser notification); optional sound and vibration cues in the eye comfort breaks; JSON backup export/import with backup reminder, optionally encrypted with a passphrase (AES-256-GCM, PBKDF2; a lost passphrase cannot be recovered). Settings are not part of the backup. Imports are size- and shape-checked. Installable PWA that works offline.
 
 | Category | Exercises |
 | --- | --- |
@@ -30,7 +32,7 @@ npm run dev            # dev server
 npm run lint
 npm run validate-content
 npm test               # unit and component tests
-npm run coverage       # core coverage gate (90%)
+npm run coverage       # coverage gate on src/core and src/engines (90% lines/functions/statements, 80% branches)
 npm run build
 npm run build:single   # single-file build into dist-single/
 npm run ci             # lint, validate-content, tests, build
@@ -40,19 +42,30 @@ End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first
 
 ## Layout
 
-- `src/core`: scheduler, text/LIX, WPM, scoring, staircase, storage (IndexedDB), composables
-- `src/core/helper`: Lesehelfer text import (txt, pdf, epub, html) and reader model (pure, tested)
+- `src/core`: scheduler, text/LIX, WPM, scoring, staircase, weekly plan, achievements, progress stats, storage (IndexedDB), backup encryption, composables
+- `src/core/helper`: Lesehelfer text import (txt, pdf in a worker, epub, html), saved text library and reader model (pure, tested)
 - `src/engines`: pure logic shared by exercises (RSVP schedule, grid, span, recall, ...)
 - `src/exercises`: `registry.js` (one definition per exercise) plus one Vue view per exercise in `reading/`, `eye/`, `memory/`
 - `src/stores`: Pinia stores (settings, progress, session, helper)
-- `src/views`, `src/components`, `src/router`: pages (hash routing) and UI
+- `src/views`, `src/components` (charts, common, exercise, helper, layout), `src/router`: pages (hash routing) and UI
 - `src/i18n`: `de.json` and `en.json`
 - `src/data/plans.js`: training plans
 - `public/content/{de,en}`: texts, word lists and sentences, checked by `scripts/validate-content.mjs`
 - `tests/unit`, `tests/component` (Vitest), `tests/e2e` (Playwright)
+- `src/single`: stubs for the single-file build
 - `docs`: Lesehelfer plan, wireframes, logo, screenshots
 
 See [AGENTS.md](AGENTS.md) for contributor and coding-agent guidance (`CLAUDE.md` imports it).
+
+## Privacy and security
+
+- No backend, analytics, cookies or third-party requests. The Content-Security-Policy in `index.html` sets `connect-src 'self'`, `object-src 'none'` and `form-action 'none'`; fonts are bundled.
+- Your own texts stay out of scores and, by default, out of the backup.
+- Backups and imports are validated (version, types, size limits) before anything is stored.
+
+## Offline and caching
+
+The service worker (vite-plugin-pwa) precaches the app shell and content. pdf.js (about 1.7 MB) and the OpenDyslexic font (about 115 kB) are left out of the precache and cached on first use, so installing stays small and PDF import and the font still work offline afterwards.
 
 ## Deploying to GitHub Pages
 
