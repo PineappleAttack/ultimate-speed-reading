@@ -3,7 +3,9 @@ import { defineAsyncComponent, computed, ref } from 'vue';
 import BaseCard from '@/components/common/BaseCard.vue';
 import { useProgressStore } from '@/stores/progress.js';
 import { exercises } from '@/exercises/registry.js';
-import { series } from '@/core/progressStats.js';
+import { series, comprehensionSeries, activityByDay, longestStreak } from '@/core/progressStats.js';
+import ComprehensionChart from '@/components/charts/ComprehensionChart.vue';
+import ActivityChart from '@/components/charts/ActivityChart.vue';
 
 const TransferWpmChart = defineAsyncComponent(() => import('@/components/charts/TransferWpmChart.vue'));
 const ScoreHistoryChart = defineAsyncComponent(() => import('@/components/charts/ScoreHistoryChart.vue'));
@@ -20,6 +22,9 @@ const trainingWpm = computed(() => exercises
   .filter((e) => e.category === 'reading' && e.id !== 'reading-normal')
   .flatMap((e) => series(progress.results, e.id, (r) => (r.raw.comprehension >= 0.7 ? r.raw.trainingWpm : NaN)))
   .sort((a, b) => a.t - b.t));
+const comprehension = computed(() => comprehensionSeries(progress.results, exercises));
+const activity = computed(() => activityByDay(progress.results));
+const bestStreak = computed(() => longestStreak(progress.results));
 const history = computed(() => series(progress.results, selected.value, (r) => r.progressScore));
 const hasAny = computed(() => progress.results.length > 0);
 const recent = computed(() => [...progress.results].reverse().slice(0, 8));
@@ -38,6 +43,22 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
         <p class="muted">{{ $t('dashboard.transferNote') }}</p>
       </template>
     </BaseCard>
+    <div class="grid-auto">
+      <BaseCard>
+        <h2>{{ $t('stats.comprehensionTitle') }}</h2>
+        <p v-if="comprehension.length === 0" class="muted">{{ $t('stats.empty') }}</p>
+        <ComprehensionChart v-else :points="comprehension" :label="$t('stats.comprehensionTitle')" />
+      </BaseCard>
+      <BaseCard>
+        <h2>{{ $t('stats.activityTitle') }}</h2>
+        <dl class="streaks">
+          <div><dt>{{ $t('stats.streakCurrent') }}</dt><dd class="num">{{ $t('stats.streakDays', { n: progress.streak }, progress.streak) }}</dd></div>
+          <div><dt>{{ $t('stats.streakLongest') }}</dt><dd class="num">{{ $t('stats.streakDays', { n: bestStreak }, bestStreak) }}</dd></div>
+        </dl>
+        <p v-if="!hasAny" class="muted">{{ $t('stats.empty') }}</p>
+        <ActivityChart v-else :days="activity" :label="$t('stats.activityTitle')" />
+      </BaseCard>
+    </div>
     <div class="grid-auto">
       <BaseCard>
         <h2>{{ $t('stats.trainingWpm') }}</h2>
@@ -87,6 +108,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
 </template>
 
 <style scoped lang="scss">
+.streaks { display: flex; gap: var(--space-5); margin: 0 0 var(--space-3); dt { color: var(--c-ink-soft); font-size: var(--fs-sm); } dd { margin: 0; font-weight: 700; font-size: 1.2rem; } }
 .big { font: 700 2.4rem var(--font-ui); }
 .field { display: grid; gap: var(--space-2); font-weight: 700; select { font: inherit; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } }
 .tbl { width: 100%; border-collapse: collapse; th, td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--c-line); } th[scope='row'] { font-weight: 400; } }

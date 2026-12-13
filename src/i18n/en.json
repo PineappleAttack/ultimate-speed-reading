@@ -127,7 +127,22 @@
     "radar": "Strengths by category",
     "radarNote": "Average of the latest runs of each exercise, 0 to 100.",
     "history": "History of an exercise",
-    "empty": "No data yet. Do an exercise and your history will appear here."
+    "empty": "No data yet. Do an exercise and your history will appear here.",
+    "comprehension": "Comprehension",
+    "date": "Date",
+    "showTable": "Show values as table",
+    "comprehensionTitle": "Comprehension over time",
+    "comprehensionLegend": "Dashed line: {n} % pass mark. Repeated texts and assisted runs are not counted.",
+    "comprehensionSummary": "{n} runs, from {first} % to {last} %, lowest {min} %, highest {max} %.",
+    "activityTitle": "Training days (last 12 weeks)",
+    "activitySummary": "Trained on {active} of the last {total} days.",
+    "dayNone": "{date}: no training",
+    "dayActive": "{date}: {min} min, {runs} run | {date}: {min} min, {runs} runs",
+    "less": "Less",
+    "more": "More",
+    "streakCurrent": "Current streak",
+    "streakLongest": "Longest streak",
+    "streakDays": "{n} day | {n} days"
   },
   "dashboard": {
     "dueBadge": "Due",
