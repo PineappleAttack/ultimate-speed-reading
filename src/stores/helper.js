@@ -5,7 +5,7 @@ import { buildDocument, ImportError } from '@/core/helper/importText.js';
 import { MAX_LIBRARY_TEXTS, libraryEntries, sortLibrary } from '@/core/helper/library.js';
 
 /** Above this many characters in all texts together, the library shows a storage warning. */
-export const STORAGE_WARN_CHARS = 50_000_000;
+const STORAGE_WARN_CHARS = 50_000_000;
 
 /** Library of the user's own texts (Lesehelfer). Everything stays in this browser. */
 export const useHelperStore = defineStore('helper', () => {

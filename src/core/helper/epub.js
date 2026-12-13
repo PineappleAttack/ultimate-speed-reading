@@ -10,8 +10,8 @@ import { paragraphsOf } from '@/core/helper/htmlText.js';
 
 export const MAX_UNZIPPED_BYTES = 100 * 1024 * 1024;
 /** One entry may not inflate beyond this, and a zip may not hold more entries than this. */
-export const MAX_ENTRY_BYTES = 20 * 1024 * 1024;
-export const MAX_ENTRIES = 5000;
+const MAX_ENTRY_BYTES = 20 * 1024 * 1024;
+const MAX_ENTRIES = 5000;
 
 /** Encryption that only scrambles fonts is harmless. Anything else means DRM. */
 const FONT_OBFUSCATION = new Set([

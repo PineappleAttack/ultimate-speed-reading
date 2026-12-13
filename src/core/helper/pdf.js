@@ -11,7 +11,7 @@
  */
 import { ImportError, MAX_CHARS } from '@/core/helper/importText.js';
 
-export const MAX_PAGES = 2000;
+const MAX_PAGES = 2000;
 /** Lines further apart than this many line heights start a new paragraph. */
 const PARAGRAPH_GAP = 1.6;
 

@@ -27,7 +27,7 @@ import { readingVerdict, readingWpmForLevel } from '@/core/staircase.js';
  */
 
 /** Above this, a normal-reading run is a skim, not a measurement. */
-export const MAX_PLAUSIBLE_WPM = 1500;
+const MAX_PLAUSIBLE_WPM = 1500;
 
 const readingPassed = (raw) => readingVerdict(raw.recent ?? [], raw.comprehension).passed;
 const readingRaw = (raw) => (raw.comprehension >= COMPREHENSION_PASS ? raw.trainingWpm : 0);

@@ -21,7 +21,7 @@ export function buildFlashTrials(seed, { trials, distances }) {
 }
 
 /** Four letters, one correct (chance level is 25%). */
-export function flashChoices(r, correct) {
+function flashChoices(r, correct) {
   const others = r.shuffle(LETTERS.filter((l) => l !== correct)).slice(0, 3);
   return r.shuffle([correct, ...others]);
 }

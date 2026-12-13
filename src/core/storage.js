@@ -4,7 +4,7 @@ import { MAX_CHARS } from './helper/importText.js';
 
 export const SETTINGS_KEY = 'speedr.settings.v1';
 export const SESSION_KEY = 'speedr.session.v1';
-export const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 1;
 export const MAX_IMPORT_RESULTS = 200_000;
 export const MAX_IMPORT_TEXTS = 500;
 

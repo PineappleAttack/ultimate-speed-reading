@@ -1,8 +1,8 @@
 import { MS_PER_MINUTE } from './time.js';
 
-export const LIX_REF = 40;
+const LIX_REF = 40;
 /** Characters (with spaces) that count as one word in standard WPM. */
-export const CHARS_PER_STANDARD_WORD = 6;
+const CHARS_PER_STANDARD_WORD = 6;
 
 /** @param {number} words @param {number} ms */
 export function rawWpm(words, ms) {
