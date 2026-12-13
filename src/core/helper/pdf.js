@@ -2,10 +2,12 @@
  * Read a .pdf completely in the browser. Nothing is uploaded and no PDF content is put into
  * the page: only plain text is taken out. Loaded lazily, so pdf.js is not part of the main bundle.
  *
- * pdf.js runs without its own Web Worker here: the page's Content-Security-Policy allows no
- * blob: workers, and a worker file would not work in the single-file build. Text extraction is
- * quick, and the loop below yields to the page between pages so it stays usable. Scripts inside
- * a PDF are never run (scripting is not enabled) and eval is off.
+ * The page normally calls this inside a background Web Worker (`pdfWorker.js`, started by
+ * `pdfClient.js`), so large PDFs do not freeze the page. pdf.js itself does not start a second,
+ * nested worker: its worker code is imported into the thread that runs `parsePdf` (no blob:
+ * workers are needed, the CSP stays strict). Without a Worker (single-file build) this runs on
+ * the main thread and yields to the page between pages. Scripts inside a PDF are never run
+ * (scripting is not enabled) and eval is off.
  */
 import { ImportError, MAX_CHARS } from '@/core/helper/importText.js';
 
@@ -97,7 +99,7 @@ export async function parsePdf(buffer, opts = {}) {
   }
 }
 
-/** Load pdf.js and run its worker code in this thread (see the note at the top). */
+/** Load pdf.js and run its worker code in the current thread (see the note at the top). */
 async function loadPdfjs() {
   const [lib, worker] = await Promise.all([import('pdfjs-dist/legacy/build/pdf.mjs'), import('pdfjs-dist/legacy/build/pdf.worker.mjs')]);
   globalThis.pdfjsWorker = worker;

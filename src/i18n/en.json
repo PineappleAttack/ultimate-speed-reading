@@ -813,6 +813,7 @@
       "pdfPassword": "This PDF is password-protected and cannot be read.",
       "pdfEmpty": "No text was found in this PDF. It may be a scan (pictures of text), which this app cannot read.",
       "pdfTooManyPages": "This PDF has too many pages. At most {n} pages are allowed.",
+      "pdfWorker": "The PDF could not be processed. It may be too large for this device’s memory.",
       "htmlEmpty": "No readable text was found on this page."
     },
     "stage": "Reading display",
@@ -868,6 +869,8 @@
     "chapter": "Chapter",
     "chapters": "Chapters",
     "reading": "Reading book … {n} %",
+    "readingPdf": "Reading PDF … {n} %",
+    "cancelReading": "Cancel",
     "epubInfo": "E-book with {n} chapters. Images and footnotes are not included.",
     "pdfInfo": "PDF with {n} pages. Only the text is taken, no images. Line breaks and columns may be imperfect.",
     "htmlInfo": "Saved web page. Only the main text is taken, no images, menus or links.",

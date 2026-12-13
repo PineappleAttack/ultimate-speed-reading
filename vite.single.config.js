@@ -24,6 +24,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: 'virtual:pwa-register/vue', replacement: fileURLToPath(new URL('./src/single/pwa-register-stub.js', import.meta.url)) },
+      { find: '@/core/helper/pdfWorkerFactory.js', replacement: fileURLToPath(new URL('./src/single/pdf-worker-stub.js', import.meta.url)) },
       { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
     ],
   },

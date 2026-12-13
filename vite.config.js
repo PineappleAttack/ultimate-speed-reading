@@ -55,6 +55,8 @@ export default defineConfig({
       },
     }),
   ],
+  // The PDF worker (pdf.js inside) keeps the pdf-*.js name, so it is cached on first use like the other pdf.js files.
+  worker: { format: 'es', rollupOptions: { output: { entryFileNames: 'assets/pdf-job-[hash].js', chunkFileNames: 'assets/pdf-[name]-[hash].js' } } },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -65,7 +67,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/core/**', 'src/engines/**/*.js'],
-      exclude: ['src/core/useWakeLock.js', 'src/core/useReducedMotion.js', 'src/core/useKeyboard.js'],
+      exclude: ['src/core/useWakeLock.js', 'src/core/useReducedMotion.js', 'src/core/useKeyboard.js', 'src/core/helper/pdfWorkerFactory.js'],
       thresholds: { lines: 90, functions: 90, statements: 90, branches: 80 },
     },
   },

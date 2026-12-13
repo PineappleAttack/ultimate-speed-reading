@@ -813,6 +813,7 @@
       "pdfPassword": "Dieses PDF ist passwortgeschützt und kann nicht gelesen werden.",
       "pdfEmpty": "In diesem PDF wurde kein Text gefunden. Vielleicht ist es ein Scan (Bilder von Text), den die App nicht lesen kann.",
       "pdfTooManyPages": "Dieses PDF hat zu viele Seiten. Erlaubt sind höchstens {n} Seiten.",
+      "pdfWorker": "Das PDF konnte nicht verarbeitet werden. Möglicherweise ist es zu groß für den Arbeitsspeicher dieses Geräts.",
       "htmlEmpty": "Auf dieser Seite wurde kein lesbarer Text gefunden."
     },
     "stage": "Leseanzeige",
@@ -868,6 +869,8 @@
     "chapter": "Kapitel",
     "chapters": "Kapitel",
     "reading": "Buch wird gelesen … {n} %",
+    "readingPdf": "PDF wird gelesen … {n} %",
+    "cancelReading": "Abbrechen",
     "epubInfo": "E-Book mit {n} Kapiteln. Bilder und Fußnoten werden nicht übernommen.",
     "pdfInfo": "PDF mit {n} Seiten. Nur der Text wird übernommen, keine Bilder. Zeilenumbrüche und Spalten sind evtl. nicht perfekt.",
     "htmlInfo": "Gespeicherte Webseite. Nur der Haupttext wird übernommen, keine Bilder, Menüs oder Links.",
