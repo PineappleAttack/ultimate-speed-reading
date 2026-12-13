@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { reactive, watch, toRefs } from 'vue';
 import { setMasterVolume } from '@/core/useAudio.js';
-import { THEME_PAPER, resolveTheme, readerFontStack, clampSpacing } from '@/core/theme.js';
+import { THEMES, READER_FONTS, THEME_PAPER, resolveTheme, readerFontStack, clampSpacing } from '@/core/theme.js';
 import { loadJson, saveJson, SETTINGS_KEY } from '@/core/storage.js';
 
 export const DEFAULT_SETTINGS = {
@@ -54,8 +54,18 @@ export function detectLanguage(nav = typeof navigator === 'undefined' ? null : n
  * Keep only stored values that have the same type as the default (null defaults accept anything).
  * Protects against a hand-edited or damaged localStorage value, e.g. a string for `fontSize`.
  */
+const ENUMS = {
+  theme: THEMES,
+  readerFont: READER_FONTS,
+  motion: ['auto', 'reduce'],
+  eyeSpeed: ['slow', 'normal', 'fast'],
+  language: ['de', 'en'],
+  helperMode: ['plain', 'rsvp', 'chunks', 'pacer', 'highlight', 'column'],
+};
+
 export function sanitizeSettings(stored, defaults = DEFAULT_SETTINGS) {
   const out = { ...stored };
+  for (const [k, allowed] of Object.entries(ENUMS)) if (k in defaults && !allowed.includes(out[k])) out[k] = defaults[k];
   for (const [k, d] of Object.entries(defaults)) {
     const v = out[k];
     const same = d === null || (Array.isArray(d) ? Array.isArray(v) && v.every((x) => typeof x === 'string') : typeof v === typeof d && (typeof d !== 'number' || Number.isFinite(v)) && (typeof d !== 'object' || (v !== null && !Array.isArray(v))));

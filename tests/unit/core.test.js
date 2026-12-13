@@ -268,6 +268,20 @@ describe('storage', () => {
     expect(loadJson('k', { a: 1, b: 3 })).toEqual({ a: 2, b: 3 });
     expect(loadJson('missing', { z: 1 })).toEqual({ z: 1 });
   });
+  it('does not trust the shape of stored json', () => {
+    localStorage.setItem('shape', '"abc"');
+    expect(loadJson('shape', { a: 1 })).toEqual({ a: 1 });
+    localStorage.setItem('shape', '[1,2]');
+    expect(loadJson('shape', { a: 1 })).toEqual({ a: 1 });
+    expect(loadJson('shape', null)).toEqual([1, 2]);
+    localStorage.setItem('shape', '5');
+    expect(loadJson('shape', null)).toBeNull();
+    localStorage.setItem('shape', '{"__proto__":{"x":1},"a":2}');
+    const out = loadJson('shape', { a: 1 });
+    expect(out.a).toBe(2);
+    expect(({}).x).toBeUndefined();
+    expect(Object.keys(out)).toEqual(['a']);
+  });
   it('validates imports', () => {
     const good = buildExport({ results: [{ id: 'x', exerciseId: 'reading-normal', timestamp: 10 }], seen: {}, appVersion: '1' });
     expect(validateImport(good)).toMatchObject({ ok: true, preview: { results: 1, from: 10, to: 10 } });
@@ -299,5 +313,12 @@ describe('sanitizeSettings', () => {
     expect(out.volume).toBe(0.6);
     expect(out.theme).toBe('dark');
     expect(out.planId).toBe('p1');
+  });
+});
+
+describe('sanitizeLevels', () => {
+  it('keeps only entries with finite numbers', async () => {
+    const { sanitizeLevels } = await import('@/stores/progress.js');
+    expect(sanitizeLevels({ a: { level: 3, streak: 1 }, b: { level: 'x' }, c: null, d: { level: 2 } })).toEqual({ a: { level: 3, streak: 1 }, d: { level: 2, streak: 0 } });
   });
 });
