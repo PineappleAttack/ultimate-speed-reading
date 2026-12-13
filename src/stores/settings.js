@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS = {
   onboardingDone: false,
   persistGranted: false,
   planId: null,
+  favorites: [], // exercise ids pinned to the top of their category
   notifyWeekly: false,
   lastNotifyDay: null,
   lastExportAt: null,
@@ -58,9 +59,14 @@ export const useSettingsStore = defineStore('settings', () => {
 
   watch(state, () => { saveJson(SETTINGS_KEY, { ...state }); apply(); }, { deep: true });
 
+  function isFavorite(id) { return state.favorites.includes(id); }
+  function toggleFavorite(id) {
+    state.favorites = isFavorite(id) ? state.favorites.filter((x) => x !== id) : [...state.favorites, id];
+  }
+
   function reset() { Object.assign(state, structuredClone(DEFAULT_SETTINGS)); }
   function snapshot() { return { ...state }; }
   function restore(data) { Object.assign(state, { ...DEFAULT_SETTINGS, ...data }); }
 
-  return { ...toRefs(state), state, apply, reset, snapshot, restore };
+  return { ...toRefs(state), state, isFavorite, toggleFavorite, apply, reset, snapshot, restore };
 });

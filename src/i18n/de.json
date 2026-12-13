@@ -28,6 +28,8 @@
     "title": "Heute trainieren",
     "start": "Übung starten",
     "testDue": "Wöchentlicher Lesetest fällig",
+    "favorite": "{name} zu Favoriten hinzufügen",
+    "unfavorite": "{name} aus Favoriten entfernen",
     "recommended": "Empfohlene Übung",
     "today": "Heute trainiert",
     "dailyGoal": "Tagesziel",
