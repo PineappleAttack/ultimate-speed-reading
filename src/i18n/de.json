@@ -598,6 +598,17 @@
     "exportEncrypted": "Verschlüsselt exportieren",
     "exportFailed": "Der Export ist fehlgeschlagen.",
     "encryptedFound": "Diese Datei ist verschlüsselt. Gib das Passwort ein, mit dem sie exportiert wurde.",
+    "importError": {
+      "notObject": "Die Datei enthält kein gültiges JSON-Objekt.",
+      "version": "Nicht unterstützte Version: {v}.",
+      "noResults": "Die Ergebnisliste fehlt.",
+      "tooManyResults": "Die Datei enthält zu viele Ergebnisse.",
+      "result": "Mindestens ein Ergebnis ist beschädigt.",
+      "seen": "Die Liste gesehener Inhalte ist beschädigt.",
+      "tooManySeen": "Die Liste gesehener Inhalte ist zu groß.",
+      "tooManyTexts": "Die Datei enthält zu viele Texte.",
+      "text": "Mindestens ein Text in der Datei ist beschädigt."
+    },
     "decrypt": {
       "action": "Entschlüsseln",
       "passphrase": "Falsches Passwort oder die Datei wurde verändert.",

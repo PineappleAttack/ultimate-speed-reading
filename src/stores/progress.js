@@ -118,7 +118,7 @@ export const useProgressStore = defineStore('progress', () => {
 
   async function exportData() {
     const settings = useSettingsStore();
-    const data = buildExport({ settings: settings.snapshot(), results: results.value, seen: seen.value, appVersion: APP_VERSION });
+    const data = buildExport({ results: results.value, seen: seen.value, appVersion: APP_VERSION });
     settings.lastExportAt = Date.now();
     return data;
   }

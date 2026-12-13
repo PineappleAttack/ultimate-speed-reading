@@ -9,7 +9,7 @@ const PASS = 'correct horse battery';
 const FAST = { iterations: 100_000 };
 const sample = () => buildExport({
   settings: { language: 'de' },
-  results: [{ id: 'a', exerciseId: 'R01', timestamp: 1, raw: {}, durationMs: 10 }, { id: 'b', exerciseId: 'R01', timestamp: 2 }],
+  results: [{ id: 'a', exerciseId: 'reading-normal', timestamp: 1, raw: {}, durationMs: 10 }, { id: 'b', exerciseId: 'reading-normal', timestamp: 2 }],
   seen: { x: 5 },
   appVersion: 't',
   texts: [{ id: 't1', title: 'Ä ö ü – 日本', chapters: [{ title: 'c', text: 'Straße' }] }],

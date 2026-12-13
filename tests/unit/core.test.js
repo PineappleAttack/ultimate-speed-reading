@@ -269,7 +269,7 @@ describe('storage', () => {
     expect(loadJson('missing', { z: 1 })).toEqual({ z: 1 });
   });
   it('validates imports', () => {
-    const good = buildExport({ settings: {}, results: [{ id: 'x', exerciseId: 'e', timestamp: 10 }], seen: {}, appVersion: '1' });
+    const good = buildExport({ results: [{ id: 'x', exerciseId: 'reading-normal', timestamp: 10 }], seen: {}, appVersion: '1' });
     expect(validateImport(good)).toMatchObject({ ok: true, preview: { results: 1, from: 10, to: 10 } });
     expect(validateImport(null).ok).toBe(false);
     expect(validateImport({ schemaVersion: 9 }).ok).toBe(false);
@@ -278,7 +278,7 @@ describe('storage', () => {
     expect(validateImport({ schemaVersion: 1, results: [] }).preview.from).toBeNull();
   });
   it('rejects results with wrong field types and fills missing fields', () => {
-    const bad = (extra) => validateImport({ schemaVersion: 1, results: [{ id: 'x', exerciseId: 'e', timestamp: 1, ...extra }] }).ok;
+    const bad = (extra) => validateImport({ schemaVersion: 1, results: [{ id: 'x', exerciseId: 'reading-normal', timestamp: 1, ...extra }] }).ok;
     expect(bad({ raw: 'x' })).toBe(false);
     expect(bad({ durationMs: 'x' })).toBe(false);
     expect(bad({ progressScore: NaN })).toBe(false);

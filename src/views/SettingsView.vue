@@ -89,7 +89,7 @@ function resetImport() {
 }
 async function showPreview(json) {
   const v = validateImport(json);
-  if (!v.ok) { importError.value = v.error; return; }
+  if (!v.ok) { importError.value = t(v.errorKey, v.errorParams ?? {}); return; }
   importData.value = json; importPreview.value = v.preview;
   importDiff.value = diffImport(json, progress.results);
 }
