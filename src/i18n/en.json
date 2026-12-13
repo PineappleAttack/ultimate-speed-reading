@@ -89,7 +89,37 @@
     "discard": "Discard",
     "suggestTitle": "Your first plan",
     "suggestText": "After your reading test we recommend the “{plan}” plan. You can switch at any time.",
-    "suggestAction": "View plan"
+    "suggestAction": "View plan",
+    "week": {
+      "title": "Your week",
+      "intro": "Seven days, planned from your own results. It builds on your plan and adapts when your results change.",
+      "whyTitle": "Why this week looks the way it does",
+      "listLabel": "Training days of the coming week",
+      "today": "Today",
+      "rest": "Rest day",
+      "done": "Daily goal reached",
+      "testDay": "Reading test",
+      "startToday": "Start today's session",
+      "minutes": "about {n} min",
+      "exercises": "{n} exercises",
+      "focus": {
+        "reading": "Focus: reading",
+        "memory": "Focus: memory",
+        "balanced": "Balanced mix"
+      },
+      "why": {
+        "noData": "You have no scored results yet, so every day is a balanced mix of reading, memory and eyes. Once you have trained, the week shifts towards your weaker area.",
+        "weak": "Your weakest area right now is {area}. It gets the most time on two training days.",
+        "neglected": "You have not trained {area} in the last {n} days, so it is included in the plan.",
+        "struggling": "You did not pass {exercise} in your last runs, so it comes first in its area.",
+        "testToday": "Your weekly reading test is due, so it opens today's session.",
+        "testLater": "Your weekly reading test falls due in {n} days and opens that day's session.",
+        "eyeLimit": "Eye exercises stay within {n} minutes a day, with a calm exercise at the end.",
+        "goal": "Each day is sized to your daily goal of {n} minutes.",
+        "rest": "{n} rest days are built in, because training works best with breaks."
+      },
+      "fixedTitle": "Fixed plans"
+    }
   },
   "phase": {
     "test": "Weekly test",

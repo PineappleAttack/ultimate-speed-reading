@@ -30,6 +30,14 @@ export const useSessionStore = defineStore('session', () => {
     persist();
   }
 
+  /** Start a session from prepared steps, e.g. a day of the adaptive weekly plan. */
+  function startSteps(planId, steps) {
+    Object.assign(state, structuredClone(EMPTY), {
+      active: true, planId, startedAt: Date.now(), day: dayKey(Date.now()), steps: steps.map((s) => ({ ...s })),
+    });
+    persist();
+  }
+
   /** Called after a result was saved. Only advances when the exercise is the current step. */
   function completeCurrent(exerciseId, resultId) {
     if (!current.value || current.value.exerciseId !== exerciseId) return false;
@@ -50,5 +58,5 @@ export const useSessionStore = defineStore('session', () => {
     removeKey(SESSION_KEY);
   }
 
-  return { ...toRefs(state), state, current, total, finished, resumable, start, completeCurrent, skip, clear };
+  return { ...toRefs(state), state, current, total, finished, resumable, start, startSteps, completeCurrent, skip, clear };
 });

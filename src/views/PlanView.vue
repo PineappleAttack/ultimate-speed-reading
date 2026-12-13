@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
+import WeeklyPlanCard from '@/components/common/WeeklyPlanCard.vue';
 import { PLANS, buildSteps, plannedSeconds, suggestPlan } from '@/data/plans.js';
 import { exercises, getExercise } from '@/exercises/registry.js';
 import { useProgressStore } from '@/stores/progress.js';
@@ -41,6 +42,8 @@ function begin(id) {
         <BaseButton variant="secondary" @click="session.clear()">{{ $t('plan.discard') }}</BaseButton>
       </div>
     </BaseCard>
+    <WeeklyPlanCard />
+    <h2>{{ $t('plan.week.fixedTitle') }}</h2>
     <p v-if="progress.weeklyTestDue" class="due" role="note">{{ $t('plan.testIncluded') }}</p>
     <div class="grid-auto">
       <BaseCard v-for="v in view" :key="v.p.id" class="stack plan">

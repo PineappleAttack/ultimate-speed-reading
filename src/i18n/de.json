@@ -89,7 +89,37 @@
     "discard": "Verwerfen",
     "suggestTitle": "Dein erster Plan",
     "suggestText": "Nach deinem Lesetest empfehlen wir den Plan „{plan}“. Du kannst ihn jederzeit wechseln.",
-    "suggestAction": "Plan ansehen"
+    "suggestAction": "Plan ansehen",
+    "week": {
+      "title": "Deine Woche",
+      "intro": "Sieben Tage, geplant nach deinen eigenen Ergebnissen. Die Woche baut auf deinem Plan auf und passt sich an, wenn sich deine Ergebnisse ändern.",
+      "whyTitle": "Warum die Woche so aussieht",
+      "listLabel": "Trainingstage der kommenden Woche",
+      "today": "Heute",
+      "rest": "Ruhetag",
+      "done": "Tagesziel erreicht",
+      "testDay": "Lesetest",
+      "startToday": "Heutige Einheit starten",
+      "minutes": "etwa {n} Min.",
+      "exercises": "{n} Übungen",
+      "focus": {
+        "reading": "Schwerpunkt: Lesen",
+        "memory": "Schwerpunkt: Gedächtnis",
+        "balanced": "Ausgewogene Mischung"
+      },
+      "why": {
+        "noData": "Du hast noch keine bewerteten Ergebnisse, deshalb ist jeder Tag eine ausgewogene Mischung aus Lesen, Gedächtnis und Augen. Nach dem ersten Training verschiebt sich die Woche zu deinem schwächeren Bereich.",
+        "weak": "Dein schwächster Bereich ist im Moment {area}. Er bekommt an zwei Trainingstagen die meiste Zeit.",
+        "neglected": "{area} hast du in den letzten {n} Tagen nicht trainiert, deshalb steht es im Plan.",
+        "struggling": "{exercise} hast du in den letzten Durchgängen nicht bestanden, deshalb steht es in seinem Bereich an erster Stelle.",
+        "testToday": "Dein Wochen-Lesetest ist fällig und eröffnet die heutige Einheit.",
+        "testLater": "Dein Wochen-Lesetest ist in {n} Tagen fällig und eröffnet die Einheit an diesem Tag.",
+        "eyeLimit": "Augenübungen bleiben bei höchstens {n} Minuten am Tag, am Ende steht eine ruhige Übung.",
+        "goal": "Jeder Tag ist auf dein Tagesziel von {n} Minuten zugeschnitten.",
+        "rest": "{n} Ruhetage sind eingeplant, denn Training wirkt am besten mit Pausen."
+      },
+      "fixedTitle": "Feste Pläne"
+    }
   },
   "phase": {
     "test": "Wochentest",
