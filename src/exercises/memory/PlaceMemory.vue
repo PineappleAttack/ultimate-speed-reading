@@ -61,7 +61,7 @@ function pick(k) {
 .pm { display: grid; gap: var(--space-3); justify-items: center; }
 .pm__ask { margin: 0; font: 700 1.6rem var(--font-read); }
 .pm__grid { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: var(--space-2); width: min(100%, 36rem); }
-.pm__cell { min-height: 4.4rem; display: grid; place-items: center; padding: var(--space-1); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); font: 700 clamp(0.85rem, 2.6vw, 1.15rem) var(--font-read); color: var(--c-ink); text-align: center; }
+.pm__cell { min-height: 4.4rem; display: grid; place-items: center; padding: var(--space-1); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); font: 700 clamp(0.85rem, 2.6vw, 1.15rem) var(--font-read); color: var(--c-ink); text-align: center; }
 .pm__cell--btn { cursor: pointer; border-color: var(--c-ink); }
 .pm__cell--btn:hover { background: color-mix(in srgb, var(--c-accent) 18%, var(--c-surface)); }
 </style>

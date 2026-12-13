@@ -60,5 +60,5 @@ function submit() {
 .nn__pair { font: 700 clamp(2rem, 8vw, 3.6rem) / 1.2 var(--font-read); margin: 0; }
 .nn__num { font-family: var(--font-ui); color: var(--c-accent); }
 .nn__form { width: min(100%, 24rem); }
-.nn__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 700 1.2rem var(--font-read); input { width: 6rem; font: 700 1.2rem var(--font-ui); min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.nn__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 700 1.2rem var(--font-read); input { width: 6rem; font: 700 1.2rem var(--font-ui); min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

@@ -79,5 +79,5 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 .fl__cross { font: 300 3rem / 1 var(--font-ui); color: var(--c-ink-soft); }
 .fl__sentence { font-size: clamp(1.4rem, 4vw, 2.2rem); max-width: 40rem; margin: 0; }
 .fl__form { width: min(100%, 36rem); margin-top: var(--space-8); }
-.fl__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: 400 1.1rem var(--font-ui); min-height: 52px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); color: var(--c-ink); } }
+.fl__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: 400 1.1rem var(--font-ui); min-height: 52px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-md); background: var(--c-surface); color: var(--c-ink); } }
 </style>

@@ -83,7 +83,7 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 .rs { display: grid; gap: var(--space-3); justify-items: center; }
 .rs__stage { position: relative; width: min(100%, 30rem, 62vh); aspect-ratio: 1; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); }
 .rs__cross { position: absolute; inset: 0; display: grid; place-items: center; font: 400 2.4rem / 1 var(--font-ui); pointer-events: none; }
-.rs__slot { position: absolute; width: 11%; aspect-ratio: 1; min-width: 36px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-line); background: transparent; cursor: default; }
+.rs__slot { position: absolute; width: 11%; aspect-ratio: 1; min-width: 36px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-control); background: transparent; cursor: default; }
 .rs__slot:not(:disabled) { cursor: pointer; border-color: var(--c-ink); }
 .rs__slot--lit { background: var(--c-accent); border-color: var(--c-accent); }
 .rs__slot--on { background: var(--c-ink); }

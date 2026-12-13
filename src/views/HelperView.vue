@@ -224,7 +224,7 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
 </template>
 
 <style scoped lang="scss">
-.field { display: grid; gap: var(--space-2); font-weight: 700; input, select, textarea { font: inherit; font-weight: 400; min-height: 44px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } textarea { resize: vertical; } }
+.field { display: grid; gap: var(--space-2); font-weight: 700; input, select, textarea { font: inherit; font-weight: 400; min-height: 44px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control); } textarea { resize: vertical; } }
 .web { summary { cursor: pointer; } }
 .drop { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; border: 2px dashed var(--c-line); border-radius: var(--radius-md); padding: var(--space-4); &--on { border-color: var(--c-accent); } }
 .file { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-pill); border: 2px solid var(--c-ink); font-weight: 700; cursor: pointer; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }

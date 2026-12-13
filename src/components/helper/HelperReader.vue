@@ -405,12 +405,12 @@ const pageLabel = computed(() => ({ n: pageIdx.value + 1, of: pages.length }));
 .helper__hint { margin: 0; font-size: var(--fs-sm); }
 .helper__row { gap: var(--space-3); }
 .modes { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.mode { min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); font: 700 var(--fs-sm) var(--font-ui); cursor: pointer; &:focus-visible { box-shadow: var(--focus); } &--on { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 14%, var(--c-surface)); } }
-.opt { display: flex; gap: var(--space-2); align-items: center; font-weight: 700; select { min-height: 44px; border-radius: var(--radius-sm); border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); font: inherit; padding: 0 var(--space-3); } }
+.mode { min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 2px solid var(--c-control); background: var(--c-surface); color: var(--c-ink); font: 700 var(--fs-sm) var(--font-ui); cursor: pointer; &:focus-visible { box-shadow: var(--focus); } &--on { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 14%, var(--c-surface)); } }
+.opt { display: flex; gap: var(--space-2); align-items: center; font-weight: 700; select { min-height: 44px; border-radius: var(--radius-sm); border: 2px solid var(--c-control); background: var(--c-surface); color: var(--c-ink); font: inherit; padding: 0 var(--space-3); } }
 .field { display: grid; gap: var(--space-1); font-weight: 700; input { accent-color: var(--c-accent); min-height: 32px; } }
 
 .rsvp { position: relative; display: grid; place-items: center; min-height: 45vh; }
-.rsvp__guides { position: absolute; left: 50%; top: 30%; bottom: 30%; width: 0; border-left: 2px solid var(--c-line); }
+.rsvp__guides { position: absolute; left: 50%; top: 30%; bottom: 30%; width: 0; border-left: 2px solid var(--c-control); }
 .rsvp__chunk { margin: 0; text-align: center; max-width: 44rem; font: 600 clamp(1.5rem, 5vw, 2.4rem) / 1.3 var(--font-read); }
 .rsvp__word {
   display: grid; grid-template-columns: 1fr auto 1fr; width: min(100%, 44rem); margin: 0; max-width: none;

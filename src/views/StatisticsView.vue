@@ -112,7 +112,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
 <style scoped lang="scss">
 .streaks { display: flex; gap: var(--space-5); margin: 0 0 var(--space-3); dt { color: var(--c-ink-soft); font-size: var(--fs-sm); } dd { margin: 0; font-weight: 700; font-size: 1.2rem; } }
 .big { font: 700 2.4rem var(--font-ui); }
-.field { display: grid; gap: var(--space-2); font-weight: 700; select { font: inherit; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } }
+.field { display: grid; gap: var(--space-2); font-weight: 700; select { font: inherit; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control); } }
 .tbl { width: 100%; border-collapse: collapse; th, td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--c-line); } th[scope='row'] { font-weight: 400; } }
 .list { list-style: none; margin: 0; padding: 0; li { display: grid; grid-template-columns: 9rem 1fr auto; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--c-line); } }
 </style>

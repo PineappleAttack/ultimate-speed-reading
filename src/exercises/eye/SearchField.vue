@@ -77,5 +77,5 @@ function submit() {
 .sf__row--on { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 14%, var(--c-surface)); }
 .sf__cell { font: 700 clamp(1rem, 3.4vw, 1.6rem) / 1.5 var(--font-ui); width: 1.6em; text-align: center; }
 .sf__ask { max-width: 24rem; margin-top: var(--space-8); }
-.sf__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.sf__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

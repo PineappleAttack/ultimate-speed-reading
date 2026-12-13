@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseToggle from '@/components/common/BaseToggle.vue';
+import { SPACING_LIMITS } from '@/core/theme.js';
 import { EYE_SPEED_KEYS } from '@/core/eyeSpeed.js';
 import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
@@ -173,6 +174,8 @@ async function deleteTexts() {
         <select v-model="s.readerFont">
           <option value="serif">{{ $t('settings.fontSerif') }}</option>
           <option value="sans">{{ $t('settings.fontSans') }}</option>
+          <option value="dyslexic">{{ $t('settings.fontDyslexic') }}</option>
+          <option value="system">{{ $t('settings.fontSystem') }}</option>
         </select>
       </label>
       <label class="field">{{ $t('settings.fontSize') }}: {{ s.fontSize }} px
@@ -181,6 +184,13 @@ async function deleteTexts() {
       <label class="field">{{ $t('settings.lineHeight') }}: {{ s.lineHeight }}
         <input v-model.number="s.lineHeight" type="range" min="1.3" max="2.2" step="0.1">
       </label>
+      <label class="field">{{ $t('settings.letterSpacing') }}: {{ Math.round(s.letterSpacing * 100) }} %
+        <input v-model.number="s.letterSpacing" type="range" :min="SPACING_LIMITS.letterSpacing.min" :max="SPACING_LIMITS.letterSpacing.max" :step="SPACING_LIMITS.letterSpacing.step">
+      </label>
+      <label class="field">{{ $t('settings.wordSpacing') }}: {{ Math.round(s.wordSpacing * 100) }} %
+        <input v-model.number="s.wordSpacing" type="range" :min="SPACING_LIMITS.wordSpacing.min" :max="SPACING_LIMITS.wordSpacing.max" :step="SPACING_LIMITS.wordSpacing.step">
+      </label>
+      <p class="muted">{{ $t('settings.fontNote') }}</p>
       <label class="field">{{ $t('settings.columnWidth') }}: {{ s.columnWidth }} rem
         <input v-model.number="s.columnWidth" type="range" min="20" max="60" step="2">
       </label>
@@ -281,13 +291,13 @@ async function deleteTexts() {
 </template>
 
 <style scoped lang="scss">
-.field { display: grid; gap: var(--space-2); font-weight: 700; select, input { font: inherit; min-height: 44px; } input[type='range'] { accent-color: var(--c-accent); } select { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } }
+.field { display: grid; gap: var(--space-2); font-weight: 700; select, input { font: inherit; min-height: 44px; } input[type='range'] { accent-color: var(--c-accent); } select { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control); } }
 .preview { border: 1px dashed var(--c-line); padding: var(--space-4); border-radius: var(--radius-md); }
 .file { cursor: pointer; border: 2px solid var(--c-ink); border-radius: var(--radius-pill); min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-5); font-weight: 700; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }
-.field input[type='password'] { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); }
-.modes { border: 2px solid var(--c-line); border-radius: var(--radius-md); display: grid; gap: var(--space-2); label { display: flex; gap: var(--space-2); align-items: center; min-height: 44px; } }
+.field input[type='password'] { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control); }
+.modes { border: 2px solid var(--c-control); border-radius: var(--radius-md); display: grid; gap: var(--space-2); label { display: flex; gap: var(--space-2); align-items: center; min-height: 44px; } }
 .jump { gap: var(--space-2); }
-.chip { font: 700 var(--fs-sm) / 1 var(--font-ui); min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); cursor: pointer; &:hover { border-color: var(--c-ink); } }
+.chip { font: 700 var(--fs-sm) / 1 var(--font-ui); min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 2px solid var(--c-control); background: var(--c-surface); color: var(--c-ink); cursor: pointer; &:hover { border-color: var(--c-ink); } }
 section[id^='sec-'] { scroll-margin-top: var(--space-4); }
 section[id^='sec-'] h2:focus, section[id^='sec-'] h2:focus-visible { outline: none; box-shadow: none; }
 .bad { color: var(--c-bad); font-weight: 700; }

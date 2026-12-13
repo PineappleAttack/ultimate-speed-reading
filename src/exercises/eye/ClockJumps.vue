@@ -77,7 +77,7 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 <style scoped lang="scss">
 .cj { display: grid; gap: var(--space-3); justify-items: center; }
 .cj__face { position: relative; width: min(100%, 28rem, 60vh); aspect-ratio: 1; border: 1px dashed var(--c-line); border-radius: 50%; }
-.cj__slot { position: absolute; width: 14%; aspect-ratio: 1; min-width: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); font: 700 1rem var(--font-ui); cursor: default; }
+.cj__slot { position: absolute; width: 14%; aspect-ratio: 1; min-width: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-control); background: var(--c-surface); color: var(--c-ink); font: 700 1rem var(--font-ui); cursor: default; }
 .cj__slot:not(:disabled) { cursor: pointer; border-color: var(--c-ink); }
-.cj__slot--on { background: var(--c-accent); border-color: var(--c-accent); color: #111; }
+.cj__slot--on { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); }
 </style>

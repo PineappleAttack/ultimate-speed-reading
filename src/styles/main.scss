@@ -39,6 +39,8 @@ small, .muted { color: var(--c-ink-soft); }
   font-family: var(--reader-font);
   font-size: var(--reader-size);
   line-height: var(--reader-leading);
+  letter-spacing: var(--reader-tracking);
+  word-spacing: var(--reader-word-gap);
   max-width: var(--reader-measure);
   hyphens: auto;
   p { max-width: none; margin-bottom: 1em; }
