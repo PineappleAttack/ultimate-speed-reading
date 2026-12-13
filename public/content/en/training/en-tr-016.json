@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-016",
+  "lang": "en",
+  "pool": "training",
+  "level": 3,
+  "title": "The Industrial Revolution and Its Consequences",
+  "source": "self-written",
+  "text": "Around the middle of the eighteenth century, a development began in England that transformed the everyday existence of ordinary people. It is usually described as the Industrial Revolution. Until then, the majority of the population had lived in the countryside and manufactured goods by hand; now machinery, powered first by water and subsequently by steam, increasingly assumed responsibility for production.\n\nThe steam engine, considerably improved by James Watt, played an essential part in this transformation. It made factories independent of rivers, so that entrepreneurs could establish their workshops wherever labour and raw materials were available. At the same time, the railway revolutionised transportation: merchandise and passengers travelled over enormous distances at unprecedented speed. Furthermore, the availability of coal and iron ore in particular regions of the English countryside strongly encouraged the establishment of heavy industry there.\n\nThe social consequences were extraordinary. Millions of farmers and craftsmen abandoned their villages because they were looking for employment in the industrial cities. These cities expanded enormously within a few decades, without housing, water supply or sewage systems keeping pace. Many working families lived in overcrowded and unhealthy neighbourhoods, and children as well as adults often laboured for up to fourteen hours daily in return for miserable wages.\n\nOut of these conditions arose the labour movement. Workers organised themselves into trade unions in order to obtain better pay, shorter working hours and legal protection. Government regulations such as the prohibition of child labour and the introduction of social insurance were the outcome of decades of political struggle.\n\nAt the same time, industrialisation established the foundation of contemporary prosperity. Products that had previously been unaffordable became accessible to the general population, and life expectancy increased considerably thanks to improved hygiene and medical progress. Nevertheless, the question of how economic growth can be reconciled with social justice and environmental protection remains unresolved even today.",
+  "questions": [
+    {
+      "q": "Where did the Industrial Revolution begin?",
+      "options": [
+        "In England",
+        "In Germany",
+        "In the United States",
+        "In France"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did the steam engine make possible for factories?",
+      "options": [
+        "They no longer needed workers",
+        "They no longer depended on rivers",
+        "They could produce without raw materials",
+        "They were forbidden"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why did many people move to the cities?",
+      "options": [
+        "They wanted to ride trains",
+        "Cities were cheaper",
+        "They were looking for work in factories",
+        "Their villages were destroyed"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why did workers form trade unions?",
+      "options": [
+        "To return to the villages",
+        "To abolish machines",
+        "To build factories",
+        "To obtain better pay and legal protection"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What question does the text say is still unresolved?",
+      "options": [
+        "How to reconcile growth with justice and environmental protection",
+        "How to build railways",
+        "How to educate children",
+        "How to improve steam engines"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-014",
+  "lang": "en",
+  "pool": "training",
+  "level": 2,
+  "title": "Gutenberg and the Printing Press",
+  "source": "self-written",
+  "text": "About six hundred years ago, books were still written by hand. Monks sat in their writing rooms, often for months, and copied page after page. A single book was therefore very expensive, and only a few people could afford one.\n\nThis changed around the year 1450 in the German city of Mainz. There the goldsmith Johannes Gutenberg developed a new method. He cast single letters out of metal. These pieces of type could be put together into words and lines and fixed in a frame. The form was then covered with ink, and a press pushed the paper against it.\n\nThe great advantage was that the letters could be used again and again. After printing, the form was taken apart, and the same letters were arranged into the next page. In this way, many identical copies were produced in a short time. The most famous work from Gutenberg's workshop is the Bible with forty-two lines on every page.\n\nThe new technique spread quickly. Only a few decades later, there were printing shops in many European cities. Books became cheaper, and more and more people learned to read. Leaflets and calendars could now also be printed in large numbers.\n\nFor science this was a blessing. Researchers could publish their results, and others could check them and develop them further. Even the Reformation of Martin Luther would hardly have been so successful without printing, because his writings reached the whole country within a few weeks.\n\nGutenberg himself was less lucky. He had borrowed money for his workshop and could not pay it back in time. In the end he lost part of his equipment. Yet his invention changed the world, because knowledge no longer had to be the privilege of a few. Today, printing in some form is part of daily life, from newspapers to the books on our shelves.",
+  "questions": [
+    {
+      "q": "Where did Gutenberg develop his method?",
+      "options": [
+        "In Vienna",
+        "In Paris",
+        "In Mainz",
+        "In Cologne"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What was Gutenberg's profession?",
+      "options": [
+        "Baker",
+        "Teacher",
+        "Monk",
+        "Goldsmith"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Why was printing with metal letters so useful?",
+      "options": [
+        "The letters could be used again and again",
+        "Paper was no longer needed",
+        "The books became smaller",
+        "Ink was not needed any more"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What happened to books after the invention?",
+      "options": [
+        "They were forbidden",
+        "They became cheaper",
+        "They became rarer",
+        "They were read only by monks"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What happened to Gutenberg in the end?",
+      "options": [
+        "He became a monk",
+        "He became very rich",
+        "He lost part of his equipment",
+        "He moved to Italy"
+      ],
+      "answer": 2
+    }
+  ]
+}

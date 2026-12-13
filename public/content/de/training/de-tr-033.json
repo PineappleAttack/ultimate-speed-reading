@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-033",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Wie Gletscher Täler formen",
+  "source": "self-written",
+  "text": "Hoch in den Bergen fällt im Winter viel Schnee. Im Sommer taut nicht alles weg. Was liegen bleibt, wird von den neuen Schneemassen zusammengedrückt und verwandelt sich langsam in Eis. Wird die Schicht dick genug, beginnt das Eis sich zu bewegen. So entsteht ein Gletscher.\n\nEin Gletscher fließt, aber er tut es so langsam, dass man es nicht sehen kann. Meist legt er nur wenige Meter im Jahr zurück. Dabei nimmt er Steine und Sand mit, die an seiner Unterseite festfrieren. Diese Brocken wirken wie grobes Schleifpapier und kratzen den Fels darunter ab.\n\nÜber Tausende von Jahren formt ein Gletscher so seine Umgebung. Ein Tal, das zuvor von einem Fluss geschaffen wurde, hat meist die Form eines V. Wenn aber ein Gletscher hindurchzieht, weitet er es aus. Es entsteht ein breites Tal mit steilen Wänden und flachem Boden, das die Form eines U hat.\n\nVor etwa zwanzigtausend Jahren war ein großer Teil Nordeuropas von Eis bedeckt. Das war die letzte Eiszeit. Als es wärmer wurde, zog sich das Eis zurück und ließ Hügel aus Geröll zurück. Viele Seen in Norddeutschland und in den Alpen sind Reste dieser Zeit, weil sich in den Mulden, die das Eis ausgeschürft hatte, Wasser sammelte.\n\nAuch heute sind Gletscher wichtig. Sie speichern Wasser und geben es im Sommer langsam ab. Viele Flüsse werden dadurch auch in heißen Monaten gespeist. Doch durch die Erwärmung des Klimas schmelzen die meisten Gletscher schneller, als neuer Schnee nachkommt.\n\nForscher messen darum jedes Jahr, wie lang die Eiszungen noch sind. Die Zahlen zeigen deutlich, dass viele Gletscher in den Alpen in den letzten hundert Jahren stark geschrumpft sind. Manche werden in einigen Jahrzehnten ganz verschwunden sein.\n\nEin Gletscher hinterlässt außerdem Spuren, an denen Forscher erkennen können, wie weit das Eis früher gereicht hat, zum Beispiel riesige Felsblöcke, die weit entfernt von ihrem ursprünglichen Gebirge liegen und von den Eismassen dorthin transportiert wurden.",
+  "questions": [
+    {
+      "q": "Wie entsteht ein Gletscher?",
+      "options": [
+        "Aus gefrorenem Regen",
+        "Aus Schnee, der zu Eis zusammengedrückt wird",
+        "Aus gefrorenen Flüssen",
+        "Aus Nebel in den Bergen"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wie wirken die Steine an der Unterseite des Gletschers?",
+      "options": [
+        "Wie eine Bremse",
+        "Wie ein Magnet",
+        "Wie grobes Schleifpapier",
+        "Wie ein Spiegel"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Welche Form hat ein vom Gletscher geformtes Tal?",
+      "options": [
+        "O",
+        "Z",
+        "V",
+        "U"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wie sind viele Seen in den Alpen entstanden?",
+      "options": [
+        "Wasser sammelte sich in Mulden, die das Eis ausgeschürft hatte",
+        "Sie wurden von Menschen gegraben",
+        "Vulkane haben sie geschaffen",
+        "Sie sind Reste von Meeren"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Warum sind Gletscher heute wichtig?",
+      "options": [
+        "Sie erzeugen Wind",
+        "Sie speichern Wasser und geben es im Sommer ab",
+        "Sie machen das Klima kälter",
+        "Sie liefern Steine für Straßen"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-034",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Die Industrialisierung und ihre Folgen",
+  "source": "self-written",
+  "text": "Um die Mitte des achtzehnten Jahrhunderts begann in England eine Entwicklung, die das Leben der Menschen von Grund auf veränderte. Man bezeichnet sie als Industrielle Revolution. Bis dahin hatten die meisten Menschen auf dem Land gelebt und ihre Waren in Handarbeit hergestellt; nun übernahmen zunehmend Maschinen die Produktion, die von Wasserkraft und später von Dampf angetrieben wurden. Auch die Landwirtschaft veränderte sich grundlegend, weil neue Anbaumethoden und Düngemittel die Erträge steigerten, sodass weniger Landarbeiter ausreichten, um die wachsende Bevölkerung zu ernähren. Gleichzeitig entstanden neue Berufe wie Ingenieure, Techniker und Verwalter. Fabrikbesitzer, Kaufleute und Bankiers gewannen an Einfluss, und es bildete sich ein selbstbewusstes Bürgertum, das politische Mitsprache verlangte.\n\nEine entscheidende Rolle spielte die Dampfmaschine, die James Watt entscheidend verbesserte. Sie machte die Fabriken unabhängig von Flüssen, sodass Unternehmer ihre Werkstätten dort errichten konnten, wo Arbeitskräfte und Rohstoffe verfügbar waren. Gleichzeitig revolutionierte die Eisenbahn den Transport: Güter und Menschen gelangten in nie gekannter Geschwindigkeit über große Entfernungen.\n\nDie gesellschaftlichen Auswirkungen waren gewaltig. Millionen Bauern und Handwerker verließen ihre Dörfer, weil sie in den Städten Arbeit in den Fabriken suchten. Die Städte wuchsen innerhalb weniger Jahrzehnte ungeheuer, ohne dass Wohnungen, Wasserversorgung oder Abwasserkanäle Schritt halten konnten. Viele Arbeiterfamilien lebten in engen, ungesunden Quartieren und mussten, oft schon als Kinder, bis zu vierzehn Stunden täglich für einen Hungerlohn arbeiten.\n\nAus diesen Missständen entstand die Arbeiterbewegung. Arbeiter schlossen sich zu Gewerkschaften zusammen, um bessere Löhne, kürzere Arbeitszeiten und Schutzgesetze durchzusetzen. Staatliche Regelungen wie das Verbot der Kinderarbeit oder die Einführung von Sozialversicherungen waren Ergebnisse dieser jahrzehntelangen Auseinandersetzungen.\n\nZugleich schuf die Industrialisierung die Grundlage für den heutigen Wohlstand. Produkte, die früher unerschwinglich waren, wurden für breite Bevölkerungsschichten erreichbar, und die Lebenserwartung stieg durch bessere Hygiene und medizinische Fortschritte beträchtlich. Die Frage, wie sich wirtschaftliches Wachstum mit sozialer Gerechtigkeit und dem Schutz der Umwelt vereinbaren lässt, begleitet uns jedoch bis heute.",
+  "questions": [
+    {
+      "q": "Wo begann die Industrielle Revolution?",
+      "options": [
+        "In den USA",
+        "In Frankreich",
+        "In England",
+        "In Deutschland"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was machte die Dampfmaschine für die Fabriken möglich?",
+      "options": [
+        "Sie produzierten ohne Rohstoffe",
+        "Sie wurden verboten",
+        "Sie brauchten keine Arbeiter mehr",
+        "Sie waren nicht mehr von Flüssen abhängig"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Warum zogen viele Menschen in die Städte?",
+      "options": [
+        "Sie suchten Arbeit in den Fabriken",
+        "Die Dörfer wurden zerstört",
+        "Sie wollten Eisenbahn fahren",
+        "Die Städte waren billiger"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Wozu schlossen sich Arbeiter zu Gewerkschaften zusammen?",
+      "options": [
+        "Um Fabriken zu bauen",
+        "Um bessere Löhne und Schutzgesetze durchzusetzen",
+        "Um in die Dörfer zurückzukehren",
+        "Um Maschinen abzuschaffen"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Welche Frage stellt sich nach dem Text bis heute?",
+      "options": [
+        "Wie man Kinder besser ausbildet",
+        "Wie man Dampfmaschinen verbessert",
+        "Wie Wachstum mit Gerechtigkeit und Umweltschutz vereinbar ist",
+        "Wie man Eisenbahnen baut"
+      ],
+      "answer": 2
+    }
+  ]
+}

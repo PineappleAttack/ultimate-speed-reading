@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-032",
+  "lang": "de",
+  "pool": "training",
+  "level": 2,
+  "title": "Der Buchdruck von Gutenberg",
+  "source": "self-written",
+  "text": "Vor etwa sechshundert Jahren wurden Bücher noch von Hand geschrieben. Mönche saßen oft monatelang in ihren Schreibstuben und kopierten Seite für Seite. Ein einziges Buch war darum sehr teuer, und nur wenige Menschen konnten sich eines leisten.\n\nDas änderte sich um das Jahr 1450 in der Stadt Mainz. Dort entwickelte der Goldschmied Johannes Gutenberg ein neues Verfahren. Er goss einzelne Buchstaben aus Metall. Diese Lettern konnte man zu Wörtern und Zeilen zusammensetzen und in einen Rahmen spannen. Danach wurde die Form mit Farbe bestrichen, und eine Presse drückte das Papier darauf.\n\nDer große Vorteil lag darin, dass man die Lettern immer wieder verwenden konnte. Nach dem Druck nahm man die Form auseinander und setzte aus denselben Buchstaben die nächste Seite zusammen. So entstanden in kurzer Zeit viele gleiche Exemplare. Das berühmteste Werk aus Gutenbergs Werkstatt ist die Bibel mit zweiundvierzig Zeilen pro Seite.\n\nDie neue Technik verbreitete sich schnell. Schon wenige Jahrzehnte später gab es in vielen europäischen Städten Druckereien. Die Bücher wurden billiger, und immer mehr Menschen lernten das Lesen. Auch Flugblätter und Kalender konnten nun in großer Zahl gedruckt werden.\n\nFür die Wissenschaft war das ein Segen. Forscher konnten ihre Ergebnisse veröffentlichen, und andere konnten sie prüfen und weiterentwickeln. Auch die Reformation von Martin Luther wäre ohne den Buchdruck kaum so erfolgreich gewesen, denn seine Schriften erreichten innerhalb weniger Wochen das ganze Land.\n\nGutenberg selbst hatte weniger Glück. Er hatte sich Geld für seine Werkstatt geliehen und konnte es nicht rechtzeitig zurückzahlen. Am Ende verlor er einen Teil seiner Ausrüstung. Doch seine Erfindung veränderte die Welt: Wissen musste nicht länger das Vorrecht weniger sein.\n\nAuch die Schrift selbst veränderte sich. Die Drucker schnitten Buchstaben, die gut lesbar waren und sich klar unterschieden. Viele dieser Formen kennen wir noch heute. Im Laufe der Zeit kamen neue Maschinen hinzu, die den Druck noch schneller machten. Doch das Prinzip blieb über Jahrhunderte fast dasselbe.",
+  "questions": [
+    {
+      "q": "Wo entwickelte Gutenberg sein Verfahren?",
+      "options": [
+        "In Mainz",
+        "In Köln",
+        "In Wien",
+        "In Paris"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was war der Beruf von Gutenberg?",
+      "options": [
+        "Mönch",
+        "Goldschmied",
+        "Bäcker",
+        "Lehrer"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Warum war der Druck mit Metalllettern so vorteilhaft?",
+      "options": [
+        "Die Bücher wurden kleiner",
+        "Man brauchte keine Farbe mehr",
+        "Die Buchstaben ließen sich immer wieder verwenden",
+        "Das Papier war nicht mehr nötig"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was geschah nach der Erfindung mit den Büchern?",
+      "options": [
+        "Sie wurden seltener",
+        "Sie wurden nur noch von Mönchen gelesen",
+        "Sie wurden verboten",
+        "Sie wurden billiger"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wie erging es Gutenberg selbst am Ende?",
+      "options": [
+        "Er verlor einen Teil seiner Ausrüstung",
+        "Er zog nach Italien",
+        "Er wurde Mönch",
+        "Er wurde sehr reich"
+      ],
+      "answer": 0
+    }
+  ]
+}
