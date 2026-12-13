@@ -53,6 +53,8 @@ test.describe('first run to training plan', () => {
     await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: 'Lesetest starten' }).click();
+    // Finishing the setup is async (it awaits the storage permission), so wait for it before reading.
+    await expect(page).toHaveURL(/#\/exercise\/reading-normal/);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('speedr.settings.v1')));
     expect(saved.language).toBe('de');
     expect(saved.onboardingDone).toBe(true);
