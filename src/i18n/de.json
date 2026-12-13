@@ -516,6 +516,8 @@
     "invalidJson": "Die Datei ist kein gültiges JSON.",
     "importPreview": "Die Datei enthält {n} Ergebnisse.",
     "importConfirm": "Importieren",
+    "importDone": "Import abgeschlossen.",
+    "importFailed": "Import fehlgeschlagen. Die Datei konnte nicht gespeichert werden.",
     "wipe": "Alle Daten löschen",
     "wipeWarning": "Alle Ergebnisse und Einstellungen werden unwiderruflich gelöscht.",
     "wipeConfirm": "Endgültig löschen",
