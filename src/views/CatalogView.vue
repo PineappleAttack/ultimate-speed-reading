@@ -151,7 +151,7 @@ const mins = (e) => Math.max(1, Math.round(e.estimatedSec / 60));
   &[aria-pressed='true'] { background: var(--c-brand); color: var(--c-brand-ink); border-color: var(--c-brand); font-weight: 700; }
   &:focus-visible { outline: none; box-shadow: var(--focus); }
 }
-.count { opacity: 0.8; margin-inline-start: var(--space-1); }
+.count { margin-inline-start: var(--space-1); }
 .sum { font-size: var(--fs-xs); }
 .empty { text-align: center; }
 

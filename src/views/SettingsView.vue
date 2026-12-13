@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
@@ -36,6 +36,10 @@ const importError = ref('');
 const importDone = ref(false);
 const { t } = useI18n();
 const confirmWipe = ref(false);
+// The confirmation takes the focus (on the safe choice); Escape or Cancel hands it back to the button that opened it.
+const wipeBtn = ref(null);
+const wipeCancel = ref(null);
+watch(confirmWipe, async (open, was) => { await nextTick(); (open ? wipeCancel : (was ? wipeBtn : null))?.value?.$el?.focus(); });
 
 // Settings is one long page, so offer jump chips. Buttons, not #links: the hash belongs to the router.
 const JUMPS = [
@@ -298,12 +302,12 @@ async function deleteTexts() {
         <BaseButton variant="danger" @click="deleteTexts">{{ $t('helper.settings.deleteTexts') }}</BaseButton>
         <span v-if="textsDeleted" role="status" class="muted">{{ $t('helper.settings.textsDeleted') }}</span>
       </div>
-      <div v-if="!confirmWipe"><BaseButton variant="danger" @click="confirmWipe = true">{{ $t('settings.wipe') }}</BaseButton></div>
-      <div v-else class="stack" role="alertdialog" :aria-label="$t('settings.wipe')">
+      <div v-if="!confirmWipe"><BaseButton ref="wipeBtn" variant="danger" @click="confirmWipe = true">{{ $t('settings.wipe') }}</BaseButton></div>
+      <div v-else class="stack" role="alertdialog" :aria-label="$t('settings.wipe')" @keydown.esc="confirmWipe = false">
         <p class="bad">{{ $t('settings.wipeWarning') }}</p>
         <div class="row">
           <BaseButton variant="danger" @click="wipe">{{ $t('settings.wipeConfirm') }}</BaseButton>
-          <BaseButton variant="secondary" @click="confirmWipe = false">{{ $t('settings.cancel') }}</BaseButton>
+          <BaseButton ref="wipeCancel" variant="secondary" @click="confirmWipe = false">{{ $t('settings.cancel') }}</BaseButton>
         </div>
       </div>
     </BaseCard>

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch, nextTick } from 'vue';
 import { useRouter, RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
@@ -24,6 +24,8 @@ const error = ref('');
 const busy = ref(false);
 const dragging = ref(false);
 const deleting = ref(null);
+// The delete question takes the focus on the safe choice; Escape closes it.
+watch(deleting, async (id) => { if (id) { await nextTick(); document.querySelector('[data-delete-cancel]')?.focus(); } });
 const renaming = ref(null);
 const renameValue = ref('');
 
@@ -131,7 +133,7 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
   <main class="page stack">
     <h1>{{ $t('helper.title') }}</h1>
     <p>{{ $t('helper.intro') }}</p>
-    <p class="muted">{{ $t('helper.privacy') }} <RouterLink to="/privacy">{{ $t('helper.privacyLink') }}</RouterLink></p>
+    <p class="muted links">{{ $t('helper.privacy') }} <RouterLink to="/privacy">{{ $t('helper.privacyLink') }}</RouterLink></p>
     <p v-if="!helper.persistent" class="bad" role="status">{{ $t('helper.memoryOnly') }}</p>
     <p v-if="helper.storageWarning" class="bad" role="status">{{ $t('helper.storageWarning', { n: sizeMb }) }}</p>
 
@@ -145,10 +147,11 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         <label class="field">{{ $t('helper.pasteField') }}
           <textarea v-model="pasted" rows="8" :placeholder="$t('helper.pastePlaceholder')" />
         </label>
-        <p v-if="reading >= 0" role="status" class="muted num">
-          {{ $t(readingKind === 'pdf' ? 'helper.readingPdf' : 'helper.reading', { n: reading }) }}
-          <BaseButton v-if="readingKind === 'pdf'" variant="ghost" @click="cancelPdf">{{ $t('helper.cancelReading') }}</BaseButton>
-        </p>
+        <div v-if="reading >= 0" class="reading">
+          <p role="status" class="muted num">{{ $t(readingKind === 'pdf' ? 'helper.readingPdf' : 'helper.reading', { n: reading }) }}</p>
+          <progress class="bar reading__bar" max="100" :value="reading" :aria-label="$t(readingKind === 'pdf' ? 'helper.readingPdf' : 'helper.reading', { n: reading })" />
+          <BaseButton v-if="readingKind === 'pdf'" variant="secondary" @click="cancelPdf">{{ $t('helper.cancelReading') }}</BaseButton>
+        </div>
         <div
           class="drop" :class="{ 'drop--on': dragging }"
           @dragover.prevent="dragging = true" @dragleave="dragging = false" @drop.prevent="onDrop"
@@ -219,10 +222,10 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
             <BaseButton variant="secondary" @click="startRename(tx)">{{ $t('helper.rename') }}</BaseButton>
             <BaseButton v-if="deleting !== tx.id" variant="ghost" @click="deleting = tx.id">{{ $t('helper.delete') }}</BaseButton>
           </div>
-          <div v-if="deleting === tx.id" class="row" role="alertdialog" :aria-label="$t('helper.delete')">
+          <div v-if="deleting === tx.id" class="row" role="alertdialog" :aria-label="$t('helper.delete')" @keydown.esc="deleting = null">
             <span class="bad">{{ $t('helper.deleteWarning') }}</span>
             <BaseButton @click="doDelete(tx.id)">{{ $t('helper.deleteConfirm') }}</BaseButton>
-            <BaseButton variant="secondary" @click="deleting = null">{{ $t('settings.cancel') }}</BaseButton>
+            <BaseButton variant="secondary" data-delete-cancel @click="deleting = null">{{ $t('settings.cancel') }}</BaseButton>
           </div>
         </template>
       </BaseCard>
@@ -237,6 +240,8 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
 .file { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-pill); border: 2px solid var(--c-ink); font-weight: 700; cursor: pointer; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }
 .preview { white-space: pre-wrap; max-height: 8rem; overflow: hidden; }
 .text h3 { margin: 0; }
+.reading { display: grid; gap: var(--space-2); justify-items: start; p { margin: 0; } }
+.reading__bar { width: 100%; max-width: 24rem; margin: 0; }
 .bar { width: min(100%, 16rem); height: 0.75rem; vertical-align: middle; margin-inline-end: var(--space-2); accent-color: var(--c-accent); }
 .btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-pill); background: var(--c-accent); color: var(--c-accent-ink); font-weight: 700; text-decoration: none; &:focus-visible { box-shadow: var(--focus); } }
 </style>

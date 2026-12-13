@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { getExercise, scoreRun } from '@/exercises/registry.js';
 import { useExerciseRunner } from '@/core/useExerciseRunner.js';
 import { useWakeLock } from '@/core/useWakeLock.js';
+import { useKeyboard } from '@/core/useKeyboard.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
 import { unlockAudio } from '@/core/useAudio.js';
 import { newSeed } from '@/core/useRandom.js';
@@ -288,6 +289,9 @@ function abort() {
 }
 
 function again() { prepare(); }
+
+// Escape cancels the countdown and returns to the introduction.
+useKeyboard({ Escape: () => { if (runner.state.value === 'countdown') { runner.abort(); runner.intro(); } } });
 
 watch(() => route.params.id, prepare);
 onMounted(prepare);
