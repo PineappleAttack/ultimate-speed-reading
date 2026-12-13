@@ -598,6 +598,17 @@
     "exportEncrypted": "Export encrypted",
     "exportFailed": "The export failed.",
     "encryptedFound": "This file is encrypted. Enter the passphrase it was exported with.",
+    "importError": {
+      "notObject": "The file does not contain a valid JSON object.",
+      "version": "Unsupported version: {v}.",
+      "noResults": "The list of results is missing.",
+      "tooManyResults": "The file contains too many results.",
+      "result": "At least one result is damaged.",
+      "seen": "The list of seen content is damaged.",
+      "tooManySeen": "The list of seen content is too large.",
+      "tooManyTexts": "The file contains too many texts.",
+      "text": "At least one text in the file is damaged."
+    },
     "decrypt": {
       "action": "Decrypt",
       "passphrase": "Wrong passphrase, or the file was changed.",

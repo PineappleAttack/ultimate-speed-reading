@@ -149,3 +149,9 @@ Still open:
 ## Encrypted backup (device to device)
 
 The JSON backup can be encrypted with a passphrase (`src/core/backupCrypto.js`): PBKDF2-SHA-256 (600,000 iterations, random salt) derives an AES-256-GCM key, and the envelope header, salt and IV are bound as authenticated data. Own texts still go in only when the opt-in is on, so they are encrypted along with the rest. There is no server and no recovery: a lost passphrase means the file cannot be opened. Import decrypts first, then runs the same `validateImport` checks and size limits as a plain file. The preview shows new and already present results, and the user chooses merge (default) or replace. Replace swaps results and seen markers; own texts are always merged.
+
+## Backup validation
+
+`validateImport` (`src/core/storage.js`) checks an imported file strictly before anything is written: the top level must be a plain object with `schemaVersion` 1; results need a non-empty id (200 characters at most), a known exercise id from the registry, a timestamp between 1970 and 2100, and, when present, numeric `level`, `progressScore` and `durationMs` within fixed ranges and boolean `passed` and `repeated`. `raw` and `params` must be plain JSON with limited depth, node count and string length and without `__proto__`, `constructor` or `prototype` keys. The `seen` map and the texts are bounded too (entries, chapters, characters). Unknown top-level keys and unknown result fields are ignored, and `sanitizeResult` stores only the known fields. Errors come back as i18n keys (`settings.importError.*`), so the view translates them.
+
+Settings are no longer part of the export. They are device-specific (notifications, sound, vibration), and import never restored them. Older backups that still have a `settings` key import normally; the key is ignored.

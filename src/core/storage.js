@@ -1,4 +1,6 @@
 import { openSpeedrDb } from './db.js';
+import { exercises } from '@/exercises/registry.js';
+import { MAX_CHARS } from './helper/importText.js';
 
 export const SETTINGS_KEY = 'speedr.settings.v1';
 export const SESSION_KEY = 'speedr.session.v1';
@@ -188,76 +190,144 @@ export async function requestPersistence() {
 
 /**
  * Build an export object.
- * @param {{ settings:object, results:object[], seen:Record<string,number>, appVersion:string }} data
+ * Settings are deliberately not exported: they are device-specific (notifications, sound, vibration) and import never restored them.
+ * Older backups that still contain a `settings` key stay importable; the key is ignored.
+ * @param {{ results:object[], seen:Record<string,number>, appVersion:string, texts?:object[] }} data
  */
-export function buildExport({ settings, results, seen, appVersion, texts }) {
-  const out = { schemaVersion: SCHEMA_VERSION, exportedAt: Date.now(), appVersion, settings, results, seen };
+export function buildExport({ results, seen, appVersion, texts }) {
+  const out = { schemaVersion: SCHEMA_VERSION, exportedAt: Date.now(), appVersion, results, seen };
   if (texts?.length) out.texts = texts; // opt-in: own texts can be large and private
   return out;
 }
 
-const invalid = (error) => ({ ok: false, error });
-
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+const isNum = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+const isStr = (v, max) => typeof v === 'string' && v.length <= max;
 
-const isValidResult = (r) => Boolean(r) && typeof r.id === 'string' && typeof r.exerciseId === 'string' && Number.isFinite(r.timestamp)
-  && (r.progressScore == null || Number.isFinite(r.progressScore))
-  && (r.level == null || Number.isFinite(r.level))
-  && (r.durationMs == null || Number.isFinite(r.durationMs))
-  && (r.raw == null || isPlainObject(r.raw));
+/** Hard caps for imported files. A real backup stays far below all of them. */
+export const IMPORT_LIMITS = Object.freeze({
+  idChars: 200,
+  stringChars: 5000,
+  timestampMax: 4_102_444_800_000, // 2100-01-01
+  durationMaxMs: 24 * 60 * 60 * 1000,
+  scoreAbs: 1000,
+  levelMax: 1000,
+  jsonDepth: 6,
+  jsonNodes: 5000,
+  seenEntries: MAX_IMPORT_RESULTS,
+  textChapters: 5000,
+  titleChars: 500,
+});
+
+const knownExerciseIds = new Set(exercises.map((e) => e.id));
+
+/** True for plain JSON that stays within depth, node count and string length, with no prototype-polluting keys. */
+export function isBoundedJson(value, { depth = IMPORT_LIMITS.jsonDepth, nodes = IMPORT_LIMITS.jsonNodes, str = IMPORT_LIMITS.stringChars } = {}) {
+  let left = nodes;
+  const walk = (v, d) => {
+    if (--left < 0 || d < 0) return false;
+    if (v === null || typeof v === 'boolean') return true;
+    if (typeof v === 'number') return Number.isFinite(v);
+    if (typeof v === 'string') return v.length <= str;
+    if (Array.isArray(v)) return v.every((x) => walk(x, d - 1));
+    if (isPlainObject(v)) return Object.keys(v).every((k) => !FORBIDDEN_KEYS.has(k) && k.length <= str && walk(v[k], d - 1));
+    return false;
+  };
+  return walk(value, depth);
+}
+
+const optional = (v, check) => v == null || check(v);
+
+const isValidResult = (r) => isPlainObject(r)
+  && isStr(r.id, IMPORT_LIMITS.idChars) && r.id !== ''
+  && typeof r.exerciseId === 'string' && knownExerciseIds.has(r.exerciseId)
+  && isNum(r.timestamp, 0, IMPORT_LIMITS.timestampMax)
+  && optional(r.progressScore, (v) => isNum(v, -IMPORT_LIMITS.scoreAbs, IMPORT_LIMITS.scoreAbs))
+  && optional(r.level, (v) => isNum(v, 0, IMPORT_LIMITS.levelMax))
+  && optional(r.durationMs, (v) => isNum(v, 0, IMPORT_LIMITS.durationMaxMs))
+  && optional(r.raw, (v) => isPlainObject(v) && isBoundedJson(v))
+  && optional(r.params, (v) => isPlainObject(v) && isBoundedJson(v))
+  && optional(r.passed, (v) => typeof v === 'boolean')
+  && optional(r.repeated, (v) => typeof v === 'boolean')
+  && optional(r.contentId, (v) => isStr(v, IMPORT_LIMITS.idChars))
+  && optional(r.appVersion, (v) => isStr(v, 40));
 
 /**
- * Give an imported result the fields the app reads without a guard (`raw`, `durationMs`),
- * so a hand-edited or damaged backup cannot make statistics throw or show NaN.
+ * Keep only the fields the app writes, and give the ones it reads without a guard (`raw`, `durationMs`) a value,
+ * so unknown keys from a hand-edited or hostile backup never reach the database and statistics cannot throw or show NaN.
  * @param {any} r a result that passed validateImport
  */
 export function sanitizeResult(r) {
-  return { ...r, raw: isPlainObject(r.raw) ? r.raw : {}, durationMs: Number.isFinite(r.durationMs) ? Math.max(0, r.durationMs) : 0 };
+  const out = { id: r.id, exerciseId: r.exerciseId, timestamp: r.timestamp };
+  for (const key of ['level', 'progressScore', 'passed', 'repeated', 'contentId', 'appVersion', 'params']) {
+    if (r[key] !== undefined) out[key] = r[key];
+  }
+  out.raw = isPlainObject(r.raw) ? r.raw : {};
+  out.durationMs = Number.isFinite(r.durationMs) ? Math.max(0, r.durationMs) : 0;
+  return out;
 }
 
-const isValidText = (t) => Boolean(t) && typeof t.id === 'string' && typeof t.title === 'string' && Array.isArray(t.chapters)
-  && t.chapters.every((c) => c && typeof c.text === 'string');
+const isValidChapter = (c) => isPlainObject(c) && typeof c.text === 'string' && optional(c.title, (v) => isStr(v, IMPORT_LIMITS.titleChars));
 
-/** @returns {string|null} an error message, or null when the optional `seen` map is fine. */
+const isValidText = (t) => isPlainObject(t) && isStr(t.id, IMPORT_LIMITS.idChars) && t.id !== '' && isStr(t.title, IMPORT_LIMITS.titleChars)
+  && optional(t.author, (v) => isStr(v, IMPORT_LIMITS.titleChars))
+  && Array.isArray(t.chapters) && t.chapters.length <= IMPORT_LIMITS.textChapters && t.chapters.every(isValidChapter)
+  && t.chapters.reduce((n, c) => n + c.text.length, 0) <= MAX_CHARS;
+
+/** @returns {{key:string, params?:object}|null} an error, or null when the optional `seen` map is fine. */
 function seenError(seen) {
   if (seen === undefined) return null;
-  const wellFormed = isPlainObject(seen) && Object.values(seen).every(Number.isFinite);
-  return wellFormed ? null : 'Die Liste gesehener Inhalte ist beschädigt.';
+  if (!isPlainObject(seen)) return { key: 'settings.importError.seen' };
+  const keys = Object.keys(seen);
+  if (keys.length > IMPORT_LIMITS.seenEntries) return { key: 'settings.importError.tooManySeen' };
+  const ok = keys.every((k) => k.length <= IMPORT_LIMITS.idChars && !FORBIDDEN_KEYS.has(k) && isNum(seen[k], 0, IMPORT_LIMITS.timestampMax));
+  return ok ? null : { key: 'settings.importError.seen' };
 }
 
-/** @returns {string|null} an error message, or null when the optional `texts` list is fine. */
+/** @returns {{key:string, params?:object}|null} an error, or null when the optional `texts` list is fine. */
 function textsError(texts) {
   if (texts === undefined) return null;
-  if (Array.isArray(texts) && texts.length > MAX_IMPORT_TEXTS) return 'Die Datei enthält zu viele Texte.';
-  if (!Array.isArray(texts) || !texts.every(isValidText)) return 'Mindestens ein Text in der Datei ist beschädigt.';
+  if (Array.isArray(texts) && texts.length > MAX_IMPORT_TEXTS) return { key: 'settings.importError.tooManyTexts' };
+  if (!Array.isArray(texts) || !texts.every(isValidText)) return { key: 'settings.importError.text' };
   return null;
 }
 
 function buildPreview(data) {
-  const timestamps = data.results.map((r) => r.timestamp);
+  let from = Infinity;
+  let to = -Infinity;
+  const ids = new Set();
+  for (const r of data.results) {
+    if (r.timestamp < from) from = r.timestamp;
+    if (r.timestamp > to) to = r.timestamp;
+    ids.add(r.exerciseId);
+  }
   return {
     results: data.results.length,
-    from: timestamps.length ? Math.min(...timestamps) : null,
-    to: timestamps.length ? Math.max(...timestamps) : null,
-    exerciseIds: [...new Set(data.results.map((r) => r.exerciseId))],
+    from: data.results.length ? from : null,
+    to: data.results.length ? to : null,
+    exerciseIds: [...ids],
     texts: data.texts?.length ?? 0,
   };
 }
 
 /**
  * Validate an import file. Returns a preview, never writes anything.
+ * On failure `errorKey` is an i18n key (with `errorParams`) for the caller to translate.
+ * Unknown top-level keys and unknown result fields are ignored and never stored.
  * @param {any} data
- * @returns {{ ok:boolean, error?:string, preview?:{ results:number, from:number|null, to:number|null, exerciseIds:string[], texts:number } }}
+ * @returns {{ ok:boolean, errorKey?:string, errorParams?:object, preview?:{ results:number, from:number|null, to:number|null, exerciseIds:string[], texts:number } }}
  */
 export function validateImport(data) {
-  if (!data || typeof data !== 'object') return invalid('Die Datei enthält kein gültiges JSON-Objekt.');
-  if (data.schemaVersion !== SCHEMA_VERSION) return invalid(`Nicht unterstützte Version: ${data.schemaVersion}.`);
-  if (!Array.isArray(data.results)) return invalid('Die Ergebnisliste fehlt.');
-  if (data.results.length > MAX_IMPORT_RESULTS) return invalid('Die Datei enthält zu viele Ergebnisse.');
+  const fail = (key, params) => ({ ok: false, errorKey: key, errorParams: params });
+  if (!isPlainObject(data)) return fail('settings.importError.notObject');
+  if (data.schemaVersion !== SCHEMA_VERSION) return fail('settings.importError.version', { v: isStr(data.schemaVersion, 20) || typeof data.schemaVersion === 'number' ? String(data.schemaVersion) : '?' });
+  if (!Array.isArray(data.results)) return fail('settings.importError.noResults');
+  if (data.results.length > MAX_IMPORT_RESULTS) return fail('settings.importError.tooManyResults');
   const error = seenError(data.seen)
-    ?? (data.results.every(isValidResult) ? null : 'Mindestens ein Ergebnis ist beschädigt.')
+    ?? (data.results.every(isValidResult) ? null : { key: 'settings.importError.result' })
     ?? textsError(data.texts);
-  return error ? invalid(error) : { ok: true, preview: buildPreview(data) };
+  return error ? fail(error.key, error.params) : { ok: true, preview: buildPreview(data) };
 }
 
 /**
