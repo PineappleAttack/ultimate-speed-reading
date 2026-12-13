@@ -115,7 +115,8 @@
     "breakWhy": "There is a short eye break between exercises. Look into the distance and blink naturally. This keeps training fresh."
   },
   "notify": {
-    "weekly": "Your weekly reading test is due."
+    "weekly": "Your weekly reading test is due.",
+    "daily": "Your daily training goal is still open."
   },
   "backup": {
     "text": "You have not saved a backup in more than 14 days. Browsers can delete stored data. Save your progress as a file.",
@@ -547,7 +548,11 @@
     "a11yLinks": "All controls work with Tab, Enter and the space bar. Some exercises have extra keys, which you can find in the instructions.",
     "importPreviewTexts": "and {n} own texts",
     "jumpLabel": "Jump to section",
-    "jumpHelper": "Reading helper"
+    "jumpHelper": "Reading helper",
+    "dailyReminder": "Remind me when my daily goal is open",
+    "reminderTime": "Reminder time",
+    "notifyDaily": "Also show a browser notification",
+    "dailyReminderNote": "The reminder appears on the home page, and as a notification only while the app is open. There is no server that could send you messages."
   },
   "onboarding": {
     "language": "Sprache / Language",
@@ -918,5 +923,9 @@
     },
     "near": "Look near: the large dot",
     "far": "Look far: into the distance"
+  },
+  "reminder": {
+    "text": "Your daily goal is still open: {n} min to go.",
+    "streakRisk": "Train today to keep your streak of {n} day. | Train today to keep your streak of {n} days."
   }
 }

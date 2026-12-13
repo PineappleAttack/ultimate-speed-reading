@@ -5,7 +5,7 @@ import { stepStaircase } from '@/core/staircase.js';
 import { useSettingsStore } from './settings.js';
 import { exercises } from '@/exercises/registry.js';
 import { DAY_MS, dayKey, totalMinutes } from '@/core/time.js';
-import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction } from '@/core/progressStats.js';
+import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction, currentStreak } from '@/core/progressStats.js';
 
 /** Daily limit for eye exercises in minutes. */
 export const EYE_DAILY_LIMIT_MIN = 10;
@@ -64,14 +64,7 @@ export const useProgressStore = defineStore('progress', () => {
   const latestWpm = computed(() => baselineRuns.value.at(-1)?.raw.transferWpm ?? null);
   const wpmGain = computed(() => (baselineWpm.value && latestWpm.value ? latestWpm.value / baselineWpm.value - 1 : null));
 
-  const streak = computed(() => {
-    const days = new Set(results.value.map((r) => dayKey(r.timestamp)));
-    let n = 0;
-    let t = Date.now();
-    if (!days.has(dayKey(t))) t -= DAY_MS; // today may still be open
-    while (days.has(dayKey(t))) { n += 1; t -= DAY_MS; }
-    return n;
-  });
+  const streak = computed(() => currentStreak(results.value));
 
   function resultsFromToday() {
     const today = dayKey(Date.now());

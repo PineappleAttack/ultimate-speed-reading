@@ -99,3 +99,31 @@ describe('activityByDay and longestStreak', () => {
     expect(longestStreak(r)).toBe(3);
   });
 });
+
+import { currentStreak, isValidTime, dailyReminderDue } from '@/core/progressStats.js';
+
+describe('daily goal reminder and streak', () => {
+  const at = (d, h = 12) => new Date(2026, 5, d, h, 0).getTime();
+  it('counts the streak, allowing today to be open', () => {
+    const rs = [at(10), at(11), at(12)].map((timestamp) => ({ timestamp }));
+    expect(currentStreak(rs, at(12, 20))).toBe(3);
+    expect(currentStreak(rs, at(13, 8))).toBe(3);
+    expect(currentStreak(rs, at(14, 8))).toBe(0);
+    expect(currentStreak([], at(14))).toBe(0);
+  });
+  it('validates HH:MM', () => {
+    expect(isValidTime('18:00')).toBe(true);
+    expect(isValidTime('24:00')).toBe(false);
+    expect(isValidTime('')).toBe(false);
+    expect(isValidTime(null)).toBe(false);
+  });
+  it('is due after the time while the goal is open', () => {
+    const base = { enabled: true, time: '18:00', minutes: 5, goalMin: 15, now: at(12, 19) };
+    expect(dailyReminderDue(base)).toBe(true);
+    expect(dailyReminderDue({ ...base, now: at(12, 9) })).toBe(false);
+    expect(dailyReminderDue({ ...base, minutes: 15 })).toBe(false);
+    expect(dailyReminderDue({ ...base, enabled: false })).toBe(false);
+    expect(dailyReminderDue({ ...base, goalMin: 0 })).toBe(false);
+    expect(dailyReminderDue({ ...base, time: 'x' })).toBe(false);
+  });
+});
