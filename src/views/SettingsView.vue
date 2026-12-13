@@ -9,7 +9,8 @@ import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
 import { useHelperStore } from '@/stores/helper.js';
 import { MODES } from '@/core/helper/readerModel.js';
-import { validateImport } from '@/core/storage.js';
+import { validateImport, diffImport } from '@/core/storage.js';
+import { encryptBackup, decryptBackup, isEncryptedBackup, passphraseOk, cryptoAvailable, MIN_PASSPHRASE_LENGTH, BackupCryptoError } from '@/core/backupCrypto.js';
 import { downloadJson } from '@/core/exportFile.js';
 import { notificationsSupported, requestNotifications } from '@/core/notify.js';
 
@@ -41,31 +42,75 @@ function jump(id) {
   el.querySelector('h2')?.focus({ preventScroll: true });
 }
 
+const encrypt = ref(false);
+const pass = ref('');
+const pass2 = ref('');
+const exportError = ref('');
+const canEncrypt = cryptoAvailable();
+const importMode = ref('merge');
+const importDiff = ref(null);
+const encryptedFile = ref(null);
+const importPass = ref('');
+const busy = ref(false);
+
 async function doExport() {
-  if (!helper.loaded) await helper.load();
-  const data = await progress.exportData();
-  if (includeTexts.value) data.texts = await helper.exportTexts();
-  downloadJson(data);
+  exportError.value = '';
+  if (encrypt.value) {
+    if (!passphraseOk(pass.value)) { exportError.value = t('settings.passTooShort', { n: MIN_PASSPHRASE_LENGTH }); return; }
+    if (pass.value !== pass2.value) { exportError.value = t('settings.passMismatch'); return; }
+  }
+  busy.value = true;
+  try {
+    if (!helper.loaded) await helper.load();
+    const data = await progress.exportData();
+    if (includeTexts.value) data.texts = await helper.exportTexts();
+    if (encrypt.value) downloadJson(await encryptBackup(data, pass.value), new Date(), '.encrypted');
+    else downloadJson(data);
+    pass.value = ''; pass2.value = '';
+  } catch {
+    exportError.value = t('settings.exportFailed');
+  } finally { busy.value = false; }
 }
 
+function resetImport() {
+  importPreview.value = null; importData.value = null; importDiff.value = null; encryptedFile.value = null;
+  importError.value = ''; importDone.value = false; importPass.value = ''; importMode.value = 'merge';
+}
+async function showPreview(json) {
+  const v = validateImport(json);
+  if (!v.ok) { importError.value = v.error; return; }
+  importData.value = json; importPreview.value = v.preview;
+  importDiff.value = diffImport(json, progress.results);
+}
 async function pickFile(e) {
-  importPreview.value = null; importError.value = ''; importDone.value = false;
+  resetImport();
   const file = e.target.files?.[0];
   if (!file) return;
   try {
     const json = JSON.parse(await file.text());
-    const v = validateImport(json);
-    if (!v.ok) { importError.value = v.error; return; }
-    importData.value = json; importPreview.value = v.preview;
+    if (isEncryptedBackup(json)) { encryptedFile.value = json; return; }
+    await showPreview(json);
   } catch {
     importError.value = t('settings.invalidJson');
   }
 }
+async function unlock() {
+  importError.value = '';
+  busy.value = true;
+  try {
+    const json = await decryptBackup(encryptedFile.value, importPass.value);
+    encryptedFile.value = null; importPass.value = '';
+    await showPreview(json);
+  } catch (err) {
+    const code = err instanceof BackupCryptoError ? err.code : 'corrupt';
+    importError.value = t(`settings.decrypt.${code}`);
+  } finally { busy.value = false; }
+}
 async function confirmImport() {
   try {
-    await progress.importData(importData.value);
+    await progress.importData(importData.value, { replace: importMode.value === 'replace' });
     if (importData.value.texts?.length) { if (!helper.loaded) await helper.load(); await helper.importTexts(importData.value.texts); }
-    importPreview.value = null;
+    importPreview.value = null; importDiff.value = null; importData.value = null;
     importDone.value = true;
   } catch {
     importError.value = t('settings.importFailed');
@@ -181,15 +226,43 @@ async function deleteTexts() {
       <h2>{{ $t('settings.data') }}</h2>
       <p>{{ $t('settings.dataText') }}</p>
       <BaseToggle v-model="includeTexts" :label="$t('helper.settings.includeTexts')" />
+      <template v-if="canEncrypt">
+        <BaseToggle v-model="encrypt" :label="$t('settings.encrypt')" />
+        <div v-if="encrypt" class="stack">
+          <p class="muted">{{ $t('settings.encryptInfo') }}</p>
+          <p class="bad" role="note">{{ $t('settings.passWarning') }}</p>
+          <label class="field">{{ $t('settings.passphrase') }}
+            <input v-model="pass" type="password" autocomplete="new-password" :minlength="MIN_PASSPHRASE_LENGTH">
+          </label>
+          <label class="field">{{ $t('settings.passphraseRepeat') }}
+            <input v-model="pass2" type="password" autocomplete="new-password">
+          </label>
+        </div>
+      </template>
       <div class="row">
-        <BaseButton variant="secondary" @click="doExport">{{ $t('settings.export') }}</BaseButton>
-        <label class="file">{{ $t('settings.import') }}<input type="file" accept="application/json" @change="pickFile"></label>
+        <BaseButton variant="secondary" :disabled="busy" @click="doExport">{{ encrypt ? $t('settings.exportEncrypted') : $t('settings.export') }}</BaseButton>
+        <label class="file">{{ $t('settings.import') }}<input type="file" accept="application/json,.json" @change="pickFile"></label>
       </div>
+      <p v-if="exportError" role="alert" class="bad">{{ exportError }}</p>
       <p v-if="importError" role="alert" class="bad">{{ importError }}</p>
       <p v-if="importDone" role="status" class="muted">{{ $t('settings.importDone') }}</p>
+      <form v-if="encryptedFile" class="stack" @submit.prevent="unlock">
+        <p>{{ $t('settings.encryptedFound') }}</p>
+        <label class="field">{{ $t('settings.passphrase') }}
+          <input v-model="importPass" type="password" autocomplete="current-password" required>
+        </label>
+        <div><BaseButton type="submit" :disabled="busy">{{ $t('settings.decrypt.action') }}</BaseButton></div>
+      </form>
       <div v-if="importPreview" class="stack" role="status">
         <p>{{ $t('settings.importPreview', { n: importPreview.results }) }} <template v-if="importPreview.texts">{{ $t('settings.importPreviewTexts', { n: importPreview.texts }) }}</template></p>
-        <BaseButton @click="confirmImport">{{ $t('settings.importConfirm') }}</BaseButton>
+        <p v-if="importDiff">{{ $t('settings.importDiff', { added: importDiff.added, dup: importDiff.duplicates }) }}</p>
+        <fieldset class="modes">
+          <legend>{{ $t('settings.importMode') }}</legend>
+          <label><input v-model="importMode" type="radio" value="merge"> {{ $t('settings.modeMerge') }}</label>
+          <label><input v-model="importMode" type="radio" value="replace"> {{ $t('settings.modeReplace') }}</label>
+        </fieldset>
+        <p v-if="importMode === 'replace' && importDiff" class="bad">{{ $t('settings.replaceWarning', { n: importDiff.current }) }}</p>
+        <BaseButton @click="confirmImport">{{ importMode === 'replace' ? $t('settings.importReplaceConfirm') : $t('settings.importConfirm') }}</BaseButton>
       </div>
       <div class="row">
         <BaseButton variant="danger" @click="deleteTexts">{{ $t('helper.settings.deleteTexts') }}</BaseButton>
@@ -211,6 +284,8 @@ async function deleteTexts() {
 .field { display: grid; gap: var(--space-2); font-weight: 700; select, input { font: inherit; min-height: 44px; } input[type='range'] { accent-color: var(--c-accent); } select { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } }
 .preview { border: 1px dashed var(--c-line); padding: var(--space-4); border-radius: var(--radius-md); }
 .file { cursor: pointer; border: 2px solid var(--c-ink); border-radius: var(--radius-pill); min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-5); font-weight: 700; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }
+.field input[type='password'] { padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); }
+.modes { border: 2px solid var(--c-line); border-radius: var(--radius-md); display: grid; gap: var(--space-2); label { display: flex; gap: var(--space-2); align-items: center; min-height: 44px; } }
 .jump { gap: var(--space-2); }
 .chip { font: 700 var(--fs-sm) / 1 var(--font-ui); min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); cursor: pointer; &:hover { border-color: var(--c-ink); } }
 section[id^='sec-'] { scroll-margin-top: var(--space-4); }

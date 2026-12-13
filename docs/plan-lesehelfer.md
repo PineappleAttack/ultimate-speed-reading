@@ -145,3 +145,7 @@ Still open:
 3. Text storage cap per user (50 MB warning only, or a hard limit)?
 4. Include texts in the JSON backup by default for users who have only a few short texts?
 5. Which of the "later ideas" modes (bionic, fade, two-line RSVP, metronome) are worth a follow-up?
+
+## Encrypted backup (device to device)
+
+The JSON backup can be encrypted with a passphrase (`src/core/backupCrypto.js`): PBKDF2-SHA-256 (600,000 iterations, random salt) derives an AES-256-GCM key, and the envelope header, salt and IV are bound as authenticated data. Own texts still go in only when the opt-in is on, so they are encrypted along with the rest. There is no server and no recovery: a lost passphrase means the file cannot be opened. Import decrypts first, then runs the same `validateImport` checks and size limits as a plain file. The preview shows new and already present results, and the user chooses merge (default) or replace. Replace swaps results and seen markers; own texts are always merged.

@@ -86,6 +86,12 @@ export function createResultStore(opts = {}) {
       const all = d ? await d.getAll('seenContent') : [...mem.seen.values()];
       return Object.fromEntries(all.map((e) => [e.contentId, e.timestamp]));
     },
+    /** Remove results and seen markers only; own texts stay. Used by "replace" imports. */
+    async clearResults() {
+      const d = await db();
+      if (d) { await d.clear('results'); await d.clear('seenContent'); }
+      mem.results.clear(); mem.seen.clear();
+    },
     async clearAll() {
       const d = await db();
       if (d) { await d.clear('results'); await d.clear('seenContent'); }
@@ -252,4 +258,17 @@ export function validateImport(data) {
     ?? (data.results.every(isValidResult) ? null : 'Mindestens ein Ergebnis ist beschädigt.')
     ?? textsError(data.texts);
   return error ? invalid(error) : { ok: true, preview: buildPreview(data) };
+}
+
+/**
+ * Compare a validated import with what is already stored, so the preview can say what will change.
+ * Results are matched by id: a merge keeps existing ones and adds the rest; a replace swaps the history.
+ * @param {{ results:{id:string}[] }} data
+ * @param {{ id:string }[]} existing results already stored
+ * @returns {{ added:number, duplicates:number, current:number }}
+ */
+export function diffImport(data, existing) {
+  const have = new Set(existing.map((r) => r.id));
+  const duplicates = data.results.filter((r) => have.has(r.id)).length;
+  return { added: data.results.length - duplicates, duplicates, current: existing.length };
 }

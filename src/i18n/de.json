@@ -582,7 +582,30 @@
     "dailyReminder": "Erinnere mich, wenn mein Tagesziel offen ist",
     "reminderTime": "Uhrzeit der Erinnerung",
     "notifyDaily": "Zusätzlich Browser-Benachrichtigung zeigen",
-    "dailyReminderNote": "Die Erinnerung erscheint auf der Startseite, als Benachrichtigung nur bei geöffneter App. Es gibt keinen Server, der dir Nachrichten schicken könnte."
+    "dailyReminderNote": "Die Erinnerung erscheint auf der Startseite, als Benachrichtigung nur bei geöffneter App. Es gibt keinen Server, der dir Nachrichten schicken könnte.",
+    "encrypt": "Export mit Passwort verschlüsseln",
+    "encryptInfo": "Die Datei wird auf diesem Gerät mit AES-256 verschlüsselt. Du kannst sie dann über Cloud, Mail oder Messenger auf ein anderes Gerät bringen und dort mit dem Passwort importieren. Nichts verlässt die App ohne dein Zutun.",
+    "passWarning": "Ein vergessenes Passwort kann nicht wiederhergestellt werden. Dann sind die Daten in der Datei unwiederbringlich verloren.",
+    "passphrase": "Passwort",
+    "passphraseRepeat": "Passwort wiederholen",
+    "passTooShort": "Das Passwort braucht mindestens {n} Zeichen.",
+    "passMismatch": "Die beiden Passwörter sind nicht gleich.",
+    "exportEncrypted": "Verschlüsselt exportieren",
+    "exportFailed": "Der Export ist fehlgeschlagen.",
+    "encryptedFound": "Diese Datei ist verschlüsselt. Gib das Passwort ein, mit dem sie exportiert wurde.",
+    "decrypt": {
+      "action": "Entschlüsseln",
+      "passphrase": "Falsches Passwort oder die Datei wurde verändert.",
+      "corrupt": "Die verschlüsselte Datei ist beschädigt.",
+      "unsupported": "Dieses Dateiformat wird nicht unterstützt.",
+      "unavailable": "Verschlüsselung ist in diesem Browser nicht verfügbar."
+    },
+    "importDiff": "{added} neu, {dup} schon vorhanden.",
+    "importMode": "Beim Import",
+    "modeMerge": "Zusammenführen: Vorhandenes bleibt, Neues kommt dazu",
+    "modeReplace": "Ersetzen: Ergebnisse auf diesem Gerät werden durch die der Datei ersetzt",
+    "replaceWarning": "Die {n} Ergebnisse auf diesem Gerät werden gelöscht und durch die Datei ersetzt. Eigene Texte bleiben erhalten.",
+    "importReplaceConfirm": "Ersetzen und importieren"
   },
   "onboarding": {
     "language": "Sprache / Language",
