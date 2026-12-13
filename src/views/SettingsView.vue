@@ -53,6 +53,8 @@ function jump(id) {
   el.querySelector('h2')?.focus({ preventScroll: true });
 }
 
+/** A real backup stays far below this; a bigger file is refused before it is read into memory. */
+const MAX_BACKUP_FILE_BYTES = 100 * 1024 * 1024;
 const encrypt = ref(false);
 const pass = ref('');
 const pass2 = ref('');
@@ -97,6 +99,7 @@ async function pickFile(e) {
   resetImport();
   const file = e.target.files?.[0];
   if (!file) return;
+  if (file.size > MAX_BACKUP_FILE_BYTES) { importError.value = t('settings.invalidJson'); return; }
   try {
     const json = JSON.parse(await file.text());
     if (isEncryptedBackup(json)) { encryptedFile.value = json; return; }

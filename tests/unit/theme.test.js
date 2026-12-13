@@ -136,5 +136,7 @@ describe('reading typography settings', () => {
   it('defaults the new spacing settings and repairs bad stored values', () => {
     expect(DEFAULT_SETTINGS.letterSpacing).toBe(0);
     expect(sanitizeSettings({ letterSpacing: 'wide', wordSpacing: 0.2 })).toMatchObject({ letterSpacing: 0, wordSpacing: 0.2 });
+    expect(sanitizeSettings({ theme: 'x', readerFont: 'comic', helperMode: 'nope', language: 'fr' })).toMatchObject({ theme: 'auto', readerFont: 'serif', helperMode: 'rsvp', language: 'de' });
+    expect(sanitizeSettings({ theme: 'dark' }).theme).toBe('dark');
   });
 });

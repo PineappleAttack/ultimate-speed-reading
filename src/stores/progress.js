@@ -18,11 +18,20 @@ export const APP_VERSION = '0.1.0';
 /** The weekly reading test is due after this long. */
 const WEEKLY_TEST_INTERVAL_MS = 7 * DAY_MS;
 
+/** Keep only `{ level, streak }` entries with finite numbers, so a damaged localStorage value cannot reach the exercises. */
+export function sanitizeLevels(stored) {
+  const out = {};
+  for (const [id, v] of Object.entries(stored ?? {})) {
+    if (v && Number.isFinite(v.level) && Number.isFinite(v.streak ?? 0)) out[id] = { level: v.level, streak: v.streak ?? 0 };
+  }
+  return out;
+}
+
 export const useProgressStore = defineStore('progress', () => {
   const store = createResultStore();
   const results = ref([]);
   const seen = ref({});
-  const levels = ref(loadJson(LEVELS_KEY, {})); // exerciseId -> { level, streak }
+  const levels = ref(sanitizeLevels(loadJson(LEVELS_KEY, {}))); // exerciseId -> { level, streak }
   const achievementsSeen = ref(loadJson(ACHIEVEMENTS_KEY, null)); // null until first load
   const loaded = ref(false);
   const persistent = ref(true);

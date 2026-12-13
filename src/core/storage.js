@@ -25,12 +25,23 @@ const ls = {
 /** Deep copy that strips Vue proxies and other non-cloneable values. */
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-/** Read JSON from localStorage and merge it over defaults (new keys stay compatible). */
+const FORBIDDEN = ['__proto__', 'constructor', 'prototype'];
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * Read JSON from localStorage. Object defaults are merged with the stored object (new keys stay compatible);
+ * stored values of another shape (array, string, number) fall back to the defaults. Defaults that are not
+ * an object (for example `null` for a list) accept an array or object as stored, or fall back.
+ * Keys that could pollute a prototype are dropped. Stored data is never trusted beyond its shape.
+ */
 export function loadJson(key, defaults) {
   try {
     const raw = ls.get(key);
     if (!raw) return structuredClone(defaults);
     const parsed = JSON.parse(raw);
+    if (!isObj(defaults)) return Array.isArray(parsed) || isObj(parsed) ? parsed : structuredClone(defaults);
+    if (!isObj(parsed)) return structuredClone(defaults);
+    for (const k of FORBIDDEN) delete parsed[k];
     return { ...structuredClone(defaults), ...parsed };
   } catch {
     return structuredClone(defaults);
