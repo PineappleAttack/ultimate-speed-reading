@@ -32,6 +32,9 @@ function askAbort() { if (!props.paused) emit('pause'); confirming.value = true;
 function keepGoing() { confirming.value = false; emit('resume'); }
 function doAbort() { confirming.value = false; emit('abort'); }
 watch(() => props.paused, (p) => { if (!p && confirming.value) confirming.value = false; });
+// When a dialog closes, its focused button disappears; give the focus back to the bar instead of losing it.
+const pauseBtn = ref(null);
+watch(() => props.paused, async (p, was) => { if (was && !p) { await nextTick(); pauseBtn.value?.$el?.focus({ preventScroll: true }); } });
 
 const clock = computed(() => {
   const s = Math.floor(props.elapsedMs / 1000);
@@ -44,7 +47,7 @@ const clock = computed(() => {
     <div class="shell__bar">
       <p class="shell__title">{{ title }}</p>
       <p class="num shell__clock" role="timer" :aria-label="$t('exercise.clock')">{{ clock }}</p>
-      <BaseButton variant="ghost" @click="paused ? $emit('resume') : $emit('pause')">
+      <BaseButton ref="pauseBtn" variant="ghost" @click="paused ? $emit('resume') : $emit('pause')">
         {{ paused ? $t('exercise.resume') : $t('exercise.pause') }}
       </BaseButton>
       <BaseButton variant="danger" @click="askAbort">{{ $t('exercise.abort') }}</BaseButton>

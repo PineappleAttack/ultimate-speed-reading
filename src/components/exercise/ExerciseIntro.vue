@@ -1,5 +1,6 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { nextTick, onMounted, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseCard from '@/components/common/BaseCard.vue';
 
@@ -15,7 +16,17 @@ defineEmits(['start']);
 
 // Enter starts straight away; the focus would otherwise be lost when the previous screen goes away.
 const startBtn = ref(null);
-onMounted(() => { if (!props.blocked) startBtn.value?.$el?.focus({ preventScroll: true }); });
+function focusStart() { if (!props.blocked) startBtn.value?.$el?.focus({ preventScroll: true }); }
+onMounted(focusStart);
+// Texts load after the intro is shown and block the button meanwhile; focus it as soon as it is usable.
+watch(() => props.blocked, async () => { await nextTick(); focusStart(); });
+
+// After the first-run setup the test replaces the setup page, so there may be nothing to go back to.
+const router = useRouter();
+function back() {
+  if (window.history.state?.back) router.back();
+  else router.push('/');
+}
 </script>
 
 <template>
@@ -32,7 +43,7 @@ onMounted(() => { if (!props.blocked) startBtn.value?.$el?.focus({ preventScroll
     <p v-if="blocked" class="warn" role="alert">{{ blocked }}</p>
     <div class="row">
       <BaseButton ref="startBtn" :disabled="!!blocked" @click="$emit('start')">{{ $t('exercise.start') }}</BaseButton>
-      <BaseButton variant="ghost" @click="$router.back()">{{ $t('exercise.back') }}</BaseButton>
+      <BaseButton variant="ghost" @click="back">{{ $t('exercise.back') }}</BaseButton>
     </div>
   </BaseCard>
 </template>
