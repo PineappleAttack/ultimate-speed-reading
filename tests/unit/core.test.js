@@ -9,7 +9,7 @@ import { createScheduler, playTimeline } from '@/core/useScheduler.js';
 import { snapRate, toFrames } from '@/core/useRefreshRate.js';
 import { pickContent } from '@/core/contentPicker.js';
 import { useExerciseRunner } from '@/core/useExerciseRunner.js';
-import { createResultStore, validateImport, buildExport, loadJson, saveJson } from '@/core/storage.js';
+import { createResultStore, validateImport, sanitizeResult, buildExport, loadJson, saveJson } from '@/core/storage.js';
 
 describe('useRandom', () => {
   it('is deterministic per seed', () => {
@@ -276,5 +276,28 @@ describe('storage', () => {
     expect(validateImport({ schemaVersion: 1, results: 'x' }).ok).toBe(false);
     expect(validateImport({ schemaVersion: 1, results: [{}] }).ok).toBe(false);
     expect(validateImport({ schemaVersion: 1, results: [] }).preview.from).toBeNull();
+  });
+  it('rejects results with wrong field types and fills missing fields', () => {
+    const bad = (extra) => validateImport({ schemaVersion: 1, results: [{ id: 'x', exerciseId: 'e', timestamp: 1, ...extra }] }).ok;
+    expect(bad({ raw: 'x' })).toBe(false);
+    expect(bad({ durationMs: 'x' })).toBe(false);
+    expect(bad({ progressScore: NaN })).toBe(false);
+    expect(bad({ level: '3' })).toBe(false);
+    expect(bad({ raw: {}, durationMs: 5, progressScore: 1, level: null })).toBe(true);
+    expect(sanitizeResult({ id: 'x' })).toMatchObject({ raw: {}, durationMs: 0 });
+    expect(sanitizeResult({ raw: { a: 1 }, durationMs: -4 })).toMatchObject({ raw: { a: 1 }, durationMs: 0 });
+  });
+});
+
+describe('sanitizeSettings', () => {
+  it('replaces stored values of the wrong type with the default', async () => {
+    const { sanitizeSettings, DEFAULT_SETTINGS } = await import('@/stores/settings.js');
+    const out = sanitizeSettings({ ...DEFAULT_SETTINGS, fontSize: 'x', favorites: [1], helperWpm: [], theme: 'dark', planId: 'p1', volume: NaN });
+    expect(out.fontSize).toBe(20);
+    expect(out.favorites).toEqual([]);
+    expect(out.helperWpm).toEqual(DEFAULT_SETTINGS.helperWpm);
+    expect(out.volume).toBe(0.6);
+    expect(out.theme).toBe('dark');
+    expect(out.planId).toBe('p1');
   });
 });

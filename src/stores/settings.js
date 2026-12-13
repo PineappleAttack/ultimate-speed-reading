@@ -41,8 +41,22 @@ export function detectLanguage(nav = typeof navigator === 'undefined' ? null : n
   return first.startsWith('en') ? 'en' : 'de';
 }
 
+/**
+ * Keep only stored values that have the same type as the default (null defaults accept anything).
+ * Protects against a hand-edited or damaged localStorage value, e.g. a string for `fontSize`.
+ */
+export function sanitizeSettings(stored, defaults = DEFAULT_SETTINGS) {
+  const out = { ...stored };
+  for (const [k, d] of Object.entries(defaults)) {
+    const v = out[k];
+    const same = d === null || (Array.isArray(d) ? Array.isArray(v) && v.every((x) => typeof x === 'string') : typeof v === typeof d && (typeof d !== 'number' || Number.isFinite(v)) && (typeof d !== 'object' || (v !== null && !Array.isArray(v))));
+    if (!same) out[k] = structuredClone(d);
+  }
+  return out;
+}
+
 export const useSettingsStore = defineStore('settings', () => {
-  const state = reactive(loadJson(SETTINGS_KEY, { ...DEFAULT_SETTINGS, language: detectLanguage() }));
+  const state = reactive(sanitizeSettings(loadJson(SETTINGS_KEY, { ...DEFAULT_SETTINGS, language: detectLanguage() })));
 
   function apply() {
     const root = document.documentElement;
