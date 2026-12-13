@@ -18,7 +18,8 @@ const s = useSettingsStore();
 const title = ref('');
 const pasted = ref('');
 const file = ref(null); // txt: { name, buffer, encoding, text }, epub: { name, kind:'epub', title, author, chapters, text }, pdf/html: { name, kind, title, author, text, pages? }
-const reading = ref(-1); // epub progress in percent, -1 = idle
+const reading = ref(-1); // epub/pdf progress in percent, -1 = idle
+const readingKind = ref(''); // 'epub' | 'pdf' while reading
 const error = ref('');
 const busy = ref(false);
 const dragging = ref(false);
@@ -65,7 +66,7 @@ async function loadFile(f) {
 /** The epub reader (and its zip library) is only loaded when someone picks a book. */
 async function loadEpub(f) {
   try {
-    reading.value = 0;
+    reading.value = 0; readingKind.value = 'epub';
     const buffer = await readBinaryFile(f);
     const { parseEpub } = await import('@/core/helper/epub.js');
     const book = await parseEpub(buffer, { onProgress: (x) => { reading.value = Math.round(x * 100); } });
@@ -73,17 +74,20 @@ async function loadEpub(f) {
     if (!title.value) title.value = book.title || f.name.replace(/\.[^.]+$/, '');
   } catch (e) { error.value = message(e); } finally { reading.value = -1; }
 }
+let pdfAbort = null; // cancels the running PDF import
 /** Same for pdf.js, which is large: it is only loaded when someone picks a PDF. */
 async function loadPdf(f) {
   try {
-    reading.value = 0;
+    reading.value = 0; readingKind.value = 'pdf';
     const buffer = await readBinaryFile(f);
-    const { parsePdf } = await import('@/core/helper/pdf.js');
-    const pdf = await parsePdf(buffer, { onProgress: (x) => { reading.value = Math.round(x * 100); } });
+    const { parsePdfInWorker } = await import('@/core/helper/pdfClient.js');
+    pdfAbort = new AbortController();
+    const pdf = await parsePdfInWorker(buffer, { signal: pdfAbort.signal, onProgress: (x) => { reading.value = Math.round(x * 100); } });
     file.value = { name: f.name, kind: 'pdf', title: pdf.title, author: pdf.author, pages: pdf.pages, text: pdf.text };
     if (!title.value) title.value = pdf.title || f.name.replace(/\.[^.]+$/, '');
-  } catch (e) { error.value = message(e); } finally { reading.value = -1; }
+  } catch (e) { if (e?.name !== 'AbortError') error.value = message(e); } finally { reading.value = -1; pdfAbort = null; }
 }
+const cancelPdf = () => { pdfAbort?.abort(); };
 const onPick = (e) => { loadFile(e.target.files?.[0]); e.target.value = ''; };
 const onDrop = (e) => { dragging.value = false; loadFile(e.dataTransfer?.files?.[0]); };
 
@@ -141,7 +145,10 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         <label class="field">{{ $t('helper.pasteField') }}
           <textarea v-model="pasted" rows="8" :placeholder="$t('helper.pastePlaceholder')" />
         </label>
-        <p v-if="reading >= 0" role="status" class="muted num">{{ $t('helper.reading', { n: reading }) }}</p>
+        <p v-if="reading >= 0" role="status" class="muted num">
+          {{ $t(readingKind === 'pdf' ? 'helper.readingPdf' : 'helper.reading', { n: reading }) }}
+          <BaseButton v-if="readingKind === 'pdf'" variant="ghost" @click="cancelPdf">{{ $t('helper.cancelReading') }}</BaseButton>
+        </p>
         <div
           class="drop" :class="{ 'drop--on': dragging }"
           @dragover.prevent="dragging = true" @dragleave="dragging = false" @drop.prevent="onDrop"

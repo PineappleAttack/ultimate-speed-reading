@@ -103,6 +103,24 @@ test.describe('Lesehelfer', () => {
     expect(external).toEqual([]);
   });
 
+  test('reads a .pdf in a background worker, shows progress and can be cancelled', async ({ page }) => {
+    const problems = [];
+    const workers = [];
+    page.on('console', (m) => { if (/content security policy|refused to/i.test(m.text())) problems.push(m.text()); });
+    page.on('worker', (w) => workers.push(w.url()));
+    await page.goto('/#/helper');
+    const pages = Array.from({ length: 300 }, (_, i) => `Seite ${i} mit genug Text, damit das Lesen etwas dauert.`);
+    const input = page.locator('input[type=file]');
+    await input.setInputFiles({ name: 'gross.pdf', mimeType: 'application/pdf', buffer: Buffer.from(makePdf(pages)) });
+    await page.getByRole('button', { name: 'Abbrechen' }).click();
+    await expect(page.getByText(/PDF wird gelesen/)).toHaveCount(0);
+    await expect(page.getByText('PDF mit 300 Seiten')).toHaveCount(0);
+    await input.setInputFiles({ name: 'gross.pdf', mimeType: 'application/pdf', buffer: Buffer.from(makePdf(pages)) });
+    await expect(page.getByText('PDF mit 300 Seiten')).toBeVisible();
+    expect(workers.some((u) => /pdf-job-/.test(u))).toBe(true);
+    expect(problems).toEqual([]);
+  });
+
   const LONG = Array.from({ length: 400 }, (_, i) => `Satz ${i} handelt von einem kleinen Test mit genug Wörtern.`).join(' ');
 
   for (const [label, size] of [['desktop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 780 }]]) {
