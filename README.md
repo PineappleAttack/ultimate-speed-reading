@@ -52,7 +52,7 @@ End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first
 - `tests/unit`, `tests/component` (Vitest), `tests/e2e` (Playwright)
 - `docs`: Lesehelfer plan, wireframes, logo, screenshots
 
-See [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) for contributor and coding-agent guidance.
+See [AGENTS.md](AGENTS.md) for contributor and coding-agent guidance (`CLAUDE.md` imports it).
 
 ## Deploying to GitHub Pages
 
