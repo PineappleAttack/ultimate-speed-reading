@@ -9,7 +9,7 @@ import SpeedControl from '@/components/exercise/SpeedControl.vue';
 import { stepSpeed, rescaleDurations, createSpeedTracker } from '@/core/liveSpeed.js';
 
 const props = defineProps({
-  params: { type: Object, required: true }, // { wpm, column }
+  params: { type: Object, required: true }, // { wpm, column, fade, lines }
   seed: { type: Number, default: 0 },
   content: { type: Object, required: true },
   paused: Boolean,
@@ -26,6 +26,7 @@ const paragraphs = props.content.text.split(/\n\s*\n/).map((p) => p.split(/\s+/)
 const wpm = ref(props.params.wpm);
 const tracker = createSpeedTracker();
 const lineIdx = ref(0);
+const readStart = ref(0); // first word of the current bar position (R8 hides what is behind it)
 let durations = [];
 let cancelPlay = () => {};
 let recorded = -1;
@@ -35,13 +36,17 @@ let lines = []; // { start, end } word index ranges, one per visual line
 /** Group words into visual lines by their vertical position. */
 function measure() {
   spans = [...root.value.querySelectorAll('[data-w]')];
-  const out = [];
+  const rows = [];
   let top = null;
   spans.forEach((el, i) => {
     const t = el.offsetTop;
-    if (top === null || Math.abs(t - top) > 2) { out.push({ start: i, end: i }); top = t; }
-    out[out.length - 1].end = i;
+    if (top === null || Math.abs(t - top) > 2) { rows.push({ start: i, end: i }); top = t; }
+    rows[rows.length - 1].end = i;
   });
+  // The bar may cover several visual lines at once (R9).
+  const n = Math.max(1, props.params.lines ?? 1);
+  const out = [];
+  for (let k = 0; k < rows.length; k += n) out.push({ start: rows[k].start, end: rows[Math.min(k + n, rows.length) - 1].end });
   return out;
 }
 
@@ -49,8 +54,10 @@ function place(i) {
   const l = lines[i];
   if (!l || !spans[l.start]) return;
   const first = spans[l.start];
+  const last = spans[l.end];
+  readStart.value = l.start;
   // Full column width: a hyphenated word can span two lines, so word boxes are unreliable for width.
-  bar.value = { y: first.offsetTop, h: first.offsetHeight, x: 0, w: art.value.clientWidth };
+  bar.value = { y: first.offsetTop, h: last.offsetTop + last.offsetHeight - first.offsetTop, x: 0, w: art.value.clientWidth };
   first.scrollIntoView?.({ block: 'center', behavior: reduced.value ? 'auto' : 'smooth' });
 }
 
@@ -107,6 +114,8 @@ function onQuiz({ correct, total }) {
     words: countWords(props.content.text),
     lines: lines.length,
     column: !!props.params.column,
+    fade: !!props.params.fade,
+    lineSpan: props.params.lines ?? 1,
     correct, total, comprehension: correct / total,
     timingJitterMs: Math.round(sched.stats().maxJitterMs * 10) / 10,
   });
@@ -118,7 +127,7 @@ const idxFor = (pi, k) => paragraphs.slice(0, pi).reduce((n, p) => n + p.length,
   <div v-if="phase === 'read'" ref="root" class="pacer" :class="{ 'pacer--col': params.column }">
     <article ref="art" class="reading-text pacer__text" :lang="content.lang || 'de'">
       <p v-for="(p, pi) in paragraphs" :key="pi">
-        <template v-for="(w, k) in p" :key="idxFor(pi, k)"><span data-w>{{ w }}</span>{{ ' ' }}</template>
+        <template v-for="(w, k) in p" :key="idxFor(pi, k)"><span data-w :class="{ 'pacer__gone': params.fade && idxFor(pi, k) < readStart }">{{ w }}</span>{{ ' ' }}</template>
       </p>
       <div class="pacer__bar" :style="barStyle" aria-hidden="true" />
     </article>
@@ -138,5 +147,6 @@ const idxFor = (pi, k) => paragraphs.slice(0, pi).reduce((n, p) => n + p.length,
   border-left: 4px solid var(--c-accent);
   transition: transform 0.12s linear;
 }
+.pacer__gone { opacity: 0.1; transition: opacity 0.2s; }
 @media (prefers-reduced-motion: reduce) { .pacer__bar { transition: none; } }
 </style>
