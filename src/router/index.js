@@ -8,6 +8,7 @@ const routes = [
   { path: '/plan', name: 'plan', component: () => import('@/views/PlanView.vue') },
   { path: '/session', name: 'session', component: () => import('@/views/SessionView.vue'), meta: { bare: true } },
   { path: '/statistics', name: 'statistics', component: () => import('@/views/StatisticsView.vue') },
+  { path: '/achievements', name: 'achievements', component: () => import('@/views/AchievementsView.vue') },
   { path: '/catalog', name: 'catalog', component: () => import('@/views/CatalogView.vue') },
   { path: '/exercise/:id', name: 'exercise', component: () => import('@/views/ExerciseView.vue'), meta: { bare: true } },
   { path: '/helper', name: 'helper', component: () => import('@/views/HelperView.vue') },

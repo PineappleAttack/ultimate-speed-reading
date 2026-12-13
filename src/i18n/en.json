@@ -957,5 +957,58 @@
   "reminder": {
     "text": "Your daily goal is still open: {n} min to go.",
     "streakRisk": "Train today to keep your streak of {n} day. | Train today to keep your streak of {n} days."
+  },
+  "ach": {
+    "title": "Achievements",
+    "intro": "Milestones from your training. They are worked out on your device from your results. They never expire, and there is no pressure.",
+    "summary": "{n} of {total} reached",
+    "earnedTitle": "Reached",
+    "openTitle": "Still open",
+    "earnedOn": "Reached on {date}",
+    "noneYet": "Nothing yet. The first milestone comes with your first exercise.",
+    "allDone": "All reached. Carry on at your own pace.",
+    "toPage": "See achievements",
+    "note": {
+      "title": "New milestone | New milestones",
+      "more": "and {n} more",
+      "view": "View",
+      "dismiss": "Okay"
+    },
+    "firstRun": {
+      "title": "First step",
+      "desc": "You finished your first exercise."
+    },
+    "firstBaseline": {
+      "title": "First measurement",
+      "desc": "You finished the reading test with good comprehension."
+    },
+    "explorer": {
+      "title": "Tried every area",
+      "desc": "You did one exercise each from reading, eyes and memory."
+    },
+    "days": {
+      "title": "{n} training days",
+      "desc": "Practised on {n} different days, breaks in between are fine."
+    },
+    "streak": {
+      "title": "{n} days in a row",
+      "desc": "{n} training days directly after each other."
+    },
+    "levels": {
+      "title": "Moved up in {n} exercise | Moved up in {n} exercises",
+      "desc": "Reached a higher level in {n} exercise | Reached a higher level in {n} exercises"
+    },
+    "comprehension": {
+      "title": "Comprehension {n} %",
+      "desc": "A run with at least {n} % comprehension, on a new text and without assistance."
+    },
+    "gain": {
+      "title": "{n} % faster",
+      "desc": "Your transfer speed is {n} % above your first measurement."
+    },
+    "relax": {
+      "title": "{n} eye break | {n} eye breaks",
+      "desc": "Did {n} relaxing eye exercise | Did {n} relaxing eye exercises. They are for comfort, not for eyesight."
+    }
   }
 }

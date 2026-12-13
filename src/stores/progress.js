@@ -5,12 +5,15 @@ import { stepStaircase } from '@/core/staircase.js';
 import { useSettingsStore } from './settings.js';
 import { exercises } from '@/exercises/registry.js';
 import { DAY_MS, dayKey, totalMinutes } from '@/core/time.js';
+import { evaluateAchievements, earnedIds, pendingAchievements } from '@/core/achievements.js';
 import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction, currentStreak } from '@/core/progressStats.js';
 
 /** Daily limit for eye exercises in minutes. */
 export const EYE_DAILY_LIMIT_MIN = 10;
 
 const LEVELS_KEY = 'speedr.levels.v1';
+/** Ids of achievements already announced. Own key, so an import does not rewrite the settings. */
+const ACHIEVEMENTS_KEY = 'speedr.achievements.v1';
 export const APP_VERSION = '0.1.0';
 /** The weekly reading test is due after this long. */
 const WEEKLY_TEST_INTERVAL_MS = 7 * DAY_MS;
@@ -20,6 +23,7 @@ export const useProgressStore = defineStore('progress', () => {
   const results = ref([]);
   const seen = ref({});
   const levels = ref(loadJson(LEVELS_KEY, {})); // exerciseId -> { level, streak }
+  const achievementsSeen = ref(loadJson(ACHIEVEMENTS_KEY, null)); // null until first load
   const loaded = ref(false);
   const persistent = ref(true);
 
@@ -28,9 +32,21 @@ export const useProgressStore = defineStore('progress', () => {
     results.value = await store.listResults();
     seen.value = await store.seenMap();
     loaded.value = true;
+    baselineAchievements();
+  }
+
+  /** Achievements earned before this feature existed, or before an import, are not announced as news. */
+  function baselineAchievements() {
+    if (!Array.isArray(achievementsSeen.value)) setSeen(earnedIds(achievements.value));
+  }
+
+  function setSeen(ids) {
+    achievementsSeen.value = ids;
+    saveJson(ACHIEVEMENTS_KEY, ids);
   }
 
   async function addResult(result) {
+    baselineAchievements();
     await store.addResult(result);
     results.value = [...results.value, result].sort((a, b) => a.timestamp - b.timestamp);
     if (result.contentId) {
@@ -63,6 +79,13 @@ export const useProgressStore = defineStore('progress', () => {
   const baselineWpm = computed(() => baselineRuns.value[0]?.raw.transferWpm ?? null);
   const latestWpm = computed(() => baselineRuns.value.at(-1)?.raw.transferWpm ?? null);
   const wpmGain = computed(() => (baselineWpm.value && latestWpm.value ? latestWpm.value / baselineWpm.value - 1 : null));
+
+  const achievements = computed(() => evaluateAchievements(results.value, exercises));
+  const pendingAchievementList = computed(() => pendingAchievements(achievements.value, achievementsSeen.value));
+  /** The person has seen the news: remember all earned achievements as announced. */
+  function acknowledgeAchievements() {
+    setSeen(earnedIds(achievements.value));
+  }
 
   const streak = computed(() => currentStreak(results.value));
 
@@ -104,18 +127,22 @@ export const useProgressStore = defineStore('progress', () => {
     for (const r of data.results) await store.addResult(sanitizeResult(r));
     for (const [id, ts] of Object.entries(data.seen ?? {})) await store.markSeen(id, ts);
     await load();
+    acknowledgeAchievements(); // imported history is not news
   }
 
   async function wipe() {
     await store.clearAll();
     results.value = []; seen.value = {}; levels.value = {};
     removeKey(LEVELS_KEY);
+    achievementsSeen.value = null;
+    removeKey(ACHIEVEMENTS_KEY);
   }
 
   return {
     results, seen, levels, loaded, persistent,
     load, addResult, levelOf, advance, setLevel, forExercise, best,
     baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, todayEyeMinutes, weeklyTestDue, categoryScores, recommended, goalProgress, backupDue,
+    achievements, achievementsSeen, pendingAchievementList, acknowledgeAchievements,
     exportData, importData, wipe,
   };
 });

@@ -957,5 +957,58 @@
   "reminder": {
     "text": "Dein Tagesziel ist noch offen: noch {n} Min.",
     "streakRisk": "Trainiere heute, um deine Serie von {n} Tag zu halten. | Trainiere heute, um deine Serie von {n} Tagen zu halten."
+  },
+  "ach": {
+    "title": "Erfolge",
+    "intro": "Meilensteine aus deinem Training. Sie werden nur hier auf deinem Gerät aus deinen Ergebnissen berechnet. Sie verfallen nie, und es gibt keinen Druck.",
+    "summary": "{n} von {total} erreicht",
+    "earnedTitle": "Erreicht",
+    "openTitle": "Noch offen",
+    "earnedOn": "Erreicht am {date}",
+    "noneYet": "Noch nichts erreicht. Der erste Meilenstein kommt mit deiner ersten Übung.",
+    "allDone": "Alles erreicht. Mach in deinem Tempo weiter.",
+    "toPage": "Erfolge ansehen",
+    "note": {
+      "title": "Neuer Meilenstein | Neue Meilensteine",
+      "more": "und {n} weitere",
+      "view": "Ansehen",
+      "dismiss": "Okay"
+    },
+    "firstRun": {
+      "title": "Erster Schritt",
+      "desc": "Du hast deine erste Übung abgeschlossen."
+    },
+    "firstBaseline": {
+      "title": "Erste Messung",
+      "desc": "Du hast den Lesetest mit gutem Verständnis abgeschlossen."
+    },
+    "explorer": {
+      "title": "Alle Bereiche probiert",
+      "desc": "Du hast je eine Übung aus Lesen, Augen und Gedächtnis gemacht."
+    },
+    "days": {
+      "title": "{n} Trainingstage",
+      "desc": "An {n} verschiedenen Tagen geübt, auch mit Pausen dazwischen."
+    },
+    "streak": {
+      "title": "{n} Tage in Folge",
+      "desc": "{n} Trainingstage direkt hintereinander."
+    },
+    "levels": {
+      "title": "Gesteigert in {n} Übung | Gesteigert in {n} Übungen",
+      "desc": "Eine höhere Stufe erreicht, in {n} Übung | Eine höhere Stufe erreicht, in {n} Übungen"
+    },
+    "comprehension": {
+      "title": "Verständnis {n} %",
+      "desc": "Ein Lauf mit mindestens {n} % Verständnis, mit neuem Text und ohne Hilfe."
+    },
+    "gain": {
+      "title": "{n} % schneller",
+      "desc": "Dein Transfer-Tempo liegt {n} % über deiner ersten Messung."
+    },
+    "relax": {
+      "title": "{n} Augenpause | {n} Augenpausen",
+      "desc": "{n} Entspannungsübung für die Augen gemacht | {n} Entspannungsübungen für die Augen gemacht. Sie dienen der Erholung, nicht der Sehkraft."
+    }
   }
 }
