@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-031",
+  "lang": "de",
+  "pool": "training",
+  "level": 1,
+  "title": "Wie Bienen Honig machen",
+  "source": "self-written",
+  "text": "Im Sommer summt es auf jeder Blumenwiese. Dort sind die Bienen unterwegs. Sie suchen Blüten und trinken den süßen Saft darin. Man nennt ihn Nektar. Eine Biene sammelt den Nektar in ihrem Honigmagen. Der ist ganz klein, aber er fasst genug für einen Flug.\n\nDann fliegt die Biene zurück zu ihrem Stock. Dort wartet schon eine andere Biene. Sie nimmt den Nektar entgegen. Diese Biene kaut ihn und gibt ihn weiter. Dabei kommen Stoffe aus dem Körper der Bienen hinzu. Der Nektar wird nach und nach dicker.\n\nDann füllen die Bienen den Saft in die kleinen Waben aus Wachs. Mit ihren Flügeln fächeln sie Luft darüber. So verdunstet das Wasser. Erst wenn der Saft dick genug ist, verschließen sie die Wabe mit einem dünnen Deckel aus Wachs. Jetzt ist der Honig fertig.\n\nDer Honig ist der Vorrat für den Winter. Im Winter gibt es keine Blüten, und die Bienen bleiben im Stock. Sie sitzen eng beieinander und halten sich warm. Dabei fressen sie vom Honig. Ein Bienenvolk braucht viele Kilo davon, bis der Frühling kommt.\n\nEine einzelne Biene macht in ihrem ganzen Leben nur sehr wenig Honig. Es ist nicht einmal ein Teelöffel. Darum ist die Arbeit im Volk so wichtig. Tausende Bienen sammeln zusammen, jeden Tag, und jede hat ihre Aufgabe.\n\nDer Imker nimmt nur einen Teil des Honigs aus dem Stock. Den Rest lässt er den Bienen. So haben sie genug zu essen. Wenn wir ein Glas Honig auf den Tisch stellen, steckt darin die Arbeit von sehr vielen Bienen. Und sie haben dafür Millionen von Blüten besucht.\n\nDie Bienen helfen dabei auch den Pflanzen. Beim Sammeln tragen sie Blütenstaub von einer Blüte zur nächsten. Dadurch können Äpfel, Kirschen und viele andere Früchte wachsen. Ohne Bienen gäbe es also viel weniger Obst. Darum sind Bienen nicht nur fleißig, sondern für uns Menschen auch sehr nützlich. Wer im Garten Blumen pflanzt, hilft ihnen schon.",
+  "questions": [
+    {
+      "q": "Was sammeln die Bienen auf den Blumen?",
+      "options": [
+        "Wasser",
+        "Wachs",
+        "Blätter",
+        "Nektar"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Wozu fächeln die Bienen mit den Flügeln?",
+      "options": [
+        "Damit das Wasser aus dem Saft verdunstet",
+        "Damit der Stock kühler wird",
+        "Um andere Bienen zu rufen",
+        "Um Feinde zu vertreiben"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Womit verschließen die Bienen die fertigen Waben?",
+      "options": [
+        "Mit Blütenstaub",
+        "Mit einem Deckel aus Wachs",
+        "Mit Blättern",
+        "Mit Erde"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Wozu dient der Honig im Winter?",
+      "options": [
+        "Er lockt neue Bienen an",
+        "Er ist Futter für die Larven im Sommer",
+        "Er ist der Vorrat zum Fressen",
+        "Er dichtet den Stock ab"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was geschieht, wenn die Bienen Blütenstaub weitertragen?",
+      "options": [
+        "Der Stock wird größer",
+        "Die Blüten verwelken",
+        "Der Honig wird süßer",
+        "Früchte können wachsen"
+      ],
+      "answer": 3
+    }
+  ]
+}

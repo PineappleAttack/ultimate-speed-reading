@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-017",
+  "lang": "en",
+  "pool": "training",
+  "level": 3,
+  "title": "Sleep and Memory",
+  "source": "self-written",
+  "text": "For a long time, sleep was regarded as nothing more than a pause during which the body recovers and the brain is, so to speak, switched off. Modern sleep research has thoroughly disproved this notion. While we sleep, the brain remains extremely active, and it performs tasks that are indispensable for our intellectual performance.\n\nSleep proceeds in several cycles of approximately ninety minutes each, which are repeated four to six times during a night. Every cycle consists of light sleep, deep sleep and the so-called REM phase, in which the eyes move rapidly beneath the closed eyelids and vivid dreams occur. The individual phases fulfil different functions.\n\nDeep sleep is particularly significant for memory. Experiments demonstrate that information stored during the day in the hippocampus, a kind of temporary storage area, is gradually transferred into the cerebral cortex, where it remains permanently anchored. The brain effectively replays the experiences of the day and decides which of them are important and which are unnecessary.\n\nNumerous investigations have confirmed that a lack of sleep impairs the ability to learn. Students who slept sufficiently after studying remembered the material considerably better the following day than those who had stayed awake all night. Moreover, exhaustion reduces concentration and the capacity to make decisions, while reaction times become longer. Dreaming also appears to play a role, since several studies indicate that emotional experiences are processed during the REM phase and thereby become less distressing. A well-rested brain can moreover establish connections that remain concealed in the waking state, which explains why certain problems seem surprisingly solvable after a night's sleep.\n\nAnyone wishing to improve their sleep should keep to regular schedules and maintain a cool, dark and quiet bedroom. Bright light from screens late in the evening can delay the release of the hormone melatonin and make it more difficult to fall asleep. Adults generally require between seven and nine hours, although individual requirements can differ considerably.",
+  "questions": [
+    {
+      "q": "About how long does one sleep cycle last?",
+      "options": [
+        "Thirty minutes",
+        "Ninety minutes",
+        "Three hours",
+        "One hour"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What happens in the REM phase?",
+      "options": [
+        "Body temperature rises sharply",
+        "The sleeper wakes briefly",
+        "The eyes move rapidly and vivid dreams occur",
+        "The brain switches off completely"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What happens to the day's information during deep sleep?",
+      "options": [
+        "It is turned into dreams",
+        "It stays in the hippocampus",
+        "It is lost",
+        "It is transferred to the cerebral cortex"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What did the studies with students show?",
+      "options": [
+        "Those who slept enough remembered more",
+        "Those who stayed awake learned faster",
+        "Sleep had no influence",
+        "Only deep sleep mattered"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What can make falling asleep harder in the evening?",
+      "options": [
+        "Regular schedules",
+        "Bright light from screens",
+        "Too much quiet",
+        "A cool room"
+      ],
+      "answer": 1
+    }
+  ]
+}

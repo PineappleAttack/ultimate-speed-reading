@@ -1,0 +1,61 @@
+{
+  "id": "de-tr-035",
+  "lang": "de",
+  "pool": "training",
+  "level": 3,
+  "title": "Schlaf und Gedächtnis",
+  "source": "self-written",
+  "text": "Lange Zeit galt der Schlaf als bloße Ruhepause, in der der Körper sich erholt und das Gehirn gewissermaßen abgeschaltet wird. Die moderne Schlafforschung hat diese Vorstellung gründlich widerlegt. Während wir schlafen, ist das Gehirn hochaktiv, und es verrichtet Arbeiten, die für unsere geistige Leistungsfähigkeit unverzichtbar sind.\n\nDer Schlaf verläuft in mehreren Zyklen von jeweils etwa neunzig Minuten, die sich in einer Nacht vier- bis sechsmal wiederholen. Jeder Zyklus besteht aus Leichtschlaf, Tiefschlaf und der sogenannten REM-Phase, in der die Augen unter den geschlossenen Lidern schnell hin und her wandern und intensive Träume auftreten. Die einzelnen Phasen erfüllen unterschiedliche Aufgaben.\n\nBesonders bedeutsam ist der Tiefschlaf für das Gedächtnis. Experimente zeigen, dass Informationen, die tagsüber im Hippocampus, einer Art vorläufigem Speicher, abgelegt wurden, im Schlaf allmählich in die Großhirnrinde übertragen werden, wo sie dauerhaft verankert bleiben. Das Gehirn wiederholt dabei gewissermaßen die Erlebnisse des Tages und sortiert aus, was wichtig und was überflüssig ist.\n\nDass Schlafmangel die Lernfähigkeit beeinträchtigt, haben zahlreiche Untersuchungen belegt. Studierende, die nach dem Lernen ausreichend schliefen, erinnerten sich am nächsten Tag deutlich besser an den Stoff als solche, die die Nacht durchgemacht hatten. Zudem sinken bei Übermüdung die Konzentration und die Fähigkeit, Entscheidungen zu treffen, während die Reaktionszeit länger wird. Auch das Träumen scheint eine Rolle zu spielen, denn verschiedene Studien deuten darauf hin, dass emotionale Erlebnisse in der REM-Phase verarbeitet und dadurch weniger belastend werden. Ein ausgeschlafenes Gehirn kann außerdem Zusammenhänge herstellen, die im wachen Zustand verborgen bleiben, weshalb manche Probleme nach einer Nacht überraschend lösbar erscheinen.\n\nWer seinen Schlaf verbessern möchte, sollte auf regelmäßige Zeiten achten und das Schlafzimmer kühl, dunkel und ruhig halten. Helles Licht von Bildschirmen am späten Abend kann die Ausschüttung des Hormons Melatonin verzögern und das Einschlafen erschweren. Erwachsene benötigen in der Regel sieben bis neun Stunden, wobei der individuelle Bedarf durchaus unterschiedlich ausfallen kann.",
+  "questions": [
+    {
+      "q": "Wie lange dauert ein Schlafzyklus ungefähr?",
+      "options": [
+        "Drei Stunden",
+        "Eine Stunde",
+        "Dreißig Minuten",
+        "Neunzig Minuten"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "Was geschieht in der REM-Phase?",
+      "options": [
+        "Die Augen bewegen sich schnell, und es treten intensive Träume auf",
+        "Das Gehirn schaltet sich vollständig ab",
+        "Die Körpertemperatur steigt stark an",
+        "Man wacht kurz auf"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Was geschieht im Tiefschlaf mit den Informationen vom Tag?",
+      "options": [
+        "Sie gehen verloren",
+        "Sie werden in die Großhirnrinde übertragen",
+        "Sie werden in Träume verwandelt",
+        "Sie bleiben im Hippocampus"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Was zeigten die Untersuchungen mit Studierenden?",
+      "options": [
+        "Schlaf hatte keinen Einfluss",
+        "Nur Tiefschlaf war wichtig",
+        "Wer ausreichend schlief, erinnerte sich besser",
+        "Wer die Nacht durchmachte, lernte schneller"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Was kann das Einschlafen am Abend erschweren?",
+      "options": [
+        "Zu viel Ruhe",
+        "Ein kühles Zimmer",
+        "Regelmäßige Zeiten",
+        "Helles Licht von Bildschirmen"
+      ],
+      "answer": 3
+    }
+  ]
+}

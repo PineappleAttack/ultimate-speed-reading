@@ -44,7 +44,12 @@
     "de-tr-027.json",
     "de-tr-028.json",
     "de-tr-029.json",
-    "de-tr-030.json"
+    "de-tr-030.json",
+    "de-tr-031.json",
+    "de-tr-032.json",
+    "de-tr-033.json",
+    "de-tr-034.json",
+    "de-tr-035.json"
   ],
   "wordlists": "wordlists.json",
   "stories": [

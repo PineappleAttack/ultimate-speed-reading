@@ -20,7 +20,12 @@
     "en-tr-009.json",
     "en-tr-010.json",
     "en-tr-011.json",
-    "en-tr-012.json"
+    "en-tr-012.json",
+    "en-tr-013.json",
+    "en-tr-014.json",
+    "en-tr-015.json",
+    "en-tr-016.json",
+    "en-tr-017.json"
   ],
   "stories": [
     "en-st-001.json",

@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-013",
+  "lang": "en",
+  "pool": "training",
+  "level": 1,
+  "title": "How Bees Make Honey",
+  "source": "self-written",
+  "text": "In summer, every meadow is full of buzzing. The bees are out and about. They look for flowers and drink the sweet juice inside. This juice is called nectar. A bee stores the nectar in a small honey stomach. It is tiny, but it holds enough for one trip.\n\nThen the bee flies back to its hive. There another bee is waiting. She takes the nectar and chews it for a while. Then she passes it on. During this, special things from the bees' bodies are added. Little by little, the nectar gets thicker.\n\nNext, the bees put the juice into small cells made of wax. With their wings they fan air over it. This way the water dries out. Only when the juice is thick enough do they close the cell with a thin lid of wax. Now the honey is ready.\n\nThe honey is a store of food for the winter. In winter there are no flowers, and the bees stay inside the hive. They sit close together to keep warm. They eat from the honey. A colony needs many kilos of it until spring comes.\n\nOne single bee makes very little honey in her whole life. It is not even a teaspoon. That is why the work of the colony is so important. Thousands of bees collect together, every day, and each one has her job.\n\nThe beekeeper takes only a part of the honey from the hive. He leaves the rest for the bees. This way they have enough to eat. When we put a jar of honey on the table, it holds the work of very many bees. And they have visited millions of flowers for it.\n\nBees also help the plants. While they collect, they carry pollen from one flower to the next. Because of this, apples, cherries and many other fruits can grow. Without bees, there would be much less fruit.",
+  "questions": [
+    {
+      "q": "What do bees collect from flowers?",
+      "options": [
+        "Leaves",
+        "Nectar",
+        "Water",
+        "Wax"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why do bees fan their wings over the juice?",
+      "options": [
+        "To call other bees",
+        "To chase enemies away",
+        "So that the water dries out",
+        "So that the hive gets cooler"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What do the bees use to close the finished cells?",
+      "options": [
+        "Leaves",
+        "Earth",
+        "Pollen",
+        "A lid of wax"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What is the honey used for in winter?",
+      "options": [
+        "It is a store of food",
+        "It seals the hive",
+        "It attracts new bees",
+        "It feeds the young bees in summer"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What happens when bees carry pollen to other flowers?",
+      "options": [
+        "The honey gets sweeter",
+        "Fruits can grow",
+        "The hive gets bigger",
+        "The flowers wither"
+      ],
+      "answer": 1
+    }
+  ]
+}

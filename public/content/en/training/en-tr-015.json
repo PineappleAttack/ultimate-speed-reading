@@ -1,0 +1,61 @@
+{
+  "id": "en-tr-015",
+  "lang": "en",
+  "pool": "training",
+  "level": 2,
+  "title": "How Glaciers Shape the Land",
+  "source": "self-written",
+  "text": "High in the mountains, a lot of snow falls in winter. In summer, not all of it melts away. What remains is pressed together by the new masses of snow and slowly turns into ice. When the layer becomes thick enough, the ice begins to move. This is how a glacier is born.\n\nA glacier flows, but it does so so slowly that you cannot see it. Usually it moves only a few metres a year. On the way it picks up stones and sand, which freeze to its underside. These pieces work like rough sandpaper and scrape the rock below.\n\nOver thousands of years, a glacier shapes its surroundings in this way. A valley that was first created by a river usually has the shape of a V. But when a glacier passes through, it widens the valley. The result is a broad valley with steep walls and a flat floor, shaped like the letter U.\n\nAbout twenty thousand years ago, a large part of northern Europe was covered with ice. This was the last ice age. When it became warmer, the ice drew back and left hills of rubble behind. Many lakes in northern Germany and in the Alps are remains of this time, because water collected in the hollows that the ice had dug out.\n\nGlaciers are important today as well. They store water and release it slowly in summer. Many rivers are fed by them even in the hot months. But because of the warming of the climate, most glaciers are melting faster than new snow can replace them.\n\nResearchers therefore measure every year how long the tongues of ice still are. The numbers show clearly that many glaciers in the Alps have shrunk a lot in the last hundred years. Some of them will have disappeared completely in a few decades.",
+  "questions": [
+    {
+      "q": "How is a glacier formed?",
+      "options": [
+        "From frozen rivers",
+        "From fog in the mountains",
+        "From frozen rain",
+        "From snow that is pressed into ice"
+      ],
+      "answer": 3
+    },
+    {
+      "q": "How do the stones under the glacier work?",
+      "options": [
+        "Like rough sandpaper",
+        "Like a mirror",
+        "Like a brake",
+        "Like a magnet"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What shape does a valley made by a glacier have?",
+      "options": [
+        "V",
+        "U",
+        "O",
+        "Z"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How did many lakes in the Alps come into being?",
+      "options": [
+        "Volcanoes made them",
+        "They are remains of seas",
+        "Water collected in hollows dug out by the ice",
+        "They were dug by people"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Why are glaciers important today?",
+      "options": [
+        "They make the climate colder",
+        "They supply stones for roads",
+        "They produce wind",
+        "They store water and release it in summer"
+      ],
+      "answer": 3
+    }
+  ]
+}
