@@ -6,11 +6,11 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Status
 
-Phases 0 to 11 of the plan are in: all 6 reading, 19 eye and 14 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, the relaxation breaks E15 palming, E16 swinging, E17 shifting, E18 blinking and E19 near and far (comfort breaks, no claim to improve eyesight), M7 flash sentence, M8 story details, M9 calculate and remember, M10 names and numbers, M11 pattern grid, M12 box updating, M13 place memory, M14 order memory), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
+Phases 0 to 11 of the plan are in: all 9 reading, 19 eye and 14 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, the relaxation breaks E15 palming, E16 swinging, E17 shifting, E18 blinking and E19 near and far (comfort breaks, no claim to improve eyesight), M7 flash sentence, M8 story details, M9 calculate and remember, M10 names and numbers, M11 pattern grid, M12 box updating, M13 place memory, M14 order memory), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
 
 | Category | Exercises |
 | --- | --- |
-| Reading | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker |
+| Reading | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker, R7 wide groups, R8 no looking back, R9 two lines at once |
 | Eyes | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid |
 | Memory | M1 digit span, M2 word recall, M3 memory pairs, M4 N-back, M5 Simon sequence, M6 Corsi blocks |
 

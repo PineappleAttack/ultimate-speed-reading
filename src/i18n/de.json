@@ -248,6 +248,18 @@
       "title": "Innere Stimme ausbremsen",
       "instructions": "Die Wörter erscheinen schnell, und ein gleichmäßiger Takt läuft mit. Er beschäftigt die innere Stimme, damit du den Sinn direkt aufnimmst. Zähle dabei still die hohen, betonten Schläge (der Punkt leuchtet farbig). Danach gibst du die Zahl ein, und es folgen 5 Fragen."
     },
+    "r7": {
+      "title": "Breite Gruppen",
+      "instructions": "Fünf Wörter erscheinen gemeinsam. Erfasse die ganze Gruppe auf einmal, statt Wort für Wort zu lesen. Das ist anspruchsvoll, beginne also langsam. Danach folgen 5 Fragen."
+    },
+    "r8": {
+      "title": "Nicht zurückspringen",
+      "instructions": "Der Balken wandert Zeile für Zeile, bereits gelesene Zeilen blenden aus. So springst du nicht zurück und liest nichts doppelt. Lies immer weiter nach vorn. Danach folgen 5 Fragen."
+    },
+    "r9": {
+      "title": "Zwei Zeilen auf einmal",
+      "instructions": "Der Balken umfasst zwei Zeilen gleichzeitig. Erfasse beide mit ruhigem Blick in der Mitte, statt jede Zeile abzufahren. Danach folgen 5 Fragen."
+    },
     "e2": {
       "title": "Blicksprünge",
       "instructions": "Ein Buchstabe springt zwischen links und rechts hin und her. Folge ihm nur mit den Augen und zähle, wie viele Vokale (A, E, I, O, U) du siehst. Am Ende gibst du die Zahl ein."

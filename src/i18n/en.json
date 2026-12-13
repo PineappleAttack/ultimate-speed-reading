@@ -248,6 +248,18 @@
       "title": "Quieten the inner voice",
       "instructions": "The words appear quickly and a steady beat plays along. It keeps your inner voice busy so that you take in the meaning directly. Silently count the high, accented beats (the dot lights up in colour). Afterwards you enter the number, and 5 questions follow."
     },
+    "r7": {
+      "title": "Wide groups",
+      "instructions": "Five words appear together. Take in the whole group at once instead of reading it word by word. It is demanding, so start slowly. 5 questions follow."
+    },
+    "r8": {
+      "title": "No looking back",
+      "instructions": "The bar moves line by line, and the lines it has passed fade out. That stops you from jumping back and rereading. Keep moving forward. 5 questions follow."
+    },
+    "r9": {
+      "title": "Two lines at once",
+      "instructions": "The bar covers two lines at a time. Take in both with one steady gaze in the middle instead of sweeping along each line. 5 questions follow."
+    },
     "e2": {
       "title": "Eye jumps",
       "instructions": "A letter jumps back and forth between left and right. Follow it with your eyes only and count how many vowels (A, E, I, O, U) you see. At the end you enter the number."
