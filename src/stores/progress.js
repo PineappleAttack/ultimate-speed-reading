@@ -12,6 +12,8 @@ import { categoryAverages, backupDue as isBackupDue, recommendNext, goalFraction
 export const EYE_DAILY_LIMIT_MIN = 10;
 
 const LEVELS_KEY = 'speedr.levels.v1';
+/** Ids of achievements already announced. Own key, so an import does not rewrite the settings. */
+const ACHIEVEMENTS_KEY = 'speedr.achievements.v1';
 export const APP_VERSION = '0.1.0';
 /** The weekly reading test is due after this long. */
 const WEEKLY_TEST_INTERVAL_MS = 7 * DAY_MS;
@@ -21,6 +23,7 @@ export const useProgressStore = defineStore('progress', () => {
   const results = ref([]);
   const seen = ref({});
   const levels = ref(loadJson(LEVELS_KEY, {})); // exerciseId -> { level, streak }
+  const achievementsSeen = ref(loadJson(ACHIEVEMENTS_KEY, null)); // null until first load
   const loaded = ref(false);
   const persistent = ref(true);
 
@@ -34,8 +37,12 @@ export const useProgressStore = defineStore('progress', () => {
 
   /** Achievements earned before this feature existed, or before an import, are not announced as news. */
   function baselineAchievements() {
-    const settings = useSettingsStore();
-    if (!Array.isArray(settings.achievementsSeen)) settings.achievementsSeen = earnedIds(achievements.value);
+    if (!Array.isArray(achievementsSeen.value)) setSeen(earnedIds(achievements.value));
+  }
+
+  function setSeen(ids) {
+    achievementsSeen.value = ids;
+    saveJson(ACHIEVEMENTS_KEY, ids);
   }
 
   async function addResult(result) {
@@ -74,10 +81,10 @@ export const useProgressStore = defineStore('progress', () => {
   const wpmGain = computed(() => (baselineWpm.value && latestWpm.value ? latestWpm.value / baselineWpm.value - 1 : null));
 
   const achievements = computed(() => evaluateAchievements(results.value, exercises));
-  const pendingAchievementList = computed(() => pendingAchievements(achievements.value, useSettingsStore().achievementsSeen));
+  const pendingAchievementList = computed(() => pendingAchievements(achievements.value, achievementsSeen.value));
   /** The person has seen the news: remember all earned achievements as announced. */
   function acknowledgeAchievements() {
-    useSettingsStore().achievementsSeen = earnedIds(achievements.value);
+    setSeen(earnedIds(achievements.value));
   }
 
   const streak = computed(() => currentStreak(results.value));
@@ -127,13 +134,15 @@ export const useProgressStore = defineStore('progress', () => {
     await store.clearAll();
     results.value = []; seen.value = {}; levels.value = {};
     removeKey(LEVELS_KEY);
+    achievementsSeen.value = null;
+    removeKey(ACHIEVEMENTS_KEY);
   }
 
   return {
     results, seen, levels, loaded, persistent,
     load, addResult, levelOf, advance, setLevel, forExercise, best,
     baselineRuns, baselineWpm, latestWpm, wpmGain, streak, todayMinutes, todayEyeMinutes, weeklyTestDue, categoryScores, recommended, goalProgress, backupDue,
-    achievements, pendingAchievementList, acknowledgeAchievements,
+    achievements, achievementsSeen, pendingAchievementList, acknowledgeAchievements,
     exportData, importData, wipe,
   };
 });

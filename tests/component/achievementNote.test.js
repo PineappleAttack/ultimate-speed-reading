@@ -6,7 +6,6 @@ import { i18n } from '@/i18n/index.js';
 import AchievementNote from '@/components/common/AchievementNote.vue';
 import AchievementsView from '@/views/AchievementsView.vue';
 import { useProgressStore } from '@/stores/progress.js';
-import { useSettingsStore } from '@/stores/settings.js';
 
 const router = () => createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { template: '<i/>' } }] });
 const mk = (comp) => mount(comp, { global: { plugins: [i18n, router()] } });
@@ -17,8 +16,7 @@ describe('AchievementNote', () => {
 
   it('is hidden until something new was earned, then announces it politely', async () => {
     const progress = useProgressStore();
-    const settings = useSettingsStore();
-    settings.achievementsSeen = [];
+    progress.acknowledgeAchievements();
     const w = mk(AchievementNote);
     expect(w.find('aside').exists()).toBe(false);
     progress.results = [run];
@@ -32,7 +30,7 @@ describe('AchievementNote', () => {
     const progress = useProgressStore();
     progress.results = [run];
     await progress.addResult({ ...run, id: 'b', exerciseId: 'eye-schulte', timestamp: Date.now() });
-    expect(useSettingsStore().achievementsSeen).toEqual(['firstRun']);
+    expect(progress.achievementsSeen).toEqual(['firstRun']);
     expect(progress.pendingAchievementList).toEqual([]);
     await progress.addResult({ ...run, id: 'c', exerciseId: 'memory-digits', timestamp: Date.now() });
     expect(progress.pendingAchievementList.map((a) => a.id)).toEqual(['explorer']);
@@ -40,10 +38,9 @@ describe('AchievementNote', () => {
 
   it('baselines on first load and marks news as seen on dismiss', async () => {
     const progress = useProgressStore();
-    const settings = useSettingsStore();
     progress.results = [run];
     progress.acknowledgeAchievements();
-    expect(settings.achievementsSeen).toContain('firstRun');
+    expect(progress.achievementsSeen).toContain('firstRun');
     expect(progress.pendingAchievementList).toEqual([]);
   });
 
