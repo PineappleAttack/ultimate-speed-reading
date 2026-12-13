@@ -2,23 +2,25 @@
 
 Ultimate Speed Reading combines speed reading drills, eye movement exercises, and memory training in one program. Read faster, understand more, and remember longer. Take a baseline test, follow a personalized plan, train with your own texts, and track your progress. Ideal for students, professionals, and book lovers.
 
-Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, no cookies: all data stays in the browser. The UI is available in German and English (switch under Settings). English content: 6 baseline texts, 12 training texts, 6 stories, word lists and sentences. All are self-written; public-domain excerpts (the German pool has Goethe) are still to come for English.
+Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, no cookies: all data stays in the browser. The UI is available in German and English (switch under Settings).
 
-## Status
+## Features
 
-Phases 0 to 11 of the plan are in: all 9 reading, 19 eye and 14 memory exercises (the "must" set plus the "should" exercises E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, the relaxation breaks E15 palming, E16 swinging, E17 shifting, E18 blinking and E19 near and far (comfort breaks, no claim to improve eyesight), M7 flash sentence, M8 story details, M9 calculate and remember, M10 names and numbers, M11 pattern grid, M12 box updating, M13 place memory, M14 order memory), plus onboarding, dashboard (goal ring, streak, gain, recommendation), statistics with charts, training plans with a resumable session player and a weekly test, opt-in reminder, settings, JSON export/import with backup reminder and a PWA shell.
+- **42 exercises** in three categories (see the table below), each with adaptive levels, instructions and a result screen.
+- **Baseline test and training plans:** onboarding with a reading baseline (Transfer WPM), personalised plans, a resumable session player and a weekly test.
+- **Dashboard and statistics:** goal ring, streak, gain since baseline, recommendation, charts.
+- **Lesehelfer (reading helper):** read your own text with aids. Paste text or load a `.txt`, `.pdf`, `.epub` or saved web page (`.html`) file, then read it plain, one word at a time, in chunks, with a pacer bar, word highlight or column mode. The mode can be switched while reading and is remembered, as are speed and chunk size per mode. Texts and reading position stay in the browser (IndexedDB) and are left out of the JSON backup unless you opt in. Reading time does not count toward the daily goal or any score. E-books are unpacked in the browser (DRM-protected files are refused) with a chapter menu. PDFs are text only (no scans/OCR, max 2000 pages). The app never fetches URLs (CSP `connect-src 'self'`). Plan: [docs/plan-lesehelfer.md](docs/plan-lesehelfer.md).
+- **Settings and data:** German and English UI, themes (including high contrast), opt-in reminder, JSON export/import with backup reminder, installable PWA that works offline.
 
 | Category | Exercises |
 | --- | --- |
-| Reading | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker, R7 wide groups, R8 no looking back, R9 two lines at once |
-| Eyes | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid |
-| Memory | M1 digit span, M2 word recall, M3 memory pairs, M4 N-back, M5 Simon sequence, M6 Corsi blocks |
+| Reading (9) | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker, R7 wide groups, R8 no looking back, R9 two lines at once |
+| Eyes (19) | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid, E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, E15 palming, E16 swinging, E17 shifting, E18 blinking, E19 near and far (E15 to E19 are comfort breaks, no claim to improve eyesight) |
+| Memory (14) | M1 digit span, M2 word recall, M3 memory pairs, M4 N-back, M5 Simon sequence, M6 Corsi blocks, M7 flash sentence, M8 story details, M9 calculate and remember, M10 names and numbers, M11 pattern grid, M12 box updating, M13 place memory, M14 order memory |
 
-Content: 5 baseline texts and 11 training texts (5 self-written, 6 Goethe excerpts from Projekt Gutenberg-DE, public domain), one word list set.
+**Content** (all self-written unless noted): German has 12 baseline texts, 35 training texts (including Goethe excerpts from Projekt Gutenberg-DE, public domain) and 10 stories. English has 6 baseline texts, 17 training texts and 6 stories. Both languages have word lists and sentences.
 
-**Lesehelfer (release 1):** paste a text or load a `.txt`, `.pdf`, `.epub` or saved web page (`.html`) file and read it with aids: plain, one word at a time, word chunks, pacer bar, word highlight and column mode. The mode can be switched while reading and is remembered, as are speed and chunk size per mode. Texts and reading position stay in the browser (IndexedDB); they are left out of the JSON backup unless you opt in. Reading time does not count toward the daily goal or any score. E-books are unpacked in the browser (DRM-protected files are refused), with a chapter menu. PDFs (text only, no scans/OCR, max 2000 pages) and saved web pages are also read in the browser; the app never fetches URLs (CSP `connect-src 'self'`, no third-party proxy). Plan: [docs/plan-lesehelfer.md](docs/plan-lesehelfer.md).
-
-Still to do: operator details in the legal pages, real-device checks, and recalibration after user tests (phase 3b).
+**Still to do:** operator details in the legal pages, real-device checks, and recalibration after user tests.
 
 ## Develop
 
@@ -30,6 +32,7 @@ npm run validate-content
 npm test               # unit and component tests
 npm run coverage       # core coverage gate (90%)
 npm run build
+npm run build:single   # single-file build into dist-single/
 npm run ci             # lint, validate-content, tests, build
 ```
 
@@ -37,11 +40,19 @@ End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first
 
 ## Layout
 
-- `src/core/helper`: Lesehelfer text import and reader model (pure, tested)
-- `src/core`: scheduler, exercise state machine, text/LIX, WPM, scoring, staircase, storage
-- `src/engines`: pure logic shared by exercises (RSVP schedule, grid, span)
-- `src/exercises`: registry plus one view per exercise
-- `public/content/de`: German texts, checked by `scripts/validate-content.mjs`
+- `src/core`: scheduler, text/LIX, WPM, scoring, staircase, storage (IndexedDB), composables
+- `src/core/helper`: Lesehelfer text import (txt, pdf, epub, html) and reader model (pure, tested)
+- `src/engines`: pure logic shared by exercises (RSVP schedule, grid, span, recall, ...)
+- `src/exercises`: `registry.js` (one definition per exercise) plus one Vue view per exercise in `reading/`, `eye/`, `memory/`
+- `src/stores`: Pinia stores (settings, progress, session, helper)
+- `src/views`, `src/components`, `src/router`: pages (hash routing) and UI
+- `src/i18n`: `de.json` and `en.json`
+- `src/data/plans.js`: training plans
+- `public/content/{de,en}`: texts, word lists and sentences, checked by `scripts/validate-content.mjs`
+- `tests/unit`, `tests/component` (Vitest), `tests/e2e` (Playwright)
+- `docs`: Lesehelfer plan, wireframes, logo, screenshots
+
+See [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) for contributor and coding-agent guidance.
 
 ## Deploying to GitHub Pages
 
