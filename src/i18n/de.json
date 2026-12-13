@@ -610,7 +610,15 @@
     "modeMerge": "Zusammenführen: Vorhandenes bleibt, Neues kommt dazu",
     "modeReplace": "Ersetzen: Ergebnisse auf diesem Gerät werden durch die der Datei ersetzt",
     "replaceWarning": "Die {n} Ergebnisse auf diesem Gerät werden gelöscht und durch die Datei ersetzt. Eigene Texte bleiben erhalten.",
-    "importReplaceConfirm": "Ersetzen und importieren"
+    "importReplaceConfirm": "Ersetzen und importieren",
+    "soundOn": "Töne sind an. Ausschalten dient als Stummschalter für alle Töne der App.",
+    "soundOff": "Töne sind aus (stumm). Auch die Hinweistöne der Augenpausen bleiben still.",
+    "eyeCueSound": "Sanfte Hinweistöne in den Augenpausen",
+    "eyeCueHaptic": "Kurze Vibration in den Augenpausen",
+    "eyeCueNote": "Standardmäßig aus. Die Hinweise wiederholen nur, was der Bildschirm zeigt: leise Töne bei Richtungswechseln, beim Blinzeln und am Anfang und Ende des Palmierens. Sie folgen dem gewählten Tempo und sind nie lauter als die eingestellte Lautstärke.",
+    "eyeCueReduced": "Dein Gerät ist auf reduzierte Bewegung eingestellt, deshalb vibriert die App nicht.",
+    "eyeCueNoVibration": "Dieses Gerät oder dieser Browser unterstützt keine Vibration.",
+    "eyeCueTest": "Hinweis testen"
   },
   "onboarding": {
     "language": "Sprache / Language",
@@ -996,7 +1004,12 @@
       "blink": "Blinzle sanft"
     },
     "near": "Schau nah: der große Punkt",
-    "far": "Schau fern: in die Weite"
+    "far": "Schau fern: in die Weite",
+    "cues": {
+      "state": "Hinweistöne: {sound}. Vibration: {haptic}.",
+      "on": "an",
+      "off": "aus"
+    }
   },
   "reminder": {
     "text": "Dein Tagesziel ist noch offen: noch {n} Min.",

@@ -14,6 +14,8 @@ export const DEFAULT_SETTINGS = {
   columnWidth: 38,
   sound: true,
   volume: 0.6,
+  eyeCueSound: false, // soft tones in the eye comfort breaks (also needs `sound`)
+  eyeCueHaptic: false, // short vibration pulses in the eye comfort breaks, where supported
   motion: 'auto', // auto | reduce
   eyeSpeed: 'normal', // slow | normal | fast: pace of eye exercises with motion or timing
   dailyGoalMin: 15,
