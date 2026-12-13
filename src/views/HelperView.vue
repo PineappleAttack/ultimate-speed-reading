@@ -16,7 +16,7 @@ const s = useSettingsStore();
 
 const title = ref('');
 const pasted = ref('');
-const file = ref(null); // txt: { name, buffer, encoding, text }, epub: { name, kind:'epub', title, author, chapters, text }
+const file = ref(null); // txt: { name, buffer, encoding, text }, epub: { name, kind:'epub', title, author, chapters, text }, pdf/html: { name, kind, title, author, text, pages? }
 const reading = ref(-1); // epub progress in percent, -1 = idle
 const error = ref('');
 const busy = ref(false);
@@ -34,7 +34,7 @@ const preview = computed(() => (file.value ? file.value.text.slice(0, 400) : '')
 
 function message(e) {
   if (e instanceof ImportError) {
-    const max = e.code === 'fileTooBig' ? Math.round(MAX_FILE_BYTES / 1048576) : e.code === 'unzippedTooBig' ? Math.round(e.detail.max / 1048576) : e.code === 'tooLong' ? MAX_CHARS.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') : MIN_WORDS;
+    const max = e.code === 'fileTooBig' ? Math.round(MAX_FILE_BYTES / 1048576) : e.code === 'unzippedTooBig' ? Math.round(e.detail.max / 1048576) : e.code === 'pdfTooManyPages' ? e.detail.max.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') : e.code === 'tooLong' ? MAX_CHARS.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') : MIN_WORDS;
     return t(`helper.error.${e.code}`, { n: max });
   }
   if (e?.name === 'QuotaExceededError') return t('helper.error.quota');
@@ -44,11 +44,19 @@ function message(e) {
 async function loadFile(f) {
   error.value = '';
   if (!f) return;
-  const isEpub = /\.epub$/i.test(f.name);
-  if (!isEpub && !/\.txt$/i.test(f.name) && f.type && !f.type.startsWith('text/')) { error.value = t('helper.error.type'); return; }
-  if (isEpub) { await loadEpub(f); return; }
+  const kind = /\.epub$/i.test(f.name) ? 'epub' : /\.pdf$/i.test(f.name) ? 'pdf' : /\.x?html?$/i.test(f.name) ? 'html' : null;
+  if (!kind && !/\.txt$/i.test(f.name) && f.type && !f.type.startsWith('text/')) { error.value = t('helper.error.type'); return; }
+  if (kind === 'epub') { await loadEpub(f); return; }
+  if (kind === 'pdf') { await loadPdf(f); return; }
   try {
     const r = await readTextFile(f);
+    if (kind === 'html') {
+      const { parseHtmlPage } = await import('@/core/helper/htmlText.js');
+      const page = parseHtmlPage(r.text);
+      file.value = { name: f.name, kind: 'html', title: page.title, text: page.text };
+      if (!title.value) title.value = page.title || f.name.replace(/\.[^.]+$/, '');
+      return;
+    }
     file.value = { name: f.name, buffer: r.buffer, encoding: r.encoding, text: r.text };
     if (!title.value) title.value = f.name.replace(/\.[^.]+$/, '');
   } catch (e) { error.value = message(e); }
@@ -62,6 +70,17 @@ async function loadEpub(f) {
     const book = await parseEpub(buffer, { onProgress: (x) => { reading.value = Math.round(x * 100); } });
     file.value = { name: f.name, kind: 'epub', title: book.title, author: book.author, chapters: book.chapters, text: book.chapters.map((c) => c.text).join('\n\n') };
     if (!title.value) title.value = book.title || f.name.replace(/\.[^.]+$/, '');
+  } catch (e) { error.value = message(e); } finally { reading.value = -1; }
+}
+/** Same for pdf.js, which is large: it is only loaded when someone picks a PDF. */
+async function loadPdf(f) {
+  try {
+    reading.value = 0;
+    const buffer = await readBinaryFile(f);
+    const { parsePdf } = await import('@/core/helper/pdf.js');
+    const pdf = await parsePdf(buffer, { onProgress: (x) => { reading.value = Math.round(x * 100); } });
+    file.value = { name: f.name, kind: 'pdf', title: pdf.title, author: pdf.author, pages: pdf.pages, text: pdf.text };
+    if (!title.value) title.value = pdf.title || f.name.replace(/\.[^.]+$/, '');
   } catch (e) { error.value = message(e); } finally { reading.value = -1; }
 }
 const onPick = (e) => { loadFile(e.target.files?.[0]); e.target.value = ''; };
@@ -79,8 +98,8 @@ async function save() {
   busy.value = true;
   try {
     const doc = buildDocument({
-      title: title.value, source: file.value ? (file.value.kind === 'epub' ? 'epub' : 'txt') : 'paste', fileName: file.value?.name,
-      ...(file.value?.kind === 'epub' ? { chapters: file.value.chapters, author: file.value.author } : { text: draftText.value }),
+      title: title.value, source: file.value ? (file.value.kind ?? 'txt') : 'paste', fileName: file.value?.name,
+      ...(file.value?.kind === 'epub' ? { chapters: file.value.chapters, author: file.value.author } : { text: draftText.value, author: file.value?.author }),
     });
     await helper.addDocument(doc);
     await helper.savePosition(doc.id, { index: 0, finished: false, total: doc.wordCount });
@@ -127,9 +146,13 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
           class="drop" :class="{ 'drop--on': dragging }"
           @dragover.prevent="dragging = true" @dragleave="dragging = false" @drop.prevent="onDrop"
         >
-          <label class="file">{{ $t('helper.chooseFile') }}<input type="file" accept=".txt,.epub,text/plain,application/epub+zip" @change="onPick"></label>
+          <label class="file">{{ $t('helper.chooseFile') }}<input type="file" accept=".txt,.epub,.pdf,.html,.htm,text/plain,application/epub+zip,application/pdf,text/html" @change="onPick"></label>
           <span class="muted">{{ $t('helper.dropHint') }}</span>
         </div>
+        <details class="web">
+          <summary>{{ $t('helper.webTitle') }}</summary>
+          <p class="muted">{{ $t('helper.webHelp') }}</p>
+        </details>
       </template>
       <div v-else class="stack">
         <p><strong>{{ file.name }}</strong> · <span class="num">{{ draftWords.toLocaleString(s.language === 'en' ? 'en-US' : 'de-DE') }}</span> {{ $t('helper.words') }}</p>
@@ -137,6 +160,8 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
         <template v-if="file.kind === 'epub'">
           <p class="muted">{{ $t('helper.epubInfo', { n: file.chapters.length }) }}</p>
         </template>
+        <p v-else-if="file.kind === 'pdf'" class="muted">{{ $t('helper.pdfInfo', { n: file.pages }) }}</p>
+        <p v-else-if="file.kind === 'html'" class="muted">{{ $t('helper.htmlInfo') }}</p>
         <template v-else>
           <label class="field">{{ $t('helper.encoding') }}
             <select :value="file.encoding" @change="changeEncoding">
@@ -182,6 +207,7 @@ async function doDelete(id) { await helper.remove(id); deleting.value = null; }
 
 <style scoped lang="scss">
 .field { display: grid; gap: var(--space-2); font-weight: 700; input, select, textarea { font: inherit; font-weight: 400; min-height: 44px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line); } textarea { resize: vertical; } }
+.web { summary { cursor: pointer; } }
 .drop { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; border: 2px dashed var(--c-line); border-radius: var(--radius-md); padding: var(--space-4); &--on { border-color: var(--c-accent); } }
 .file { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-pill); border: 2px solid var(--c-ink); font-weight: 700; cursor: pointer; input { position: absolute; opacity: 0; width: 1px; height: 1px; } &:focus-within { box-shadow: var(--focus); } }
 .preview { white-space: pre-wrap; max-height: 8rem; overflow: hidden; }

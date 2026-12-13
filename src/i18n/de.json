@@ -607,7 +607,7 @@
     "rights": "Weil die App selbst keine personenbezogenen Daten erhebt, kannst du alles selbst einsehen und löschen. Für Server-Logs wende dich an den Betreiber (siehe Impressum).",
     "todo": "Hinweis für den Betreiber: Name, Anschrift und Hosting-Anbieter müssen vor der Veröffentlichung ergänzt werden.",
     "helperTitle": "Eigene Texte im Lesehelfer",
-    "helper": "Texte, die du einfügst oder als .txt- oder .epub-Datei lädst, werden nur lokal in der Datenbank deines Browsers (IndexedDB) gespeichert, zusammen mit deiner Leseposition und kurzen Lesesitzungen (Wörter und Zeit). E-Books werden direkt im Browser entpackt und gelesen. Nichts wird hochgeladen, und die Texte kommen nicht in die Statistik. In der JSON-Sicherung sind sie nur enthalten, wenn du das ausdrücklich wählst. Du kannst jeden Text einzeln oder alle auf einmal löschen."
+    "helper": "Texte, die du einfügst oder als .txt-, .pdf-, .epub- oder gespeicherte Webseite (.html) lädst, werden nur lokal in der Datenbank deines Browsers (IndexedDB) gespeichert, zusammen mit deiner Leseposition und kurzen Lesesitzungen (Wörter und Zeit). E-Books, PDFs und gespeicherte Webseiten werden direkt im Browser gelesen, und nur ihr reiner Text wird behalten. Webadressen werden nie abgerufen: Die App nimmt keinen Kontakt zu Webseiten auf. Nichts wird hochgeladen, und die Texte kommen nicht in die Statistik. In der JSON-Sicherung sind sie nur enthalten, wenn du das ausdrücklich wählst. Du kannst jeden Text einzeln oder alle auf einmal löschen."
   },
   "imprint": {
     "title": "Impressum",
@@ -668,7 +668,7 @@
   },
   "helper": {
     "title": "Lesehelfer",
-    "intro": "Füge einen eigenen Text ein oder lade eine .txt- oder .epub-Datei und lies ihn mit Lesehilfen: einzelne Wörter, Wortgruppen, Zeilenführer, Markierung oder schmale Spalte. Tempo und Modus kannst du jederzeit ändern.",
+    "intro": "Füge einen eigenen Text ein oder lade eine .txt-, .pdf-, .epub- oder gespeicherte Webseite (.html) und lies ihn mit Lesehilfen: einzelne Wörter, Wortgruppen, Zeilenführer, Markierung oder schmale Spalte. Tempo und Modus kannst du jederzeit ändern.",
     "privacy": "Deine Texte bleiben in diesem Browser. Nichts wird hochgeladen.",
     "privacyLink": "Mehr im Datenschutz",
     "memoryOnly": "Der Browser blockiert die dauerhafte Speicherung. Deine Texte gehen verloren, wenn du den Tab schließt.",
@@ -678,8 +678,8 @@
     "titlePlaceholder": "Wird sonst aus dem Anfang des Textes gebildet",
     "pasteField": "Text einfügen",
     "pastePlaceholder": "Text hier einfügen …",
-    "chooseFile": "Datei wählen (.txt, .epub)",
-    "dropHint": "oder eine .txt- oder .epub-Datei hierher ziehen",
+    "chooseFile": "Datei wählen (.txt, .pdf, .epub, .html)",
+    "dropHint": "oder eine Datei hierher ziehen",
     "words": "Wörter",
     "encoding": "Zeichenkodierung",
     "encodingHint": "Falsche Zeichen, zum Beispiel bei Umlauten? Wähle eine andere Kodierung. Meist hilft windows-1252.",
@@ -702,13 +702,18 @@
       "tooShort": "Der Text ist zu kurz. Er braucht mindestens {n} Wörter.",
       "tooLong": "Der Text ist zu lang. Erlaubt sind höchstens {n} Zeichen.",
       "fileTooBig": "Die Datei ist zu groß. Erlaubt sind höchstens {n} MB.",
-      "type": "Das ist keine unterstützte Datei. Es werden nur .txt- und .epub-Dateien unterstützt.",
+      "type": "Das ist keine unterstützte Datei. Es werden nur .txt-, .pdf-, .epub- und .html-Dateien unterstützt.",
       "quota": "Der Speicher des Browsers ist voll. Lösche andere Texte und versuche es erneut.",
       "generic": "Der Text konnte nicht gespeichert werden.",
       "notEpub": "Die Datei ist kein gültiges EPUB.",
       "drm": "Dieses E-Book ist kopiergeschützt (DRM) und kann nicht gelesen werden.",
       "epubEmpty": "In diesem E-Book wurde kein lesbarer Text gefunden.",
-      "unzippedTooBig": "Das E-Book ist entpackt zu groß. Erlaubt sind höchstens {n} MB."
+      "unzippedTooBig": "Das E-Book ist entpackt zu groß. Erlaubt sind höchstens {n} MB.",
+      "notPdf": "Die Datei ist kein gültiges PDF.",
+      "pdfPassword": "Dieses PDF ist passwortgeschützt und kann nicht gelesen werden.",
+      "pdfEmpty": "In diesem PDF wurde kein Text gefunden. Vielleicht ist es ein Scan (Bilder von Text), den die App nicht lesen kann.",
+      "pdfTooManyPages": "Dieses PDF hat zu viele Seiten. Erlaubt sind höchstens {n} Seiten.",
+      "htmlEmpty": "Auf dieser Seite wurde kein lesbarer Text gefunden."
     },
     "stage": "Leseanzeige",
     "stageLabel": "Wortanzeige. Für Screenreader ist der Modus Normal gedacht.",
@@ -763,7 +768,11 @@
     "chapter": "Kapitel",
     "chapters": "Kapitel",
     "reading": "Buch wird gelesen … {n} %",
-    "epubInfo": "E-Book mit {n} Kapiteln. Bilder und Fußnoten werden nicht übernommen."
+    "epubInfo": "E-Book mit {n} Kapiteln. Bilder und Fußnoten werden nicht übernommen.",
+    "pdfInfo": "PDF mit {n} Seiten. Nur der Text wird übernommen, keine Bilder. Zeilenumbrüche und Spalten sind evtl. nicht perfekt.",
+    "htmlInfo": "Gespeicherte Webseite. Nur der Haupttext wird übernommen, keine Bilder, Menüs oder Links.",
+    "webTitle": "Eine Webseite oder einen Link lesen?",
+    "webHelp": "Aus Datenschutz- und Sicherheitsgründen lädt diese App keine Webadressen selbst. Öffne die Seite in deinem Browser. Dann kannst du entweder den Text markieren, kopieren und oben einfügen, oder die Seite speichern (Strg+S bzw. Cmd+S, „Webseite, nur HTML“) und die .html-Datei hier laden. Die Leseansicht deines Browsers liefert das sauberste Ergebnis."
   },
   "search": {
     "target": "Gesucht:",

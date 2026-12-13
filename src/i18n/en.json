@@ -607,7 +607,7 @@
     "rights": "Because the app itself does not collect personal data, you can view and delete everything yourself. For server logs, contact the operator (see legal notice).",
     "todo": "Note for the operator: name, address and hosting provider must be added before publication.",
     "helperTitle": "Your own texts in the reading helper",
-    "helper": "Texts that you paste or load as a .txt or .epub file are stored only locally in your browser’s database (IndexedDB), together with your reading position and short reading sessions (words and time). E-books are unpacked and read directly in the browser. Nothing is uploaded, and the texts do not enter the statistics. They are included in the JSON backup only if you explicitly choose so. You can delete each text individually or all at once."
+    "helper": "Texts that you paste or load as a .txt, .pdf, .epub or saved web page (.html) are stored only locally in your browser’s database (IndexedDB), together with your reading position and short reading sessions (words and time). E-books, PDFs and saved web pages are read directly in the browser, and only their plain text is kept. Web addresses are never fetched: the app does not contact any website. Nothing is uploaded, and the texts do not enter the statistics. They are included in the JSON backup only if you explicitly choose so. You can delete each text individually or all at once."
   },
   "imprint": {
     "title": "Legal notice",
@@ -668,7 +668,7 @@
   },
   "helper": {
     "title": "Reading helper",
-    "intro": "Paste your own text or load a .txt or .epub file and read it with reading aids: single words, word chunks, line guide, highlighting or a narrow column. You can change speed and mode at any time.",
+    "intro": "Paste your own text or load a .txt, .pdf, .epub or saved web page (.html) file and read it with reading aids: single words, word chunks, line guide, highlighting or a narrow column. You can change speed and mode at any time.",
     "privacy": "Your texts stay in this browser. Nothing is uploaded.",
     "privacyLink": "More in the privacy notice",
     "memoryOnly": "The browser blocks permanent storage. Your texts will be lost when you close the tab.",
@@ -678,8 +678,8 @@
     "titlePlaceholder": "Otherwise taken from the start of the text",
     "pasteField": "Paste text",
     "pastePlaceholder": "Paste text here …",
-    "chooseFile": "Choose file (.txt, .epub)",
-    "dropHint": "or drag a .txt or .epub file here",
+    "chooseFile": "Choose file (.txt, .pdf, .epub, .html)",
+    "dropHint": "or drag a file here",
     "words": "Words",
     "encoding": "Character encoding",
     "encodingHint": "Wrong characters, for example with umlauts? Choose a different encoding. windows-1252 usually helps.",
@@ -702,13 +702,18 @@
       "tooShort": "The text is too short. It needs at least {n} words.",
       "tooLong": "The text is too long. At most {n} characters are allowed.",
       "fileTooBig": "The file is too large. At most {n} MB are allowed.",
-      "type": "This file is not supported. Only .txt and .epub files are supported.",
+      "type": "This file is not supported. Only .txt, .pdf, .epub and .html files are supported.",
       "quota": "The browser storage is full. Delete other texts and try again.",
       "generic": "The text could not be saved.",
       "notEpub": "The file is not a valid EPUB.",
       "drm": "This e-book is copy-protected (DRM) and cannot be read.",
       "epubEmpty": "No readable text was found in this e-book.",
-      "unzippedTooBig": "The e-book is too large when unpacked. At most {n} MB are allowed."
+      "unzippedTooBig": "The e-book is too large when unpacked. At most {n} MB are allowed.",
+      "notPdf": "The file is not a valid PDF.",
+      "pdfPassword": "This PDF is password-protected and cannot be read.",
+      "pdfEmpty": "No text was found in this PDF. It may be a scan (pictures of text), which this app cannot read.",
+      "pdfTooManyPages": "This PDF has too many pages. At most {n} pages are allowed.",
+      "htmlEmpty": "No readable text was found on this page."
     },
     "stage": "Reading display",
     "stageLabel": "Word display. Plain mode is meant for screen readers.",
@@ -763,7 +768,11 @@
     "chapter": "Chapter",
     "chapters": "Chapters",
     "reading": "Reading book … {n} %",
-    "epubInfo": "E-book with {n} chapters. Images and footnotes are not included."
+    "epubInfo": "E-book with {n} chapters. Images and footnotes are not included.",
+    "pdfInfo": "PDF with {n} pages. Only the text is taken, no images. Line breaks and columns may be imperfect.",
+    "htmlInfo": "Saved web page. Only the main text is taken, no images, menus or links.",
+    "webTitle": "Reading a website or link?",
+    "webHelp": "For privacy and security reasons this app does not load web addresses itself. Open the page in your browser, then either select and copy its text and paste it above, or save the page (Ctrl+S or Cmd+S, “Web Page, HTML only”) and load that .html file here. Reader view in your browser gives the cleanest result."
   },
   "search": {
     "target": "Find:",

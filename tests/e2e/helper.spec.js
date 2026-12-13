@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { makeEpub } from '../helpers/epubFixture.js';
+import { makePdf } from '../helpers/pdfFixture.js';
 
 const SETTINGS = JSON.stringify({ onboardingDone: true, photosensitivityAccepted: true, firstRunAt: 1, helperRamp: false, helperNoteSeen: true });
 const TEXT = Array.from({ length: 40 }, (_, i) => `Satz ${i} handelt von einem kleinen Test mit genug Wörtern.`).join(' ');
@@ -83,6 +84,22 @@ test.describe('Lesehelfer', () => {
     await page.getByLabel('Kapitel').selectOption({ label: 'Zweites Kapitel' });
     await expect(page.getByText('Hier beginnt das zweite Kapitel')).toBeVisible();
     await expect(page.getByText('Das ist der erste Absatz')).toHaveCount(0);
+    expect(external).toEqual([]);
+  });
+
+  test('loads a .pdf (pdf.js under the page CSP) and a saved web page without any network request', async ({ page }) => {
+    const external = [];
+    const problems = [];
+    page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) external.push(r.url()); });
+    page.on('console', (m) => { if (/content security policy|refused to/i.test(m.text())) problems.push(m.text()); });
+    await page.goto('/#/helper');
+    await page.locator('input[type=file]').setInputFiles({ name: 'buch.pdf', mimeType: 'application/pdf', buffer: Buffer.from(makePdf(['Dies ist der Text auf der ersten Seite des PDFs.'])) });
+    await expect(page.getByText('PDF mit 1 Seiten')).toBeVisible();
+    await page.getByRole('button', { name: 'Datei entfernen' }).click();
+    const html = '<html><head><title>Webseite</title></head><body><nav>Menü</nav><article><p>Der Haupttext der gespeicherten Webseite steht hier.</p></article></body></html>';
+    await page.locator('input[type=file]').setInputFiles({ name: 'seite.html', mimeType: 'text/html', buffer: Buffer.from(html) });
+    await expect(page.getByText('Gespeicherte Webseite.')).toBeVisible();
+    expect(problems).toEqual([]);
     expect(external).toEqual([]);
   });
 

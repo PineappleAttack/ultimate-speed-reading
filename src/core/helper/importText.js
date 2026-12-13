@@ -1,5 +1,5 @@
 /**
- * Getting own text into the Lesehelfer: paste and .txt. Pure functions, no DOM,
+ * Getting own text into the Lesehelfer: paste, .txt, .html (saved web page), .epub and .pdf. Pure functions, no DOM,
  * so everything is unit-tested. Nothing here touches the network.
  */
 import { countWords } from '@/core/text.js';
@@ -84,7 +84,7 @@ export function decodeBytes(buffer, forced) {
 /**
  * Check size limits and build the document that is stored. The body is kept as chapters:
  * pasted and .txt texts have one, an epub has one per section.
- * @param {{ title?:string, text?:string, chapters?:{ title:string, text:string }[], author?:string, source:'paste'|'txt'|'epub', fileName?:string, id?:string, now?:number }} input
+ * @param {{ title?:string, text?:string, chapters?:{ title:string, text:string }[], author?:string, source:'paste'|'txt'|'epub'|'pdf'|'html', fileName?:string, id?:string, now?:number }} input
  */
 export function buildDocument({ title, text, chapters, author, source, fileName, id, now = Date.now() }) {
   const parts = (chapters ?? [{ title: '', text: text ?? '' }])
