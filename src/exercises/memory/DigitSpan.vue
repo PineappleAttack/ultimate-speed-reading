@@ -104,7 +104,7 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 .pad { display: grid; grid-template-columns: repeat(3, 4.5rem); gap: var(--space-2); justify-items: stretch; &--off { opacity: 0.5; } }
 .pad__key {
   min-height: 56px; font: 700 1.4rem var(--font-ui); border-radius: var(--radius-md); cursor: pointer;
-  background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-line);
+  background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control);
   &:disabled { cursor: default; }
 }
 </style>

@@ -58,5 +58,5 @@ function submit() {
 .wr__stage { display: grid; place-items: center; min-height: 50vh; text-align: center; }
 .wr__word { font: 700 clamp(2.2rem, 8vw, 4rem) / 1.2 var(--font-read); margin: 0; }
 .wr__form { width: min(100%, 32rem); }
-.wr__label { display: grid; gap: var(--space-2); font-weight: 700; textarea { font: 400 1.1rem var(--font-ui); padding: var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); color: var(--c-ink); } }
+.wr__label { display: grid; gap: var(--space-2); font-weight: 700; textarea { font: 400 1.1rem var(--font-ui); padding: var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-md); background: var(--c-surface); color: var(--c-ink); } }
 </style>

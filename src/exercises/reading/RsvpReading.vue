@@ -135,13 +135,13 @@ function onQuiz({ correct, total }) {
 .rsvp { position: relative; display: grid; place-items: center; min-height: 55vh; }
 .rsvp__guides {
   position: absolute; left: 50%; top: 30%; bottom: 30%; width: 0;
-  border-left: 2px solid var(--c-line);
+  border-left: 2px solid var(--c-control);
 }
 .rsvp__speed { position: absolute; bottom: 0; left: 0; right: 0; }
 .beat { position: absolute; top: 12%; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c-ink-soft); &--on { background: var(--c-ink-soft); }
   &--accent { background: var(--c-accent); border-color: var(--c-accent); transform: scale(1.5); } }
 .rsvp__ask { max-width: 24rem; margin: var(--space-8) auto 0; }
-.rsvp__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.rsvp__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 .rsvp__chunk { margin: 0; text-align: center; max-width: 44rem; font: 600 clamp(1.5rem, 5vw, 2.4rem) / 1.3 var(--font-read); }
 .rsvp__word {
   display: grid; grid-template-columns: 1fr auto 1fr; width: min(100%, 44rem); margin: 0; max-width: none;

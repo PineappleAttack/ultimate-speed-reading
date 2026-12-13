@@ -74,5 +74,5 @@ function submit() {
 .bu__box { display: grid; gap: var(--space-2); min-width: 5rem; padding: var(--space-3); border: 3px solid var(--c-ink); border-radius: var(--radius-md); font: 700 1.2rem var(--font-ui); strong { font-size: 2.6rem; } }
 .bu__update { font: 700 clamp(2.4rem, 9vw, 4rem) / 1.2 var(--font-ui); margin: 0; strong { color: var(--c-accent); } }
 .bu__form { width: min(100%, 22rem); }
-.bu__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 700 1.2rem var(--font-ui); input { width: 6rem; font: 700 1.2rem var(--font-ui); min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.bu__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 700 1.2rem var(--font-ui); input { width: 6rem; font: 700 1.2rem var(--font-ui); min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

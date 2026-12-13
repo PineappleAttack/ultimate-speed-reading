@@ -71,8 +71,8 @@ function submit() {
 <style scoped lang="scss">
 .sj { display: grid; gap: var(--space-3); justify-items: center; }
 .sj__stage { position: relative; width: 100%; height: 45vh; min-height: 16rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
-.sj__mid { position: absolute; top: 15%; bottom: 15%; left: 50%; border-left: 2px solid var(--c-line); }
+.sj__mid { position: absolute; top: 15%; bottom: 15%; left: 50%; border-left: 2px solid var(--c-control); }
 .sj__letter { font: 700 3rem / 1 var(--font-ui); width: 4.5rem; height: 4.5rem; display: grid; place-items: center; border: 3px solid var(--c-ink); border-radius: 50%; background: var(--c-surface); will-change: transform; }
 .sj__ask { max-width: 24rem; margin-top: var(--space-8); }
-.sj__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.sj__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

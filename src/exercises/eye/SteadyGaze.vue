@@ -81,5 +81,5 @@ function submit() {
 :global([data-motion='reduce']) .sg__drift { animation: none; }
 @media (prefers-reduced-motion: reduce) { .sg__drift { animation: none; } }
 .sg__ask { max-width: 24rem; margin-top: var(--space-8); }
-.sg__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.sg__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

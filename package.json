@@ -19,6 +19,7 @@
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/literata": "^5.3.1",
+    "@fontsource/opendyslexic": "^5.3.1",
     "chart.js": "^4.6.3",
     "fflate": "^0.8.4",
     "idb": "^8.0.4",

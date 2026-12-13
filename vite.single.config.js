@@ -12,6 +12,7 @@ const singleHtml = {
   name: 'single-html',
   transformIndexHtml: (html) => html
     .replace(/\s*<link rel="icon"[^>]*>/, '')
+    .replace(/\s*<script src="\/theme-init.js"><\/script>/, '')
     .replace('</title>', `</title>\n    <meta name="claude:search" content="${SEARCH}" />`),
 };
 

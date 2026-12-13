@@ -41,8 +41,13 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,woff2,json,png}'],
         // pdf.js (about 1.7 MB) is only needed for PDF import: cache it on first use instead of at install.
-        globIgnores: ['**/assets/pdf-*.js', '**/assets/pdf.worker-*.js'],
+        // OpenDyslexic (about 115 kB) is optional: cache it the first time someone picks it.
+        globIgnores: ['**/assets/pdf-*.js', '**/assets/pdf.worker-*.js', '**/assets/opendyslexic-*'],
         runtimeCaching: [{
+          urlPattern: ({ url }) => /\/assets\/opendyslexic-[^/]+\.woff2?$/.test(url.pathname),
+          handler: 'CacheFirst',
+          options: { cacheName: 'optional-fonts', expiration: { maxEntries: 4 } },
+        }, {
           urlPattern: ({ url }) => /\/assets\/pdf(\.worker)?-[^/]+\.js$/.test(url.pathname),
           handler: 'CacheFirst',
           options: { cacheName: 'pdfjs', expiration: { maxEntries: 4 } },

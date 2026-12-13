@@ -76,7 +76,7 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 <style scoped lang="scss">
 .pg { display: grid; gap: var(--space-3); justify-items: center; }
 .pg__grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--space-2); width: min(100%, 24rem, 55vh); aspect-ratio: 1; }
-.pg__cell { border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); cursor: default; }
+.pg__cell { border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); cursor: default; }
 .pg__cell:not(:disabled) { cursor: pointer; border-color: var(--c-ink); }
 .pg__cell--lit { background: var(--c-accent); border-color: var(--c-accent); }
 .pg__cell--on { background: var(--c-ink); }

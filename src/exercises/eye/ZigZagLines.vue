@@ -74,8 +74,8 @@ function submit() {
 <style scoped lang="scss">
 .zz { display: grid; gap: var(--space-3); justify-items: center; }
 .zz__stage { position: relative; width: 100%; height: 50vh; min-height: 18rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
-.zz__line { position: absolute; left: 6%; right: 6%; border-top: 2px solid var(--c-line); }
+.zz__line { position: absolute; left: 6%; right: 6%; border-top: 2px solid var(--c-control); }
 .zz__dot { position: relative; font: 700 1.9rem / 1 var(--font-ui); width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border: 3px solid var(--c-ink); border-radius: 50%; background: var(--c-surface); will-change: transform; }
 .zz__ask { max-width: 24rem; margin-top: var(--space-8); }
-.zz__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.zz__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

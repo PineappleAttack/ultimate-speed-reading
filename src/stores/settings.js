@@ -1,13 +1,16 @@
 import { defineStore } from 'pinia';
 import { reactive, watch, toRefs } from 'vue';
 import { setMasterVolume } from '@/core/useAudio.js';
+import { THEME_PAPER, resolveTheme, readerFontStack, clampSpacing } from '@/core/theme.js';
 import { loadJson, saveJson, SETTINGS_KEY } from '@/core/storage.js';
 
 export const DEFAULT_SETTINGS = {
   theme: 'auto', // auto | light | dark | sepia | contrast
-  readerFont: 'serif', // serif | sans
+  readerFont: 'serif', // serif | sans | dyslexic | system
   fontSize: 20,
   lineHeight: 1.7,
+  letterSpacing: 0, // em, extra space between letters in reading text
+  wordSpacing: 0, // em, extra space between words in reading text
   columnWidth: 38,
   sound: true,
   volume: 0.6,
@@ -72,8 +75,20 @@ export const useSettingsStore = defineStore('settings', () => {
     root.style.setProperty('--reader-size', `${state.fontSize / 16}rem`);
     root.style.setProperty('--reader-leading', String(state.lineHeight));
     root.style.setProperty('--reader-measure', `${state.columnWidth}rem`);
-    root.style.setProperty('--reader-font', state.readerFont === 'serif' ? 'var(--font-read)' : 'var(--font-ui)');
+    root.style.setProperty('--reader-font', readerFontStack(state.readerFont));
+    root.style.setProperty('--reader-tracking', `${clampSpacing('letterSpacing', state.letterSpacing)}em`);
+    root.style.setProperty('--reader-word-gap', `${clampSpacing('wordSpacing', state.wordSpacing)}em`);
+    applyBrowserColor();
   }
+
+  /** Tell the browser UI (address bar on phones) the paper colour of the theme that is shown. */
+  function applyBrowserColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const prefersDark = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches;
+    meta.setAttribute('content', THEME_PAPER[resolveTheme(state.theme, prefersDark)]);
+  }
+  if (typeof window !== 'undefined') window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', applyBrowserColor);
 
   watch(state, () => { saveJson(SETTINGS_KEY, { ...state }); apply(); }, { deep: true });
 

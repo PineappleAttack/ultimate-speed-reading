@@ -88,5 +88,5 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 .os__card { display: grid; gap: var(--space-4); justify-items: center; min-height: 14rem; align-content: center; width: min(100%, 26rem); text-align: center; }
 .os__eq { font: 700 2.2rem / 1.2 var(--font-ui); margin: 0; }
 .os__letter { font: 700 5rem / 1 var(--font-ui); margin: 0; }
-.os__label { display: grid; gap: var(--space-2); font-weight: 700; text-align: left; width: 100%; input { font: 700 1.4rem var(--font-ui); letter-spacing: 0.2em; text-transform: uppercase; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
+.os__label { display: grid; gap: var(--space-2); font-weight: 700; text-align: left; width: 100%; input { font: 700 1.4rem var(--font-ui); letter-spacing: 0.2em; text-transform: uppercase; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

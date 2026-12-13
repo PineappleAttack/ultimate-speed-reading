@@ -54,7 +54,7 @@ function next() {
 .opt {
   all: unset; box-sizing: border-box; width: 100%; cursor: pointer; min-height: 48px;
   padding: var(--space-3) var(--space-4); display: flex; gap: var(--space-3); align-items: center;
-  background: var(--c-surface); border: 2px solid var(--c-line); border-radius: var(--radius-md);
+  background: var(--c-surface); border: 2px solid var(--c-control); border-radius: var(--radius-md);
   &:focus-visible { box-shadow: var(--focus); }
   &--on { border-color: var(--c-accent); background: var(--c-paper); font-weight: 700; }
 }
