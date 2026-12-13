@@ -2,6 +2,7 @@
 import { RouterLink } from 'vue-router';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BackupReminder from '@/components/common/BackupReminder.vue';
+import DailyGoalReminder from '@/components/common/DailyGoalReminder.vue';
 import DailyGoalRing from '@/components/common/DailyGoalRing.vue';
 import { useProgressStore } from '@/stores/progress.js';
 import { useSettingsStore } from '@/stores/settings.js';
@@ -16,6 +17,7 @@ const session = useSessionStore();
   <main class="page stack">
     <h1>{{ $t('home.title') }}</h1>
     <BackupReminder />
+    <DailyGoalReminder />
     <BaseCard v-if="session.resumable" class="next">
       <p class="muted">{{ $t('plan.resumeTitle') }}</p>
       <p>{{ $t('plan.resumeText', { n: session.state.index, total: session.total }) }}</p>

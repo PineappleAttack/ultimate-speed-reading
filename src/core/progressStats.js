@@ -68,6 +68,30 @@ export function series(results, exerciseId, pick) {
 /** Share of the daily goal reached, 0..1. */
 export const goalFraction = (minutes, goalMin) => (goalMin > 0 ? Math.min(1, minutes / goalMin) : 0);
 
+/** Training days in a row up to today. Today may still be open, so a streak ending yesterday still counts. */
+export function currentStreak(results, now = Date.now()) {
+  const days = new Set(results.map((r) => dayKey(r.timestamp)));
+  let n = 0;
+  let t = now;
+  if (!days.has(dayKey(t))) t -= DAY_MS;
+  while (days.has(dayKey(t))) { n += 1; t -= DAY_MS; }
+  return n;
+}
+
+/** Valid `HH:MM` reminder time? */
+export const isValidTime = (value) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+
+/**
+ * Is the daily goal reminder due now? True from the chosen local time on, while today's goal is not reached.
+ * @param {{ enabled:boolean, time:string, minutes:number, goalMin:number, now?:number }} p
+ */
+export function dailyReminderDue({ enabled, time, minutes, goalMin, now = Date.now() }) {
+  if (!enabled || !(goalMin > 0) || minutes >= goalMin || !isValidTime(time)) return false;
+  const d = new Date(now);
+  const [h, m] = time.split(':').map(Number);
+  return d.getHours() * 60 + d.getMinutes() >= h * 60 + m;
+}
+
 /** Comprehension (0..100 %) of reading runs over time. Repeated texts and assisted runs are excluded. */
 export function comprehensionSeries(results, exercises) {
   const reading = new Set(exercises.filter((e) => e.category === 'reading').map((e) => e.id));

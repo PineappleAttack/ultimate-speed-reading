@@ -24,3 +24,11 @@ export function notifyWeeklyTest({ enabled, due, lastDay, today, title, body }) 
   new Notification(title, { body });
   return true;
 }
+
+/**
+ * Show the daily goal reminder at most once per day.
+ * @returns {boolean} whether a notification was shown
+ */
+export function notifyDailyGoal({ enabled, due, lastDay, today, title, body }) {
+  return notifyWeeklyTest({ enabled, due, lastDay, today, title, body });
+}

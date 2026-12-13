@@ -22,6 +22,10 @@ export const DEFAULT_SETTINGS = {
   favorites: [], // exercise ids pinned to the top of their category
   notifyWeekly: false,
   lastNotifyDay: null,
+  dailyReminder: false, // in-app prompt when today's goal is still open
+  reminderTime: '18:00',
+  notifyDaily: false, // optional browser notification for the same reminder
+  lastDailyNotifyDay: null,
   lastExportAt: null,
   firstRunAt: null,
   // Lesehelfer (reading helper)

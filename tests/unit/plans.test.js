@@ -3,7 +3,7 @@ import { setActivePinia, createPinia } from 'pinia';
 import { PLANS, getPlan, buildSteps, plannedSeconds, suggestPlan } from '@/data/plans.js';
 import { exercises, getExercise } from '@/exercises/registry.js';
 import { useSessionStore } from '@/stores/session.js';
-import { notifyWeeklyTest, requestNotifications, notificationsSupported } from '@/core/notify.js';
+import { notifyDailyGoal, notifyWeeklyTest, requestNotifications, notificationsSupported } from '@/core/notify.js';
 
 describe('plans', () => {
   it('only reference existing exercises and follow warm-up, reading, memory, cool-down', () => {
@@ -107,6 +107,8 @@ describe('notifications', () => {
     expect(notifyWeeklyTest({ ...base, lastDay: 'd1' })).toBe(false);
     expect(notifyWeeklyTest({ ...base, enabled: false })).toBe(false);
     expect(notifyWeeklyTest({ ...base, due: false })).toBe(false);
+    expect(notifyDailyGoal({ ...base, lastDay: 'd1' })).toBe(false);
+    expect(notifyDailyGoal(base)).toBe(true);
     vi.unstubAllGlobals();
   });
   it('asks for permission only when needed', async () => {

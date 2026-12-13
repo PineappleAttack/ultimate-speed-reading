@@ -12,8 +12,9 @@ import { i18n } from './i18n/index.js';
 import { useSettingsStore } from './stores/settings.js';
 import { useProgressStore } from './stores/progress.js';
 import { initRefreshRate } from './core/useRefreshRate.js';
-import { notifyWeeklyTest } from './core/notify.js';
+import { notifyWeeklyTest, notifyDailyGoal } from './core/notify.js';
 import { dayKey } from './core/time.js';
+import { dailyReminderDue } from './core/progressStats.js';
 
 const app = createApp(App);
 const pinia = createPinia();
@@ -37,6 +38,18 @@ progress.load().then(() => {
     title: i18n.global.t('app.name'), body: i18n.global.t('notify.weekly'),
   });
   if (shown) settings.lastNotifyDay = today;
+  const checkDaily = () => {
+    const day = dayKey(Date.now());
+    const sent = notifyDailyGoal({
+      enabled: settings.notifyDaily,
+      due: dailyReminderDue({ enabled: settings.dailyReminder, time: settings.reminderTime, minutes: progress.todayMinutes, goalMin: settings.dailyGoalMin }),
+      lastDay: settings.lastDailyNotifyDay, today: day,
+      title: i18n.global.t('app.name'), body: i18n.global.t('notify.daily'),
+    });
+    if (sent) settings.lastDailyNotifyDay = day;
+  };
+  checkDaily();
+  setInterval(checkDaily, 60000);
 });
 initRefreshRate();
 

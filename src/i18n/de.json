@@ -115,7 +115,8 @@
     "breakWhy": "Zwischen den Übungen gibt es eine kurze Augenpause. Schau in die Ferne und blinzle ruhig. So bleibt das Training frisch."
   },
   "notify": {
-    "weekly": "Dein wöchentlicher Lesetest ist fällig."
+    "weekly": "Dein wöchentlicher Lesetest ist fällig.",
+    "daily": "Dein Tagesziel für das Training ist noch offen."
   },
   "backup": {
     "text": "Du hast seit mehr als 14 Tagen keine Sicherung gespeichert. Browser können gespeicherte Daten löschen. Sichere deinen Fortschritt als Datei.",
@@ -547,7 +548,11 @@
     "a11yLinks": "Alle Bedienelemente funktionieren mit Tab, Enter und Leertaste. Einige Übungen haben zusätzliche Tasten, die du in der Anleitung findest.",
     "importPreviewTexts": "und {n} eigene Texte",
     "jumpLabel": "Springe zu Abschnitt",
-    "jumpHelper": "Lesehelfer"
+    "jumpHelper": "Lesehelfer",
+    "dailyReminder": "Erinnere mich, wenn mein Tagesziel offen ist",
+    "reminderTime": "Uhrzeit der Erinnerung",
+    "notifyDaily": "Zusätzlich Browser-Benachrichtigung zeigen",
+    "dailyReminderNote": "Die Erinnerung erscheint auf der Startseite, als Benachrichtigung nur bei geöffneter App. Es gibt keinen Server, der dir Nachrichten schicken könnte."
   },
   "onboarding": {
     "language": "Sprache / Language",
@@ -918,5 +923,9 @@
     },
     "near": "Schau nah: der große Punkt",
     "far": "Schau fern: in die Weite"
+  },
+  "reminder": {
+    "text": "Dein Tagesziel ist noch offen: noch {n} Min.",
+    "streakRisk": "Trainiere heute, um deine Serie von {n} Tag zu halten. | Trainiere heute, um deine Serie von {n} Tagen zu halten."
   }
 }

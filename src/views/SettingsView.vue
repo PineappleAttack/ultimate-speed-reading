@@ -75,6 +75,9 @@ const notifySupported = notificationsSupported();
 async function toggleNotify(on) {
   s.notifyWeekly = on && (await requestNotifications());
 }
+async function toggleNotifyDaily(on) {
+  s.notifyDaily = on && (await requestNotifications());
+}
 
 async function wipe() {
   await progress.wipe(); await helper.clearAll(); s.reset(); confirmWipe.value = false;
@@ -152,6 +155,14 @@ async function deleteTexts() {
       <label class="field">{{ $t('settings.dailyGoal') }}: {{ s.dailyGoalMin }} min
         <input v-model.number="s.dailyGoalMin" type="range" min="5" max="60" step="5">
       </label>
+      <BaseToggle v-model="s.dailyReminder" :label="$t('settings.dailyReminder')" />
+      <template v-if="s.dailyReminder">
+        <label class="field">{{ $t('settings.reminderTime') }}
+          <input v-model="s.reminderTime" type="time" required>
+        </label>
+        <BaseToggle v-if="notifySupported" :model-value="s.notifyDaily" :label="$t('settings.notifyDaily')" @update:model-value="toggleNotifyDaily" />
+        <p class="muted">{{ $t('settings.dailyReminderNote') }}</p>
+      </template>
       <p class="muted">{{ $t('settings.a11yLinks') }}</p>
     </BaseCard>
     <BaseCard id="sec-helper" class="stack">
