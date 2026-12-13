@@ -86,7 +86,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
     </BaseCard>
     <BaseCard>
       <h2>{{ $t('dashboard.perExercise') }}</h2>
-      <table class="tbl">
+      <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th scope="col">{{ $t('dashboard.exercise') }}</th><th scope="col">{{ $t('dashboard.runs') }}</th><th scope="col">{{ $t('dashboard.last') }}</th><th scope="col">{{ $t('dashboard.best') }}</th></tr></thead>
         <tbody>
           <tr v-for="r in rows" :key="r.e.id">
@@ -94,7 +94,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
             <td class="num">{{ r.count }}</td><td class="num">{{ r.last ?? '–' }}</td><td class="num">{{ r.best ?? '–' }}</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </BaseCard>
     <BaseCard v-if="recent.length">
       <h2>{{ $t('dashboard.recent') }}</h2>
@@ -113,6 +113,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
 .streaks { display: flex; gap: var(--space-5); margin: 0 0 var(--space-3); dt { color: var(--c-ink-soft); font-size: var(--fs-sm); } dd { margin: 0; font-weight: 700; font-size: 1.2rem; } }
 .big { font: 700 2.4rem var(--font-ui); }
 .field { display: grid; gap: var(--space-2); font-weight: 700; select { font: inherit; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control); } }
+.tbl-wrap { overflow-x: auto; }
 .tbl { width: 100%; border-collapse: collapse; th, td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--c-line); } th[scope='row'] { font-weight: 400; } }
 .list { list-style: none; margin: 0; padding: 0; li { display: grid; grid-template-columns: 9rem 1fr auto; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--c-line); } }
 </style>
