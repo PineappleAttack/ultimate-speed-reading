@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { categoryAverages, backupDue, recommendNext, series, goalFraction, DAY_MS } from '@/core/progressStats.js';
+import { categoryAverages, backupDue, recommendNext, series, goalFraction, DAY_MS, comprehensionSeries, activityByDay, longestStreak } from '@/core/progressStats.js';
 
 const ex = [
   { id: 'reading-normal', category: 'reading', scored: true },
@@ -62,5 +62,40 @@ describe('series and goal', () => {
     expect(goalFraction(7.5, 15)).toBe(0.5);
     expect(goalFraction(30, 15)).toBe(1);
     expect(goalFraction(5, 0)).toBe(0);
+  });
+});
+
+describe('comprehensionSeries', () => {
+  it('keeps reading runs with valid comprehension as percent, oldest first', () => {
+    const results = [
+      run('reading-rsvp', 3, 1, { raw: { comprehension: 0.8 } }),
+      run('reading-rsvp', 1, 1, { raw: { comprehension: 0.55 } }),
+      run('reading-rsvp', 2, 1, { raw: { comprehension: 0.9 }, repeated: true }),
+      run('reading-normal', 4, 1, { raw: { comprehension: 1, assisted: true } }),
+      run('reading-normal', 5, 1, { raw: {} }),
+      run('eye-a', 6, 1, { raw: { comprehension: 1 } }),
+    ];
+    expect(comprehensionSeries(results, ex)).toEqual([{ t: 1, v: 55 }, { t: 3, v: 80 }]);
+  });
+});
+
+describe('activityByDay and longestStreak', () => {
+  const noon = (y, m, d) => new Date(y, m - 1, d, 12).getTime();
+  const at = (ts, durationMs = 60000) => ({ exerciseId: 'x', timestamp: ts, durationMs });
+  it('returns one entry per day ending today with summed minutes', () => {
+    const now = noon(2026, 3, 10);
+    const days = activityByDay([at(noon(2026, 3, 10), 120000), at(noon(2026, 3, 10), 60000), at(noon(2026, 3, 8))], 3, now);
+    expect(days.map((d) => d.key)).toEqual(['2026-03-08', '2026-03-09', '2026-03-10']);
+    expect(days.map((d) => d.runs)).toEqual([1, 0, 2]);
+    expect(days[2].minutes).toBe(3);
+  });
+  it('handles a missing duration', () => {
+    const days = activityByDay([{ exerciseId: 'x', timestamp: noon(2026, 3, 10) }], 1, noon(2026, 3, 10));
+    expect(days[0]).toMatchObject({ runs: 1, minutes: 0 });
+  });
+  it('finds the longest streak of consecutive days', () => {
+    expect(longestStreak([])).toBe(0);
+    const r = [noon(2026, 1, 1), noon(2026, 1, 2), noon(2026, 1, 2), noon(2026, 1, 3), noon(2026, 1, 5), noon(2026, 1, 6)].map((t) => at(t));
+    expect(longestStreak(r)).toBe(3);
   });
 });

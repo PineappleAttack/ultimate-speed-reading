@@ -1,6 +1,6 @@
 /** Pure helpers for the dashboard and statistics. Kept free of Vue so they are easy to test. */
 
-import { DAY_MS } from './time.js';
+import { DAY_MS, dayKey, msToMinutes } from './time.js';
 
 export { DAY_MS };
 export const BACKUP_REMINDER_DAYS = 14;
@@ -67,3 +67,54 @@ export function series(results, exerciseId, pick) {
 
 /** Share of the daily goal reached, 0..1. */
 export const goalFraction = (minutes, goalMin) => (goalMin > 0 ? Math.min(1, minutes / goalMin) : 0);
+
+/** Comprehension (0..100 %) of reading runs over time. Repeated texts and assisted runs are excluded. */
+export function comprehensionSeries(results, exercises) {
+  const reading = new Set(exercises.filter((e) => e.category === 'reading').map((e) => e.id));
+  return results
+    .filter((r) => reading.has(r.exerciseId) && !r.repeated && r.raw?.assisted !== true)
+    .sort((a, b) => a.timestamp - b.timestamp)
+    .map((r) => ({ t: r.timestamp, v: Math.round(r.raw?.comprehension * 100) }))
+    .filter((p) => Number.isFinite(p.v));
+}
+
+/**
+ * Training activity per local calendar day for the last `days` days, oldest first, ending today.
+ * @returns {{ key:string, date:Date, minutes:number, runs:number }[]}
+ */
+export function activityByDay(results, days = 84, now = Date.now()) {
+  const byDay = new Map();
+  for (const r of results) {
+    const k = dayKey(r.timestamp);
+    const cur = byDay.get(k) ?? { minutes: 0, runs: 0 };
+    cur.minutes += msToMinutes(r.durationMs ?? 0);
+    cur.runs += 1;
+    byDay.set(k, cur);
+  }
+  const out = [];
+  for (let i = days - 1; i >= 0; i -= 1) {
+    const date = new Date(now);
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() - i);
+    const key = dayKey(date.getTime());
+    const cur = byDay.get(key) ?? { minutes: 0, runs: 0 };
+    out.push({ key, date, minutes: Math.round(cur.minutes * 10) / 10, runs: cur.runs });
+  }
+  return out;
+}
+
+/** Longest run of consecutive training days ever. */
+export function longestStreak(results) {
+  const keys = [...new Set(results.map((r) => dayKey(r.timestamp)))].sort();
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  for (const k of keys) {
+    const [y, m, d] = k.split('-').map(Number);
+    const noon = new Date(y, m - 1, d, 12).getTime();
+    run = prev !== null && Math.round((noon - prev) / DAY_MS) === 1 ? run + 1 : 1;
+    prev = noon;
+    best = Math.max(best, run);
+  }
+  return best;
+}

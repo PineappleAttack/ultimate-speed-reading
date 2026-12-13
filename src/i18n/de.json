@@ -127,7 +127,22 @@
     "radar": "Stärken nach Bereich",
     "radarNote": "Durchschnitt der letzten Läufe jeder Übung, 0 bis 100.",
     "history": "Verlauf einer Übung",
-    "empty": "Noch keine Daten. Mach eine Übung, dann erscheint hier dein Verlauf."
+    "empty": "Noch keine Daten. Mach eine Übung, dann erscheint hier dein Verlauf.",
+    "comprehension": "Verständnis",
+    "date": "Datum",
+    "showTable": "Werte als Tabelle anzeigen",
+    "comprehensionTitle": "Verständnis im Verlauf",
+    "comprehensionLegend": "Gestrichelte Linie: Bestehensgrenze von {n} %. Wiederholte Texte und Läufe mit Hilfe zählen nicht.",
+    "comprehensionSummary": "{n} Läufe, von {first} % bis {last} %, niedrigster Wert {min} %, höchster {max} %.",
+    "activityTitle": "Trainingstage (letzte 12 Wochen)",
+    "activitySummary": "An {active} der letzten {total} Tage trainiert.",
+    "dayNone": "{date}: kein Training",
+    "dayActive": "{date}: {min} Min., {runs} Lauf | {date}: {min} Min., {runs} Läufe",
+    "less": "Weniger",
+    "more": "Mehr",
+    "streakCurrent": "Aktuelle Serie",
+    "streakLongest": "Längste Serie",
+    "streakDays": "{n} Tag | {n} Tage"
   },
   "dashboard": {
     "dueBadge": "Fällig",
