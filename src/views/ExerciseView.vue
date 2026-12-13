@@ -18,6 +18,7 @@ import { PLANS, suggestPlan } from '@/data/plans.js';
 import ExerciseIntro from '@/components/exercise/ExerciseIntro.vue';
 import CountdownOverlay from '@/components/exercise/CountdownOverlay.vue';
 import ExerciseShell from '@/components/exercise/ExerciseShell.vue';
+import AchievementNote from '@/components/common/AchievementNote.vue';
 import ExerciseResult from '@/components/exercise/ExerciseResult.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import EyeSpeedControl from '@/components/exercise/EyeSpeedControl.vue';
@@ -336,6 +337,7 @@ const st = computed(() => runner.state.value);
       :def="def" :result="result" :lines="lines" :best="bestBefore" :previous="previousScore"
       :level-change="levelChange" :next-to="next" :next-label="sessionMode ? $t('session.next') : ''" :saved="saved" @again="again"
     >
+      <AchievementNote />
       <p v-if="result.raw.assisted" class="muted" role="note">{{ $t('eyeSpeed.assistedNote') }}</p>
       <div v-if="suggestion" class="suggest stack">
         <h2>{{ $t('plan.suggestTitle') }}</h2>

@@ -1,5 +1,6 @@
 <script setup>
 import { defineAsyncComponent, computed, ref } from 'vue';
+import { RouterLink } from 'vue-router';
 import BaseCard from '@/components/common/BaseCard.vue';
 import { useProgressStore } from '@/stores/progress.js';
 import { exercises } from '@/exercises/registry.js';
@@ -34,6 +35,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
 <template>
   <main class="page stack">
     <h1>{{ $t('stats.title') }}</h1>
+    <p><RouterLink to="/achievements">{{ $t('ach.toPage') }}</RouterLink></p>
     <BaseCard>
       <h2>{{ $t('dashboard.transferTitle') }}</h2>
       <p v-if="progress.baselineRuns.length === 0" class="muted">{{ $t('dashboard.noBaseline') }}</p>

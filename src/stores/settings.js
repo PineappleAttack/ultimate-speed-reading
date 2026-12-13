@@ -26,6 +26,7 @@ export const DEFAULT_SETTINGS = {
   reminderTime: '18:00',
   notifyDaily: false, // optional browser notification for the same reminder
   lastDailyNotifyDay: null,
+  achievementsSeen: null, // ids of achievements already announced, null until first load
   lastExportAt: null,
   firstRunAt: null,
   // Lesehelfer (reading helper)

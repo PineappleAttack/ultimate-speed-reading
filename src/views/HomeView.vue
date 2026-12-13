@@ -2,6 +2,7 @@
 import { RouterLink } from 'vue-router';
 import BaseCard from '@/components/common/BaseCard.vue';
 import BackupReminder from '@/components/common/BackupReminder.vue';
+import AchievementNote from '@/components/common/AchievementNote.vue';
 import DailyGoalReminder from '@/components/common/DailyGoalReminder.vue';
 import DailyGoalRing from '@/components/common/DailyGoalRing.vue';
 import { useProgressStore } from '@/stores/progress.js';
@@ -18,6 +19,7 @@ const session = useSessionStore();
     <h1>{{ $t('home.title') }}</h1>
     <BackupReminder />
     <DailyGoalReminder />
+    <AchievementNote />
     <BaseCard v-if="session.resumable" class="next">
       <p class="muted">{{ $t('plan.resumeTitle') }}</p>
       <p>{{ $t('plan.resumeText', { n: session.state.index, total: session.total }) }}</p>
@@ -44,7 +46,7 @@ const session = useSessionStore();
         <p v-if="progress.wpmGain !== null" class="num">{{ $t('home.gain', { n: Math.round(progress.wpmGain * 100) }) }}</p>
       </BaseCard>
     </div>
-    <p><RouterLink to="/statistics">{{ $t('home.toStatistics') }}</RouterLink></p>
+    <p><RouterLink to="/statistics">{{ $t('home.toStatistics') }}</RouterLink> · <RouterLink to="/achievements">{{ $t('ach.toPage') }}</RouterLink></p>
     <p v-if="!progress.persistent" class="warn" role="alert">{{ $t('storage.memoryBanner') }}</p>
   </main>
 </template>
