@@ -21,6 +21,7 @@ const textsDeleted = ref(false);
 const importPreview = ref(null);
 const importData = ref(null);
 const importError = ref('');
+const importDone = ref(false);
 const { t } = useI18n();
 const confirmWipe = ref(false);
 
@@ -48,7 +49,7 @@ async function doExport() {
 }
 
 async function pickFile(e) {
-  importPreview.value = null; importError.value = '';
+  importPreview.value = null; importError.value = ''; importDone.value = false;
   const file = e.target.files?.[0];
   if (!file) return;
   try {
@@ -61,9 +62,14 @@ async function pickFile(e) {
   }
 }
 async function confirmImport() {
-  await progress.importData(importData.value);
-  if (importData.value.texts?.length) { if (!helper.loaded) await helper.load(); await helper.importTexts(importData.value.texts); }
-  importPreview.value = null;
+  try {
+    await progress.importData(importData.value);
+    if (importData.value.texts?.length) { if (!helper.loaded) await helper.load(); await helper.importTexts(importData.value.texts); }
+    importPreview.value = null;
+    importDone.value = true;
+  } catch {
+    importError.value = t('settings.importFailed');
+  }
 }
 const notifySupported = notificationsSupported();
 async function toggleNotify(on) {
@@ -169,6 +175,7 @@ async function deleteTexts() {
         <label class="file">{{ $t('settings.import') }}<input type="file" accept="application/json" @change="pickFile"></label>
       </div>
       <p v-if="importError" role="alert" class="bad">{{ importError }}</p>
+      <p v-if="importDone" role="status" class="muted">{{ $t('settings.importDone') }}</p>
       <div v-if="importPreview" class="stack" role="status">
         <p>{{ $t('settings.importPreview', { n: importPreview.results }) }} <template v-if="importPreview.texts">{{ $t('settings.importPreviewTexts', { n: importPreview.texts }) }}</template></p>
         <BaseButton @click="confirmImport">{{ $t('settings.importConfirm') }}</BaseButton>
