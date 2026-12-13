@@ -1,8 +1,9 @@
 <script setup>
+import { onMounted, ref } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseCard from '@/components/common/BaseCard.vue';
 
-defineProps({
+const props = defineProps({
   def: { type: Object, required: true },
   level: { type: Number, required: true },
   blocked: { type: String, default: '' },
@@ -11,6 +12,10 @@ defineProps({
   eyeMinutes: { type: Number, default: 0 },
 });
 defineEmits(['start']);
+
+// Enter starts straight away; the focus would otherwise be lost when the previous screen goes away.
+const startBtn = ref(null);
+onMounted(() => { if (!props.blocked) startBtn.value?.$el?.focus({ preventScroll: true }); });
 </script>
 
 <template>
@@ -26,7 +31,7 @@ defineEmits(['start']);
     <p v-if="eyeLimitReached" class="warn" role="note">{{ $t('exercise.eyeLimit', { n: eyeMinutes }) }}</p>
     <p v-if="blocked" class="warn" role="alert">{{ blocked }}</p>
     <div class="row">
-      <BaseButton :disabled="!!blocked" @click="$emit('start')">{{ $t('exercise.start') }}</BaseButton>
+      <BaseButton ref="startBtn" :disabled="!!blocked" @click="$emit('start')">{{ $t('exercise.start') }}</BaseButton>
       <BaseButton variant="ghost" @click="$router.back()">{{ $t('exercise.back') }}</BaseButton>
     </div>
   </BaseCard>

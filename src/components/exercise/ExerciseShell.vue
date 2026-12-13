@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
+import { useKeyboard } from '@/core/useKeyboard.js';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseProgressBar from '@/components/common/BaseProgressBar.vue';
 
@@ -16,6 +17,17 @@ const emit = defineEmits(['pause', 'resume', 'abort']);
 const confirming = ref(false);
 const keepBtn = ref(null);
 watch(() => props.paused && confirming.value, async (c) => { if (c) { await nextTick(); keepBtn.value?.$el?.focus(); } });
+const resumeBtn = ref(null);
+// A pause dialog takes the focus, so Enter resumes and the exercise behind it is not reachable by Tab.
+watch(() => props.paused && !confirming.value, async (c) => { if (c) { await nextTick(); resumeBtn.value?.$el?.focus(); } });
+// Escape pauses a running exercise, closes the pause dialog and backs out of the abort question.
+useKeyboard({
+  Escape: () => {
+    if (props.paused && confirming.value) keepGoing();
+    else if (props.paused) emit('resume');
+    else emit('pause');
+  },
+});
 function askAbort() { if (!props.paused) emit('pause'); confirming.value = true; }
 function keepGoing() { confirming.value = false; emit('resume'); }
 function doAbort() { confirming.value = false; emit('abort'); }
@@ -53,7 +65,7 @@ const clock = computed(() => {
         <h2>{{ $t('exercise.paused') }}</h2>
         <p v-if="autoPaused">{{ $t('exercise.autoPaused') }}</p>
         <div class="row">
-          <BaseButton @click="$emit('resume')">{{ $t('exercise.resume') }}</BaseButton>
+          <BaseButton ref="resumeBtn" @click="$emit('resume')">{{ $t('exercise.resume') }}</BaseButton>
           <BaseButton variant="danger" @click="confirming = true">{{ $t('exercise.abort') }}</BaseButton>
         </div>
       </div>

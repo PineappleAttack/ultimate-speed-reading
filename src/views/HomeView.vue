@@ -46,7 +46,7 @@ const session = useSessionStore();
         <p v-if="progress.wpmGain !== null" class="num">{{ $t('home.gain', { n: Math.round(progress.wpmGain * 100) }) }}</p>
       </BaseCard>
     </div>
-    <p><RouterLink to="/statistics">{{ $t('home.toStatistics') }}</RouterLink> · <RouterLink to="/achievements">{{ $t('ach.toPage') }}</RouterLink></p>
+    <p class="links"><RouterLink to="/statistics">{{ $t('home.toStatistics') }}</RouterLink><RouterLink to="/achievements">{{ $t('ach.toPage') }}</RouterLink></p>
     <p v-if="!progress.persistent" class="warn" role="alert">{{ $t('storage.memoryBanner') }}</p>
   </main>
 </template>

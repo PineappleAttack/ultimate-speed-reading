@@ -7,6 +7,7 @@ import BaseToggle from '@/components/common/BaseToggle.vue';
 import LanguageSwitch from '@/components/common/LanguageSwitch.vue';
 import { useSettingsStore } from '@/stores/settings.js';
 import { requestPersistence } from '@/core/storage.js';
+import { useKeyboard } from '@/core/useKeyboard.js';
 
 const router = useRouter();
 const s = useSettingsStore();
@@ -42,6 +43,12 @@ function skipIntro() {
   inIntro.value = false;
   focusHeading();
 }
+
+// Escape does what the "Skip intro" button does: it leaves the intro slides for the setup steps.
+// The setup steps (health note, storage) are never skipped by a key press, so Escape does nothing there.
+useKeyboard({
+  Escape: () => { if (inIntro.value) skipIntro(); },
+});
 
 async function next() {
   if (steps[step.value] === 'storage') {

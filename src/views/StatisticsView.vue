@@ -35,7 +35,7 @@ const title = (id) => exercises.find((e) => e.id === id)?.titleKey;
 <template>
   <main class="page stack">
     <h1>{{ $t('stats.title') }}</h1>
-    <p><RouterLink to="/achievements">{{ $t('ach.toPage') }}</RouterLink></p>
+    <p class="links"><RouterLink to="/achievements">{{ $t('ach.toPage') }}</RouterLink></p>
     <BaseCard>
       <h2>{{ $t('dashboard.transferTitle') }}</h2>
       <p v-if="progress.baselineRuns.length === 0" class="muted">{{ $t('dashboard.noBaseline') }}</p>

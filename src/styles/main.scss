@@ -24,6 +24,8 @@ small, .muted { color: var(--c-ink-soft); }
 
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-sm); }
 
+::placeholder { color: var(--c-ink-soft); opacity: 1; }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -47,3 +49,6 @@ small, .muted { color: var(--c-ink-soft); }
 }
 
 .btn-reset { all: unset; box-sizing: border-box; cursor: pointer; }
+
+// Stand-alone links between blocks get a touch-sized hit area (44 px); links inside running text keep their line height.
+.links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); a { display: inline-flex; align-items: center; min-height: 44px; } }
