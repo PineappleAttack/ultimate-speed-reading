@@ -26,6 +26,7 @@ test.describe('keyboard and touch targets', () => {
 
   test('exercise: the abort question opens on the safe choice and Escape backs out', async ({ page }) => {
     await page.goto('/#/exercise/memory-digits');
+    await expect(page.getByRole('button', { name: 'Los geht’s' })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('timer')).toBeVisible({ timeout: 6000 });
     await page.getByRole('button', { name: 'Abbrechen' }).first().click();
@@ -57,4 +58,21 @@ test.describe('keyboard and touch targets', () => {
       expect(small).toEqual([]);
     });
   }
+});
+
+test.describe('onboarding keyboard', () => {
+  test('Escape skips the intro like the Skip button and leaves the setup steps alone', async ({ page }) => {
+    await page.goto('/#/onboarding');
+    const h1 = page.getByRole('heading', { level: 1 });
+    await expect(page.getByRole('button', { name: /Einführung überspringen/ })).toBeVisible();
+    const first = await h1.textContent();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: /Einführung überspringen/ })).toHaveCount(0);
+    await expect(h1).not.toHaveText(first);
+    const wizard = await h1.textContent();
+    await page.keyboard.press('Escape');
+    await expect(h1).toHaveText(wizard);
+    await expect(page).toHaveURL(/onboarding/);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('speedr.settings.v1') ?? '{}').onboardingDone)).toBeFalsy();
+  });
 });
