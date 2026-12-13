@@ -36,22 +36,24 @@ export function buildRows(exercises, results, levels) {
 /**
  * Filter and order rows.
  * @param {object[]} rows from buildRows
- * @param {{ query?:string, category?:string, onlyNew?:boolean, hideOptional?:boolean, recommendedId?:string, text:(row:object)=>string }} f
+ * @param {{ query?:string, category?:string, onlyNew?:boolean, hideOptional?:boolean, recommendedId?:string, favorites?:string[], text:(row:object)=>string }} f
  */
-export function filterRows(rows, { query = '', category = 'all', onlyNew = false, hideOptional = false, recommendedId = '', text }) {
+export function filterRows(rows, { query = '', category = 'all', onlyNew = false, hideOptional = false, recommendedId = '', favorites = [], text }) {
   const q = norm(query.trim());
+  const favs = new Set(favorites);
   return rows
     .filter((r) => category === 'all' || r.e.category === category)
     .filter((r) => !onlyNew || !r.tried)
     .filter((r) => !hideOptional || !r.optional)
     .filter((r) => !q || norm(`${r.e.code} ${text(r)}`).includes(q))
     .map((r, i) => ({ r, i }))
-    .sort((a, b) => rank(a.r, recommendedId) - rank(b.r, recommendedId) || a.i - b.i)
+    .sort((a, b) => rank(a.r, recommendedId, favs) - rank(b.r, recommendedId, favs) || a.i - b.i)
     .map((x) => x.r);
 }
 
-/** Recommended first, then core exercises, then optional ones; registry order inside each group. */
-function rank(r, recommendedId) {
+/** Favorites first, then recommended, then core exercises, then optional ones; registry order inside each group. */
+function rank(r, recommendedId, favs) {
+  if (favs.has(r.e.id)) return -1;
   if (r.e.id === recommendedId) return 0;
   return r.optional ? 2 : 1;
 }

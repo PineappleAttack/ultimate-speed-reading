@@ -4,11 +4,13 @@ import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/common/BaseCard.vue';
 import { exercises } from '@/exercises/registry.js';
+import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore, EYE_DAILY_LIMIT_MIN } from '@/stores/progress.js';
 import { CATEGORIES, buildRows, filterRows } from '@/core/catalogModel.js';
 
 const { t } = useI18n();
 const progress = useProgressStore();
+const settings = useSettingsStore();
 
 const query = ref('');
 const category = ref('all');
@@ -26,7 +28,7 @@ const rowText = (r) => `${t(r.e.titleKey)} ${t(r.e.instructionsKey)}`;
 
 const filtered = computed(() => filterRows(rows.value, {
   query: query.value, category: category.value, onlyNew: onlyNew.value, hideOptional: hideOptional.value,
-  recommendedId: recommendedId.value, text: rowText,
+  recommendedId: recommendedId.value, favorites: settings.favorites, text: rowText,
 }));
 const filtering = computed(() => !!query.value.trim() || onlyNew.value || hideOptional.value || category.value !== 'all');
 
@@ -118,6 +120,13 @@ const mins = (e) => Math.max(1, Math.round(e.estimatedSec / 60));
               <span v-if="r.e.flashing" class="tag t-warn">{{ $t('catalog.flashing') }}</span>
             </p>
           </div>
+          <button
+            type="button" class="fav" :aria-pressed="settings.isFavorite(r.e.id)"
+            :aria-label="$t(settings.isFavorite(r.e.id) ? 'catalog.unfavorite' : 'catalog.favorite', { name: $t(r.e.titleKey) })"
+            @click="settings.toggleFavorite(r.e.id)"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.9l-5.25 2.8 1-5.85L3.5 9.7l5.9-.9z" stroke-linejoin="round" /></svg>
+          </button>
         </li>
       </ul>
     </details>
@@ -175,6 +184,14 @@ summary {
   &:hover { border-color: var(--c-brand); }
   &:focus-within { box-shadow: var(--focus); }
   &.rec { border-color: var(--c-brand); border-width: 2px; }
+}
+.fav {
+  position: relative; z-index: 1; flex: none; align-self: flex-start; display: grid; place-items: center;
+  width: 44px; height: 44px; margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3)) 0 0; padding: 0;
+  background: none; border: 0; border-radius: var(--radius-md); cursor: pointer; color: var(--c-ink-soft);
+  svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+  &[aria-pressed='true'] { color: var(--c-brand); svg { fill: currentColor; } }
+  &:focus-visible { outline: none; box-shadow: var(--focus); }
 }
 .code {
   flex: none; align-self: flex-start; min-width: 2.4rem; text-align: center; font-weight: 700; font-size: var(--fs-sm);

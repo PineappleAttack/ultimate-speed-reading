@@ -28,6 +28,8 @@
     "title": "Train today",
     "start": "Start exercise",
     "testDue": "Weekly reading test due",
+    "favorite": "Add {name} to favorites",
+    "unfavorite": "Remove {name} from favorites",
     "recommended": "Recommended exercise",
     "today": "Trained today",
     "dailyGoal": "Daily goal",

@@ -48,4 +48,10 @@ describe('catalog model', () => {
     const core = rest.slice(0, firstOptional).map((r) => r.e.id);
     expect(core).toEqual(exercises.filter((e) => e.priority === 'must').map((e) => e.id));
   });
+  it('puts favorites before everything else, including the recommended one', () => {
+    const opt = exercises.filter((e) => e.priority === 'should').at(-1).id;
+    const rec = exercises[0].id;
+    const out = filterRows(rows(), { text, recommendedId: rec, favorites: [opt] });
+    expect(out.map((r) => r.e.id).slice(0, 2)).toEqual([opt, rec]);
+  });
 });
