@@ -60,6 +60,29 @@ test.describe('release checks', () => {
     await expect(page.locator('main li', { hasText: 'Geschichte mit Details' })).toHaveCount(1);
   });
 
+  test('an encrypted export needs its passphrase to import', async ({ page }, info) => {
+    await finishStoryExercise(page);
+    await page.goto('/#/settings');
+    await page.getByRole('checkbox', { name: /mit Passwort verschlüsseln/ }).click();
+    await page.getByLabel('Passwort', { exact: true }).fill('correct horse battery');
+    await page.getByLabel('Passwort wiederholen').fill('correct horse battery');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Verschlüsselt exportieren' }).click(),
+    ]);
+    const file = info.outputPath('backup.encrypted.json');
+    await download.saveAs(file);
+
+    await page.locator('input[type=file]').setInputFiles(file);
+    await page.getByLabel('Passwort', { exact: true }).last().fill('wrong passphrase!');
+    await page.getByRole('button', { name: 'Entschlüsseln' }).click();
+    await expect(page.getByText('Falsches Passwort oder die Datei wurde verändert.')).toBeVisible();
+    await page.getByLabel('Passwort', { exact: true }).last().fill('correct horse battery');
+    await page.getByRole('button', { name: 'Entschlüsseln' }).click();
+    await expect(page.getByText(/Die Datei enthält 1 Ergebnisse/)).toBeVisible();
+    await expect(page.getByText('0 neu, 1 schon vorhanden.')).toBeVisible();
+  });
+
   test('an exercise pauses by itself when the tab is hidden', async ({ page }) => {
     await page.goto('/#/exercise/eye-focus');
     await page.getByRole('button', { name: 'Los geht' }).click();

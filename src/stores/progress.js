@@ -123,7 +123,9 @@ export const useProgressStore = defineStore('progress', () => {
     return data;
   }
 
-  async function importData(data) {
+  /** @param {{ replace?: boolean }} [opts] replace swaps results and seen markers; the default merges by id. */
+  async function importData(data, opts = {}) {
+    if (opts.replace) await store.clearResults();
     for (const r of data.results) await store.addResult(sanitizeResult(r));
     for (const [id, ts] of Object.entries(data.seen ?? {})) await store.markSeen(id, ts);
     await load();

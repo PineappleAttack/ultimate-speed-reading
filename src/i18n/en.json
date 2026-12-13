@@ -582,7 +582,30 @@
     "dailyReminder": "Remind me when my daily goal is open",
     "reminderTime": "Reminder time",
     "notifyDaily": "Also show a browser notification",
-    "dailyReminderNote": "The reminder appears on the home page, and as a notification only while the app is open. There is no server that could send you messages."
+    "dailyReminderNote": "The reminder appears on the home page, and as a notification only while the app is open. There is no server that could send you messages.",
+    "encrypt": "Encrypt export with a passphrase",
+    "encryptInfo": "The file is encrypted on this device with AES-256. You can then move it to another device by cloud, mail or messenger and import it there with the passphrase. Nothing leaves the app unless you send it.",
+    "passWarning": "A forgotten passphrase cannot be recovered. The data in the file is then lost for good.",
+    "passphrase": "Passphrase",
+    "passphraseRepeat": "Repeat passphrase",
+    "passTooShort": "The passphrase needs at least {n} characters.",
+    "passMismatch": "The two passphrases do not match.",
+    "exportEncrypted": "Export encrypted",
+    "exportFailed": "The export failed.",
+    "encryptedFound": "This file is encrypted. Enter the passphrase it was exported with.",
+    "decrypt": {
+      "action": "Decrypt",
+      "passphrase": "Wrong passphrase, or the file was changed.",
+      "corrupt": "The encrypted file is damaged.",
+      "unsupported": "This file format is not supported.",
+      "unavailable": "Encryption is not available in this browser."
+    },
+    "importDiff": "{added} new, {dup} already present.",
+    "importMode": "On import",
+    "modeMerge": "Merge: keep what is here, add what is new",
+    "modeReplace": "Replace: results on this device are replaced by those in the file",
+    "replaceWarning": "The {n} results on this device will be deleted and replaced by the file. Your own texts are kept.",
+    "importReplaceConfirm": "Replace and import"
   },
   "onboarding": {
     "language": "Sprache / Language",
