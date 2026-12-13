@@ -27,9 +27,9 @@ test.describe('Lesehelfer', () => {
     await page.getByRole('button', { name: 'Beenden' }).click();
 
     await expect(page.getByRole('heading', { name: 'Meine Texte' })).toBeVisible();
-    await expect(page.getByText('Mein Testtext')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Weiterlesen' })).toBeVisible();
-    await page.getByRole('link', { name: 'Weiterlesen' }).click();
+    await expect(page.getByRole('heading', { name: 'Mein Testtext' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Meine Texte' }).getByRole('link', { name: 'Weiterlesen' })).toBeVisible();
+    await page.getByRole('region', { name: 'Meine Texte' }).getByRole('link', { name: 'Weiterlesen' }).click();
     // The mode is remembered, and the position is not at the start any more.
     await expect(page.getByRole('radio', { name: 'Wortgruppen' })).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByRole('status').filter({ hasText: '%' }).first()).not.toHaveText('0 %');
@@ -139,7 +139,7 @@ test.describe('Lesehelfer', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.getByRole('button', { name: 'Beenden' }).click();
     await expect(page.getByRole('heading', { name: 'Meine Texte' })).toBeVisible();
-    await page.getByRole('link', { name: 'Weiterlesen' }).click();
+    await page.getByRole('region', { name: 'Meine Texte' }).getByRole('link', { name: 'Weiterlesen' }).click();
     await expect(page.getByRole('status').filter({ hasText: '%' }).first()).not.toHaveText('0 %');
   });
 
