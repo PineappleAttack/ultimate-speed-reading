@@ -194,7 +194,20 @@ const invalid = (error) => ({ ok: false, error });
 
 const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
-const isValidResult = (r) => Boolean(r) && typeof r.id === 'string' && typeof r.exerciseId === 'string' && Number.isFinite(r.timestamp);
+const isValidResult = (r) => Boolean(r) && typeof r.id === 'string' && typeof r.exerciseId === 'string' && Number.isFinite(r.timestamp)
+  && (r.progressScore == null || Number.isFinite(r.progressScore))
+  && (r.level == null || Number.isFinite(r.level))
+  && (r.durationMs == null || Number.isFinite(r.durationMs))
+  && (r.raw == null || isPlainObject(r.raw));
+
+/**
+ * Give an imported result the fields the app reads without a guard (`raw`, `durationMs`),
+ * so a hand-edited or damaged backup cannot make statistics throw or show NaN.
+ * @param {any} r a result that passed validateImport
+ */
+export function sanitizeResult(r) {
+  return { ...r, raw: isPlainObject(r.raw) ? r.raw : {}, durationMs: Number.isFinite(r.durationMs) ? Math.max(0, r.durationMs) : 0 };
+}
 
 const isValidText = (t) => Boolean(t) && typeof t.id === 'string' && typeof t.title === 'string' && Array.isArray(t.chapters)
   && t.chapters.every((c) => c && typeof c.text === 'string');

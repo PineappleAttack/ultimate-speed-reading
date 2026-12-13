@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { createResultStore, loadJson, saveJson, removeKey, buildExport } from '@/core/storage.js';
+import { createResultStore, loadJson, saveJson, removeKey, buildExport, sanitizeResult } from '@/core/storage.js';
 import { stepStaircase } from '@/core/staircase.js';
 import { useSettingsStore } from './settings.js';
 import { exercises } from '@/exercises/registry.js';
@@ -101,7 +101,7 @@ export const useProgressStore = defineStore('progress', () => {
   }
 
   async function importData(data) {
-    for (const r of data.results) await store.addResult(r);
+    for (const r of data.results) await store.addResult(sanitizeResult(r));
     for (const [id, ts] of Object.entries(data.seen ?? {})) await store.markSeen(id, ts);
     await load();
   }
