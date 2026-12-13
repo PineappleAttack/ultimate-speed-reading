@@ -78,7 +78,7 @@ export const useHelperStore = defineStore('helper', () => {
     for (const t of list) {
       let doc;
       try {
-        const source = ['paste', 'txt', 'epub'].includes(t.source) ? t.source : 'paste';
+        const source = ['paste', 'txt', 'epub', 'pdf', 'html'].includes(t.source) ? t.source : 'paste';
         const now = Number.isFinite(t.addedAt) ? t.addedAt : Date.now();
         doc = buildDocument({ id: t.id.slice(0, 80), title: t.title, author: typeof t.author === 'string' ? t.author : undefined, chapters: t.chapters.map((c) => ({ title: String(c.title ?? ''), text: c.text })), source, now });
       } catch { continue; } // skip a text that breaks the limits

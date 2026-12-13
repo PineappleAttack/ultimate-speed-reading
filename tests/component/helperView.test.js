@@ -4,6 +4,7 @@ import { setActivePinia, createPinia } from 'pinia';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import { i18n } from '@/i18n/index.js';
 import { makeEpub } from '../helpers/epubFixture.js';
+import { makePdf } from '../helpers/pdfFixture.js';
 import HelperView from '@/views/HelperView.vue';
 import { useHelperStore } from '@/stores/helper.js';
 
@@ -94,7 +95,7 @@ describe('HelperView', () => {
 
   it('rejects non-text files', async () => {
     const w = await mountView();
-    const file = new File(['PK'], 'bild.pdf', { type: 'application/pdf' });
+    const file = new File(['PK'], 'bild.png', { type: 'image/png' });
     const input = w.find('input[type=file]');
     Object.defineProperty(input.element, 'files', { value: [file], configurable: true });
     await input.trigger('change');
@@ -120,6 +121,28 @@ describe('HelperView', () => {
     expect(helper.texts[0]).toMatchObject({ source: 'epub', author: 'A. Autor', title: 'Testbuch' });
     const doc = await helper.getDocument(helper.texts[0].id);
     expect(doc.chapters.map((c) => c.title)).toEqual(['Erstes Kapitel', 'Zweites Kapitel']);
+  });
+
+  it('loads a .pdf and a saved web page and stores them with their source', async () => {
+    const w = await mountView();
+    await pickFile(w, new File([makePdf(['Ein Satz auf Seite eins mit genug Wörtern.'])], 'doc.pdf', { type: 'application/pdf' }));
+    await vi.waitFor(() => expect(w.text()).toContain('PDF mit 1 Seiten'), { timeout: 5000 });
+    await button(w, 'Speichern und lesen').trigger('click');
+    const helper = useHelperStore();
+    await vi.waitFor(() => expect(helper.texts[0]).toMatchObject({ source: 'pdf', title: 'doc' }), { timeout: 5000 });
+    await helper.clearAll();
+    const w2 = await mountView();
+    await pickFile(w2, new File(['<html><title>Seite</title><body><p>Der Haupttext der Seite hat genug Wörter.</p></body></html>'], 'seite.html', { type: 'text/html' }));
+    await vi.waitFor(() => expect(w2.text()).toContain('Gespeicherte Webseite'), { timeout: 5000 });
+    await button(w2, 'Speichern und lesen').trigger('click');
+    await vi.waitFor(() => expect(useHelperStore().texts[0]).toMatchObject({ source: 'html', title: 'Seite' }), { timeout: 5000 });
+  });
+
+  it('says clearly why a pdf cannot be read', async () => {
+    const w = await mountView();
+    await pickFile(w, new File(['kein pdf'], 'x.pdf', { type: 'application/pdf' }));
+    await flushPromises();
+    expect(w.find('[role=alert]').text()).toContain('kein gültiges PDF');
   });
 
   it('says clearly why an epub cannot be read', async () => {

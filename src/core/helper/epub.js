@@ -6,6 +6,7 @@
 import { unzipSync, strFromU8 } from 'fflate';
 import { countWords } from '@/core/text.js';
 import { ImportError, MAX_CHARS } from '@/core/helper/importText.js';
+import { paragraphsOf } from '@/core/helper/htmlText.js';
 
 export const MAX_UNZIPPED_BYTES = 100 * 1024 * 1024;
 /** One entry may not inflate beyond this, and a zip may not hold more entries than this. */
@@ -18,9 +19,6 @@ const FONT_OBFUSCATION = new Set([
   'http://ns.adobe.com/pdf/enc#RC',
 ]);
 const HTML_TYPES = new Set(['application/xhtml+xml', 'text/html']);
-const BLOCK = new Set(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'blockquote', 'pre', 'tr', 'dt', 'dd', 'figcaption', 'caption', 'section', 'article', 'header', 'footer', 'ul', 'ol', 'table', 'hr', 'br']);
-const SKIP = new Set(['script', 'style', 'nav', 'svg', 'math', 'head', 'img', 'audio', 'video', 'aside', 'rt', 'rp']);
-
 const parseXml = (text, type = 'application/xml') => {
   const doc = new DOMParser().parseFromString(text, type);
   if (doc.getElementsByTagName('parsererror').length) return null;
@@ -42,29 +40,6 @@ function resolve(base, href) {
     else if (p && p !== '.') out.push(p);
   }
   return out.join('/');
-}
-
-/** Plain text of an XHTML document: one string per paragraph, no markup. */
-function paragraphsOf(doc) {
-  const out = [];
-  let cur = '';
-  const flush = () => {
-    const t = cur.replace(/\s+/g, ' ').trim();
-    if (t) out.push(t);
-    cur = '';
-  };
-  const walk = (node) => {
-    for (const child of node.childNodes) {
-      if (child.nodeType === 3) { cur += child.nodeValue; continue; }
-      if (child.nodeType !== 1) continue;
-      const name = (child.localName ?? child.nodeName).toLowerCase();
-      if (SKIP.has(name)) continue;
-      if (BLOCK.has(name)) { flush(); walk(child); flush(); } else walk(child);
-    }
-  };
-  walk(doc.body ?? doc.documentElement);
-  flush();
-  return out;
 }
 
 /** href (without fragment) -> chapter title, from the EPUB 3 nav document or the EPUB 2 NCX. */
