@@ -34,3 +34,25 @@ export function beep(freq = 880, ms = 40, volume = 0.15, when = 0) {
   osc.start(t0);
   osc.stop(t0 + ms / 1000 + 0.02);
 }
+
+/**
+ * Play a soft cue tone: a sine with a slow attack (no click) and a long fade, kept quiet on purpose.
+ * Silent no-op without Web Audio or before the context was unlocked by a user gesture.
+ * @param {number} freq @param {number} ms @param {number} [level] gain 0..1 before the master volume
+ */
+export function softTone(freq = 440, ms = 250, level = 0.08) {
+  if (!ctx) return false;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const t0 = ctx.currentTime;
+  const peak = Math.max(0.0002, Math.min(0.2, level * master / 0.6));
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.linearRampToValueAtTime(peak, t0 + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + ms / 1000);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + ms / 1000 + 0.02);
+  return true;
+}

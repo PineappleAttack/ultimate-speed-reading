@@ -610,7 +610,15 @@
     "modeMerge": "Merge: keep what is here, add what is new",
     "modeReplace": "Replace: results on this device are replaced by those in the file",
     "replaceWarning": "The {n} results on this device will be deleted and replaced by the file. Your own texts are kept.",
-    "importReplaceConfirm": "Replace and import"
+    "importReplaceConfirm": "Replace and import",
+    "soundOn": "Sounds are on. Turning them off works as a mute for every sound in the app.",
+    "soundOff": "Sounds are off (muted). The cue tones of the eye breaks stay silent too.",
+    "eyeCueSound": "Soft cue tones in the eye breaks",
+    "eyeCueHaptic": "Short vibration in the eye breaks",
+    "eyeCueNote": "Off by default. The cues only repeat what the screen shows: quiet tones when the direction changes, for blinking, and at the start and end of palming. They follow the chosen speed and are never louder than your volume setting.",
+    "eyeCueReduced": "Your device is set to reduce motion, so the app does not vibrate.",
+    "eyeCueNoVibration": "This device or browser does not support vibration.",
+    "eyeCueTest": "Test cue"
   },
   "onboarding": {
     "language": "Sprache / Language",
@@ -996,7 +1004,12 @@
       "blink": "Blink softly"
     },
     "near": "Look near: the large dot",
-    "far": "Look far: into the distance"
+    "far": "Look far: into the distance",
+    "cues": {
+      "state": "Cue tones: {sound}. Vibration: {haptic}.",
+      "on": "on",
+      "off": "off"
+    }
   },
   "reminder": {
     "text": "Your daily goal is still open: {n} min to go.",

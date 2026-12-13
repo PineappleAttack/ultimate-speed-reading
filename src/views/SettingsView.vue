@@ -6,6 +6,9 @@ import BaseButton from '@/components/common/BaseButton.vue';
 import BaseToggle from '@/components/common/BaseToggle.vue';
 import { SPACING_LIMITS } from '@/core/theme.js';
 import { EYE_SPEED_KEYS } from '@/core/eyeSpeed.js';
+import { unlockAudio } from '@/core/useAudio.js';
+import { playCue, canVibrate } from '@/core/eyeCues.js';
+import { useReducedMotion } from '@/core/useReducedMotion.js';
 import { useSettingsStore } from '@/stores/settings.js';
 import { useProgressStore } from '@/stores/progress.js';
 import { useHelperStore } from '@/stores/helper.js';
@@ -16,6 +19,13 @@ import { downloadJson } from '@/core/exportFile.js';
 import { notificationsSupported, requestNotifications } from '@/core/notify.js';
 
 const s = useSettingsStore();
+const reducedMotion = useReducedMotion();
+const vibrationSupported = canVibrate();
+/** Plays one soft cue so the user can check volume and vibration. Runs on a click, so audio may start. */
+function testCue() {
+  unlockAudio();
+  playCue('turnRight', s, { reducedMotion: reducedMotion.value });
+}
 const progress = useProgressStore();
 const helper = useHelperStore();
 const includeTexts = ref(false);
@@ -202,6 +212,13 @@ async function deleteTexts() {
       <label v-if="s.sound" class="field">{{ $t('settings.volume') }}: {{ Math.round(s.volume * 100) }} %
         <input v-model.number="s.volume" type="range" min="0.1" max="1" step="0.1">
       </label>
+      <p class="muted" role="status">{{ $t(s.sound ? 'settings.soundOn' : 'settings.soundOff') }}</p>
+      <BaseToggle v-model="s.eyeCueSound" :label="$t('settings.eyeCueSound')" @update:model-value="unlockAudio()" />
+      <BaseToggle v-if="vibrationSupported" v-model="s.eyeCueHaptic" :label="$t('settings.eyeCueHaptic')" />
+      <p class="muted">{{ $t('settings.eyeCueNote') }}</p>
+      <p v-if="s.eyeCueHaptic && vibrationSupported && reducedMotion" class="muted" role="note">{{ $t('settings.eyeCueReduced') }}</p>
+      <p v-if="!vibrationSupported" class="muted">{{ $t('settings.eyeCueNoVibration') }}</p>
+      <BaseButton v-if="s.eyeCueSound || s.eyeCueHaptic" @click="testCue">{{ $t('settings.eyeCueTest') }}</BaseButton>
       <BaseToggle v-model="s.photosensitivityAccepted" :label="$t('settings.photosensitivity')" />
       <template v-if="notifySupported">
         <BaseToggle :model-value="s.notifyWeekly" :label="$t('settings.notify')" @update:model-value="toggleNotify" />

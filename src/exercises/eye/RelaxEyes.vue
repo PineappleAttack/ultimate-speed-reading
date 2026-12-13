@@ -3,6 +3,9 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { createClock } from '@/core/useClock.js';
 import { bindSpeed } from '@/core/eyeSpeed.js';
 import { useReducedMotion } from '@/core/useReducedMotion.js';
+import { useSettingsStore } from '@/stores/settings.js';
+import { cuesBetween, lastCue, cueChannels } from '@/engines/EyeCues.js';
+import { playCue, canVibrate } from '@/core/eyeCues.js';
 import { swingX, SHIFT_POINTS, shiftIndex, blinkPhase, nearFar, secondsLeft, edgeFade } from '@/engines/RelaxEngine.js';
 
 /**
@@ -18,6 +21,7 @@ const props = defineProps({
 const emit = defineEmits(['finished', 'progress', 'abort']);
 
 const reduced = useReducedMotion();
+const settings = useSettingsStore();
 const clock = createClock();
 bindSpeed(props, clock);
 const mode = props.params.mode;
@@ -27,11 +31,20 @@ const slow = reduced.value ? 1.5 : 1;
 const t = ref(0);
 let raf = 0;
 let done = false;
+let prevT = -1;
+const channels = computed(() => cueChannels(settings, { reducedMotion: reduced.value, canVibrate: canVibrate() }));
+
+function cue(now) {
+  const name = lastCue(cuesBetween(mode, props.params, slow, prevT, now));
+  prevT = now;
+  if (name) playCue(name, settings, { reducedMotion: reduced.value });
+}
 
 function frame() {
   raf = requestAnimationFrame(frame);
   if (clock.paused || done) return;
   t.value = clock.elapsed();
+  cue(t.value);
   emit('progress', Math.min(1, t.value / duration));
   if (t.value >= duration) {
     done = true;
@@ -94,6 +107,7 @@ const cueKey = computed(() => {
       </div>
       <p v-if="cueKey" class="rx__cue" aria-hidden="true">{{ $t(cueKey) }}</p>
     </template>
+    <p class="muted rx__cues" data-testid="cue-state">{{ $t('relax.cues.state', { sound: $t(channels.sound ? 'relax.cues.on' : 'relax.cues.off'), haptic: $t(channels.haptic ? 'relax.cues.on' : 'relax.cues.off') }) }}</p>
     <p class="muted rx__instr">{{ $t(`relax.instruction.${mode}`) }}</p>
   </div>
 </template>
@@ -110,6 +124,7 @@ const cueKey = computed(() => {
 // An eye-shaped lid that closes and opens slowly, never faster than about 0.7 s per direction.
 .rx__eye { width: 9rem; height: calc(5rem * (1 - var(--closed))); min-height: 0.25rem; border-radius: 50%; background: var(--c-accent); }
 .rx__cue { font: 700 1.5rem var(--font-ui); margin: 0; min-height: 1.6em; }
+.rx__cues { margin: 0; font-size: 0.9rem; }
 .rx__instr { max-width: 36rem; text-align: center; }
 // A calm, dark panel for palming. It fades in and out over 1.5 s, it never switches abruptly.
 .rx__dark { width: 100%; min-height: 50vh; display: grid; place-content: center; justify-items: center; gap: var(--space-3); border-radius: var(--radius-lg); background: #000; color: #8a8a8a; }
