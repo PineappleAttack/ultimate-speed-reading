@@ -1,7 +1,7 @@
 import { openDB } from 'idb';
 
-export const DB_NAME = 'speedr';
-export const DB_VERSION = 2;
+const DB_NAME = 'speedr';
+const DB_VERSION = 2;
 
 /**
  * Open the IndexedDB. Migrations live in `upgrade`, one block per version.

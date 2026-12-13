@@ -3,7 +3,7 @@
 import { DAY_MS, dayKey, msToMinutes } from './time.js';
 
 export { DAY_MS };
-export const BACKUP_REMINDER_DAYS = 14;
+const BACKUP_REMINDER_DAYS = 14;
 
 /**
  * Average progress score per category, using the last `perExercise` scored runs of each exercise.

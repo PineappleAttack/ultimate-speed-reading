@@ -1,7 +1,7 @@
 import { clamp } from './scoring.js';
 
 /** Live speed control for reading exercises (arrow keys and on-screen buttons). */
-export const SPEED_STEP = 25;
+const SPEED_STEP = 25;
 export const SPEED_MIN = 100;
 export const SPEED_MAX = 1200;
 

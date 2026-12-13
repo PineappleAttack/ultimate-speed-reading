@@ -9,12 +9,12 @@ import { dayKey } from './time.js';
 /** Eye comfort exercises (E15 to E19). They make no claim about eyesight. */
 export const RELAX_IDS = ['eye-palming', 'eye-swinging', 'eye-shifting', 'eye-blinking', 'eye-nearfar'];
 
-export const DAY_TIERS = [3, 7, 30, 100];
-export const STREAK_TIERS = [3, 7, 14, 30];
-export const LEVEL_TIERS = [1, 5, 10];
-export const COMPREHENSION_TIERS = [80, 90, 100];
-export const GAIN_TIERS = [10, 25, 50];
-export const RELAX_TIERS = [1, 10, 25];
+const DAY_TIERS = [3, 7, 30, 100];
+const STREAK_TIERS = [3, 7, 14, 30];
+const LEVEL_TIERS = [1, 5, 10];
+const COMPREHENSION_TIERS = [80, 90, 100];
+const GAIN_TIERS = [10, 25, 50];
+const RELAX_TIERS = [1, 10, 25];
 
 const byTime = (a, b) => a.timestamp - b.timestamp;
 
@@ -80,7 +80,7 @@ function explorerAt(results, exercises) {
  * Definition list. `titleKey` and `descKey` live under `ach.` in the i18n files, `params` fill the {n} placeholder.
  * @returns {{ id:string, group:string, titleKey:string, descKey:string, params:object, at:(ctx:object) => number|null }[]}
  */
-export function definitions() {
+function definitions() {
   const tiered = (group, tiers, at) => tiers.map((n) => ({
     id: `${group}-${n}`, group, titleKey: `ach.${group}.title`, descKey: `ach.${group}.desc`, params: { n }, at: (ctx) => at(ctx, n),
   }));

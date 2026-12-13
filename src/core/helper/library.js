@@ -10,7 +10,7 @@ export const MAX_LIBRARY_TEXTS = 500;
 export const FILTER_FROM = 6;
 
 /** Source types shown as a label. Anything unknown counts as pasted text. */
-export const SOURCE_TYPES = ['paste', 'txt', 'epub', 'pdf', 'html'];
+const SOURCE_TYPES = ['paste', 'txt', 'epub', 'pdf', 'html'];
 
 /** @param {string|undefined} source */
 export const sourceOf = (source) => (SOURCE_TYPES.includes(source) ? source : 'paste');

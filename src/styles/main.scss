@@ -48,7 +48,6 @@ small, .muted { color: var(--c-ink-soft); }
   p { max-width: none; margin-bottom: 1em; }
 }
 
-.btn-reset { all: unset; box-sizing: border-box; cursor: pointer; }
 
 // Stand-alone links between blocks get a touch-sized hit area (44 px); links inside running text keep their line height.
 .links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); a { display: inline-flex; align-items: center; min-height: 44px; } }

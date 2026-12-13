@@ -6,7 +6,7 @@
 import { ImportError } from '@/core/helper/importText.js';
 
 /** Thrown when the caller cancels. Not an `ImportError`: the UI should not show it as a problem. */
-export function abortError() {
+function abortError() {
   const e = new Error('aborted');
   e.name = 'AbortError';
   return e;

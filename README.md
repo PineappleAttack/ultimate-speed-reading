@@ -53,7 +53,7 @@ End-to-end tests use Playwright (`npm run e2e`, specs in `tests/e2e`). The first
 - `public/content/{de,en}`: texts, word lists and sentences, checked by `scripts/validate-content.mjs`
 - `tests/unit`, `tests/component` (Vitest), `tests/e2e` (Playwright)
 - `src/single`: stubs for the single-file build
-- `docs`: Lesehelfer plan, wireframes, logo, screenshots
+- `docs`: Lesehelfer plan, wireframes, logo
 
 See [AGENTS.md](AGENTS.md) for contributor and coding-agent guidance (`CLAUDE.md` imports it).
 

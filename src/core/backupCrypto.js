@@ -5,13 +5,13 @@
  * header, the salt, the IV or the ciphertext makes decryption fail. A lost passphrase cannot be recovered.
  */
 export const ENCRYPTED_FORMAT = 'speedr-encrypted-backup';
-export const ENCRYPTED_VERSION = 1;
-export const KDF_ITERATIONS = 600_000;
-export const MIN_ITERATIONS = 100_000;
-export const MAX_ITERATIONS = 5_000_000;
+const ENCRYPTED_VERSION = 1;
+const KDF_ITERATIONS = 600_000;
+const MIN_ITERATIONS = 100_000;
+const MAX_ITERATIONS = 5_000_000;
 export const MIN_PASSPHRASE_LENGTH = 10;
 /** Upper bound for the base64 ciphertext of a file we are willing to decrypt (about 48 MB of plaintext). */
-export const MAX_ENCRYPTED_CHARS = 64_000_000;
+const MAX_ENCRYPTED_CHARS = 64_000_000;
 
 const SALT_BYTES = 16;
 const IV_BYTES = 12;

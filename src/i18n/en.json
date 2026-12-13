@@ -5,7 +5,6 @@
   "nav": {
     "label": "Main navigation",
     "home": "Home",
-    "dashboard": "Progress",
     "statistics": "Statistics",
     "plan": "Plan",
     "catalog": "Exercises",
@@ -15,8 +14,6 @@
     "imprint": "Legal notice",
     "skip": "Skip to content",
     "helper": "Reading helper",
-    "primary": "Main menu",
-    "settingsShort": "Open settings",
     "logoHome": "Ultimate Speed Reading, go to home page"
   },
   "category": {
@@ -28,8 +25,6 @@
     "title": "Train today",
     "start": "Start exercise",
     "testDue": "Weekly reading test due",
-    "favorite": "Add {name} to favorites",
-    "unfavorite": "Remove {name} from favorites",
     "recommended": "Recommended exercise",
     "today": "Trained today",
     "dailyGoal": "Daily goal",
@@ -46,7 +41,6 @@
   },
   "catalog": {
     "title": "All exercises",
-    "open": "Open",
     "more": "More exercises for eyes, memory and reading will follow in future versions.",
     "searchLabel": "Search exercises",
     "searchPlaceholder": "Search exercises …",
@@ -177,9 +171,7 @@
   },
   "dashboard": {
     "dueBadge": "Due",
-    "vsBaseline": "Transfer speed compared with the first test",
     "toStatistics": "To statistics",
-    "title": "Your progress",
     "transferTitle": "Transfer WPM",
     "noBaseline": "Take the reading test to see your first measurement. It only counts with at least 70 % comprehension.",
     "transferNote": "Measured in the normal reading test with new texts, converted to medium text difficulty. Repeated texts do not count.",

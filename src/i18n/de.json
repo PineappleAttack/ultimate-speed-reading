@@ -5,7 +5,6 @@
   "nav": {
     "label": "Hauptnavigation",
     "home": "Start",
-    "dashboard": "Fortschritt",
     "statistics": "Statistik",
     "plan": "Plan",
     "catalog": "Übungen",
@@ -15,8 +14,6 @@
     "imprint": "Impressum",
     "skip": "Zum Inhalt springen",
     "helper": "Lesehelfer",
-    "primary": "Hauptmenü",
-    "settingsShort": "Einstellungen öffnen",
     "logoHome": "Ultimate Speed Reading, zur Startseite"
   },
   "category": {
@@ -28,8 +25,6 @@
     "title": "Heute trainieren",
     "start": "Übung starten",
     "testDue": "Wöchentlicher Lesetest fällig",
-    "favorite": "{name} zu Favoriten hinzufügen",
-    "unfavorite": "{name} aus Favoriten entfernen",
     "recommended": "Empfohlene Übung",
     "today": "Heute trainiert",
     "dailyGoal": "Tagesziel",
@@ -46,7 +41,6 @@
   },
   "catalog": {
     "title": "Alle Übungen",
-    "open": "Öffnen",
     "more": "Weitere Übungen für Augen, Gedächtnis und Lesen folgen in den nächsten Versionen.",
     "searchLabel": "Übungen suchen",
     "searchPlaceholder": "Übung suchen …",
@@ -177,9 +171,7 @@
   },
   "dashboard": {
     "dueBadge": "Fällig",
-    "vsBaseline": "Transfer-Tempo gegenüber dem ersten Test",
     "toStatistics": "Zur Statistik",
-    "title": "Dein Fortschritt",
     "transferTitle": "Transfer-WPM",
     "noBaseline": "Mache den Lesetest, um deine erste Messung zu sehen. Er zählt nur mit mindestens 70 % Verständnis.",
     "transferNote": "Gemessen im normalen Lesetest mit neuen Texten, umgerechnet auf mittlere Textschwierigkeit. Wiederholte Texte zählen nicht.",

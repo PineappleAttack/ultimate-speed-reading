@@ -8,14 +8,13 @@ import { clamp } from '@/core/scoring.js';
 import { pauseDurations } from '@/engines/RsvpEngine.js';
 
 export const MODES = ['plain', 'rsvp', 'chunks', 'pacer', 'highlight', 'column'];
-export const PAGE_WORDS = 400;
+const PAGE_WORDS = 400;
 /** RSVP and chunk changes above this speed need the opt-in in settings. */
 export const FAST_RSVP_WPM = 600;
-export const RAMP_START = 0.8;
-export const RAMP_MS = 30000;
+const RAMP_START = 0.8;
+const RAMP_MS = 30000;
 
 /** @param {string} mode */
-export const isTimedMode = (mode) => mode !== 'plain';
 /** @param {string} mode */
 export const isFlashMode = (mode) => mode === 'rsvp' || mode === 'chunks';
 

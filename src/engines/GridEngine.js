@@ -27,7 +27,6 @@ export function createSchulte(size, seed) {
 }
 
 const SYMBOLS = ['●', '■', '▲', '◆', '★', '♥', '♣', '♠', '☀', '☂', '☎', '✿', '⚑', '♫', '✈', '⚓', '☕', '✂'];
-export const MEMORY_SYMBOLS = SYMBOLS;
 
 /**
  * Memory pairs logic. Moves count every second card turned. The best possible

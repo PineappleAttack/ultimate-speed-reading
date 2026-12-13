@@ -8,7 +8,7 @@ import { watch } from 'vue';
  */
 export const EYE_SPEEDS = Object.freeze({ slow: 0.7, normal: 1, fast: 1.25 });
 export const EYE_SPEED_KEYS = Object.freeze(Object.keys(EYE_SPEEDS));
-export const DEFAULT_EYE_SPEED = 'normal';
+const DEFAULT_EYE_SPEED = 'normal';
 
 /** A shown item is never sped up below this duration (3 changes per second would be 333 ms). */
 export const MIN_STEP_MS = 400;

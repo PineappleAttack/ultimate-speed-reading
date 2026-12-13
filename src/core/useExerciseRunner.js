@@ -6,7 +6,6 @@ import { clamp } from './scoring.js';
  * idle -> intro -> countdown -> running <-> paused -> evaluating -> result
  *                                 \-----> aborted
  */
-export const STATES = ['idle', 'intro', 'countdown', 'running', 'paused', 'evaluating', 'result', 'aborted'];
 
 const TRANSITIONS = {
   idle: ['intro'],
