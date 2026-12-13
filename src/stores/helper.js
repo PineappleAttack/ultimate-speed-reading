@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import { createResultStore } from '@/core/storage.js';
-import { buildDocument } from '@/core/helper/importText.js';
+import { buildDocument, ImportError } from '@/core/helper/importText.js';
+import { MAX_LIBRARY_TEXTS, libraryEntries, sortLibrary } from '@/core/helper/library.js';
 
 /** Above this many characters in all texts together, the library shows a storage warning. */
 export const STORAGE_WARN_CHARS = 50_000_000;
@@ -28,6 +29,7 @@ export const useHelperStore = defineStore('helper', () => {
 
   /** Store a document built by `buildDocument`. Throws on a full disk (QuotaExceededError). */
   async function addDocument(doc) {
+    if (!texts.value.some((t) => t.id === doc.id) && texts.value.length >= MAX_LIBRARY_TEXTS) throw new ImportError('libraryFull', { max: MAX_LIBRARY_TEXTS });
     const meta = await store.addText(doc);
     texts.value = [meta, ...texts.value.filter((t) => t.id !== meta.id)];
     return meta;
@@ -86,12 +88,13 @@ export const useHelperStore = defineStore('helper', () => {
     }
   }
 
+  const entries = computed(() => sortLibrary(libraryEntries(texts.value, progress.value)));
   const totalChars = computed(() => texts.value.reduce((n, t) => n + (t.chars ?? 0), 0));
   const storageWarning = computed(() => totalChars.value > STORAGE_WARN_CHARS);
   const wordsReadOf = (id) => sessions.value.filter((s) => s.textId === id).reduce((n, s) => n + s.words, 0);
 
   return {
-    texts, progress, sessions, loaded, persistent, totalChars, storageWarning,
+    texts, entries, progress, sessions, loaded, persistent, totalChars, storageWarning,
     load, addDocument, getDocument, rename, remove, savePosition, addSession, clearAll, exportTexts, importTexts, wordsReadOf,
   };
 });
