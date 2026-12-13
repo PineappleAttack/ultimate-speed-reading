@@ -752,6 +752,7 @@
     "loading": "Text wird geladen …",
     "error": {
       "tooShort": "Der Text ist zu kurz. Er braucht mindestens {n} Wörter.",
+      "libraryFull": "Die Bibliothek ist voll (höchstens {n} Texte). Lösche zuerst einen Text.",
       "tooLong": "Der Text ist zu lang. Erlaubt sind höchstens {n} Zeichen.",
       "fileTooBig": "Die Datei ist zu groß. Erlaubt sind höchstens {n} MB.",
       "type": "Das ist keine unterstützte Datei. Es werden nur .txt-, .pdf-, .epub- und .html-Dateien unterstützt.",
@@ -824,7 +825,22 @@
     "pdfInfo": "PDF mit {n} Seiten. Nur der Text wird übernommen, keine Bilder. Zeilenumbrüche und Spalten sind evtl. nicht perfekt.",
     "htmlInfo": "Gespeicherte Webseite. Nur der Haupttext wird übernommen, keine Bilder, Menüs oder Links.",
     "webTitle": "Eine Webseite oder einen Link lesen?",
-    "webHelp": "Aus Datenschutz- und Sicherheitsgründen lädt diese App keine Webadressen selbst. Öffne die Seite in deinem Browser. Dann kannst du entweder den Text markieren, kopieren und oben einfügen, oder die Seite speichern (Strg+S bzw. Cmd+S, „Webseite, nur HTML“) und die .html-Datei hier laden. Die Leseansicht deines Browsers liefert das sauberste Ergebnis."
+    "webHelp": "Aus Datenschutz- und Sicherheitsgründen lädt diese App keine Webadressen selbst. Öffne die Seite in deinem Browser. Dann kannst du entweder den Text markieren, kopieren und oben einfügen, oder die Seite speichern (Strg+S bzw. Cmd+S, „Webseite, nur HTML“) und die .html-Datei hier laden. Die Leseansicht deines Browsers liefert das sauberste Ergebnis.",
+    "resumeTitle": "Dort weiterlesen, wo du aufgehört hast",
+    "filter": "Texte filtern",
+    "filterPlaceholder": "Titel suchen …",
+    "shown": "{n} von {total} Texten",
+    "added": "hinzugefügt am {date}",
+    "lastRead": "zuletzt gelesen am {date}",
+    "completed": "Fertig gelesen",
+    "progressOf": "Lesefortschritt: {title}",
+    "sourceType": {
+      "paste": "Eingefügt",
+      "txt": "Textdatei",
+      "epub": "E-Book (EPUB)",
+      "pdf": "PDF",
+      "html": "Webseite (HTML)"
+    }
   },
   "search": {
     "target": "Gesucht:",
