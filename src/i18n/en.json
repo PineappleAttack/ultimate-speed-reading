@@ -259,7 +259,11 @@
     "gapsRight": "Correct directions",
     "boxes": "Correct boxes",
     "places": "Correct places",
-    "pairsOrdered": "Correctly ordered word pairs"
+    "pairsOrdered": "Correctly ordered word pairs",
+    "codesRight": "Codes read correctly",
+    "targetsHit": "Hits",
+    "meanTime": "Mean time to hit",
+    "precision": "Closeness to centre"
   },
   "ex": {
     "r1": {
@@ -429,6 +433,14 @@
     "e19": {
       "title": "Near and far",
       "instructions": "First look at the large dot as your near point, then look at the small dot and let your gaze go far, ideally at the farthest thing you can see, for example out of a window. The two alternate every few seconds. This is a break from close-up work. This is a relaxation break for tired eyes. It does not improve eyesight or correct vision problems."
+    },
+    "e20": {
+      "title": "Line return sprint",
+      "instructions": "Look at the dot at the end of the line. When it disappears, a three-letter code shows briefly at the start of the next line. Jump there with your eyes at once, read it, then pick it with the buttons or the keys 1 to 4. This trains the return sweep to the start of the line, where readers often lose time. With the levels the lines get wider and the display shorter."
+    },
+    "e21": {
+      "title": "Jump targets",
+      "instructions": "A target appears at a random spot. Jump to it with your eyes and tap or click it right away, as close to the centre as you can. Hits within the time limit count, along with speed and precision. With the levels the targets get smaller and the time shorter."
     }
   },
   "r1": {
@@ -957,6 +969,16 @@
       "down": "Down",
       "left": "Left"
     }
+  },
+  "sweep": {
+    "instruction": "Look at the dot at the end of the line. When it disappears, jump to the start of the next line.",
+    "stage": "Lines of placeholders. A dot at the end of one line, then briefly a code at the start of the next. This exercise is purely visual.",
+    "which": "Which code was at the start of the line?"
+  },
+  "jump": {
+    "instruction": "Tap each target as soon as it appears, as close to the centre as you can.",
+    "stage": "Targets appear one after another at random spots. With the keyboard, reach each target with Tab and Enter.",
+    "target": "Target"
   },
   "double": {
     "instruction": "Look at the cross. A shape in the middle and a star at the edge will appear briefly in a moment.",

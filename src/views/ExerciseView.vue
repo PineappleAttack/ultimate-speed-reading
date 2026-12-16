@@ -223,6 +223,15 @@ function lineSet(d, raw) {
       { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
       { label: t('res.gapsRight'), value: `${raw.correct} / ${raw.trials}` },
     ];
+    case 'eye-return': return [
+      { label: t('res.accuracy'), value: `${Math.round(raw.accuracy * 100)} %` },
+      { label: t('res.codesRight'), value: `${raw.correct} / ${raw.trials}` },
+    ];
+    case 'eye-targets': return [
+      { label: t('res.targetsHit'), value: `${raw.hits} / ${raw.total}` },
+      { label: t('res.meanTime'), value: raw.hits ? `${raw.meanMs} ms` : '–' },
+      { label: t('res.precision'), value: `${Math.round(raw.precision * 100)} %` },
+    ];
     case 'memory-updating': return [
       { label: t('res.boxes'), value: `${raw.correct} / ${raw.total}` },
     ];

@@ -6,7 +6,7 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 
 ## Features
 
-- **42 exercises** in three categories (see the table below), each with adaptive levels, instructions and a result screen.
+- **44 exercises** in three categories (see the table below), each with adaptive levels, instructions and a result screen.
 - **Baseline test and training plans:** onboarding with a reading baseline (Transfer WPM, Escape or Skip leaves the intro), personalised plans, a resumable session player and a weekly test.
 - **Adaptive weekly plan:** the next seven days build on the chosen plan and shift towards your weakest or most neglected area, with the reason shown for each choice. Eye work stays under the daily limit and rest days are built in.
 - **Exercise catalog:** search, filter and pin favourite exercises (stars) to the top of their category.
@@ -17,7 +17,7 @@ Offline-capable single-page app (Vue 3, Vite, Pinia). No backend, no tracking, n
 | Category | Exercises |
 | --- | --- |
 | Reading (9) | R1 normal reading test (Transfer WPM), R2 RSVP, R3 chunks, R4 pacer, R5 column, R6 subvocalization breaker, R7 wide groups, R8 no looking back, R9 two lines at once |
-| Eyes (19) | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid, E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, E15 palming, E16 swinging, E17 shifting, E18 blinking, E19 near and far (E15 to E19 are comfort breaks, no claim to improve eyesight) |
+| Eyes (21) | E1 Schulte table, E2 saccade jumps, E3 smooth pursuit, E4 lying eight, E5 peripheral flash, E6 word pyramid, E7 zig-zag, E8 focus shift, E9 letter search, E10 steady gaze, E11 ring span, E12 clock jumps, E13 gap ring, E14 double task, E15 palming, E16 swinging, E17 shifting, E18 blinking, E19 near and far, E20 line return sprint, E21 jump targets (E15 to E19 are comfort breaks, no claim to improve eyesight) |
 | Memory (14) | M1 digit span, M2 word recall, M3 memory pairs, M4 N-back, M5 Simon sequence, M6 Corsi blocks, M7 flash sentence, M8 story details, M9 calculate and remember, M10 names and numbers, M11 pattern grid, M12 box updating, M13 place memory, M14 order memory |
 
 **Content** (all self-written unless noted): German has 12 baseline texts, 35 training texts (including Goethe excerpts from Projekt Gutenberg-DE, public domain) and 10 stories. English has 6 baseline texts, 17 training texts and 6 stories. Both languages have word lists and sentences.

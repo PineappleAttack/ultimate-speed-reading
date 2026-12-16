@@ -196,3 +196,24 @@ for (const id of ['eye-swinging', 'eye-shifting', 'eye-blinking', 'eye-nearfar']
     await expect(page.locator('.res__score')).toHaveCount(0);
   });
 }
+
+test('E20 line return sprint: twelve codes picked after the jump', async ({ page }) => {
+  await begin(page, 'eye-return');
+  const opt = page.locator('.lr__opt:enabled').first();
+  for (let i = 0; i < 12; i++) {
+    await stepUntilVisible(page, opt, 100, 60);
+    await opt.click();
+  }
+  await expect(page.getByText('Richtig gelesene Kürzel')).toBeVisible();
+});
+
+test('E21 jump targets: tap each target as it appears', async ({ page }) => {
+  await begin(page, 'eye-targets');
+  const target = page.getByRole('button', { name: 'Ziel', exact: true });
+  for (let i = 0; i < 20; i++) {
+    await stepUntilVisible(page, target, 100, 40);
+    await target.click();
+  }
+  await expect(page.getByText('Treffer', { exact: true })).toBeVisible();
+  await expect(page.getByText('Mittlere Zeit bis zum Treffer')).toBeVisible();
+});
