@@ -50,10 +50,10 @@
     {
       "q": "How can people help hedgehogs in spring?",
       "options": [
-        "Pick them up",
+        "Pick them up and carry them home",
         "Leave out a shallow dish of water",
-        "Feed them bread",
-        "Move their nests"
+        "Feed them bread soaked in milk",
+        "Move their nests to a sunny spot"
       ],
       "answer": 1
     }

@@ -30,9 +30,9 @@
     {
       "q": "Welcher Anlass führte laut Text zur Suche nach einem Ersatz für Pferde?",
       "options": [
-        "ein Krieg",
-        "hohe Steuern",
-        "der Bau von Eisenbahnen",
+        "ein langer Krieg in Europa",
+        "hohe Steuern auf Pferdefutter",
+        "der Bau der ersten Eisenbahnen",
         "Missernten, nach denen viele Pferde verhungerten"
       ],
       "answer": 3
@@ -60,10 +60,10 @@
     {
       "q": "Was kennzeichnete das Sicherheitsniederrad?",
       "options": [
-        "ein riesiges Vorderrad",
+        "ein riesiges Vorderrad und ein kleines Hinterrad",
         "zwei gleich große Räder und eine Kette zum Hinterrad",
-        "drei Räder",
-        "einen Elektromotor"
+        "drei Räder und ein breiter Sattel",
+        "ein Elektromotor unter dem Sattel"
       ],
       "answer": 1
     },

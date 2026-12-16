@@ -21,9 +21,9 @@
       "q": "Was geschieht in der REM-Phase?",
       "options": [
         "Die Augen bewegen sich schnell, und es treten intensive Träume auf",
-        "Das Gehirn schaltet sich vollständig ab",
-        "Die Körpertemperatur steigt stark an",
-        "Man wacht kurz auf"
+        "Das Gehirn schaltet sich vollständig ab und ruht",
+        "Die Körpertemperatur steigt stark an und man schwitzt",
+        "Man atmet besonders tief und langsam"
       ],
       "answer": 0
     },

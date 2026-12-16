@@ -21,18 +21,18 @@
       "q": "How did the Persian riders carry messages across the empire?",
       "options": [
         "Riders handed the message on at stations along the road",
-        "One rider rode the whole way",
-        "Ships carried the letters",
-        "Pigeons were used"
+        "One rider rode the whole way without stopping",
+        "Ships carried the letters along the coast",
+        "Trained pigeons flew the messages"
       ],
       "answer": 0
     },
     {
       "q": "Who could use the Roman cursus publicus?",
       "options": [
-        "All citizens",
-        "Only merchants",
-        "Only sailors",
+        "All citizens of the empire",
+        "Only merchants and traders",
+        "Only sailors in the navy",
         "Mainly the government and the army"
       ],
       "answer": 3
@@ -61,9 +61,9 @@
       "q": "Who had to pay for a letter before 1840?",
       "options": [
         "The person who received it",
-        "The postman",
-        "The sender",
-        "The government"
+        "The postman who delivered it",
+        "The sender who wrote it",
+        "The government of the town"
       ],
       "answer": 0
     },

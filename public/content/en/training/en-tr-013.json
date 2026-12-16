@@ -30,9 +30,9 @@
     {
       "q": "What do the bees use to close the finished cells?",
       "options": [
-        "Leaves",
-        "Earth",
-        "Pollen",
+        "Chewed leaves",
+        "Damp earth",
+        "Pollen dust",
         "A lid of wax"
       ],
       "answer": 3

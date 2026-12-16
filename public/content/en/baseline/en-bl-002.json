@@ -10,10 +10,10 @@
     {
       "q": "In which kind of climate does coffee grow best?",
       "options": [
-        "Cold and dry",
-        "Hot desert",
+        "Cold and dry all year",
+        "Hot desert with little rain",
         "Warm with plenty of rain",
-        "Windy coast"
+        "Windy coast with cool air"
       ],
       "answer": 2
     },

@@ -30,9 +30,9 @@
     {
       "q": "How does the wing create lift?",
       "options": [
-        "It floats on clouds",
-        "It is heavier than air",
-        "It sucks air in",
+        "It floats on the clouds like a boat",
+        "It is lighter than the air around it",
+        "It sucks air in through the engines",
         "It pushes air downward and the air pushes it up"
       ],
       "answer": 3
@@ -50,10 +50,10 @@
     {
       "q": "What do ailerons do?",
       "options": [
-        "Slow the engines",
+        "Slow the engines down",
         "Make the plane roll left or right",
-        "Open the doors",
-        "Increase thrust"
+        "Open the doors on landing",
+        "Increase the engine thrust"
       ],
       "answer": 1
     }

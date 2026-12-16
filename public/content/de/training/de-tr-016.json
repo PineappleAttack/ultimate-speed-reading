@@ -20,10 +20,10 @@
     {
       "q": "Wie lange braucht die Erde für einen Umlauf um die Sonne?",
       "options": [
-        "genau einen Monat",
-        "einen Tag",
+        "genau dreißig Tage",
+        "etwa vierundzwanzig Stunden",
         "etwa dreihundertfünfundsechzig Tage",
-        "etwa zehn Jahre"
+        "etwa zehn Jahre lang"
       ],
       "answer": 2
     },

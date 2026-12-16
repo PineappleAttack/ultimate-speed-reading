@@ -20,10 +20,10 @@
     {
       "q": "Was frisst der Igel am liebsten?",
       "options": [
-        "Beeren und Nüsse",
-        "Gras und Blätter",
+        "Beeren, Nüsse und reifes Obst",
+        "Gras, Blätter und junge Triebe",
         "Käfer, Regenwürmer, Schnecken und Raupen",
-        "Mäuse und kleine Vögel"
+        "Mäuse, Frösche und kleine Vögel"
       ],
       "answer": 2
     },

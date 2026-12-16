@@ -10,10 +10,10 @@
     {
       "q": "Wie entsteht ein Gletscher?",
       "options": [
-        "Aus gefrorenem Regen",
+        "Aus gefrorenem Regen in großer Höhe",
         "Aus Schnee, der zu Eis zusammengedrückt wird",
-        "Aus gefrorenen Flüssen",
-        "Aus Nebel in den Bergen"
+        "Aus Flüssen, die im Winter zufrieren",
+        "Aus dichtem Nebel in den Bergen"
       ],
       "answer": 1
     },
@@ -41,9 +41,9 @@
       "q": "Wie sind viele Seen in den Alpen entstanden?",
       "options": [
         "Wasser sammelte sich in Mulden, die das Eis ausgeschürft hatte",
-        "Sie wurden von Menschen gegraben",
-        "Vulkane haben sie geschaffen",
-        "Sie sind Reste von Meeren"
+        "Sie wurden vor langer Zeit von Menschen gegraben",
+        "Vulkane haben sie bei Ausbrüchen geschaffen",
+        "Sie sind die Reste eines früheren Meeres"
       ],
       "answer": 0
     },

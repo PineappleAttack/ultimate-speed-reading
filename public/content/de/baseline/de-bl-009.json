@@ -50,10 +50,10 @@
     {
       "q": "Warum wurde die Briefmarke eingeführt?",
       "options": [
-        "Die Briefe gingen oft verloren.",
-        "Die Boten wollten mehr Lohn.",
+        "Die Briefe gingen unterwegs sehr oft verloren.",
+        "Die Boten verlangten einen höheren Lohn.",
         "Viele Empfänger verweigerten die Annahme, um das Porto zu sparen.",
-        "Das Papier wurde zu teuer."
+        "Das Papier für Briefe wurde zu teuer."
       ],
       "answer": 2
     },

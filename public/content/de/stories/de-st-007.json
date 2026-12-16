@@ -30,10 +30,10 @@
     {
       "q": "Wer half ihr?",
       "options": [
-        "ihre Mutter",
+        "ihre ältere Schwester",
         "der Busfahrer",
         "der Nachbar Herr Brandt",
-        "ihr Bruder"
+        "ihr kleiner Bruder"
       ],
       "answer": 2
     },

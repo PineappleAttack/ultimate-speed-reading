@@ -20,10 +20,10 @@
     {
       "q": "Was ist der Leitzins?",
       "options": [
-        "der Preis für Gold",
+        "der Preis, zu dem die Notenbank Gold an Banken verkauft",
         "der Zinssatz, zu dem sich Geschäftsbanken bei der Notenbank Kredite beschaffen",
-        "die Steuer auf Kredite",
-        "der Zinssatz auf Sparbüchern"
+        "die Steuer, die der Staat auf jeden Kredit erhebt",
+        "der Zinssatz, den Sparer auf ihrem Sparbuch erhalten"
       ],
       "answer": 1
     },

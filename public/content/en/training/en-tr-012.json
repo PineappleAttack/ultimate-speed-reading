@@ -30,9 +30,9 @@
     {
       "q": "What does the judicial power do?",
       "options": [
-        "Makes laws",
-        "Carries out laws",
-        "Collects taxes",
+        "Makes new laws for the country",
+        "Carries out and enforces the laws",
+        "Collects taxes from the citizens",
         "Decides disputes and punishes lawbreakers"
       ],
       "answer": 3
@@ -40,10 +40,10 @@
     {
       "q": "How can Congress respond to a presidential veto?",
       "options": [
-        "It cannot respond",
-        "It must dissolve itself",
+        "It cannot respond in any way",
+        "It must dissolve and hold new elections",
         "It can override it with a large enough majority",
-        "It must ask the courts"
+        "It must ask the courts to decide"
       ],
       "answer": 2
     },

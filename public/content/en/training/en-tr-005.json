@@ -21,18 +21,18 @@
       "q": "What is lignin?",
       "options": [
         "A sticky substance that holds fibres together",
-        "A kind of chalk",
-        "A bleaching chemical",
-        "A type of wire screen"
+        "A kind of chalk used to whiten paper",
+        "A bleaching chemical made from chlorine",
+        "A type of wire screen for draining pulp"
       ],
       "answer": 0
     },
     {
       "q": "What is pulp?",
       "options": [
-        "A type of ink",
-        "Wet bark",
-        "A glossy coating",
+        "A type of ink for printing",
+        "Wet bark from young trees",
+        "A glossy coating for magazines",
         "A mass of loose wood fibres"
       ],
       "answer": 3

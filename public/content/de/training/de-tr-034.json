@@ -50,10 +50,10 @@
     {
       "q": "Welche Frage stellt sich nach dem Text bis heute?",
       "options": [
-        "Wie man Kinder besser ausbildet",
-        "Wie man Dampfmaschinen verbessert",
+        "Wie man Kinder in Fabriken besser ausbildet",
+        "Wie man Dampfmaschinen noch stärker macht",
         "Wie Wachstum mit Gerechtigkeit und Umweltschutz vereinbar ist",
-        "Wie man Eisenbahnen baut"
+        "Wie man schnellere Eisenbahnen baut"
       ],
       "answer": 2
     }
