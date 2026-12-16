@@ -21,18 +21,18 @@
       "q": "Why did the Egyptian calendar drift away from the seasons?",
       "options": [
         "The real solar year is about a quarter of a day longer than 365 days",
-        "It had too many months",
-        "It ignored the Moon",
-        "It was too complicated"
+        "It had too many months in each year",
+        "It ignored the phases of the Moon",
+        "It was too complicated for farmers to use"
       ],
       "answer": 0
     },
     {
       "q": "What did Julius Caesar's reform introduce?",
       "options": [
-        "A shorter hour",
-        "A thirteenth month",
-        "A new week",
+        "A shorter hour in winter",
+        "A thirteenth month every year",
+        "A week with ten days",
         "An extra day every fourth year"
       ],
       "answer": 3
@@ -41,9 +41,9 @@
       "q": "Why was the year 1900 not a leap year?",
       "options": [
         "It was divisible by four hundred",
-        "Britain had not adopted the calendar",
+        "Britain had not adopted the calendar yet",
         "Century years are leap years only if divisible by four hundred",
-        "It was an error"
+        "It was a mistake by the calendar makers"
       ],
       "answer": 2
     },

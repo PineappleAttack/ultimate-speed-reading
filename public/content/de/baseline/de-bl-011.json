@@ -11,9 +11,9 @@
       "q": "Wozu zählen Pilze nach dem Text?",
       "options": [
         "zu einem eigenen Reich der Lebewesen",
-        "zu den Pflanzen",
-        "zu den Bakterien",
-        "zu den Tieren"
+        "zu den grünen Pflanzen",
+        "zu den einzelligen Bakterien",
+        "zu den wirbellosen Tieren"
       ],
       "answer": 0
     },

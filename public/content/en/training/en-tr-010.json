@@ -40,20 +40,20 @@
     {
       "q": "What was ostracism?",
       "options": [
-        "A form of tax",
-        "A military training",
+        "A form of tax paid by rich citizens",
+        "A military training for young men",
         "A vote that sent a person away for ten years",
-        "A religious festival"
+        "A religious festival for the gods"
       ],
       "answer": 2
     },
     {
       "q": "Who was excluded from political life in Athens?",
       "options": [
-        "All men over thirty",
+        "All men over thirty years old",
         "Women, slaves and foreign residents",
-        "Farmers",
-        "Soldiers"
+        "Farmers who lived outside the city",
+        "Soldiers serving in the army"
       ],
       "answer": 1
     }

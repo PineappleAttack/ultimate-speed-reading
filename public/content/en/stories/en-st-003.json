@@ -21,18 +21,18 @@
       "q": "What colour was the bicycle?",
       "options": [
         "Dark blue",
-        "Red",
-        "Black",
-        "Green"
+        "Bright red",
+        "Shiny black",
+        "Light green"
       ],
       "answer": 0
     },
     {
       "q": "Where did Leo practise riding?",
       "options": [
-        "In the park",
-        "In the garage",
-        "On a country road",
+        "In the park by the river",
+        "In the garage at home",
+        "On a quiet country road",
         "In a car park behind the school"
       ],
       "answer": 3
@@ -50,10 +50,10 @@
     {
       "q": "What was in the basket in the evening?",
       "options": [
-        "Apples",
+        "Red apples",
         "Horse chestnuts",
-        "Books",
-        "Flowers"
+        "Library books",
+        "Wild flowers"
       ],
       "answer": 1
     }

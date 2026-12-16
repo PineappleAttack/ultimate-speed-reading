@@ -20,10 +20,10 @@
     {
       "q": "Wie oft wiederholen sich die Phasen in einer Nacht?",
       "options": [
-        "zweimal",
+        "genau zweimal",
         "vier- bis sechsmal",
-        "zehnmal",
-        "nur einmal"
+        "acht- bis zehnmal",
+        "nur ein einziges Mal"
       ],
       "answer": 1
     },

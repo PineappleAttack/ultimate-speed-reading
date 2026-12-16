@@ -30,9 +30,9 @@
     {
       "q": "Why does sinking rock lead to magma forming?",
       "options": [
-        "It gets compressed",
-        "It is hit by meteors",
-        "It catches fire",
+        "It gets compressed until it turns liquid",
+        "It is hit by meteors from space",
+        "It catches fire deep underground",
         "It releases water that lowers the melting point of rock above"
       ],
       "answer": 3

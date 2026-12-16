@@ -40,10 +40,10 @@
     {
       "q": "How many steps did the tower have?",
       "options": [
-        "Sixty-four",
-        "Two hundred",
+        "Ninety-six",
+        "Two hundred and ten",
         "One hundred and twelve",
-        "Eighty"
+        "Eighty-four"
       ],
       "answer": 2
     },

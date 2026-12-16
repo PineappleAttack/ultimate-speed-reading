@@ -20,10 +20,10 @@
     {
       "q": "Was ist eine Koralle?",
       "options": [
-        "ein Stein aus Vulkangestein",
-        "eine Alge",
+        "ein Stein aus erkaltetem Vulkangestein",
+        "eine Alge, die sich am Felsen festhält",
         "ein Tier aus der Verwandtschaft der Quallen",
-        "eine Pflanze"
+        "eine Wasserpflanze mit harten Ästen"
       ],
       "answer": 2
     },

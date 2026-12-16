@@ -70,19 +70,19 @@
     {
       "q": "Was sind Priele?",
       "options": [
-        "Deiche an der Küste",
-        "tiefe Löcher im Sand",
+        "Deiche, die das Land vor Sturmfluten schützen",
+        "tiefe Löcher im Sand, in denen Würmer leben",
         "schmale Wasserrinnen, die auch bei Ebbe gefüllt bleiben",
-        "Sandbänke für Robben"
+        "Sandbänke, auf denen sich Robben ausruhen"
       ],
       "answer": 2
     },
     {
       "q": "Wovon fürchten Forscher eine Bedrohung des Gleichgewichts?",
       "options": [
-        "von zu vielen Seehunden",
-        "von zu wenigen Touristen",
-        "von fehlendem Regen im Sommer",
+        "von zu vielen Seehunden im Wattenmeer",
+        "von zu wenigen Touristen an der Küste",
+        "von fehlendem Regen in den Sommermonaten",
         "von steigenden Temperaturen und einem wachsenden Meeresspiegel"
       ],
       "answer": 3

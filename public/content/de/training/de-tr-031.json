@@ -30,10 +30,10 @@
     {
       "q": "Womit verschließen die Bienen die fertigen Waben?",
       "options": [
-        "Mit Blütenstaub",
+        "Mit gesammeltem Blütenstaub",
         "Mit einem Deckel aus Wachs",
-        "Mit Blättern",
-        "Mit Erde"
+        "Mit zerkauten Blättern",
+        "Mit feuchter Erde"
       ],
       "answer": 1
     },

@@ -60,10 +60,10 @@
     {
       "q": "Wie kann das Fruchtfleisch von den Bohnen getrennt werden?",
       "options": [
-        "durch Mahlen und Sieben",
-        "nur durch Erhitzen",
+        "durch Mahlen und anschließendes Sieben",
+        "nur durch kräftiges Erhitzen über Feuer",
         "durch Trocknen in der Sonne oder durch Waschen und Vergären",
-        "durch Einfrieren"
+        "durch Einfrieren und langsames Auftauen"
       ],
       "answer": 2
     },

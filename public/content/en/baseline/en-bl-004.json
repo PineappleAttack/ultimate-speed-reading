@@ -70,10 +70,10 @@
     {
       "q": "How can you estimate the distance of a storm in kilometres?",
       "options": [
-        "Count the flashes in a minute",
-        "Multiply the seconds by ten",
+        "Count the flashes in one minute and halve the number",
+        "Multiply the seconds of thunder by ten",
         "Count the seconds between flash and thunder and divide by three",
-        "Measure the wind speed"
+        "Measure the wind speed before the rain"
       ],
       "answer": 2
     },

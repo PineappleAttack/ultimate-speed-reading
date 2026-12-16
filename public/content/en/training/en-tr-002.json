@@ -21,9 +21,9 @@
       "q": "What do plants add to the air?",
       "options": [
         "Water vapour",
-        "Salt",
-        "Dust",
-        "Smoke"
+        "Salt crystals",
+        "Fine dust",
+        "Thick smoke"
       ],
       "answer": 0
     },
@@ -40,20 +40,20 @@
     {
       "q": "What is groundwater?",
       "options": [
-        "Water in a cloud",
-        "Rain water in a bucket",
+        "Water stored inside a cloud",
+        "Rain water collected in a bucket",
         "Water in the gaps of the soil and rock below",
-        "Ice on a mountain"
+        "Ice on top of a high mountain"
       ],
       "answer": 2
     },
     {
       "q": "Why is rain cleaner than sea water?",
       "options": [
-        "It is boiled first",
+        "It is boiled in the sky first",
         "Evaporation leaves salt and dirt behind",
-        "Clouds filter it",
-        "It is cold"
+        "Clouds filter it like a sieve",
+        "It is colder than sea water"
       ],
       "answer": 1
     }

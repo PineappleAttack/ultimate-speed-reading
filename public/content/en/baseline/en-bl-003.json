@@ -50,9 +50,9 @@
     {
       "q": "What tool did Gutenberg adapt for his press?",
       "options": [
-        "A mill wheel",
-        "A loom",
-        "A blacksmith's hammer",
+        "A mill wheel for grinding corn",
+        "A loom for weaving cloth",
+        "A blacksmith's hammer and anvil",
         "A screw press for grapes and olives"
       ],
       "answer": 3
@@ -70,10 +70,10 @@
     {
       "q": "Why did Gutenberg not become rich?",
       "options": [
-        "He gave away his books",
+        "He gave away most of his books for free",
         "His loan could not be repaid and Fust took the workshop",
-        "The Church forbade printing",
-        "His presses were destroyed"
+        "The Church forbade him to print Bibles",
+        "His presses were destroyed in a fire"
       ],
       "answer": 1
     },

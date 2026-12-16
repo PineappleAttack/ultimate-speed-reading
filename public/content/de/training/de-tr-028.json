@@ -41,19 +41,19 @@
       "q": "Warum verlagerte man die Produktion in die Vereinigten Staaten?",
       "options": [
         "In Großbritannien war die Herstellung während des Krieges kaum möglich.",
-        "Fleming zog dorthin um.",
-        "Die Forscher wollten Steuern sparen.",
-        "Dort gab es mehr Schimmelpilze."
+        "Fleming zog mit seiner Familie nach Amerika um.",
+        "Die Forscher wollten in Amerika Steuern sparen.",
+        "Dort gab es billigere Arbeitskräfte in den Fabriken."
       ],
       "answer": 0
     },
     {
       "q": "Wovor warnte Fleming schon früh?",
       "options": [
-        "Der Pilz sei ausgestorben.",
+        "Der Pilz könne bald ganz aussterben.",
         "Bakterien könnten unempfindlich gegen das Mittel werden.",
-        "Penicillin könne giftig wirken.",
-        "Das Mittel sei zu teuer."
+        "Penicillin könne für Menschen giftig sein.",
+        "Das Mittel werde für Kranke zu teuer."
       ],
       "answer": 1
     }

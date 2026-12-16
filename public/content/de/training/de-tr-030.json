@@ -50,9 +50,9 @@
     {
       "q": "Warum steigt die Temperatur der Erde laut Text?",
       "options": [
-        "Die Atmosphäre wird dünner.",
-        "Die Sonne strahlt stärker.",
-        "Es gibt zu viele Wälder.",
+        "Die Atmosphäre wird von Jahr zu Jahr dünner.",
+        "Die Sonne strahlt heute viel stärker als früher.",
+        "Es gibt auf der Erde zu viele Wälder.",
         "Kohlendioxid behindert die Wärmeabstrahlung ins Weltall."
       ],
       "answer": 3
