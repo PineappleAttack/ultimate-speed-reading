@@ -259,7 +259,11 @@
     "gapsRight": "Richtige Richtungen",
     "boxes": "Richtige Kästchen",
     "places": "Richtige Orte",
-    "pairsOrdered": "Richtig geordnete Wortpaare"
+    "pairsOrdered": "Richtig geordnete Wortpaare",
+    "codesRight": "Richtig gelesene Kürzel",
+    "targetsHit": "Treffer",
+    "meanTime": "Mittlere Zeit bis zum Treffer",
+    "precision": "Nähe zur Mitte"
   },
   "ex": {
     "r1": {
@@ -429,6 +433,14 @@
     "e19": {
       "title": "Nah und fern",
       "instructions": "Schaue zuerst auf den großen Punkt als Nahpunkt, dann auf den kleinen Punkt und lass den Blick in die Ferne gehen, am besten auf das Entfernteste, das du sehen kannst, zum Beispiel aus dem Fenster. Beides wechselt alle paar Sekunden. Das ist eine Pause von der Naharbeit. Das ist eine Entspannungspause für müde Augen. Sie verbessert die Sehschärfe nicht und korrigiert keine Fehlsichtigkeit."
+    },
+    "e20": {
+      "title": "Zeilensprung",
+      "instructions": "Schau auf den Punkt am Ende der Zeile. Wenn er verschwindet, erscheint kurz ein Kürzel aus drei Buchstaben am Anfang der nächsten Zeile. Spring mit den Augen sofort dorthin, lies es und wähle es danach aus, mit den Knöpfen oder den Tasten 1 bis 4. Das übt den Rücksprung an den Zeilenanfang, bei dem beim Lesen oft Zeit verloren geht. Mit den Stufen werden die Zeilen breiter und die Anzeige kürzer."
+    },
+    "e21": {
+      "title": "Zielsprünge",
+      "instructions": "An zufälligen Stellen erscheint ein Ziel. Spring mit den Augen hin und tippe oder klicke es sofort an, möglichst in die Mitte. Gezählt werden Treffer innerhalb der Zeit, dazu Tempo und Genauigkeit. Mit den Stufen werden die Ziele kleiner und die Zeit kürzer."
     }
   },
   "r1": {
@@ -957,6 +969,16 @@
       "down": "Unten",
       "left": "Links"
     }
+  },
+  "sweep": {
+    "instruction": "Schau auf den Punkt am Zeilenende. Wenn er verschwindet, spring an den Anfang der nächsten Zeile.",
+    "stage": "Zeilen aus Platzhaltern. Ein Punkt am Ende einer Zeile, danach kurz ein Kürzel am Anfang der nächsten. Diese Übung ist rein visuell.",
+    "which": "Welches Kürzel stand am Zeilenanfang?"
+  },
+  "jump": {
+    "instruction": "Tippe jedes Ziel an, sobald es erscheint, möglichst in die Mitte.",
+    "stage": "Ziele erscheinen nacheinander an zufälligen Stellen. Mit der Tastatur erreichst du jedes Ziel mit Tab und Eingabe.",
+    "target": "Ziel"
   },
   "double": {
     "instruction": "Schau auf das Kreuz. Gleich erscheinen kurz eine Form in der Mitte und ein Stern am Rand.",

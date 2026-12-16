@@ -42,7 +42,7 @@ Run a single test: `npx vitest run tests/unit/core.test.js` (add `-t "name"` to 
 - Service worker: pdf.js and OpenDyslexic are excluded from the precache and cached at runtime (`vite.config.js`). Keep new large optional assets out of the precache the same way.
 - `npm run build:single` makes a single-file build (`vite.single.config.js`, stubs in `src/single`); keep it working when adding workers or PWA code.
 - Privacy is a feature: do not add network calls, analytics, cookies or third-party requests. The CSP uses `connect-src 'self'`. User-imported texts must stay out of scores and, by default, out of the JSON backup.
-- The registry currently holds 42 exercises (9 reading, 19 eye, 14 memory); update the counts in `README.md` when it changes. Adding an exercise: add its definition to `registry.js`, a view in the matching folder, i18n keys in both languages, and tests.
+- The registry currently holds 44 exercises (9 reading, 21 eye, 14 memory); update the counts in `README.md` when it changes. Adding an exercise: add its definition to `registry.js`, a view in the matching folder, i18n keys in both languages, and tests.
 - Adding content: files are named `<id>.json`, listed in the language's `index.json`, and must pass `npm run validate-content` (word counts, question counts, LIX bands). Texts must be self-written or public domain, with `source` set.
 - The eye comfort breaks (E15 to E19) make no claim to improve eyesight; keep wording that way.
 
