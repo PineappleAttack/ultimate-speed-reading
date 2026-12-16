@@ -64,7 +64,7 @@ useKeyboard({
 
 <template>
   <div class="gr">
-    <div class="gr__stage" role="img" :aria-label="$t('gap.stage')">
+    <div class="gr__stage eye-stage" role="img" :aria-label="$t('gap.stage')">
       <svg v-if="phase === 'show'" :width="params.sizePx" :height="params.sizePx" viewBox="0 0 100 100" aria-hidden="true">
         <circle
           cx="50" cy="50" :r="R" fill="none" stroke="currentColor" stroke-width="14"
@@ -72,7 +72,7 @@ useKeyboard({
           :transform="`rotate(${ANGLE[trials[i].gap] + GAP * 180} 50 50)`"
         />
       </svg>
-      <span v-else class="gr__cross" aria-hidden="true">+</span>
+      <span v-else class="eye-cross" aria-hidden="true" />
     </div>
     <div class="gr__pad" role="group" :aria-label="$t('gap.which')">
       <button
@@ -89,10 +89,10 @@ useKeyboard({
 
 <style scoped lang="scss">
 .gr { display: grid; gap: var(--space-3); justify-items: center; }
-.gr__stage { display: grid; place-items: center; width: min(100%, 20rem); height: 14rem; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); }
-.gr__cross { font: 400 2.4rem / 1 var(--font-ui); }
+.gr__stage { display: grid; place-items: center; width: min(100%, 24rem); aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
 .gr__pad { display: grid; grid-template-columns: repeat(3, 4rem); grid-template-areas: '. up .' 'left . right' '. down .'; gap: var(--space-2); }
 .gr__btn { min-height: 56px; font: 700 1.6rem var(--font-ui); border-radius: var(--radius-md); border: 2px solid var(--c-ink); background: var(--c-surface); color: var(--c-ink); cursor: pointer; }
+.gr__btn:not(:disabled):hover { background: var(--c-paper); }
 .gr__btn:disabled { opacity: 0.45; cursor: default; }
 .gr__btn--up { grid-area: up; } .gr__btn--right { grid-area: right; } .gr__btn--down { grid-area: down; } .gr__btn--left { grid-area: left; }
 </style>

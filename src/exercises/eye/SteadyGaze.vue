@@ -54,13 +54,13 @@ function submit() {
   <div class="sg">
     <template v-if="phase === 'watch'">
       <p class="sg__target" aria-hidden="true">{{ $t('gaze.target') }} <strong>{{ stream.target }}</strong></p>
-      <div class="sg__stage" role="img" :aria-label="$t('gaze.stage', { digit: stream.target })">
+      <div class="sg__stage eye-stage" role="img" :aria-label="$t('gaze.stage', { digit: stream.target })">
         <span v-for="(d, n) in DRIFTERS" :key="n" class="sg__drift" aria-hidden="true" :style="{ top: d.top, left: d.left, animationDelay: `${-n * 1.3}s` }" />
         <span class="sg__digit" aria-hidden="true">{{ stream.digits[idx] }}</span>
       </div>
       <p class="muted">{{ $t('gaze.instruction', { digit: stream.target }) }}</p>
     </template>
-    <form v-else class="sg__ask stack" @submit.prevent="submit">
+    <form v-else class="sg__ask eye-ask stack" @submit.prevent="submit">
       <h2>{{ $t('gaze.ask', { digit: stream.target }) }}</h2>
       <label class="sg__label">{{ $t('gaze.label') }}
         <input v-model="answer" type="number" min="0" inputmode="numeric" required autofocus>
@@ -73,13 +73,13 @@ function submit() {
 <style scoped lang="scss">
 .sg { display: grid; gap: var(--space-3); justify-items: center; }
 .sg__target { margin: 0; font-size: 1.2rem; strong { font: 700 1.8rem var(--font-ui); } }
-.sg__stage { position: relative; width: 100%; height: 50vh; min-height: 18rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
+.sg__stage { position: relative; width: 100%; height: 50vh; min-height: 18rem; display: grid; place-items: center; border-radius: var(--radius-lg); overflow: hidden; }
 .sg__digit { font: 700 5rem / 1 var(--font-ui); }
 // Calm distractors drift slowly at the edge. They never blink and stop with reduced motion.
 .sg__drift { position: absolute; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--c-line); animation: sg-drift 9s ease-in-out infinite alternate; }
 @keyframes sg-drift { from { transform: translate3d(0, -1.5rem, 0); } to { transform: translate3d(0, 1.5rem, 0); } }
 :global([data-motion='reduce']) .sg__drift { animation: none; }
 @media (prefers-reduced-motion: reduce) { .sg__drift { animation: none; } }
-.sg__ask { max-width: 24rem; margin-top: var(--space-8); }
+.sg__ask { margin-top: var(--space-6); }
 .sg__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

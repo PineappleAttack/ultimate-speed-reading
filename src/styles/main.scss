@@ -1,6 +1,7 @@
 @use 'tokens';
 @use 'themes';
 @use 'animations';
+@use 'eye';
 
 *, *::before, *::after { box-sizing: border-box; }
 

@@ -81,7 +81,7 @@ useKeyboard({ ' ': (e) => { e.preventDefault(); press(); } });
 
 <template>
   <div class="pt">
-    <div ref="stage" class="pt__stage">
+    <div ref="stage" class="pt__stage eye-stage">
       <div
         class="pt__dot" :class="{ 'pt__dot--alert': alert }"
         :style="{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }" aria-hidden="true"
@@ -95,9 +95,9 @@ useKeyboard({ ' ': (e) => { e.preventDefault(); press(); } });
 
 <style scoped lang="scss">
 .pt { display: grid; gap: var(--space-3); justify-items: center; }
-.pt__stage { position: relative; width: 100%; height: 52vh; min-height: 18rem; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); display: grid; place-items: center; overflow: hidden; }
+.pt__stage { position: relative; width: 100%; height: 52vh; min-height: 18rem; border-radius: var(--radius-lg); display: grid; place-items: center; overflow: hidden; }
 .pt__dot {
-  width: 28px; height: 28px; border-radius: 50%; background: var(--c-ink); will-change: transform;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--c-ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-ink) 22%, transparent); will-change: transform;
   &--alert { background: var(--c-bad); border-radius: 4px; outline: 4px solid var(--c-bad); outline-offset: 3px; }
 }
 .pt__fb { min-height: 1.5em; margin: 0; font-weight: 700; }

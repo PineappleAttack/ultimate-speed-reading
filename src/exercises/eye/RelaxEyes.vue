@@ -91,7 +91,7 @@ const cueKey = computed(() => {
       <p class="rx__hint" aria-hidden="true">{{ $t('relax.palming.hint') }}</p>
     </div>
     <template v-else>
-      <div class="rx__stage" role="img" :aria-label="$t(stageLabel)">
+      <div class="rx__stage eye-stage" role="img" :aria-label="$t(stageLabel)">
         <span
           v-if="mode === 'swinging' || mode === 'shifting'"
           class="rx__dot" :class="{ 'rx__dot--glide': mode === 'shifting' && !reduced }" aria-hidden="true" :style="dotStyle"
@@ -99,7 +99,7 @@ const cueKey = computed(() => {
         <span
           v-else-if="mode === 'blinking'"
           class="rx__eye" aria-hidden="true" :style="{ '--closed': blink.closed }"
-        />
+        ><span class="rx__iris" /></span>
         <span
           v-else
           class="rx__dot rx__dot--center" :class="[`rx__dot--${nf.target}`, { 'rx__dot--glide': !reduced }]" aria-hidden="true"
@@ -114,15 +114,18 @@ const cueKey = computed(() => {
 
 <style scoped lang="scss">
 .rx { display: grid; gap: var(--space-3); justify-items: center; }
-.rx__stage { position: relative; width: 100%; height: 45vh; min-height: 16rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
-.rx__dot { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c-accent); }
+.rx__stage { position: relative; width: 100%; height: 45vh; min-height: 16rem; display: grid; place-items: center; border-radius: var(--radius-lg); overflow: hidden; }
+.rx__dot { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c-accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 22%, transparent); }
+// A faint track shows where the swinging dot travels.
+.rx--swinging .rx__stage::before { content: ''; position: absolute; left: 8%; right: 8%; top: 50%; border-top: 2px solid var(--c-line); }
 .rx--shifting .rx__dot, .rx--swinging .rx__dot { position: absolute; transform: translate(-50%, -50%); }
 .rx__dot--glide { transition: left 900ms ease-in-out, top 900ms ease-in-out, width 2s ease-in-out, height 2s ease-in-out; }
 .rx__dot--center { width: 9rem; height: 9rem; }
 .rx__dot--near { width: 9rem; height: 9rem; }
 .rx__dot--far { width: 1.1rem; height: 1.1rem; }
 // An eye-shaped lid that closes and opens slowly, never faster than about 0.7 s per direction.
-.rx__eye { width: 9rem; height: calc(5rem * (1 - var(--closed))); min-height: 0.25rem; border-radius: 50%; background: var(--c-accent); }
+.rx__eye { box-sizing: border-box; width: 10rem; height: calc(5.5rem * (1 - var(--closed))); min-height: 8px; display: grid; place-items: center; overflow: hidden; border: 4px solid var(--c-accent); border-radius: 50%; background: var(--c-surface); }
+.rx__iris { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 30%, #000) 0 32%, var(--c-accent) 34%); }
 .rx__cue { font: 700 1.5rem var(--font-ui); margin: 0; min-height: 1.6em; }
 .rx__cues { margin: 0; font-size: 0.9rem; }
 .rx__instr { max-width: 36rem; text-align: center; }

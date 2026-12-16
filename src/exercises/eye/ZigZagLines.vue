@@ -53,14 +53,14 @@ function submit() {
 
 <template>
   <div class="zz">
-    <div v-if="phase === 'watch'" ref="stage" class="zz__stage" role="img" :aria-label="$t('zigzag.stage')">
+    <div v-if="phase === 'watch'" ref="stage" class="zz__stage eye-stage" role="img" :aria-label="$t('zigzag.stage')">
       <span v-for="(g, i) in guides" :key="i" class="zz__line" aria-hidden="true" :style="{ top: `calc(50% + ${px(g, 'y')}px)` }" />
       <span
         class="zz__dot" aria-hidden="true"
         :style="{ transform: `translate3d(${px(stops[idx].x, 'x')}px, ${px(stops[idx].y, 'y')}px, 0)` }"
       >{{ stops[idx].digit }}</span>
     </div>
-    <form v-else class="zz__ask stack" @submit.prevent="submit">
+    <form v-else class="zz__ask eye-ask stack" @submit.prevent="submit">
       <h2>{{ $t('zigzag.ask') }}</h2>
       <label class="zz__label">{{ $t('zigzag.label') }}
         <input v-model="answer" type="number" min="0" inputmode="numeric" required autofocus>
@@ -73,9 +73,9 @@ function submit() {
 
 <style scoped lang="scss">
 .zz { display: grid; gap: var(--space-3); justify-items: center; }
-.zz__stage { position: relative; width: 100%; height: 50vh; min-height: 18rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
-.zz__line { position: absolute; left: 6%; right: 6%; border-top: 2px solid var(--c-control); }
-.zz__dot { position: relative; font: 700 1.9rem / 1 var(--font-ui); width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border: 3px solid var(--c-ink); border-radius: 50%; background: var(--c-surface); will-change: transform; }
-.zz__ask { max-width: 24rem; margin-top: var(--space-8); }
+.zz__stage { position: relative; width: 100%; height: 50vh; min-height: 18rem; display: grid; place-items: center; border-radius: var(--radius-lg); overflow: hidden; }
+.zz__line { position: absolute; left: 6%; right: 6%; border-top: 2px solid var(--c-line); }
+.zz__dot { position: relative; font: 700 1.9rem / 1 var(--font-ui); width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border: 3px solid var(--c-ink); border-radius: 50%; background: var(--c-surface); box-shadow: var(--c-shadow); will-change: transform; }
+.zz__ask { margin-top: var(--space-6); }
 .zz__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

@@ -62,8 +62,8 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <template>
   <div class="rs">
-    <div class="rs__stage" :aria-label="$t('ring.stage')" role="group">
-      <span class="rs__cross" aria-hidden="true">+</span>
+    <div class="rs__stage eye-stage" :aria-label="$t('ring.stage')" role="group">
+      <span class="rs__cross" aria-hidden="true"><span class="eye-cross" /></span>
       <button
         v-for="k in slots" :key="k" class="rs__slot"
         :class="{ 'rs__slot--lit': lit(k), 'rs__slot--on': chosen.has(k) }" :style="pos(k)"
@@ -81,11 +81,11 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <style scoped lang="scss">
 .rs { display: grid; gap: var(--space-3); justify-items: center; }
-.rs__stage { position: relative; width: min(100%, 30rem, 62vh); aspect-ratio: 1; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); }
-.rs__cross { position: absolute; inset: 0; display: grid; place-items: center; font: 400 2.4rem / 1 var(--font-ui); pointer-events: none; }
-.rs__slot { position: absolute; width: 11%; aspect-ratio: 1; min-width: 36px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-control); background: transparent; cursor: default; }
+.rs__stage { position: relative; width: min(100%, 30rem, 62vh); aspect-ratio: 1; border-radius: var(--radius-lg); }
+.rs__cross { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.rs__slot { position: absolute; width: 11%; aspect-ratio: 1; min-width: 36px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-control); background: var(--c-surface); cursor: default; }
 .rs__slot:not(:disabled) { cursor: pointer; border-color: var(--c-ink); }
-.rs__slot--lit { background: var(--c-accent); border-color: var(--c-accent); }
+.rs__slot--lit { background: var(--c-accent); border-color: var(--c-accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 22%, transparent); }
 .rs__slot--on { background: var(--c-ink); }
 .rs__bar { display: grid; gap: var(--space-2); justify-items: center; }
 .rs__status { margin: 0; font-weight: 700; }
