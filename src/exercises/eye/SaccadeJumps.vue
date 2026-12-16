@@ -50,14 +50,14 @@ function submit() {
 
 <template>
   <div class="sj">
-    <div v-if="phase === 'watch'" ref="stage" class="sj__stage" role="img" :aria-label="$t('saccade.stage')">
+    <div v-if="phase === 'watch'" ref="stage" class="sj__stage eye-stage" role="img" :aria-label="$t('saccade.stage')">
       <span class="sj__mid" aria-hidden="true" />
       <span
         class="sj__letter" aria-hidden="true"
         :style="{ transform: `translate3d(${jumps[idx].x * (size.w / 2 - 40)}px, ${jumps[idx].y * (size.h / 2 - 40)}px, 0)` }"
       >{{ jumps[idx].letter }}</span>
     </div>
-    <form v-else class="sj__ask stack" @submit.prevent="submit">
+    <form v-else class="sj__ask eye-ask stack" @submit.prevent="submit">
       <h2>{{ $t('saccade.ask') }}</h2>
       <label class="sj__label">{{ $t('saccade.label') }}
         <input v-model="answer" type="number" min="0" inputmode="numeric" required autofocus>
@@ -70,9 +70,9 @@ function submit() {
 
 <style scoped lang="scss">
 .sj { display: grid; gap: var(--space-3); justify-items: center; }
-.sj__stage { position: relative; width: 100%; height: 45vh; min-height: 16rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
-.sj__mid { position: absolute; top: 15%; bottom: 15%; left: 50%; border-left: 2px solid var(--c-control); }
-.sj__letter { font: 700 3rem / 1 var(--font-ui); width: 4.5rem; height: 4.5rem; display: grid; place-items: center; border: 3px solid var(--c-ink); border-radius: 50%; background: var(--c-surface); will-change: transform; }
-.sj__ask { max-width: 24rem; margin-top: var(--space-8); }
+.sj__stage { position: relative; width: 100%; height: 45vh; min-height: 16rem; display: grid; place-items: center; border-radius: var(--radius-lg); overflow: hidden; }
+.sj__mid { position: absolute; top: 15%; bottom: 15%; left: 50%; border-left: 2px dotted var(--c-control); }
+.sj__letter { font: 700 3rem / 1 var(--font-ui); width: 4.5rem; height: 4.5rem; display: grid; place-items: center; border: 3px solid var(--c-ink); border-radius: 50%; background: var(--c-surface); box-shadow: var(--c-shadow); will-change: transform; }
+.sj__ask { margin-top: var(--space-6); }
 .sj__label { display: grid; gap: var(--space-2); font-weight: 700; input { font: inherit; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--c-control); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); } }
 </style>

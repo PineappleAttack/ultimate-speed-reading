@@ -65,8 +65,8 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <template>
   <div class="pf">
-    <div ref="stage" class="pf__stage" role="img" :aria-label="$t('flash.stage')">
-      <span class="pf__cross" aria-hidden="true">+</span>
+    <div ref="stage" class="pf__stage eye-stage" role="img" :aria-label="$t('flash.stage')">
+      <span class="eye-cross" aria-hidden="true" />
       <span
         v-if="phase === 'flash'" class="pf__flash" aria-hidden="true"
         :style="{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }"
@@ -82,9 +82,9 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <style scoped lang="scss">
 .pf { display: grid; gap: var(--space-3); justify-items: center; }
-.pf__stage { position: relative; width: 100%; height: 52vh; min-height: 18rem; display: grid; place-items: center; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); overflow: hidden; }
-.pf__cross { font: 400 2.4rem / 1 var(--font-ui); color: var(--c-ink); }
+.pf__stage { position: relative; width: 100%; height: 52vh; min-height: 18rem; display: grid; place-items: center; border-radius: var(--radius-lg); overflow: hidden; }
 .pf__flash { position: absolute; font: 700 2.6rem / 1 var(--font-ui); color: var(--c-ink); will-change: transform; }
 .pf__choices { display: flex; gap: var(--space-3); }
+.pf__opt:hover { background: var(--c-paper); }
 .pf__opt { min-width: 4rem; min-height: 56px; font: 700 1.6rem var(--font-ui); border-radius: var(--radius-md); border: 2px solid var(--c-ink); background: var(--c-surface); color: var(--c-ink); cursor: pointer; }
 </style>

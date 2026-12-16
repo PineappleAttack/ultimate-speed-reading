@@ -76,6 +76,7 @@ start = performance.now();
 .cell {
   aspect-ratio: 1; font: 700 clamp(1.4rem, 6vw, 2.2rem) / 1 var(--font-ui); position: relative;
   background: var(--c-surface); color: var(--c-ink); border: 2px solid var(--c-control); border-radius: var(--radius-md); cursor: pointer;
+  &:not(.cell--found):hover { border-color: var(--c-ink); }
   &--found { background: var(--c-paper); color: var(--c-ink-soft); border-style: dashed; }
   &--wrong { border-color: var(--c-bad); animation: shake 0.3s; }
 }

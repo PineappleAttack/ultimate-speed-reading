@@ -54,7 +54,7 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 <template>
   <div class="wp">
     <div ref="stage" class="wp__stage" :aria-label="$t('pyramid.stage')">
-      <span class="wp__line" aria-hidden="true" />
+      <span v-if="phase === 'show'" class="wp__line" aria-hidden="true" />
       <template v-if="phase === 'show'">
         <div v-for="(r, i) in block.rows" :key="i" class="wp__row" :style="rowStyle(i)">
           <span class="wp__w wp__w--l">{{ r.left }}</span>
@@ -81,7 +81,8 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 .wp__w { position: absolute; top: 0; font: 600 1.25rem / 2.2rem var(--font-read); white-space: nowrap; background: var(--c-paper); padding: 0 6px; }
 .wp__w--l { right: calc(50% + var(--d)); text-align: right; }
 .wp__w--r { left: calc(50% + var(--d)); }
-.wp__ask { position: relative; justify-items: center; text-align: center; background: var(--c-paper); padding: var(--space-4); }
+.wp__ask { position: relative; justify-self: center; justify-items: center; text-align: center; background: var(--c-surface); padding: var(--space-6); border: 1px solid var(--c-line); border-radius: var(--radius-lg); box-shadow: var(--c-shadow); }
 .wp__choices { display: grid; grid-template-columns: repeat(2, minmax(8rem, 1fr)); gap: var(--space-3); }
+.wp__opt:hover { background: var(--c-paper); }
 .wp__opt { min-height: 52px; padding: 0 var(--space-4); font: 600 1.1rem var(--font-read); border-radius: var(--radius-md); border: 2px solid var(--c-ink); background: var(--c-surface); color: var(--c-ink); cursor: pointer; }
 </style>

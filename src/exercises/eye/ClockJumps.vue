@@ -76,8 +76,12 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <style scoped lang="scss">
 .cj { display: grid; gap: var(--space-3); justify-items: center; }
-.cj__face { position: relative; width: min(100%, 28rem, 60vh); aspect-ratio: 1; border: 1px dashed var(--c-line); border-radius: 50%; }
+.cj__face { position: relative; width: min(100%, 28rem, 60vh); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, var(--c-surface) 0 55%, color-mix(in srgb, var(--c-surface) 40%, var(--c-paper)) 100%);
+  box-shadow: inset 0 0 0 2px var(--c-line), var(--c-shadow);
+  &::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--c-control); transform: translate(-50%, -50%); }
+}
 .cj__slot { position: absolute; width: 14%; aspect-ratio: 1; min-width: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-control); background: var(--c-surface); color: var(--c-ink); font: 700 1rem var(--font-ui); cursor: default; }
 .cj__slot:not(:disabled) { cursor: pointer; border-color: var(--c-ink); }
-.cj__slot--on { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); }
+.cj__slot--on { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 22%, transparent); }
 </style>

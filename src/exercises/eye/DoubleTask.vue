@@ -58,9 +58,9 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <template>
   <div class="dt">
-    <div class="dt__stage" role="group" :aria-label="$t('double.stage')">
+    <div class="dt__stage eye-stage" role="group" :aria-label="$t('double.stage')">
       <span v-if="phase === 'show'" class="dt__centre" :class="`dt__centre--${trials[i].shape}`" aria-hidden="true" />
-      <span v-else class="dt__cross" aria-hidden="true">+</span>
+      <span v-else class="dt__cross eye-cross" aria-hidden="true" />
       <template v-if="phase === 'show'">
         <span v-for="k in slots" :key="`d${k}`" class="dt__spoke" :style="pos(k)" aria-hidden="true">{{ k === trials[i].slot ? '★' : '·' }}</span>
       </template>
@@ -86,14 +86,13 @@ watch(() => props.paused, (p) => (p ? sched.pause() : sched.resume()));
 
 <style scoped lang="scss">
 .dt { display: grid; gap: var(--space-3); justify-items: center; }
-.dt__stage { position: relative; width: min(100%, 28rem, 56vh); aspect-ratio: 1; border: 1px dashed var(--c-line); border-radius: var(--radius-lg); }
+.dt__stage { position: relative; width: min(100%, 28rem, 56vh); aspect-ratio: 1; border-radius: var(--radius-lg); }
 .dt__cross, .dt__centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.dt__cross { font: 400 2.4rem / 1 var(--font-ui); }
 .dt__centre { width: 2.6rem; height: 2.6rem; background: var(--c-ink); }
 .dt__centre--circle { border-radius: 50%; }
-.dt__spoke { position: absolute; transform: translate(-50%, -50%); font: 700 1.8rem / 1 var(--font-ui); color: var(--c-ink); }
+.dt__spoke { position: absolute; transform: translate(-50%, -50%); font: 700 1.8rem / 1 var(--font-ui); color: var(--c-ink-soft); }
 .dt__slot { position: absolute; width: 11%; aspect-ratio: 1; min-width: 36px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--c-ink); background: var(--c-surface); cursor: pointer; }
-.dt__slot--on { background: var(--c-ink); }
+.dt__slot--on { background: var(--c-ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-ink) 22%, transparent); }
 .dt__bar { display: grid; gap: var(--space-2); justify-items: center; }
 .dt__status { margin: 0; font-weight: 700; }
 </style>
